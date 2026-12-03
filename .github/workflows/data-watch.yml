@@ -2,7 +2,12 @@ name: Data Watch
 
 on:
   schedule:
-    - cron: '17 6,18 * * *'
+    # Every hour at 5 past.
+    - cron: '5 * * * *'
+    # Wednesdays: every 15 minutes from 17:30 to 21:00 UTC (covers 10:30am to 1pm Pacific in winter and summer).
+    - cron: '30,45 17 * * 3'
+    - cron: '*/15 18-20 * * 3'
+    - cron: '0 21 * * 3'
   workflow_dispatch:
     inputs:
       dry_run:

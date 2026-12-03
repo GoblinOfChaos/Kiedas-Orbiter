@@ -1,7 +1,7 @@
 name: Game data server reachability
 
-# One-off test, started by hand. It only reads two public game-data addresses
-# and posts the answer (status codes and sizes) as one GitHub issue.
+# One-off test, started by hand. It only reads public game-data addresses
+# from both game servers and posts the answers (status codes and sizes) as one GitHub issue.
 on:
   workflow_dispatch:
 
@@ -13,23 +13,47 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Try the game data server from GitHub
+      - name: Try both game data servers from GitHub
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -u
-          idx_code=$(curl -s -o /tmp/index.lzma -w '%{http_code}' -A 'wiki-data-watch/1.0' --max-time 60 https://origin.warframe.com/PublicExport/index_en.txt.lzma || echo "failed")
-          idx_size=$(stat -c %s /tmp/index.lzma 2>/dev/null || echo 0)
-          lines=0
-          if [ "$idx_code" = "200" ] && xz --format=lzma -dc /tmp/index.lzma > /tmp/index.txt 2>/dev/null; then lines=$(wc -l < /tmp/index.txt); fi
-          first=$(head -n 1 /tmp/index.txt 2>/dev/null | tr -d '\r' || true)
-          man_code="not tried"
-          if [ -n "$first" ]; then
-            man_code=$(curl -s -o /dev/null -w '%{http_code}' -I -A 'wiki-data-watch/1.0' --max-time 60 "https://content.warframe.com/PublicExport/Manifest/$first" || echo "failed")
+          UA='wiki-data-watch/1.0'
+          try_list() {
+            # $1 = server name, $2 = file list address. Sets code, size, lines, first.
+            code=$(curl -s -o /tmp/index.lzma -w '%{http_code}' -A "$UA" --max-time 60 "$2" || echo "failed")
+            size=$(stat -c %s /tmp/index.lzma 2>/dev/null || echo 0)
+            lines=0
+            first=""
+            rm -f /tmp/index.txt
+            if [ "$code" = "200" ] && xz --format=lzma -dc /tmp/index.lzma > /tmp/index.txt 2>/dev/null; then
+              lines=$(wc -l < /tmp/index.txt)
+              first=$(head -n 1 /tmp/index.txt | tr -d '\r')
+            fi
+            rm -f /tmp/index.lzma
+          }
+          first_file() {
+            man="not tried"
+            if [ -n "$1" ]; then
+              man=$(curl -s -o /dev/null -w '%{http_code}' -I -A "$UA" --max-time 60 "https://content.warframe.com/PublicExport/Manifest/$1" || echo "failed")
+            fi
+          }
+
+          try_list main https://origin.warframe.com/PublicExport/index_en.txt.lzma
+          main_code=$code; main_size=$size; main_lines=$lines
+          first_file "$first"; main_man=$man
+
+          try_list second https://content.warframe.com/PublicExport/index_en.txt.lzma
+          second_code=$code; second_size=$size; second_lines=$lines
+          first_file "$first"; second_man=$man
+
+          verdict="both blocked or failing"
+          if [ "$main_code" = "200" ] && [ "$main_lines" -gt 0 ] && [ "$main_man" = "200" ]; then verdict="main server reachable"; fi
+          if [ "$second_code" = "200" ] && [ "$second_lines" -gt 0 ] && [ "$second_man" = "200" ]; then
+            if [ "$verdict" = "main server reachable" ]; then verdict="both reachable"; else verdict="only second server reachable"; fi
           fi
-          verdict="blocked or failing"
-          if [ "$idx_code" = "200" ] && [ "$lines" -gt 0 ] && [ "$man_code" = "200" ]; then verdict="reachable"; fi
-          body="Game data server test from GitHub computers: $verdict."$'\n\n'"- File list answer: $idx_code, $idx_size bytes, $lines lines."$'\n'"- First data file answer: $man_code."$'\n\n'"If this says reachable, the hourly game-data check can run on GitHub's free timer. If not, it stays on the home computer."
+
+          body="Game data server test from GitHub computers: $verdict."$'\n\n'"- Main server file list answer: $main_code, $main_size bytes, $main_lines lines. First data file answer: $main_man."$'\n'"- Second server file list answer: $second_code, $second_size bytes, $second_lines lines. First data file answer: $second_man."$'\n\n'"If either says reachable, the hourly game-data check can run on GitHub's free timer. If not, it stays on the home computer."
           echo "$body"
-          gh issue create --title "Game data server reachability test: $verdict" --body "$body" --label wiki-watch
+          gh issue create --title "Game data server reachability test (both servers): $verdict" --body "$body" --label wiki-watch

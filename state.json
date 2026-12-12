@@ -3,22 +3,22 @@
   "sources": {
     "de-public-export": {
       "fingerprint": "9ffc99250a2b2db4548959552413f6bb03d0f3e79b6049b5d62a916e08f87a5c",
-      "checkedAt": "2026-12-11T14:43:46.945Z",
+      "checkedAt": "2026-12-12T07:34:51.750Z",
       "consecutiveFailures": 0
     },
     "de-drop-tables": {
-      "fingerprint": "Wed, 09 Dec 2026 16:00:56 GMT|",
-      "checkedAt": "2026-12-11T14:43:47.063Z",
+      "fingerprint": "Fri, 11 Dec 2026 18:43:43 GMT|",
+      "checkedAt": "2026-12-12T07:34:51.823Z",
       "consecutiveFailures": 0
     },
     "wiki-modules": {
-      "fingerprint": "99dda7642d25eb68060c4f46c0c6f17be70ba797ec0cfaf895d2bbece751462e",
-      "checkedAt": "2026-12-11T14:43:54.621Z",
+      "fingerprint": "ae15be8a44eef6b39695867bbefafe54a2a7666bc19920741e2b19d88c2f0f48",
+      "checkedAt": "2026-12-12T07:34:59.544Z",
       "consecutiveFailures": 0
     },
     "worldstate-schema": {
       "fingerprint": "63be26452cb4cac72933426524cf50d485334c5ddb28cb8ac339907b1b7372a9",
-      "checkedAt": "2026-12-11T14:43:46.815Z",
+      "checkedAt": "2026-12-12T07:34:51.629Z",
       "consecutiveFailures": 0
     }
   }

@@ -41,16 +41,11 @@ import { filterRailjackItems } from '../lib/railjack.js';
 import { buildInventoryAllTab } from '../lib/inventoryAllTab.js';
 import { itemMatchesSearch } from '../lib/inventorySearch.js';
 import updaterUnsorted from '../../src-tauri/data/assets/data/updater-unsorted.json';
+import { pickUnsortedFile, unsortedItemsFrom } from '../lib/unsortedFeedPick.js';
 
-// Written by the data updater (scripts/updater/build-bundle.mjs --unsorted-out).
-const UNSORTED_NEW_ITEMS = (updaterUnsorted?.groups ?? []).flatMap((group) => group.items.map((item) => ({
-  unique_name: item.uniqueName,
-  name: item.name || item.uniqueName.split('/').pop(),
-  category: group.folder.split('/').pop(),
-})));
-
-
-
+// Written by the data updater (scripts/updater/build-bundle.mjs --unsorted-out). The copy packed into the app is
+// the starting point; a newer copy delivered by the data feed (src-tauri/src/data_feed.rs) replaces it once read.
+const PACKED_UNSORTED_ITEMS = unsortedItemsFrom(updaterUnsorted);
 
 // TASK-115: one shared table mapping inventory tab ids to category icon file names (no .png) under
 // <iconsPath>/Categories/. The sidebar and the header Tabs strip both use it, so every category has its own picture.
@@ -152,6 +147,13 @@ const modFrameBotMap = {
 
 export default function Inventory() {
   const { t, locale } = useUi()
+  const [unsortedNewItems, setUnsortedNewItems] = useState(PACKED_UNSORTED_ITEMS);
+  const loadUnsortedNewItems = useCallback(async () => {
+    try {
+      const [live, status] = await Promise.all([invoke('read_data_feed'), invoke('data_feed_status')]);
+      setUnsortedNewItems(unsortedItemsFrom(pickUnsortedFile({ live, status, packed: updaterUnsorted })));
+    } catch { /* keep the packed copy */ }
+  }, []);
   const INVENTORY_TABS = [
   { id: 'all', label: t('ui.inventory.tab_all') },
   { id: 'warframes', label: t('ui.inventory.tab_warframes') },
@@ -171,7 +173,7 @@ export default function Inventory() {
   ...(IS_PREVIEW ? [{ id: 'parts', label: t('ui.inventory.tab_parts') || 'Parts' }] : []),
   { id: 'ayatan', label: t('ui.inventory.tab_ayatan') },
   // Official items the data updater could not place on any screen yet.
-  ...(IS_PREVIEW && UNSORTED_NEW_ITEMS.length ? [{ id: 'unsorted_new', label: t('ui.inventory.tab_unsorted_new') === 'ui.inventory.tab_unsorted_new' ? 'Unsorted new items' : t('ui.inventory.tab_unsorted_new') }] : [])];
+  ...(IS_PREVIEW && unsortedNewItems.length ? [{ id: 'unsorted_new', label: t('ui.inventory.tab_unsorted_new') === 'ui.inventory.tab_unsorted_new' ? 'Unsorted new items' : t('ui.inventory.tab_unsorted_new') }] : [])];
 
 
   const FILTER_CONFIG = {
@@ -260,6 +262,8 @@ export default function Inventory() {
   const { openKey, toggle, close } = useAcquisitionDrawer();
   usePanelClosingRule({ open: !!openKey, onClose: close, cardSelector: '[data-preview-inventory-card]', enabled: IS_PREVIEW, escape: false });
   const [activeTab, setActiveTab] = useState('all');
+  // Read at start and again whenever the tab changes, so a copy delivered after launch shows up.
+  useEffect(() => { if (IS_PREVIEW) loadUnsortedNewItems(); }, [activeTab, loadUnsortedNewItems]);
   const [searchQuery, setSearchQuery] = useState('');
 
   const [showFilterSortPanel, setShowFilterSortPanel] = useState(false);
@@ -687,9 +691,9 @@ export default function Inventory() {
         : resources.filter((item) => (item.resource_family ?? 'other') === resourceFamily));
     }
     if (activeTab === 'all') return withImageFallback(buildInventoryAllTab(inventoryData));
-    if (activeTab === 'unsorted_new') return withImageFallback(UNSORTED_NEW_ITEMS);
+    if (activeTab === 'unsorted_new') return withImageFallback(unsortedNewItems);
     return withImageFallback(inventoryData[activeTab] ?? []);
-  }, [inventoryData, activeTab, uiPath, primePrices, resourceFamily, railjackType]);
+  }, [inventoryData, activeTab, uiPath, primePrices, resourceFamily, railjackType, unsortedNewItems]);
 
   const filteredItems = useMemo(() => {
     let items = tabItems;

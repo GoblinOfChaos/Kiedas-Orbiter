@@ -132,6 +132,16 @@ export default function SettingsScreen() {
   const { isMonitoring, startMonitoring, stopMonitoring, manualRefresh, lastUpdate, statusText, autoStart, setAutoStart, monitorResult, nextRetryAt, refreshPrices, isPriceLoading, priceFetchProgress, priceLastUpdated, retryCardImages,
     exportData, inventoryData, dropIndex, recipeResultIndex, exaltedWeaponIndex, marketIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, exportVendorIndex, alwaysAvailableIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, relicStateIndex, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, exportComponentIndex } = useMonitoring();
   const [loading, setLoading] = useState(false);
+  // Prepared game data delivered by the data feed (src-tauri/src/data_feed.rs): which version is in use, and the undo.
+  const [dataFeed, setDataFeed] = useState(null);
+  const [dataFeedBusy, setDataFeedBusy] = useState(false);
+  const loadDataFeed = async () => { try { setDataFeed(await invoke('data_feed_status')); } catch { setDataFeed(null); } };
+  useEffect(() => { loadDataFeed(); }, []);
+  const goBackDataFeed = async () => {
+    setDataFeedBusy(true);
+    try { setDataFeed(await invoke('data_feed_go_back')); } catch (err) { console.error('Could not go back to the earlier data:', err); }
+    setDataFeedBusy(false);
+  };
   const [error, setError] = useState(null);
   const [linkError, setLinkError] = useState(null);
   const [scannerStatus, setScannerStatus] = useState('idle'); // 'idle' | 'waiting' | 'active'
@@ -1513,6 +1523,35 @@ export default function SettingsScreen() {
 
                   </button>
                   }
+                </div>
+              </div>
+            </div>
+
+            {/* Game data delivered by the data feed */}
+            <div className="mb-6" data-preview-settings-row={IS_PREVIEW ? 'data-feed' : undefined}>
+              <div className="flex items-center gap-3 mb-4">
+                <RefreshCw className="text-kronos-accent" size={24} />
+                <h2 className="text-xl font-black uppercase tracking-tight">{t('settings.data_feed_title')}</h2>
+              </div>
+              <div className="bg-kronos-panel/30 rounded-xl p-4 border border-white/5 space-y-3">
+                <p className="text-xs text-kronos-dim">{t('settings.data_feed_desc')}</p>
+                <p className="text-[10px] text-zinc-600 font-mono" data-testid="data-feed-version">
+                  {dataFeed?.delivered
+                    ? `${t('settings.data_feed_version')}: ${dataFeed.version}${dataFeed.builtAt ? ' (' + new Date(dataFeed.builtAt).toLocaleString() + ')' : ''}`
+                    : t('settings.data_feed_packed')}
+                </p>
+                <div className="flex gap-2 pt-2 items-center">
+                  <button
+                    onClick={goBackDataFeed}
+                    disabled={dataFeedBusy || !dataFeed?.canGoBack}
+                    data-testid="data-feed-go-back"
+                    className={`py-2 px-4 rounded-xl text-xs font-black uppercase tracking-wider transition-all border ${dataFeed?.canGoBack && !dataFeedBusy ?
+                    'bg-kronos-accent/20 border-kronos-accent/40 text-kronos-accent hover:bg-kronos-accent/30' :
+                    'bg-kronos-panel/20 border-white/5 text-kronos-dim cursor-not-allowed'}`}>
+                    {t('settings.data_feed_go_back')}
+                  </button>
+                  {!dataFeed?.canGoBack && <span className="text-[10px] text-zinc-600">{t('settings.data_feed_none_earlier')}</span>}
+                  {dataFeed?.pinned && <span className="text-[10px] text-kronos-accent/70">{t('settings.data_feed_pinned')}</span>}
                 </div>
               </div>
             </div>

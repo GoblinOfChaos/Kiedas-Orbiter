@@ -1018,6 +1018,22 @@ pub(crate) async fn check_exports(locale: String, force: Option<bool>) -> Result
         }
     }
 
+    // Prepared game-data file from the home check (see data_feed.rs): a tiny note is read on every
+    // launch and the file is downloaded only when its version changed; non-fatal.
+    {
+        let feed_client = reqwest::Client::builder()
+            .connect_timeout(std::time::Duration::from_secs(10))
+            .timeout(std::time::Duration::from_secs(60))
+            .user_agent("KiedasOrbiter/1.3.3")
+            .build()
+            .map_err(|e| e.to_string())?;
+        match crate::data_feed::refresh_data_feed(&feed_client).await {
+            Ok(true) => updated_count += 1,
+            Ok(false) => {},
+            Err(e) => crate::logger::log_message(&format!("Warning: could not refresh the prepared data file; kept saved copy: {}", e)),
+        }
+    }
+
     let summary = refresh_summary(updated_count, &failed_steps);
     let warning = if failed_steps.is_empty() { "" } else { "Warning: " };
     crate::logger::log_message(&format!("{}Data refresh finished: {}", warning, summary));

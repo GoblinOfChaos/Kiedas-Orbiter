@@ -51,6 +51,7 @@ mod de_sentgear;
 mod de_droptables;
 mod de_i18n;
 mod wfcd_live;
+mod data_feed;
 
 #[cfg(target_os = "linux")]
 mod stale_copies;
@@ -1107,6 +1108,9 @@ fn main() {
             riven_linux::get_localized_weapon_names,
             riven_linux::get_riven_base_data,
             export_refresh::refresh_vault_trader,
+            data_feed::read_data_feed,
+            data_feed::data_feed_status,
+            data_feed::data_feed_go_back,
             window_monitors::get_available_monitors,
             window_monitors::set_target_monitor,
             window_monitors::get_warframe_window_rect,

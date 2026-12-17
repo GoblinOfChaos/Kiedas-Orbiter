@@ -73,7 +73,7 @@ async function readJson(file, fallback) {
 async function run(args) {
   const arg = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined }
   const stateDir = arg('--state-dir'); const work = arg('--work'); const out = arg('--out')
-  if (!stateDir || !work || !out) { console.error('Usage: scheduled-check.mjs --state-dir DIR --work DIR --out FILE [--force]'); return 2 }
+  if (!stateDir || !work || !out) { console.error('Usage: scheduled-check.mjs --state-dir DIR --work DIR --out FILE [--force] [--feed-out DIR]'); return 2 }
   await mkdir(stateDir, { recursive: true }); await mkdir(work, { recursive: true })
   const here = (p) => fileURLToPath(new URL(p, import.meta.url))
   const { fetchLiveIndexText, takeSnapshot, download } = await import('./official-snapshot.mjs')
@@ -165,6 +165,14 @@ async function run(args) {
     const pics = checkPictures(await readOfficialRecords(sampleDir), manifest, state.noPicture || null)
     report.pictures = { newlyNoPicture: pics.newlyNoPicture, noPictureTotal: pics.noPicture.length }
     state.noPicture = pics.saved
+    if (verdict.ok && arg('--feed-out')) {
+      // Only a build the gatekeeper passed is written for publishing.
+      const { makeFeed } = await import('./feed.mjs')
+      const feed = makeFeed({ total: bundle.counts.byPlace.unsorted || 0, groups: bundle.unsorted }, new Date().toISOString())
+      await mkdir(arg('--feed-out'), { recursive: true })
+      await writeFile(join(arg('--feed-out'), 'updater-unsorted.json'), feed.fileText)
+      await writeFile(join(arg('--feed-out'), 'latest.json'), JSON.stringify(feed.latest) + '\n')
+    }
     if (verdict.ok) {
       state.entryIds = bundle.entries.map((e) => e.uniqueName)
       state.unsortedTotal = report.unsorted.total

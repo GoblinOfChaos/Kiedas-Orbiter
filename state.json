@@ -2,23 +2,23 @@
   "formatVersion": 1,
   "sources": {
     "de-public-export": {
-      "fingerprint": "61a307b0177c3a6f0ab5535c2cc086ab11cca1a2d8488b6d0275f690ed12cb9f",
-      "checkedAt": "2026-12-17T14:09:47.889Z",
+      "fingerprint": "cd95cb350a453f9696a24b92acf3963194b01f41f489b41c6d3f03b41c300cd2",
+      "checkedAt": "2026-12-17T19:38:36.931Z",
       "consecutiveFailures": 0
     },
     "de-drop-tables": {
-      "fingerprint": "Fri, 11 Dec 2026 18:43:43 GMT|",
-      "checkedAt": "2026-12-17T14:09:47.924Z",
+      "fingerprint": "Thu, 17 Dec 2026 14:22:29 GMT|",
+      "checkedAt": "2026-12-17T19:38:37.235Z",
       "consecutiveFailures": 0
     },
     "wiki-modules": {
-      "fingerprint": "c5528149427d66fdaae7ea1ceb979f707fad45fc681212b510235e1dd65d8c33",
-      "checkedAt": "2026-12-17T14:09:55.792Z",
+      "fingerprint": "e96d9f673c66144152376db183e4302133a3b42e7291364bb4bded57d488eec7",
+      "checkedAt": "2026-12-17T19:38:44.660Z",
       "consecutiveFailures": 0
     },
     "worldstate-schema": {
       "fingerprint": "63be26452cb4cac72933426524cf50d485334c5ddb28cb8ac339907b1b7372a9",
-      "checkedAt": "2026-12-17T14:09:47.805Z",
+      "checkedAt": "2026-12-17T19:38:36.782Z",
       "consecutiveFailures": 0
     }
   }

@@ -63,6 +63,9 @@ export function shouldPost(report, lastPostedFingerprint) {
   return report.hasFindings && report.fingerprint !== lastPostedFingerprint
 }
 
+// The official server answers 403 to data-centre addresses (GitHub's machines). Not a data problem.
+export const isBlockedByOfficialServer = (e) => /HTTP 403/.test(String(e?.message))
+
 async function readJson(file, fallback) {
   try { return JSON.parse(await readFile(file, 'utf8')) } catch (e) { if (e.code === 'ENOENT') return fallback; throw e }
 }
@@ -88,7 +91,12 @@ async function run(args) {
   const unreachable = []
   const getJson = async (url, label) => { try { const res = await fetch(url); if (!res.ok) throw new Error('HTTP ' + res.status); return await res.json() } catch { unreachable.push(label); return null } }
 
-  const indexText = await fetchLiveIndexText()
+  let indexText
+  try { indexText = await fetchLiveIndexText() } catch (e) {
+    // shortcut: on a blocked machine the whole check is skipped, since nearly every check needs the official files; the home run covers it.
+    if (isBlockedByOfficialServer(e)) { console.log('The official data server refuses this machine (HTTP 403). Official checks skipped here; the home run covers them.'); return 3 }
+    throw e
+  }
   const marks = await fetchSourceMarks()
   for (const [key, label] of [['dropPage', 'official drop page'], ['fanInfo', 'community drop list'], ['fanItemsRelease', 'community items list'], ['exportPlusCommit', 'export-plus item lists'], ['browseWf', 'browse.wf'], ['varziaStock', "official live data (Varzia's stock)"]]) {
     if (!marks[key]) unreachable.push(label)

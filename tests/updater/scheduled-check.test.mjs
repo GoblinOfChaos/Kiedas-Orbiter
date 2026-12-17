@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildReport, entryChanges, shouldPost } from '../../scripts/updater/scheduled-check.mjs'
+import { buildReport, entryChanges, shouldPost, isBlockedByOfficialServer } from '../../scripts/updater/scheduled-check.mjs'
 
 const quiet = {
   date: '2026-12-17',
@@ -83,4 +83,10 @@ test('a thrown-away build is reported with its reasons', () => {
   assert.equal(r.hasFindings, true)
   assert.match(r.markdown, /thrown away and the last good one kept/)
   assert.match(r.markdown, /400 entries disappeared/)
+})
+
+test('a 403 from the official server means this machine is blocked, other errors are not', () => {
+  assert.equal(isBlockedByOfficialServer(new Error('HTTP 403 for https://origin.warframe.com/PublicExport/index_en.txt.lzma')), true)
+  assert.equal(isBlockedByOfficialServer(new Error('HTTP 500 for https://origin.warframe.com/x')), false)
+  assert.equal(isBlockedByOfficialServer(new Error('fetch failed')), false)
 })

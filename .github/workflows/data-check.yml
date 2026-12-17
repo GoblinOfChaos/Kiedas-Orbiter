@@ -1,0 +1,62 @@
+name: data-check
+
+# Scheduled data check (updater design v2, stage 5): watches every data source the app
+# uses, runs the official-versus-community checks when anything changed, and opens one
+# issue when there are findings that were not already reported. Quiet runs post nothing.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Run every check even if nothing changed'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: data-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: preview/stage4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install xz
+        run: sudo apt-get update && sudo apt-get install -y xz-utils
+      # What the last run saw (watch points, official entry list, last reported findings).
+      - uses: actions/cache/restore@v4
+        with:
+          path: .data-check/state
+          key: data-check-state-${{ github.run_id }}
+          restore-keys: data-check-state-
+      - name: Run the checks
+        id: run
+        run: |
+          set +e
+          node scripts/updater/scheduled-check.mjs --state-dir .data-check/state --work .data-check/work --out .data-check/report.md ${{ inputs.force && '--force' || '' }}
+          code=$?
+          set -e
+          if [ "$code" = 0 ]; then echo "post=yes" >> "$GITHUB_OUTPUT"; elif [ "$code" = 3 ]; then echo "post=no" >> "$GITHUB_OUTPUT"; else exit "$code"; fi
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .data-check/state
+          key: data-check-state-${{ github.run_id }}
+      - name: Open an issue with the findings
+        if: steps.run.outputs.post == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create data-check --repo "$GITHUB_REPOSITORY" --description "Scheduled data check findings" --color 0e8a16 2>/dev/null || true
+          gh issue create --repo "$GITHUB_REPOSITORY" --label data-check --title "Data check $(date -u +%F)" --body-file .data-check/report.md

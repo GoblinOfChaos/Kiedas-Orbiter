@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: ubuntu-24.04
+          - platform: ubuntu-22.04
             bundles: appimage
           - platform: windows-latest
             bundles: msi,nsis
@@ -52,7 +52,7 @@ jobs:
           toolchain: stable
 
       - name: Install dependencies (Ubuntu)
-        if: matrix.platform == 'ubuntu-24.04'
+        if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update || sudo apt-get update
           sudo apt-get install -y --fix-missing \
@@ -101,7 +101,7 @@ jobs:
       # Keep Preview AppImages compatible with the same Tauri/Linux runtime
       # behavior already handled by the stable release workflow.
       - name: Patch Preview AppImage resource path and Wayland preload
-        if: matrix.platform == 'ubuntu-24.04'
+        if: matrix.platform == 'ubuntu-22.04'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}

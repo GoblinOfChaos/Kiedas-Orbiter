@@ -106,7 +106,7 @@ test('SSR keeps five and six part grids shrink-safe and wraps at the cell minimu
     const html = renderCard(PrimeSetCard, UiContext, cardSet, sourceIndex, exportData)
     assert.match(html, /repeat\(auto-fit, minmax\(min\(64px, 100%\), 1fr\)\)/)
     assert.doesNotMatch(html, /repeat\(\d+,\s*1fr\)/)
-    assert.match(html, /min-w-0[^\"]*break-words/)
+    assert.match(html, /min-w-0[^\"]*wrap-break-word/)
     assert.match(html, /p-1\.5/)
     assert.match(html, /max-w-full[^\"]*object-contain/)
     assert.match(html, /Upper Limb/)

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import '../../scripts/lib/real-data-harness.mjs'
 import { expandWikiTemplates, isHistoricalClause, toCurrentSourceSentences } from '../../src/lib/acquisitionText.js'
+import { loadXmlResourceInputs, xmlPagesFile } from '../../scripts/lib/xml-resource-inputs.mjs'
 
 const forbiddenAcquisitionText = /\{\{|\}\}|\[\[|\bfor\s*[.,]|Beginning in|originally|Originally|first available|formerly|previously|\b(?:19|20)\d{2}\b|\bUpdate\s+\d+/i
 
@@ -47,12 +48,12 @@ test('wiki residue is removed without dropping a clean neighboring route', () =>
   )
 })
 
-test('real wiki strings produce current Alloy Plate and Forma routes', () => {
+test('real wiki strings produce current Alloy Plate and Forma routes', { skip: !fs.existsSync(xmlPagesFile) && 'XML wiki pages are missing (xml-wiki/pages.jsonl)' }, async () => {
   const alloyText = 'Beginning in {{ver|9}} materials could be purchased directly from the market for {{Resource|Platinum}}. {{pc|30}} for 1500 [[Alloy Plate]].'
   const alloyRoutes = toCurrentSourceSentences(alloyText)
   assert.deepEqual(alloyRoutes, ['30 Platinum for 1500 Alloy Plate.'])
 
-  const pages = JSON.parse(fs.readFileSync(new URL('../../scratchwiki/wiki-resource-pages.json', import.meta.url)))
+  const { pagesData: pages } = await loadXmlResourceInputs()
   const formaRoutes = toCurrentSourceSentences(pages.pages.Forma.wikitext.split('\n==Crafting==')[0].split('\n==Acquisition==')[1])
   assert.ok(formaRoutes.some((text) => /Acrithis.*10 Pathos Clamps/i.test(text)))
   assert.ok(formaRoutes.some((text) => /Market for 20 Platinum/i.test(text)))

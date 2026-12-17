@@ -68,3 +68,35 @@ impl Drop for Fixture { fn drop(&mut self) { let _ = fs::remove_dir_all(&self.0)
 #[test] fn recovery_failure_can_be_repaired_and_retried() {
     let f=Fixture::new();let b=f.pending();fs::remove_file(b.join("notes/a.md")).unwrap();assert!(initialize(&f.target()).is_err());fs::write(b.join("notes/a.md"),"old a").unwrap();let _g=initialize(&f.target()).unwrap();assert_eq!(fs::read_to_string(f.target().join("notes/a.md")).unwrap(),"old a");
 }
+#[test] fn crash_after_all_staged_files_moved_commits_instead_of_rolling_back() {
+    let f = Fixture::new();
+    let b = f.pending();
+    fs::create_dir_all(b.join("staged/notes")).unwrap();
+    fs::write(f.target().join("notes/b.md"), "new b").unwrap();
+    let _g = initialize(&f.target()).unwrap();
+    assert_eq!(fs::read_to_string(f.target().join("notes/a.md")).unwrap(), "new a");
+    assert_eq!(fs::read_to_string(f.target().join("notes/b.md")).unwrap(), "new b");
+    assert!(f.target().join("notes/aa.md").exists());
+    assert!(marker(&b, "committed").unwrap());
+}
+#[test] fn preferences_and_checklist_imports_strip_secrets() {
+    let f = Fixture::new();
+    let source = f.0.join("source");
+    fs::create_dir_all(&source).unwrap();
+    fs::write(
+        source.join("settings.json"),
+        r#"{"kronos-theme":{"name":"dark","token":"fake-token-val"},"gameLocale":"en","password":"fake-password-val"}"#,
+    ).unwrap();
+    fs::write(
+        source.join("checklist-export.json"),
+        r#"{"checklist_completed":"{\"done\":true,\"secret\":\"fake-secret-val\"}"}"#,
+    ).unwrap();
+    import(&source, &f.target(), &["preferences".into(), "checklist".into()], false).unwrap();
+    let imported_settings = fs::read_to_string(f.target().join("settings.json")).unwrap();
+    assert!(!imported_settings.contains("fake-token-val"));
+    assert!(!imported_settings.contains("fake-password-val"));
+    assert!(imported_settings.contains("dark"));
+    let imported_checklist = fs::read_to_string(f.target().join("preview-checklist-import.json")).unwrap();
+    assert!(!imported_checklist.contains("fake-secret-val"));
+    assert!(imported_checklist.contains("done"));
+}

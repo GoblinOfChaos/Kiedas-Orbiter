@@ -77,7 +77,7 @@ test('Prime Set cards use a memoized component with stable source lookup ownersh
   assert.match(inventorySource, /buildRelicRarityIndex\(exportData\)/)
   assert.match(inventorySource, /ACQUISITION_MODEL_TOOLTIP_RELICS/)
   assert.match(inventorySource, /buildTooltipRelicRows\(item\.unique_name, item\.name, tooltipRelicContext, \{ t \}\)/)
-  assert.match(inventorySource, /<PrimeSetCard[\s\S]+key=\{set\.setPath \|\| set\.unique_name \|\| set\.name\}/)
+  assert.match(inventorySource, /<PrimeSetCard[\s\S]+key=\{`\$\{set\.setPath \|\| set\.unique_name \|\| set\.name\}_/)
 })
 
 async function realPrimeSetTooltipContext() {

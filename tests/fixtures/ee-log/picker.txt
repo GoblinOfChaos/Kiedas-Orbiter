@@ -1,0 +1,2 @@
+119.430 Sys [Info]: Created /Lotus/Interface/ThemedProjectionManager.swf
+119.434 Input [Info]: Subscribing for /Lotus/Interface/ThemedProjectionManager.swf with input filter /EE/Types/Input/MenuInputFilter

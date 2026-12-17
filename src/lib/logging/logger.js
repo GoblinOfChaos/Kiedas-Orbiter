@@ -1,5 +1,6 @@
 import { invoke as rawInvoke } from '@tauri-apps/api/core';
 import { LOG_SCHEMA } from './eventEnvelope.js';
+import { refreshOutcome } from './refreshOutcome.js';
 
 const MAX_QUEUE = 500;
 const BATCH_SIZE = 25;
@@ -36,6 +37,9 @@ export function redact(value, key = '', depth = 0) {
   if (PATH_KEYS.test(key)) return REDACTED;
   if (typeof value === 'string') {
     if (/^(\/|[A-Za-z]:[\\/])/.test(value) || (/(url|uri|request)/i.test(key) && value.includes('?'))) return REDACTED;
+    value = value.replace(/https?:\/\/[^\s"'<>]+/gi, REDACTED);
+    value = value.replace(/(^|[\s"'=(:])(?:[A-Za-z]:[\\/][^\s"'<>()]+|\/(?:[^\s/"'<>()]+\/)+[^\s"'<>()]*)/g, `$1${REDACTED}`);
+    value = value.replace(/(accountId|nonce|sessionId)=[^&\s]*/gi, '$1=[redacted]');
     return value.length > 512 ? `${value.slice(0, 512)}…[TRUNCATED]` : value;
   }
   if (typeof value !== 'object') return value;
@@ -65,10 +69,11 @@ function enqueue(record) {
   }
 }
 
-function trackInvoke(operation) {
+function trackInvoke(operation, label = 'unknown') {
   const pending = operation();
   let tracked;
   tracked = pending.finally(() => inFlightInvokes.delete(tracked));
+  tracked.label = label;
   inFlightInvokes.add(tracked);
   return tracked;
 }
@@ -85,7 +90,7 @@ export async function flush() {
   flushing = true;
   const batch = queue.splice(0, BATCH_SIZE);
   try {
-    await trackInvoke(() => rawInvoke('structured_log_batch', { events: batch }));
+    await trackInvoke(() => rawInvoke('structured_log_batch', { events: batch }), 'structured_log_batch');
     retryDelay = 1000;
     retryUntil = 0;
   } catch {
@@ -175,19 +180,20 @@ export async function action(control, operation) {
 }
 export const screen = (name, route = name) => { setLogContext({ screen: name, route }); event('screen.mount.started', { screen: name }, { phase: 'started' }); return event('screen.mount.completed', { screen: name }, { phase: 'complete' }); };
 export const scroll = (container, details) => event(`scroll.${details.phase || 'sample'}`, { container_id: container?.id || container, ...details }, { screen: details.screen, source: 'frontend' });
-export const ipc = (command, args, operation) => action({ id: `ipc:${command}`, interaction: 'invoke' }, async (span) => { event('ipc.invoke.started', { command, args }, { correlationId: span.correlationId, phase: 'started', source: 'ipc' }); try { const result = await operation(); event('ipc.invoke.completed', { command, result_type: typeof result }, { correlationId: span.correlationId, phase: 'complete', outcome: 'success', source: 'ipc' }); return result; } catch (err) { event('ipc.invoke.failed', { command }, { correlationId: span.correlationId, phase: 'failed', outcome: 'failure', source: 'ipc', error: err }); throw err; } });
+export const ipc = (command, args, operation) => action({ id: `ipc:${command}`, interaction: 'invoke' }, async (span) => { event('ipc.invoke.started', { command, args }, { correlationId: span.correlationId, phase: 'started', source: 'ipc' }); try { const result = await operation(); event('ipc.invoke.completed', { command, result_type: typeof result }, { correlationId: span.correlationId, phase: 'complete', outcome: refreshOutcome(result), source: 'ipc' }); return result; } catch (err) { event('ipc.invoke.failed', { command }, { correlationId: span.correlationId, phase: 'failed', outcome: 'failure', source: 'ipc', error: err }); throw err; } });
 export const network = (request, operation) => action({ id: `network:${request?.url || request}`, interaction: 'request' }, async (span) => { event('network.request.started', { method: request?.method || 'GET', host: safeHost(request?.url || request), path: safePath(request?.url || request) }, { correlationId: span.correlationId, source: 'network', phase: 'started' }); try { const result = await operation(); event('network.request.completed', { status: result?.status, type: result?.constructor?.name }, { correlationId: span.correlationId, source: 'network', phase: 'complete', outcome: 'success' }); return result; } catch (err) { event('network.request.failed', {}, { correlationId: span.correlationId, source: 'network', phase: 'failed', outcome: 'failure', error: err }); throw err; } });
 function safeHost(value) { try { return new URL(value, window.location.href).host; } catch { return 'unknown'; } }
 function safePath(value) { try { return new URL(value, window.location.href).pathname.slice(0, 160); } catch { return '[REDACTED]'; } }
 
 export async function invoke(command, args) {
-  return trackInvoke(() => ipc(command, args, () => rawInvoke(command, args)));
+  return trackInvoke(() => ipc(command, args, () => rawInvoke(command, args)), command);
 }
 
 export async function safeReload(timeoutMs = 1500) {
   if (reloading) return;
   reloading = true;
-  const deadline = Date.now() + timeoutMs;
+  const reloadStartedAt = Date.now();
+  const deadline = reloadStartedAt + timeoutMs;
   if (queue.length > 0) {
     const remaining = deadline - Date.now();
     if (remaining > 0) {
@@ -205,6 +211,14 @@ export async function safeReload(timeoutMs = 1500) {
       new Promise((resolve) => setTimeout(resolve, remaining))
     ]);
   }
+  const payload = {
+    pending: [...inFlightInvokes].map((tracked) => tracked.label),
+    waited_ms: Date.now() - reloadStartedAt,
+    timeout_ms: timeoutMs,
+  };
+  event('reload.pending', payload, { level: 'info' });
+  if (payload.pending.length > 0) console.warn('reload.pending', payload);
+  void flush();
   window.location.reload();
 }
 

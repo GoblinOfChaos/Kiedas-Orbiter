@@ -1,0 +1,70 @@
+[
+  {
+    "locale": "de",
+    "rows": 17280,
+    "verified": 14583,
+    "unverified": 2697,
+    "mismatches": 11621
+  },
+  {
+    "locale": "es",
+    "status": "not checked, no official file"
+  },
+  {
+    "locale": "fr",
+    "status": "not checked, no official file"
+  },
+  {
+    "locale": "it",
+    "status": "not checked, no official file"
+  },
+  {
+    "locale": "ja",
+    "rows": 17280,
+    "verified": 14583,
+    "unverified": 2697,
+    "mismatches": 9720
+  },
+  {
+    "locale": "ko",
+    "rows": 17280,
+    "verified": 14583,
+    "unverified": 2697,
+    "mismatches": 14508
+  },
+  {
+    "locale": "pl",
+    "status": "not checked, no official file"
+  },
+  {
+    "locale": "pt",
+    "status": "not checked, no official file"
+  },
+  {
+    "locale": "ru",
+    "status": "not checked, no official file"
+  },
+  {
+    "locale": "tc",
+    "status": "not checked, no official file"
+  },
+  {
+    "locale": "th",
+    "rows": 17280,
+    "verified": 2609,
+    "unverified": 14671,
+    "mismatches": 194
+  },
+  {
+    "locale": "tr",
+    "status": "not checked, no official file"
+  },
+  {
+    "locale": "uk",
+    "status": "not checked, no official file"
+  },
+  {
+    "locale": "zh",
+    "status": "not checked, no official file"
+  }
+]

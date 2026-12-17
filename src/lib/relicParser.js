@@ -11,6 +11,25 @@ const relicCatalogCache = new WeakMap();
 const exportMapCache = new WeakMap();
 const recipeIndexCache = new WeakMap();
 
+// The relic caches must survive the runtime's habit of replacing the whole
+// exportData object with a shallow copy (e.g. every VaultTrader refresh does
+// `{ ...prev, VaultTrader }` in MonitoringContext), which would otherwise
+// invalidate a WeakMap keyed on exportData and force a full index rebuild on
+// the next screen open (TASK-100: Relics next-click ~9 s). Shallow copies keep
+// the table references, so key the caches on the stable tables instead:
+// cache = WeakMap(ExportRelics table -> WeakMap(ExportRewards table -> Map<locale, value>)).
+function nestedLocaleCacheGet(cache, relicsTable, rewardsTable, locale) {
+  return cache.get(relicsTable)?.get(rewardsTable)?.get(locale);
+}
+function nestedLocaleCacheSet(cache, relicsTable, rewardsTable, locale, value) {
+  let mid = cache.get(relicsTable);
+  if (!mid) { mid = new WeakMap(); cache.set(relicsTable, mid); }
+  let inner = mid.get(rewardsTable);
+  if (!inner) { inner = new Map(); mid.set(rewardsTable, inner); }
+  inner.set(locale, value);
+  return value;
+}
+
 function getRecipeIndexes(exportData, locale = "en") {
   if (!exportData || !exportData.ExportRecipes) {
     return { bpLookup: {}, ingredientIndex: new Map() };
@@ -174,8 +193,8 @@ function resolveDisplayName(uniqueName, exportData, locale = 'en') {
  */
 export function getAllRelicRewards(exportData, locale = 'en') {
   if (!exportData || !exportData.ExportRelics || !exportData.ExportRewards) return [];
-  const localeCache = allRelicRewardsCache.get(exportData);
-  if (localeCache?.has(locale)) return localeCache.get(locale);
+  const cached = nestedLocaleCacheGet(allRelicRewardsCache, exportData.ExportRelics, exportData.ExportRewards, locale);
+  if (cached) return cached;
 
   const relicData = Array.isArray(exportData.ExportRelics) ? exportData.ExportRelics : Object.values(exportData.ExportRelics);
   const rewardsMap = Array.isArray(exportData.ExportRewards) ? {} : exportData.ExportRewards;
@@ -229,10 +248,7 @@ export function getAllRelicRewards(exportData, locale = 'en') {
     });
   }
 
-  const cache = localeCache || new Map();
-  cache.set(locale, allItems);
-  allRelicRewardsCache.set(exportData, cache);
-  return allItems;
+  return nestedLocaleCacheSet(allRelicRewardsCache, exportData.ExportRelics, exportData.ExportRewards, locale, allItems);
 }
 
 /**
@@ -273,8 +289,8 @@ export function getRelicRewards(relicUniqueName, exportData, locale = 'en') {
  */
 export function getRelicCatalog(exportData, locale = 'en') {
   if (!exportData?.ExportRelics || !exportData?.ExportRewards) return [];
-  const localeCache = relicCatalogCache.get(exportData);
-  if (localeCache?.has(locale)) return localeCache.get(locale);
+  const cached = nestedLocaleCacheGet(relicCatalogCache, exportData.ExportRelics, exportData.ExportRewards, locale);
+  if (cached) return cached;
 
   const relics = Array.isArray(exportData.ExportRelics)
     ? exportData.ExportRelics.map((entry) => [entry.uniqueName || entry.ItemType, entry])
@@ -322,10 +338,7 @@ export function getRelicCatalog(exportData, locale = 'en') {
     });
   }
 
-  const cache = localeCache || new Map();
-  cache.set(locale, catalog);
-  relicCatalogCache.set(exportData, cache);
-  return catalog;
+  return nestedLocaleCacheSet(relicCatalogCache, exportData.ExportRelics, exportData.ExportRewards, locale, catalog);
 }
 
 /**
@@ -425,11 +438,13 @@ export function getRewardInventoryContext(rewardUniqueName, inventoryData, expor
 
   const rewardEntries = inventoryIndex.byUnique.get(rClean) || inventoryIndex.byName.get(itemName.toLowerCase()) || [];
   const rewardEntry = rewardEntries[0];
-  const stock = rewardEntry?.quantity ?? 0;
 
   const craftedEntries = inventoryIndex.byUnique.get(aClean) || [];
   const craftedEntry = craftedEntries[0];
-  const craftedCount = craftedEntry?.quantity ?? 0;
+  // Prime component rows keep blueprint copies separately from built copies.
+  const componentStock = recipe ? craftedEntries.find(item => item.crafted != null)?.blueprint_quantity : 0;
+  const stock = rewardEntry?.quantity ?? componentStock ?? 0;
+  const craftedCount = craftedEntry?.crafted ?? craftedEntry?.quantity ?? 0;
   const isMastered = craftedEntry?.mastered ?? false;
 
   let parentBpCount = 0;
@@ -470,12 +485,12 @@ export function getRewardInventoryContext(rewardUniqueName, inventoryData, expor
     const compIsResource = isGenericResource(ing.ItemType);
 
     const ingHits = inventoryIndex.byUnique.get(clean(ing.ItemType)) || [];
-    const haveCrafted = ingHits[0]?.quantity ?? 0;
+    const haveCrafted = ingHits[0]?.crafted ?? ingHits[0]?.quantity ?? 0;
 
     let bpCount = 0;
     if (ingBpUniqueName) {
       const bpHits = inventoryIndex.byUnique.get(clean(ingBpUniqueName)) || [];
-      bpCount = bpHits[0]?.quantity ?? 0;
+      bpCount = bpHits[0]?.quantity ?? ingHits.find(item => item.crafted != null)?.blueprint_quantity ?? 0;
     }
 
     const isMatch = (ingUn) => {
@@ -737,7 +752,7 @@ export function getRelicEV(rewards, refinement, valueKey = 'plat') {
   }, 0);
 }
 
-export function parseRelicName(uniqueName) {
+export function parseRelicName(uniqueName, exportData) {
   const parts = uniqueName.split('/');
   const rawName = parts[parts.length - 1];
 
@@ -756,6 +771,16 @@ export function parseRelicName(uniqueName) {
   let name = rawName
     .replace(/^T\dVoidProjection/, '')
     .replace(/(Bronze|Silver|Gold|Platinum)$/, '');
+
+  // New DE paths contain internal labels such as CitrinePrimeA, not relic
+  // codes. Read the official identity just as the catalog and inventory do.
+  const { relics } = getExportMaps(exportData);
+  const entry = relics[uniqueName] || relics[uniqueName.replace('/StoreItems/', '/')];
+  if (entry) {
+    const normalized = normalizeRelicEntry(entry, uniqueName);
+    era = normalized.era || era;
+    name = normalized.category || name;
+  }
 
   return { era, refinement, name };
 }

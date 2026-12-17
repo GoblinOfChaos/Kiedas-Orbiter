@@ -51,7 +51,7 @@ export default function PreviewImport() {
   }
   return <div className="p-2 border-t border-white/10">
     <button ref={opener} onClick={() => setVisible(true)} className="w-full rounded border border-kronos-accent/40 text-kronos-accent text-sm py-2">{t('preview.import.open_button')}</button>
-    {visible && <div className="fixed inset-0 z-[200] bg-black/70 flex items-center justify-center p-4">
+    {visible && <div className="fixed inset-0 z-200 bg-black/70 flex items-center justify-center p-4">
       <section ref={dialog} role="dialog" aria-modal="true" aria-labelledby="preview-import-title" className="bg-kronos-panel border border-white/20 rounded-xl p-5 max-w-lg w-full max-h-[calc(100dvh-2rem)] overflow-y-auto text-kronos-text">
         <h2 id="preview-import-title" className="font-semibold text-lg">{t('preview.import.title')}</h2>
         <p className="text-sm text-kronos-dim my-3">{t('preview.import.description')}</p>
@@ -64,7 +64,7 @@ export default function PreviewImport() {
           <label className="flex gap-2 text-sm"><input type="checkbox" checked={replace} onChange={e => setReplace(e.target.checked)} />{t('preview.import.replace_label')}</label>
         </fieldset>
         <p className="text-xs text-kronos-dim">{t('preview.import.checklist_note')}</p>
-        <p role="status" className="text-sm my-3 break-words">{message}</p>
+        <p role="status" className="text-sm my-3 wrap-break-word">{message}</p>
         <div className="flex justify-end gap-3">
           <button disabled={busy} onClick={() => setVisible(false)} className="border rounded px-3 py-2">{t('preview.import.close_button')}</button>
           {done ? <button onClick={() => window.location.reload()} className="bg-kronos-accent text-black rounded px-3 py-2">{t('preview.import.reload_button')}</button> : <button disabled={busy || !source || !categories.length} onClick={importCopy} className="bg-kronos-accent text-black rounded px-3 py-2 disabled:opacity-40">{busy ? t('preview.import.copying') : t('preview.import.import_button')}</button>}

@@ -1,9 +1,11 @@
 import { getItemDrops, getItemRecipe, getWikiLink, isCraftable, WARFRAME_ACQUISITIONS } from './acquisitionData.js';
+import { overrideTextFor } from './overrideLookup.js';
 
 // Keep compact Wiki maps available in the frontend as a last-resort fallback.
 // The AppImage also ships these JSON files as Tauri resources, but a card can
 // be opened before asynchronous resource injection reaches the context.
 import bundledWikiBaroAcquisition from '../../src-tauri/data/assets/data/wiki-baro-acquisition.json';
+import bundledNightwaveAlwaysAvailable from '../../src-tauri/data/assets/data/nightwave-always-available.json';
 import bundledWikiResourceAcquisition from '../../src-tauri/data/assets/data/wiki-resources-acquisition.json';
 import bundledWikiResourceSources from '../../src-tauri/data/assets/data/wiki-resource-sources.json';
 import bundledWarframeAcquisition from '../../src-tauri/data/assets/data/warframe-items-acquisition.json';
@@ -16,7 +18,10 @@ import bundledWikiExtractorAcquisition from '../../src-tauri/data/assets/data/wi
 // and that check is false in a running app (only the call itself is rewritten
 // by the build), so none of these routes ever reached the real UI.
 import bundledVerifiedRoutes from '../../src-tauri/data/assets/data/verified-routes.json';
+import bundledAcquisitionJunkRows from '../../src-tauri/data/assets/data/acquisition-junk-rows.json';
+import bundledWikiVerifiedAllAcquisitions from '../../src-tauri/data/assets/data/wiki-verified-all-acquisitions.json';
 import { WIKI_VERIFIED_ACQUISITIONS, WIKI_VERIFIED_DISPOSITIONS } from './wikiVerifiedAcquisitions.js';
+import { addMissingRoutes } from './missingRoutes/index.js';
 import { buildRelicRarityIndex, countRelicRowsWithoutDeTier, normalizeRelicSources } from './relicSources.js';
 import { normalizeRelicEntry } from './relicEntry.js';
 import { getRelicVaultedStatus } from './relicParser.js';
@@ -24,8 +29,19 @@ import { hasOnlyConfirmedVaultedRelicSources } from './acquisitionModel/relicVau
 import { bareAcquisitionCategoryKey, getAcquisitionTextAuditCounts, isBareAcquisitionCategory, toCurrentSourceSentences } from './acquisitionText.js';
 import { sourceLabel } from './sourceLabel.js';
 import { debug } from './logging/logger.js';
+import { getArcaneSupplementRoutes } from './arcaneSupplementRoutes.js';
+import { sortByChanceDesc } from './chanceSort.js';
 
-const bundledWikiBaroIndex = new Map(Object.keys(bundledWikiBaroAcquisition).map((name) => [name.toLowerCase().trim(), true]));
+const ACQUISITION_JUNK_ROW_TEXTS = new Set((bundledAcquisitionJunkRows?.texts || []).map((text) => String(text).trim()));
+
+export function isJunkAcquisitionRowText(value) {
+  return ACQUISITION_JUNK_ROW_TEXTS.has(String(value ?? '').trim());
+}
+
+const bundledWikiBaroIndex = new Map(Object.entries(bundledWikiBaroAcquisition).map(([name, entry]) => [
+  name.toLowerCase().trim(),
+  entry && typeof entry === 'object' ? entry : true,
+]));
 // wiki-resources-acquisition.json stores each entry as a plain location
 // string, but the lookup below reads `wikiResource.location` (the shape
 // buildWikiResourceIndex's richer object-based source uses) - without this
@@ -49,6 +65,7 @@ const acquisitionNormalizerStats = {
   unresearchedEntries: 0,
 };
 let activeVerifiedRoutesIndex = new Map();
+let arcanePeritaNodes = [];
 // Language dict used when formatting component-parent routes. Index build may
 // have seen an empty dict (or baked a language-path parentDisplayName); resolve
 // at read time against the dict from the latest buildAllAcquisitionIndexes call.
@@ -86,7 +103,7 @@ function buildVerifiedRoutesIndex(exportData) {
     const routes = value.routes.filter((route) => route && typeof route.text === 'string' && route.text.trim()).map((route) => ({
       type: route.kind === 'drop' ? 'drop' : 'verified-route',
       kind: route.kind,
-      text: route.text.trim(),
+      text: route.text.trim().replace(/can be acquired immediately following(?: the room's cons)?$/, "can be acquired immediately following the room's construction."),
       place: route.place || '',
       chance: typeof route.chance === 'number' ? route.chance : undefined,
       price: route.price || undefined,
@@ -132,7 +149,7 @@ function getVerifiedRoutes(uniqueName, displayName) {
 // Skins/Sigils/Misc still fall through to the generic fallback - except
 // the subset that isCraftable() below catches via a real Foundry recipe.
 const NON_DROP_PATTERNS = [
-  { test: (un) => un?.includes('/Upgrades/Focus/'), text: 'Unlocked via the Focus tree, not obtained from a drop.' },
+  { test: (un) => un?.includes('/Upgrades/Focus/') && !/LensLua$/.test(un || ''), text: 'Unlocked via the Focus tree, not obtained from a drop.' },
   { test: (un) => /\/Types\/Keys\/.*KeyChain$/.test(un || ''), text: 'Awarded from completing this quest.' },
 ];
 
@@ -187,7 +204,10 @@ function normalizeDisplayName(value) {
     ? value.normalize('NFKC')
       .replace(/[’‘]/g, "'")
       .replace(/[–—]/g, '-')
-      .replace(/\s+/g, ' ')
+      .replace(/\b(The Passionate Void Offering could be purchased for)\s+(from the Market)/i, '$1 100,000 $2')
+    .replace(/\b(The Faithful Void Offering could be purchased for)\s+(from the Market)/i, '$1 10,000 $2')
+    .replace(/\b(The Humble Void Offering could be purchased for)\s+(from the Market)/i, '$1 1,000 $2')
+    .replace(/\s+/g, ' ')
       .trim()
       .toLowerCase()
     : '';
@@ -210,6 +230,8 @@ export function splitAcquisitionRouteText(value) {
   const text = value.trim()
     .replace(/(?<=\b(?:Platinum|Credits|Standing|Ducats|Essence|Clamps))\s+(?=[A-Z][a-z])/g, '. ')
     .replace(/\s+(?=[A-Z][A-Za-z'’ -]{2,80}\s+can\s+also\s+be\s+obtained\b)/g, '. ')
+    .replace(/\b(The Descendia)\s+(Can be purchased\b)/g, '$1. $2')
+    .replace(/\b(Requiem Obelisks)\s+(Sporulate Sacs can be housed\b)/g, '$1. $2')
     .replace(/,\s+(?=any\s+excess\s+copies\s+obtained\b)/i, '. ')
     // A parenthetical placed after a full stop belongs to the sentence before
     // it ("...certain Relics. (1x from Common and 2x from Uncommon) Purchased...").
@@ -223,7 +245,8 @@ export function splitAcquisitionRouteText(value) {
     if (text[i] === '(') depth += 1;
     else if (text[i] === ')' && depth > 0) depth -= 1;
     if (depth !== 0) continue;
-    if (/[.!?]/.test(text[i]) && /\s/.test(text[i + 1] || '')) {
+    // "Nora's Mix Vol. 6 Cred" is one currency name, not the end of a route.
+    if (/[.!?]/.test(text[i]) && /\s/.test(text[i + 1] || '') && !(text[i] === '.' && /\bVol$/.test(text.slice(0, i)))) {
       push(i + 1);
       continue;
     }
@@ -430,7 +453,7 @@ function textRoutePlace(value) {
       || text.match(/^([^,.!?;]+(?:bundle|pack|collection))\b/i);
     if (bundle) return cleanPlace(bundle[1]);
   }
-  const directPlace = text.match(/\b(?:purchased|sold|bought|obtained|acquired|found|earned|reward(?:ed)?|dropped|defeating|scanning)\s+(?:from|at|by|in|on)\s+([^.!?;]+?)(?=\s+(?:for|with|requiring|at\s+rank)\b|[.!?;]|$)/i);
+  const directPlace = text.match(/\b(?:purchased|sold|bought|obtained|acquired|found|earned|reward(?:ed)?|drop(?:s|ped)?|defeating|scanning)\s+(?:from|at|by|in|on)\s+([^.!?;]+?)(?=\s+(?:for|with|requiring|at\s+rank)\b|[.!?;]|$)/i);
   const progressionPlace = text.match(/\b(?:unlocked|acquired|obtained|earned|awarded)\s+(?:upon|by|through|from|at|in|on)\s+([^.!?;]+?)(?=\s+(?:for|with|requiring|at\s+rank)\b|[.!?;]|$)/i);
   const eventPlace = text.match(/\b(?:awarded|rewarded|available)\s+during\s+(?:the\s+)?([^,.!?;]+?)(?=\s+to\b|[.!?;]|$)/i);
   const namedPlace = text.match(/\b(?:Archon Hunts|Netracells|Deep Archimedea|Steel Path Descendia|Temporal Archimedea|Coalescent Fusion|Invasion rewards?|Void Storms?|Dojo|Market|Syndicate|Relics?)\b/i);
@@ -465,6 +488,9 @@ function textRoutePlace(value) {
   return '';
 }
 
+const DROP_LEADIN_SALE_OPENING = /^(?:Sold\s+by|Purchased\s+from|Bought(?:\s+from)?|Can\s+be\s+bought|Available\s+from(?:\s+a\s+vendor)?)\b/i;
+const DROP_LEADIN_VENDOR_PRICE = /\bfor\s+\d[\d,]*(?:\.\d+)?\s*x?\s*(?:Standing|Credits|Ducats|Platinum|Aya|Regal\s+Aya)\b/i;
+
 function splitDropLeadIn(value) {
   const text = String(value || '').trim();
   if (!/^Drops from:\s*/i.test(text)) return [];
@@ -482,8 +508,20 @@ function splitDropLeadIn(value) {
   }
   parts.push(body.slice(start).trim());
   return parts.filter(Boolean).map((part) => {
-    const match = part.match(/^(.+?)(?:\s+\((\d+(?:\.\d+)?)%\))?\.?$/);
-    const place = String(match?.[1] || part).trim();
+    const cleaned = part.replace(/^or\s+/i, '').trim();
+    if (DROP_LEADIN_SALE_OPENING.test(cleaned) || DROP_LEADIN_VENDOR_PRICE.test(cleaned)) {
+      const normalized = cleaned.replace(/^[a-z]/, (letter) => letter.toUpperCase());
+      const sentence = /[.!?]$/.test(normalized) ? normalized : `${normalized}.`;
+      const place = textRoutePlace(sentence)
+        || normalized.replace(/\s+for\s+\d[\d,]*(?:\.\d+)?\s*x?\s*(?:Standing|Credits|Ducats|Platinum|Aya|Regal\s+Aya)\b[\s\S]*$/i, '').replace(/[.!?]$/, '').trim();
+      return {
+        place,
+        chance: undefined,
+        text: sentence,
+      };
+    }
+    const match = cleaned.match(/^(.+?)(?:\s+\((\d+(?:\.\d+)?)%\))?\.?$/);
+    const place = String(match?.[1] || cleaned).trim();
     const percent = match?.[2] == null ? null : Number(match[2]);
     return {
       place,
@@ -674,7 +712,7 @@ function normalizeAcquisitionRoutes(sources, { itemName = '' } = {}) {
 
   const normalizedExpanded = mergeExtractorExpandedRows(expanded);
   const filterNonAcquisitionRows = (items) => {
-    const textRows = items.filter((source) => typeof source?.text === 'string');
+    const textRows = items.filter((source) => typeof source?.text === 'string' && !isJunkAcquisitionRowText(source.text));
     const kept = [];
     const dropped = [];
     for (const source of items) {
@@ -683,10 +721,25 @@ function normalizeAcquisitionRoutes(sources, { itemName = '' } = {}) {
         if (children.length) kept.push({ ...source, sources: children });
         continue;
       }
+      if (typeof source?.text === 'string' && isJunkAcquisitionRowText(source.text)) {
+        dropped.push(source);
+        continue;
+      }
       const wikiAcquisitionRow = typeof source?.source === 'string' && /^Warframe Wiki\b/i.test(source.source);
       const wikiKeepsRow = (wikiAcquisitionRow && !PURE_LORE_OPENING.test(source.text))
         || (source.resourceWiki === true && (!PURE_LORE_OPENING.test(source.text) || isAcquisitionFact(source.text)));
-      if (typeof source?.text !== 'string' || source.type === 'verified-route' || wikiKeepsRow || isAcquisitionFact(source.text)) kept.push(source);
+      // TASK-59-FILTER: hand-written override routes reach this filter with
+      // their curated wording. The text normalizer rewrites "as a drop from: X"
+      // into "Drop from: X", which carries no ACQUISITION_SIGNAL keyword, and
+      // the bare place rows that follow it in the same override (a place name
+      // plus an optional percentage) never had one - so whole override route
+      // lists were dropped here. Override rows are curated acquisition data,
+      // not wiki prose: keep them, and any "Drop from: ..." sentence. Wiki and
+      // DE rows keep the existing isAcquisitionFact gate, so lore sentences
+      // ("Once ...", "See ...", "Note ...") are still filtered.
+      const overrideRow = source.type === 'override' || source.source === 'manual override';
+      const dropFromRow = /^Drop from:\s*\S/i.test(source.text);
+      if (typeof source?.text !== 'string' || source.type === 'verified-route' || wikiKeepsRow || overrideRow || dropFromRow || isAcquisitionFact(source.text)) kept.push(source);
       else dropped.push(source);
     }
     acquisitionNormalizerStats.rowsDroppedNonAcquisition += dropped.length;
@@ -790,16 +843,263 @@ function formatArmorBundleOverride(rawText, bundleIndex, uniqueName, marketEntry
 }
 
 export function getAcquisitionInfo(...args) {
+  const info = getAcquisitionInfoWithArcanes(...args);
+  const canonical = canonicalPath(args[0]);
+  const withRoutes = addMissingRoutes(canonical, addMissingRoutes(args[0], info.sources));
+  return withRoutes === info.sources ? info : { ...info, sources: withRoutes };
+}
+
+function getAcquisitionInfoWithArcanes(...args) {
   const result = getAcquisitionInfoRaw(...args);
   const displayName = args[1] || '';
-  const sources = normalizeAcquisitionRoutes(result.sources, { itemName: displayName });
+  const arcaneRoutes = getArcaneSupplementRoutes(args[0]);
+  const existingSources = [...result.sources];
+  if (arcaneRoutes.length) {
+    // Preserve the existing catalog's enemies/vendors as well as the live
+    // mission index. Either branch can contain routes absent from the other.
+    const fallbackArgs = [...args];
+    // Inventory supplies prose overrides; those can return before the DE
+    // mission lookup. Read that lookup independently of the prose branch.
+    fallbackArgs[3] = null;
+    existingSources.push(...getAcquisitionInfoRaw(...fallbackArgs).sources);
+    fallbackArgs[2] = {};
+    existingSources.push(...getAcquisitionInfoRaw(...fallbackArgs).sources);
+    const keys = [canonicalPath(args[0]), args[0], `display:${normalizeDisplayName(displayName)}`];
+    for (const key of new Set(keys)) {
+      const rows = args[2]?.[key] || [];
+      for (const source of rows) {
+        if (source.type === 'enemy') {
+          const overall = rows.find((row) => row.enemyName === source.enemyName && Number.isFinite(row.enemyDropChance));
+          if (overall && overall !== source) continue;
+          existingSources.push(overall ? { ...source, chance: source.chance * source.enemyDropChance / 100 } : source);
+        } else existingSources.push(source);
+      }
+    }
+  }
+  // The normal lookup chooses one evidence branch. Join the independently
+  // verified Arcane sources before using the same normalizer as other items.
+  // Replace only a bare vendor sentence when the supplement names that same
+  // shop with its published price/location; retain every existing drop row.
+  const originalSources = arcaneRoutes.length ? existingSources.filter((source) => {
+    const vendor = source.text?.match(/^Sold by (.+)\.$/)?.[1];
+    return !vendor || !arcaneRoutes.some((route) => route.text.includes(vendor) && /Shop/.test(route.text));
+  }) : result.sources;
+  const mergedSources = [...originalSources, ...arcaneRoutes].map((source) => {
+    if (!arcaneRoutes.length || source.rotation || !/^Nokko:/.test(source.objectiveName || '')) return source;
+    // Older DE page snapshots omitted rotation letters. The exact normal /
+    // Steel Path probabilities uniquely match B/C in DE's six Nokko decks.
+    const match = arcaneRoutes.find((route) => /Deepmines Bounties/.test(route.text)
+      && /Steel Path/.test(route.text) === /Steel Path/.test(source.objectiveName)
+      && Math.abs(route.chance - source.chance) < 1e-9);
+    return match ? { ...source, rotation: match.text.match(/Rotation ([BC])/)[1] } : source;
+  });
+  // The legacy prose deduper treats a longer place name as the same route
+  // even when its percentage differs (for example normal and hard Ascension).
+  // Normalize these structured Arcane rows individually. For the same place
+  // and rotation, DE exports take precedence over older drop-table figures.
+  // Keep distinct places (including normal/hard modes) and rotations separate.
+  const seenArcaneRoutes = new Set();
+  const arcanePlaceKey = (source) => {
+    const text = source.nodeName || source.objectiveName || source.enemyName || source.location || source.text || '';
+    const rotation = source.rotation || String(source.location || source.text || '').match(/Rotation ([A-D])/i)?.[1] || '';
+    // DE dict: NokkoColony is Deepmines. The B/C reward decks agree
+    // with the Critter Liberation normal/Steel Path tables (TASK-38G proof).
+    if (/Deepmines Bounties|Nokko: Critter Liberation Rewards/i.test(text + ' ' + (source.text || ''))) {
+      return JSON.stringify(['nokko-critter', /Steel Path/i.test(text + source.text), rotation]);
+    }
+    // DE ExportRegions SolNode250/251/252 share MissionName_TauWar.
+    // Keep their official node names together on one Perita mission line.
+    if (/Perita Rebellion|Recall: (?:Prime )?(?:Vanguard|Hunhullus|Dactolyst)/i.test(text + ' ' + (source.text || ''))) {
+      return JSON.stringify(['perita', rotation || 'C']);
+    }
+    const label = String(text)
+      .replace(/^.*\//, '').replace(/\s*\((?:Defense|Skirmish|Normal)\)/gi, '')
+      .replace(/\(?\s*,?\s*Rotation [A-D]\)?/gi, '').toLowerCase().trim()
+      .replace(/^mirror defense$/, 'tyana pass')
+      // Duviri's The Circuit reward pool is DE's "Duviri/Endless: Tier N"
+      // table - catalogue rows use both spellings (TASK-59-ARCANES).
+      .replace(/^the circuit: tier (\d+)$/, 'endless: tier $1')
+      .replace(/ascension hard mode/, 'ascension mode steel path');
+    return JSON.stringify([label, rotation]);
+  };
+  // A combined vendor sentence repeats the named shops already supplied.
+  const arcaneSources = arcaneRoutes.length ? mergedSources.filter((source) => {
+    const vendors = source.text?.match(/^Sold by (.+)\.$/)?.[1]?.split(/ and /);
+    return !vendors || !vendors.every((vendor) => arcaneRoutes.some((route) =>
+      route.text.includes(vendor) || (vendor === 'Unearth Citrine' && /Otak/.test(route.text))
+      || (vendor === 'Release Vestigal Motes' && /Ordis/.test(route.text))));
+  }) : mergedSources;
+  // TASK-59-ARCANES: DE's Arbitrations table prints no rotation letter, so
+  // its bare "Arbitrations" row repeats information the catalogue's labelled
+  // "Arbitrations, Rotation B/C" rows already show for the same chance. Drop
+  // the bare duplicate when an equal-chance labelled row exists.
+  const hasLabelledArbitrationRow = (source) => arcaneSources.some((row) => row !== source
+    && /^Arbitrations?, Rotation [BC]/.test(String(row.location || row.objectiveName || row.text || ''))
+    && Math.abs((Number(row.chance) ?? -1) - (Number(source.chance) ?? -2)) < 1e-9);
+  const detailedArcaneSources = arcaneSources.filter((source) => {
+    if (source.type === 'transient' && !source.rotation
+      && /^Arbitrations?\b/.test(source.location || source.objectiveName || source.text || '')
+      && hasLabelledArbitrationRow(source)) return false;
+    return !(source.text === 'The Descendia (Steel Path)' && arcaneSources.some((row) => /^The Descendia:/.test(row.objectiveName || '')));
+  });
+  const enemyChances = new Map(existingSources.filter((row) => row.source === 'warframe-items' && /^Sister Of Parvos \(Ascension /.test(row.location || '') && Number.isFinite(row.chance)).map((row) => [arcanePlaceKey(row), row.chance]));
+  for (const [key, chance] of new Map(existingSources.filter((row) => row.type === 'enemy' && Number.isFinite(row.enemyDropChance)).map((row) => [arcanePlaceKey(row), row.chance]))) enemyChances.set(key, chance);
+  const normalizedArcaneRoutes = arcaneRoutes.length
+    ? detailedArcaneSources.map((row) => enemyChances.has(arcanePlaceKey(row)) ? { ...row, chance: enemyChances.get(arcanePlaceKey(row)) } : row).flatMap((source) => normalizeAcquisitionRoutes([source], { itemName: displayName }))
+    : [];
+  const exportArcaneRoutes = new Map();
+  for (const source of normalizedArcaneRoutes) {
+    const key = arcanePlaceKey(source);
+    if (/^DE export/.test(source.source || '') && Number.isFinite(source.chance) && !exportArcaneRoutes.has(key)) {
+      const deBounty = normalizedArcaneRoutes.find((row) => row.objectiveName?.startsWith('Nokko: Critter Liberation Rewards') && arcanePlaceKey(row) === key);
+      exportArcaneRoutes.set(key, deBounty ? { ...deBounty, chance: source.chance, source: source.source } : source);
+    }
+  }
+  const normalized = arcaneRoutes.length
+    ? normalizedArcaneRoutes.map((source) => exportArcaneRoutes.get(arcanePlaceKey(source)) || source).filter((source) => {
+      const key = JSON.stringify([arcanePlaceKey(source), source.chance ?? null]);
+      if (seenArcaneRoutes.has(key)) return false;
+      seenArcaneRoutes.add(key);
+      return true;
+    })
+    : normalizeAcquisitionRoutes(mergedSources, { itemName: displayName });
+  const assembledSources = arcaneRoutes.length ? sortByChanceDesc(normalized.map((source) => {
+    if (arcanePlaceKey(source) === JSON.stringify(['perita', source.rotation || 'C']) && arcanePeritaNodes.length) {
+      return { ...source, type: 'verified-route', text: `The Perita Rebellion (Rotation ${source.rotation || 'C'}) — ${arcanePeritaNodes.join('; ')}`, placeLabel: 'The Perita Rebellion' };
+    }
+    return { ...source, ...(!source.text ? { text: sourceLabel(source) } : {}), ...(source.placeLabel === displayName ? { placeLabel: undefined } : {}) };
+  })) : normalized;
+  // Use the final rows so newline-separated prose is checked after it has
+  // been split, and every item category gets the same conservative rule.
+  const detailedSources = assembledSources.filter((source) => !['non-drop', 'status', 'unresearched'].includes(source.type) || source.resourceSource);
+  const sources = assembledSources.flatMap((source) => {
+    if (source.type !== 'non-drop' || source.resourceSource || !source.text) return [source];
+    const text = removeRepeatedResourceSentences(source.text, detailedSources, displayName);
+    return text ? [{ ...source, text }] : [];
+  });
   const vaulted = result.vaulted === true;
   if (sources.length === 0 && !vaulted) acquisitionNormalizerStats.unresearchedEntries += 1;
+  // TASK-148: every item the game sells through a syndicate favour must show
+  // that favour's rank and price. Earlier branches can render other prose
+  // (wiki text, overrides, vendor lines) that reaches its return before the
+  // favour check, so guarantee it here: when no existing row already carries
+  // a rank, append one line per distinct favour offer, taken verbatim from
+  // ExportSyndicates (game data - never invented). Existing rows are only
+  // ever appended to, never reworded or removed.
+  const favourOffers = args[7]?.get(canonicalPath(args[0]))?.offers || [];
+  const favourSources = /Rank/.test(sources.map((source) => source.text || '').join('\n'))
+    ? []
+    : favourOffers.map((offer) => ({
+        type: 'non-drop',
+        text: favourOfferLineText(offer),
+        source: 'DE ExportSyndicates favour',
+        ...(offer.syndicateName ? { placeLabel: offer.syndicateName } : {}),
+      }));
+  const favourLines = favourSources.map((source) => source.text);
+  const hasRankLine = /\bRank\s+\d/i.test(
+    [...sources.map((source) => source.text || ''), ...favourLines].join('\n'),
+  );
+  const wikiRankEntry = !hasRankLine ? WIKI_VERIFIED_ACQUISITIONS.get(canonicalPath(args[0])) : null;
+  const wikiRankPlace = wikiRankEntry?.text?.match(/^Sold by (.+?) at Rank/)?.[1] || wikiRankEntry?.placeLabel || '';
+  const wikiRankSources = wikiRankEntry?.appendRankIfMissing && wikiRankEntry.text
+    ? [{
+        type: 'non-drop',
+        text: wikiRankEntry.text,
+        source: wikiRankEntry.source,
+        ...(wikiRankPlace ? { placeLabel: wikiRankPlace } : {}),
+      }]
+    : [];
+  // TASK-148.2: every vendor item with a fixed price in ExportVendors must
+  // show that price in its drawer, without rewording or removing any existing
+  // line. When no existing row already carries a price (or a documented
+  // random-price notice), append a separate short line from exportVendorIndex.
+  const combinedTextForPrice = [
+    ...sources.map((source) => source.text || ''),
+    ...favourLines,
+    ...wikiRankSources.map((source) => source.text || ''),
+  ].join('\n');
+  const hasPriceLine = /\b(?:for\s+\d[\d,]*|\b\d[\d,]*\s*(?:Credits|standing|Platinum|Ducats|Aya|Debt-Bonds|Focus XP|x\s))/i.test(combinedTextForPrice)
+    || /price randomized|exact cost not confirmed|a vendor-selected resource cost/i.test(combinedTextForPrice);
+  const fixedVendorRoutes = !hasPriceLine
+    ? (args[12]?.get(canonicalPath(args[0])) || []).filter((route) => !route.viaBundle && route.fixedPrice)
+    : [];
+  const fixedVendorPrices = [...new Set(fixedVendorRoutes.map((route) => route.fixedPrice))];
+  const firstFixedVendorPlace = fixedVendorRoutes.find((route) => route.fixedPrice === fixedVendorPrices[0])?.placeLabel;
+  const vendorPriceSources = fixedVendorPrices.length
+    ? [{
+        type: 'non-drop',
+        text: `Price in the game's vendor list: ${fixedVendorPrices[0]}.`,
+        source: 'DE export vendor manifest',
+        ...(firstFixedVendorPlace ? { placeLabel: firstFixedVendorPlace } : {}),
+      }]
+    : [];
+  const finalSources = (favourSources.length || wikiRankSources.length || vendorPriceSources.length)
+    ? [
+        ...sources,
+        ...favourSources,
+        ...wikiRankSources,
+        ...vendorPriceSources,
+      ]
+    : sources;
+  const enrichedSources = finalSources.map((source) => enrichBaroSaleSourcePrice(source, displayName, args[0], args[11]));
+  const nightwaveLine = bundledNightwaveAlwaysAvailable[canonicalPath(args[0])];
+  if (nightwaveLine) {
+    // Only these listed Vauban/landing-craft items replace their season-price
+    // rows. Preserve every other source, including structured drop chances.
+    const replacesSeasonPrice = /\/(?:Trapper[^/]+|NoraShip[^/]*)$/.test(canonicalPath(args[0]));
+    if (replacesSeasonPrice) {
+      for (let i = enrichedSources.length - 1; i >= 0; i -= 1) {
+        if (/Nora's Mix Vol\.|Amir's Shockwave/.test(enrichedSources[i].text || '')) enrichedSources.splice(i, 1);
+      }
+    }
+    enrichedSources.unshift({ type: 'non-drop', text: nightwaveLine, placeLabel: 'Nightwave', source: 'Wiki Nightwave/Offerings: Recovered Artifacts (Always Available)' });
+  }
+  const safeSources = enrichedSources.map(applyMissingPlaceLabel);
   return {
     ...result,
-    sources: sources.length ? sources : (vaulted ? [] : [{ type: 'unresearched', text: '' }]),
-    unresearched: !vaulted && sources.length === 0,
+    sources: safeSources.length ? safeSources : (vaulted ? [] : [{ type: 'unresearched', text: '' }]),
+    unresearched: !vaulted && safeSources.length === 0,
   };
+}
+
+function inferMissingPlaceLabel(text) {
+  const value = String(text || '').trim();
+  if (!value) return '';
+  const soldBy = value.match(/^Sold by (.+?) at Rank/);
+  if (soldBy?.[1]) return soldBy[1].trim();
+  const listedBy = value.match(/^Listed by (.+?)[. ]/);
+  if (listedBy?.[1]) return listedBy[1].trim();
+  if (/\bNightwave\b/i.test(value)) return 'Nightwave';
+  return '';
+}
+
+function applyMissingPlaceLabel(source) {
+  if (!source || typeof source !== 'object') return source;
+  if (Array.isArray(source.sources)) {
+    return { ...source, sources: source.sources.map(applyMissingPlaceLabel) };
+  }
+  if (typeof source.text === 'string' && source.text.trim() && !String(source.placeLabel || '').trim()) {
+    const inferred = inferMissingPlaceLabel(source.text);
+    if (inferred) return { ...source, placeLabel: inferred };
+  }
+  return source;
+}
+
+/**
+ * TASK-148: one drawer sentence for an ExportSyndicates favour offer. Level 0
+ * is written "Rank 0 (Neutral)", higher levels "Rank N+". The price is the
+ * game's own standingCost (and creditsCost when the offer also charges
+ * credits); "Unlocked at Rank N with <syndicate>." only when both are 0.
+ */
+function favourOfferLineText(offer) {
+  const rankText = offer.level === 0 ? 'Rank 0 (Neutral)' : `Rank ${offer.level}+`;
+  if (!(offer.standingCost > 0) && !(offer.creditsCost > 0)) {
+    return `Unlocked at ${rankText} with ${offer.syndicateName}.`;
+  }
+  const priceParts = [];
+  if (offer.standingCost > 0) priceParts.push(`${Number(offer.standingCost).toLocaleString('en-US')} standing`);
+  if (offer.creditsCost > 0) priceParts.push(`${Number(offer.creditsCost).toLocaleString('en-US')} Credits`);
+  return `Sold by ${offer.syndicateName} at ${rankText} for ${priceParts.join(' and ')}.`;
 }
 
 function findRecipeByBlueprint(recipeResultIndex, blueprintUniqueName) {
@@ -1118,6 +1418,16 @@ export function buildMarketIndex(exportData) {
         // recipe's blueprint credit cost is handled by the recipe branch
         // before this index is consulted.
         index.set(canonicalPath(uniqueName), { amount: entry.creditsCost, currency: 'Credits' });
+      } else if ((tableName === 'ExportCustoms' || tableName === 'ExportFlavour')
+        && !entry?.excludeFromMarket
+        && !entry?.alwaysAvailable
+        && /\/StoreIcons\//i.test(entry?.icon || '')) {
+        // Some Market cosmetics (for example Laika Hound Skin) carry a
+        // StoreIcons path without excludeFromMarket or alwaysAvailable, while
+        // DE omits platinumCost. Record them as unpriced Market items so the
+        // late fallback in getAcquisitionInfoRaw can still report Market
+        // availability after every more specific route has been checked.
+        index.set(canonicalPath(uniqueName), { unpriced: true, currency: 'Platinum' });
       }
     }
   }
@@ -1207,13 +1517,27 @@ export function buildSyndicateIndex(exportData) {
     if (!syndicateName) continue;
     for (const favour of syndicate.favours) {
       const key = canonicalPath(favour?.storeItem);
-      if (!key || index.has(key)) continue;
-      index.set(key, {
+      if (!key) continue;
+      const offer = {
         syndicateName,
         level: favour.requiredLevel,
         rankUp: !!favour.rankUpReward,
         standingCost: favour.standingCost,
-      });
+        creditsCost: favour.creditsCost,
+      };
+      // TASK-148: the same item can be offered by more than one syndicate,
+      // each with its own rank and price. Keep every distinct offer; the
+      // top-level fields stay the first offer so existing single-favour
+      // consumers keep working unchanged.
+      const existing = index.get(key);
+      if (!existing) {
+        index.set(key, { ...offer, offers: [offer] });
+      } else if (!existing.offers.some((other) => other.syndicateName === offer.syndicateName
+        && other.level === offer.level
+        && other.standingCost === offer.standingCost
+        && other.creditsCost === offer.creditsCost)) {
+        existing.offers.push(offer);
+      }
     }
   }
   return index;
@@ -1320,7 +1644,7 @@ export function buildExportVendorIndex(exportData) {
       // Wiki (Jade): "purchased from Ordis in the Drifter's Camp ... with Vestigial Motes"
       // (Ascension is the Jade Shadows mission, not Conclave).
       [/\/GameModes\/AscensionVendorManifest$/, "Ordis in the Drifter's Camp"],
-      [/\/Hubs\/AspirantZorbaVendorManifest$/, 'Zorba in Fortuna'],
+      [/\/Hubs\/AspirantZorbaVendorManifest$/, 'Aspirant Zorba (any Relay)'],
       [/\/Hubs\/EliteAlertVendorManifest$/, 'Arbitration Honors vendor (Rude Zuud, Void Relay)'],
       [/\/Hubs\/GuildAdvertisementVendorManifest$/, 'Clan recruitment advertisement vendor'],
       [/\/Hubs\/HunhowVendorManifest$/, 'Hunhow vendor'],
@@ -1384,6 +1708,47 @@ export function buildExportVendorIndex(exportData) {
     if (item?.numRandomItemPrices) prices.push('a vendor-selected resource cost');
     return prices.length ? ` Price listed in the export: ${prices.join(' and ')}.` : '';
   };
+  // TASK-148: the same prices as priceText, as an inline "for <amount>" clause
+  // so a wiki-sourced "Sold by <name>." line can carry the game's own price
+  // (e.g. "Sold by Smokefinger at Rank 0+ for 2,500 standing.").
+  const priceClause = (item) => {
+    const prices = [];
+    if (item?.credits > 0) prices.push(`${Number(item.credits).toLocaleString('en-US')} Credits`);
+    for (const price of item?.itemPrices || []) {
+      const currency = display(price.ItemType) || price.ItemType;
+      prices.push(`${Number(price.ItemCount).toLocaleString('en-US')} ${currency}`);
+    }
+    if (item?.platinum > 0) prices.push(`${Number(item.platinum).toLocaleString('en-US')} Platinum`);
+    return prices.length ? ` for ${prices.join(' and ')}` : '';
+  };
+  const formatFixedVendorPrice = (item) => {
+    if (item?.numRandomItemPrices) return '';
+    const prices = [];
+    if (item?.credits > 0) prices.push(`${Number(item.credits).toLocaleString('en-US')} Credits`);
+    for (const price of item?.itemPrices || []) {
+      const currency = display(price.ItemType) || price.ItemType;
+      prices.push(`${Number(price.ItemCount).toLocaleString('en-US')}x ${currency}`);
+    }
+    if (item?.focusXpCost?.cost) prices.push(`${Number(item.focusXpCost.cost).toLocaleString('en-US')} Focus XP`);
+    if (typeof item?.platinum === 'number' && item.platinum > 0) {
+      prices.push(`${Number(item.platinum).toLocaleString('en-US')} Platinum`);
+    } else if (item?.platinum && typeof item.platinum === 'object' && (item.platinum.minValue > 0 || item.platinum.maxValue > 0)) {
+      const minVal = Number(item.platinum.minValue || 0).toLocaleString('en-US');
+      const maxVal = Number(item.platinum.maxValue || 0).toLocaleString('en-US');
+      prices.push(minVal === maxVal ? `${minVal} Platinum` : `${minVal}-${maxVal} Platinum`);
+    }
+    if (!prices.length) return '';
+    const joined = prices.join(' and ');
+    if (joined.length <= 120) return joined;
+    const kept = [];
+    for (const part of prices) {
+      const next = kept.length ? `${kept.join(' and ')} and ${part}` : part;
+      if (kept.length >= 1 && next.length > 95) break;
+      kept.push(part);
+    }
+    const remaining = prices.length - kept.length;
+    return remaining > 0 ? `${kept.join(' and ')} and ${remaining} more` : kept.join(' and ');
+  };
   const addVendorRoute = (key, route) => {
     const routes = index.get(key) || [];
     if (!routes.some((candidate) => candidate.text === route.text)) routes.push(route);
@@ -1408,6 +1773,9 @@ export function buildExportVendorIndex(exportData) {
       if (!key) continue;
       addVendorRoute(key, {
         text: `Listed by ${label}.${priceText(item)}`,
+        placeLabel: label,
+        priceClause: priceClause(item),
+        fixedPrice: formatFixedVendorPrice(item),
         source: `DE export vendor manifest ${manifestName}`,
         ...(item?.credits > 0 && /\/IronwakeFlawedModVendorManifest$/.test(manifestName) ? { flawedCredits: Number(item.credits) } : {}),
       });
@@ -1419,6 +1787,7 @@ export function buildExportVendorIndex(exportData) {
         if (!componentKey || componentKey === key) continue;
         addVendorRoute(componentKey, {
           text: `Listed by ${label}${bundleName ? ` (part of the ${bundleName} bundle)` : ''}.${priceText(item)}`,
+          priceClause: priceClause(item),
           source: `DE export vendor manifest ${manifestName} (ExportBundles contents)`,
           // Weaker than a direct offer: used to add to an answer, or as a
           // last resort, never ahead of the other sources (see getAcquisitionInfoRaw).
@@ -1446,7 +1815,7 @@ export function buildWikiTennoGenIndex(data) {
 }
 
 export function buildWikiBaroIndex(data) {
-  return buildDisplayNameIndex(data, () => true);
+  return buildDisplayNameIndex(data, (entry) => (entry && typeof entry === 'object' ? entry : true));
 }
 
 export function buildWikiBlueprintIndex(data) {
@@ -1461,14 +1830,50 @@ export function buildWikiResourceIndex(data) {
   return buildDisplayNameIndex(data, (entry) => entry && typeof entry === 'object' ? entry : null);
 }
 
+const HAND_ROUTED_WEAPON_PARTS = new Set([
+  '/Lotus/Types/Recipes/Weapons/WeaponParts/OrionScytheBlade',
+  '/Lotus/Types/Recipes/Weapons/WeaponParts/NaginataHandle',
+]);
+
+// The Inventory screen opens these Part cards with the part BLUEPRINT path
+// (real_unique_name, see the parts bucket in inventoryParser.js) and the
+// component display name ("Wrath Blade", "Amanata Handle"). Every rule that
+// routes these two records must recognise the blueprint form of their paths
+// too, so the same identity check is shared here (isResourceItem) and by the
+// two drawer branches below that must not throw away evidence for them.
+const isHandRoutedWeaponPartPath = (uniqueName) =>
+  HAND_ROUTED_WEAPON_PARTS.has(String(canonicalPath(uniqueName) || '').replace(/Blueprint$/, ''));
+
 function isResourceItem(uniqueName, displayName, wikiResourceIndex, exportComponentIndex) {
+  if (isHandRoutedWeaponPartPath(uniqueName)) return false;
   const key = normalizeDisplayName(displayName);
   if (bundledWikiResourceSourcesIndex.has(key) || wikiResourceIndex?.has(key) || bundledWikiResourceIndex.has(key)) return true;
+  // These two built parts are listed by DE as components but have hand-written routes; other parts (Cinta Grip) keep the resource view.
   if (exportComponentIndex?.resourceCatalog?.has(canonicalPath(uniqueName))) return true;
   return /^\/Lotus\/Types\/(?:Items\/(?:MiscItems|Research|Gems|Fish|Resources)|Gameplay\/.*\/Resources|Game\/.*\/Resources)\//i.test(canonicalPath(uniqueName) || '');
 }
 
+// A bounty's stage can change its chance, so chance alone cannot identify it.
+// Require the place, level range and rotation; ordinary missions keep their old matcher.
+function wikiBountyMatchesDeRow(wikiDrop, deRow) {
+  const location = String(deRow.location || '');
+  const de = location.match(/(?:^|\/)([^/]+?) \(Level\s*(\d+)\s*-\s*(\d+)\s+(.+?) Bounty\)/i);
+  const wikiSource = String(wikiDrop.source || '');
+  const wiki = wikiSource.match(/\b(?:Lvl|Level)\s*(\d+)\s*-\s*(\d+)/i);
+  if (!de || !wiki || !/Bounty/i.test(wikiDrop.missionType || wikiSource)) return false;
+  const rotation = deRow.rotation || location.match(/,\s*Rotation\s*([A-D])\b/i)?.[1];
+  if (!rotation || rotation !== wikiDrop.rotationOrTable || de[2] !== wiki[1] || de[3] !== wiki[2]) return false;
+  // A shared landscape does not make an Isolation Vault or event bounty the normal bounty.
+  for (const kind of ['Arcana', 'Isolation', 'Ghoul', 'Profit-Taker']) {
+    if (new RegExp(kind, 'i').test(wikiSource) !== new RegExp(kind, 'i').test(location)) return false;
+  }
+  const places = (wikiDrop.nodes || []).flatMap(node => String(node).split(',')[0].split('/'));
+  places.push(String(wikiDrop.missionType || '').replace(/ Bounty$/i, ''));
+  return places.some(place => [de[1], de[4]].some(name => normalizeDisplayName(place) === normalizeDisplayName(name)));
+}
+
 function wikiDropMatchesDeRow(wikiDrop, deRow) {
+  if (/\(Level\s*\d+\s*-\s*\d+ .* Bounty\)/i.test(deRow.location || '')) return wikiBountyMatchesDeRow(wikiDrop, deRow);
   const wikiNodes = (wikiDrop.nodes || []).map((node) => normalizeDisplayName(String(node).split(',')[0])).filter(Boolean);
   const deLocation = normalizeDisplayName(deRow.location || '');
   const sameChance = wikiDrop.chance == null || deRow.chance == null || Math.abs(wikiDrop.chance - deRow.chance) < 0.000001;
@@ -1476,6 +1881,38 @@ function wikiDropMatchesDeRow(wikiDrop, deRow) {
   const sameNamedSource = wikiDrop.source && deLocationName === normalizeDisplayName(wikiDrop.source);
   const sameNode = wikiNodes.some((node) => deLocation.includes(node));
   return sameChance && (sameNamedSource || sameNode);
+}
+
+// TASK-59-PARTS: DE's ExportVendors data lists these two part blueprints
+// under a real vendor manifest (/Hubs/HunhowVendorManifest for the Wrath
+// Blade blueprint, /Ostron/FiveFatesVendorManifest for the Amanata Handle
+// blueprint), so exportVendorIndex always holds a concrete purchase row for
+// them. The drawer normally reaches that index only through the very late
+// ExportVendors fallback - which a live DE reward table outranks - or the
+// routeTarget block - which the part blueprints never satisfy (their lookup
+// key has no recipe whose result builds a finished item, so routeRecipe is
+// null and routeTarget is false). Collect those vendor rows once so both
+// surviving branches can keep the purchase next to the reward rows.
+function handRoutedPartVendorRows(dropIndexKey, exportVendorIndex) {
+  if (!isHandRoutedWeaponPartPath(dropIndexKey)) return [];
+  return (exportVendorIndex?.get(canonicalPath(dropIndexKey)) || [])
+    .filter((route) => !route.viaBundle && !/\/RadioLegion|\/Events\//.test(route.source || ''))
+    .map((route) => ({ type: 'non-drop', ...route }));
+}
+
+function directVendorRowsForDrop(dropIndexKey, recipe, exportVendorIndex) {
+  const seen = new Set();
+  const rows = [];
+  for (const key of new Set([canonicalPath(dropIndexKey), canonicalPath(recipe?.blueprintUniqueName)])) {
+    if (!key) continue;
+    for (const route of exportVendorIndex?.get(key) || []) {
+      if (route.viaBundle || /\/RadioLegion|\/Events\//.test(route.source || '')) continue;
+      if (seen.has(route.text)) continue;
+      seen.add(route.text);
+      rows.push({ type: 'non-drop', ...route });
+    }
+  }
+  return rows;
 }
 
 // A wiki node can carry a requirement after a semicolon ("Orb Vallis/Fortuna,
@@ -1507,18 +1944,82 @@ function normalizeResourceMissionRow(row) {
   return normalized
 }
 
+// TASK-90: four Deepmines mushroom resources carry a mushroom-effects table pasted after their real
+// acquisition text in the bundled wiki scrape; everything from its first line onward is not acquisition text.
+export function stripDeepminesEffectsTable(text) {
+  const value = String(text || '');
+  const cut = value.indexOf('Deepmines Caves (Stage 1 zone in all bounties)');
+  return cut > 0 ? value.slice(0, cut).trim() : value;
+}
+
+// TASK-122: a wiki page can hold both a bare sentence ("Awarded from Deepmines Bounties.") and detailed drop
+// rows for the same source. Hide only bare from/by source assertions matched by the detailed rows,
+// including a subject naming this item (plural folded: Bounties = Bounty). Any digit, rank, price,
+// requirement or "only" keeps the sentence.
+function foldResourceSourceName(value) {
+  return String(value || '').trim().toLowerCase().replace(/^\*\s*/, '').replace(/\.$/, '')
+    .replace(/\b([a-z]+)ies\b/g, '$1y').replace(/\b([a-z]*[^su])s\b/g, '$1');
+}
+
+function removeRepeatedResourceSentences(text, wikiDrops, itemName = '') {
+  if (!wikiDrops.length) return text;
+  const names = new Set(wikiDrops.flatMap((drop) => [drop.missionType, drop.resourceSource,
+    // 'source' on app rows is the evidence publisher, not a mission name.
+    ...(!drop.type ? [drop.source] : []), drop.nodeName, drop.objectiveName,
+    drop.location, drop.text]).filter(Boolean).map(foldResourceSourceName));
+  const hasSource = (place) => {
+    const name = foldResourceSourceName(place);
+    if (names.has(name)) return true;
+    // A bare bounty summary states no tier, stage, rotation or quantity.
+    if (name === 'bounty') return [...names].some((value) => /\bbounty\b/.test(value));
+    return false;
+  };
+  return String(text || '').split(/(?<=\.)(?<!\bVol\.)\s+/).filter((sentence) => {
+    if (/\d|\b(?:rank|requiring|only|never|previously|standing|price)\b/i.test(sentence)) return true;
+    let value = sentence.trim().replace(/^\*\s*/, '');
+    // Only strip a subject naming this item, never an arbitrary vendor or condition.
+    const subject = value.match(/^(.+?) (?:is|are) (?:also )?rewarded (?:by|from) (.+?)\.?$/i);
+    if (subject && (subject[1].toLowerCase() === 'it'
+      || foldResourceSourceName(subject[1]) === foldResourceSourceName(itemName))) {
+      return !hasSource(subject[2]);
+    }
+    const match = value.match(/^(?:can be |it (?:is |can be )?(?:also )?)?(?:awarded|rewarded|dropped|drops|found|obtained|earned|given|granted|acquired|available|received|reward) (?:from|by) (.+?)\.?\s*$/i);
+    if (!match) return true;
+    return !hasSource(match[1]) && !hasSource(match[1].replace(/ missions?$/i, ''));
+  }).join(' ');
+}
+
 function buildResourceSources(displayName, wikiResource, deSources, supplementalSources = []) {
   const sources = [];
+  const wikiDrops = Array.isArray(wikiResource?.drops) ? wikiResource.drops : [];
   if (wikiResource?.foundText) {
-    sources.push({ type: 'non-drop', text: wikiResource.foundText, source: `Warframe Wiki (${wikiResource.url})`, resourceWiki: true });
+    const text = removeRepeatedResourceSentences(stripDeepminesEffectsTable(wikiResource.foundText), wikiDrops);
+    if (text) sources.push({ type: 'non-drop', text, source: `Warframe Wiki (${wikiResource.url})`, resourceWiki: true });
   }
 
   const deRows = Array.isArray(deSources) ? deSources.map((source) => normalizeResourceMissionRow({ ...source })) : [];
-  const wikiDrops = Array.isArray(wikiResource?.drops) ? wikiResource.drops : [];
+  const bountyPartners = new Map(wikiDrops.map(drop => [drop, deRows.filter(row => wikiBountyMatchesDeRow(drop, row))]));
+  const bountyReplacements = new Map();
+  for (const [drop, partners] of bountyPartners) {
+    if (!partners.length) continue;
+    const sameQuantity = partners.filter(row => drop.quantity == null || Number(String(row.dropType || '').match(/^(\d+)X\s/i)?.[1] || 1) === drop.quantity);
+    if (!sameQuantity.length) continue;
+    const exact = sameQuantity.filter(row => drop.chance != null && row.chance != null && Math.abs(drop.chance - row.chance) < 0.000001);
+    // TASK-166: the game's rows carry no stage, only a chance; a stage changes the chance. When the wiki gives a chance
+    // and the game's rows all have different chances, no row is proven to be this stage, so show no rarity word.
+    if (!exact.length && drop.chance != null && sameQuantity.some(row => row.chance != null)) continue;
+    const candidates = exact.length ? exact : sameQuantity;
+    // Do not assign a stage a guessed rarity when the game tables disagree.
+    if (new Set(candidates.map(row => row.rarity).filter(Boolean)).size > 1) continue;
+    const rarity = candidates.find(row => row.rarity)?.rarity;
+    bountyReplacements.set(drop, sameQuantity.filter(row => !row.rarity || row.rarity === rarity));
+  }
+  const replacedBounties = new Set([...bountyReplacements.values()].flat());
   for (const deRow of deRows) {
     deRow.type = 'mission';
     deRow.nodeName = deRow.nodeName || deRow.location;
     deRow.source = deRow.source || 'warframe-items';
+    if (/\(Level\s*\d+\s*-\s*\d+ .* Bounty\)/i.test(deRow.location || '')) continue;
     const wikiDrop = wikiDrops.find((candidate) => wikiDropMatchesDeRow(candidate, deRow));
     if (!wikiDrop) continue;
     deRow.nodes = wikiDrop.nodes || [];
@@ -1526,14 +2027,23 @@ function buildResourceSources(displayName, wikiResource, deSources, supplemental
     deRow.rotationOrTable = wikiDrop.rotationOrTable || deRow.rotationOrTable;
     deRow.resourceSource = wikiDrop.source || deRow.resourceSource;
   }
-  sources.push(...normalizeRelicSources(deRows));
+  sources.push(...normalizeRelicSources(deRows.filter(row => !replacedBounties.has(row))));
 
-  const unmatchedWikiDrops = wikiDrops.filter((wikiDrop) => !deRows.some((deRow) => wikiDropMatchesDeRow(wikiDrop, deRow)));
+  const unmatchedWikiDrops = wikiDrops.filter((wikiDrop) => bountyPartners.get(wikiDrop).length || !deRows.some((deRow) => wikiDropMatchesDeRow(wikiDrop, deRow)));
   for (const wikiDrop of unmatchedWikiDrops) {
+    const partners = bountyReplacements.get(wikiDrop) || [];
+    const rarity = partners.find(row => row.rarity)?.rarity;
     sources.push({
       type: 'non-drop',
-      text: formatWikiResourceDrop(wikiDrop),
-      chance: wikiDrop.chance,
+      text: formatWikiResourceDrop(wikiDrop) + (rarity ? ` — ${rarity}` : ''),
+      chance: wikiDrop.chance ?? partners.find(row => row.chance != null)?.chance,
+      ...(partners.length ? {
+        rarity,
+        rotation: wikiDrop.rotationOrTable,
+        rotationOrTable: wikiDrop.rotationOrTable,
+        // Preserve each original figure when a wiki stage has a different chance.
+        bountyDropEvidence: partners.map(row => ({ ...row })),
+      } : {}),
       quantity: wikiDrop.quantity,
       nodes: wikiDrop.nodes || [],
       missionType: wikiDrop.missionType,
@@ -1543,9 +2053,11 @@ function buildResourceSources(displayName, wikiResource, deSources, supplemental
     });
   }
   for (const section of wikiResource?.otherSections || []) {
+    const text = removeRepeatedResourceSentences(stripDeepminesEffectsTable(section.text), wikiDrops);
+    if (!text) continue;
     sources.push({
       type: 'non-drop',
-      text: section.text,
+      text,
       section: section.heading,
       source: `Warframe Wiki (${wikiResource.url})`,
       resourceWiki: true,
@@ -1558,8 +2070,26 @@ function buildResourceSources(displayName, wikiResource, deSources, supplemental
 }
 
 function legacyResourceText(location) {
-  const text = String(location || '').trim().replace(/[.]+$/, '')
-  if (/^(?:available|awarded|possible reward|rewarded|purchased|sold|obtained|acquired|can be)\b/i.test(text)) {
+  // Legacy location strings can still carry raw wiki markup ({{BuildRequire
+  // ...}} templates, '''bold''', "es:" language prefixes, Category: tags) when
+  // no structured wiki-resource-sources.json entry exists for the item - e.g.
+  // "splat". Strip it here so it never reaches the drawer.
+  const text = String(location || '')
+    .replace(/\{\{[^{}]*\}\}/g, ' ')
+    .replace(/\[\[[^\]]*\|([^\]]*)\]\]/g, '$1')
+    .replace(/\[\[([^\]]*)\]\]/g, '$1')
+    .replace(/''+/g, '')
+    .replace(/(?:^|\s)[a-z]{2,3}:(?=[A-Z])/g, ' ')
+    .replace(/\bCategory:[^\s,;]*/g, ' ')
+    .replace(/__[A-Z]+__/g, ' ')
+    .replace(/\b(The Passionate Void Offering could be purchased for)\s+(from the Market)/i, '$1 100,000 $2')
+    .replace(/\b(The Faithful Void Offering could be purchased for)\s+(from the Market)/i, '$1 10,000 $2')
+    .replace(/\b(The Humble Void Offering could be purchased for)\s+(from the Market)/i, '$1 1,000 $2')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[.]+$/, '')
+  if (/^(?:available|awarded|possible reward|rewarded|purchased|sold|obtained|acquired|can be|to [a-z]+ (?:a|an|the)\b)/i.test(text)
+      || /^The\s+[\s\S]+\b(?:could be|can be)\b/i.test(text)) {
     return `${text}.`
   }
   return `Found at ${text}.`
@@ -1704,6 +2234,11 @@ export function buildAllAcquisitionIndexes(exportData) {
   for (const key of Object.keys(acquisitionNormalizerStats)) acquisitionNormalizerStats[key] = 0;
   droppedAcquisitionOpeningCounts.clear();
   activeVerifiedRoutesIndex = buildVerifiedRoutesIndex(exportData);
+  arcanePeritaNodes = ['SolNode250', 'SolNode251', 'SolNode252'].map((key) => {
+    const region = exportData?.ExportRegions?.[key];
+    return region && (exportData.dict?.[region.missionName] || region.missionName) === 'The Perita Rebellion'
+      ? (exportData.dict?.[region.name] || region.name) : null;
+  }).filter(Boolean);
   const textAudit = getAcquisitionTextAuditCounts();
   const relicRarityIndex = buildRelicRarityIndex(exportData);
   const acquisitionAudit = {
@@ -1740,6 +2275,85 @@ export function buildAllAcquisitionIndexes(exportData) {
 
 const FLAWED_MOD_PATH = /^\/Lotus\/Upgrades\/Mods\/(?:[^/]+\/)*Beginner\//;
 const FLAWED_AMMO_DRUM = '/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponAmmoMaxModBeginner';
+
+const BARO_PRICE_ALIASES = new Map([
+  ['corrupted bombard specter', '5 x corrupted bombard specter'],
+  ['/lotus/types/restoratives/consumable/corruptedbombardball', '5 x corrupted bombard specter'],
+  ['corrupted heavy gunner specter', '5 x corrupted heavy gunner specter'],
+]);
+
+function getBaroPriceEntry(displayName, dropIndexKey, wikiBaroIndex) {
+  const lower = normalizeDisplayName(displayName);
+  const noRelicTier = lower.replace(/\s+(?:intact|exceptional|flawless|radiant)$/i, '').trim();
+  const candidates = [
+    lower,
+    noRelicTier,
+    noRelicTier ? `${noRelicTier} relic` : '',
+    BARO_PRICE_ALIASES.get(lower) || '',
+    canonicalPath(dropIndexKey) === '/Lotus/Types/Restoratives/Consumable/CorruptedBombardBall' ? '5 x corrupted bombard specter' : '',
+  ].filter(Boolean);
+  for (const key of candidates) {
+    for (const index of [wikiBaroIndex, bundledWikiBaroIndex]) {
+      const entry = index?.get(key);
+      if (entry && typeof entry === 'object' && Number.isFinite(entry.credits) && Number.isFinite(entry.ducats)) {
+        return { credits: entry.credits, ducats: entry.ducats };
+      }
+    }
+  }
+  return null;
+}
+
+function formatBaroPriceClause(price) {
+  const credits = `${Number(price.credits).toLocaleString('en-US')} ${price.credits === 1 ? 'Credit' : 'Credits'}`;
+  return price.ducats === 0 ? `for ${credits}` : `for ${credits} and ${Number(price.ducats).toLocaleString('en-US')} Ducats`;
+}
+
+function isBaroSaleMissingPrice(text) {
+  if (typeof text !== 'string') return false;
+  if (!/Baro|Void Trader/i.test(text)) return false;
+  if (!/\b(?:sold|purchase|purchased|buy|bought|obtain|offer)/i.test(text)) return false;
+  if (/not a Baro/i.test(text) || /void surplus/i.test(text)) return false;
+  return !(/[\d,]+\s*(?:Orokin\s+)?Ducats/i.test(text) && /[\d,]+\s*Credits/i.test(text));
+}
+
+function enrichBaroSaleSourcePrice(source, displayName, dropIndexKey, wikiBaroIndex) {
+  if (!source || typeof source !== 'object') return source;
+  if (Array.isArray(source.sources)) {
+    return {
+      ...source,
+      sources: source.sources.map((child) => enrichBaroSaleSourcePrice(child, displayName, dropIndexKey, wikiBaroIndex)),
+    };
+  }
+  const price = getBaroPriceEntry(displayName, dropIndexKey, wikiBaroIndex);
+  if (!price) return source;
+  if (!isBaroSaleMissingPrice(source.text) || (price.ducats === 0 && /\bfor\s+[\d,]+\s+Credits?\b/i.test(source.text))) return source;
+  const clause = formatBaroPriceClause(price);
+  const trimmed = source.text.trim();
+  const text = trimmed.endsWith('.')
+    ? `${trimmed.slice(0, -1)} ${clause}.`
+    : `${trimmed} ${clause}.`;
+  return { ...source, text };
+}
+
+function getBaroPricedAcquisitionText(displayName, dropIndexKey, wikiBaroIndex) {
+  const lower = normalizeDisplayName(displayName);
+  const entry = WARFRAME_ACQUISITIONS[lower]
+    || (lower === 'prisma shade' ? WARFRAME_ACQUISITIONS['shade/prisma'] : null);
+  const candidates = [
+    entry?.general,
+    bundledWikiVerifiedAllAcquisitions[lower],
+    lower === 'prisma shade' ? bundledWikiVerifiedAllAcquisitions['shade/prisma'] : null,
+  ];
+  for (const raw of candidates) {
+    if (typeof raw !== 'string' || !/Baro Ki'Teer/i.test(raw)) continue;
+    if (!/[\d,]+\s+Credits/i.test(raw) || !/[\d,]+\s+Ducats/i.test(raw)) continue;
+    const cleaned = toCurrentSourceSentences(raw).join(' ').trim();
+    if (/[\d,]+\s+Credits/i.test(cleaned) && /[\d,]+\s+Ducats/i.test(cleaned)) return cleaned;
+  }
+  const price = getBaroPriceEntry(displayName, dropIndexKey, wikiBaroIndex);
+  if (price) return `Sold by Baro Ki'Teer ${formatBaroPriceClause(price)}.`;
+  return null;
+}
 
 function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesData, recipeResultIndex, marketIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, exportVendorIndex, alwaysAvailableIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, relicStateIndex, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, exaltedWeaponIndex, exportComponentIndex) {
   const recipe = recipeResultIndex?.get(canonicalPath(dropIndexKey)) || getItemRecipe(dropIndexKey);
@@ -1793,10 +2407,7 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
   // ordering, ~34 items showed a bundle/promo blurb meant for a cosmetic
   // variant instead of their own correct `${displayName}|Blueprint` entry
   // sitting right next to it in the same file.
-  const rawOverrideText = resourceRoute ? null : overridesData?.mods?.[displayName]
-    ?? overridesData?.components?.[dropIndexKey]
-    ?? overridesData?.components?.[`${displayName}|Blueprint`]
-    ?? overridesData?.components?.[displayName];
+  const rawOverrideText = overrideTextFor(overridesData, { dropIndexKey, displayName, resourceRoute });
   const cleanedOverrideText = typeof rawOverrideText === 'string'
     ? toCurrentSourceSentences(rawOverrideText).join(' ')
     : null;
@@ -1919,6 +2530,14 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
       if (!source?.text) return;
       const key = routeKey(source.text);
       if (!key) return;
+      if (source.source === 'manual override' && key.startsWith('market:')
+          && routeSources.some((row) => routeKey(row.text) === key)) {
+        const routes = splitAcquisitionRouteText(source.text);
+        if (routes.length > 1) {
+          for (const text of routes) addRoute({ ...source, text });
+          return;
+        }
+      }
       // A priced Market row is more precise than a bare "Market" fragment.
       if (key === 'market' && routeSources.some((row) => routeKey(row.text).startsWith('market:'))) return;
       if (key.startsWith('market:')) {
@@ -1984,7 +2603,9 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
         if (/^(?:Sold fully built in the in-game Market|Buy the complete Sentinel|The built weapon is also sold)\b/.test(source.text || '')) continue;
         addRoute(source);
       }
-    } else if (typeof overrideText === 'string' && !/^UNKNOWN\b/i.test(overrideText.trim())) {
+    } else if (typeof overrideText === 'string' && !/^UNKNOWN\b/i.test(overrideText.trim())
+        && !(canonicalPath(dropIndexKey) === '/Lotus/Types/Friendly/PlayerControllable/Weapons/DuviriDualSwords'
+          && /^Not currently obtainable\./i.test(overrideText.trim()))) {
       const overrideRoutes = [overrideText];
       for (const text of overrideRoutes) addRoute({ type: 'override', text, source: 'manual override' });
     }
@@ -2033,7 +2654,7 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
       wikiLink: { url: extractorAcquisition.url, isDirect: true },
     };
   }
-  if (verifiedAggregateWiki && overrideText && !resourceOverrideIsMarketOnly && !researchOverrideHasStructuredRoute) {
+  if (verifiedAggregateWiki && !verifiedAggregateWiki.appendRankIfMissing && overrideText && !resourceOverrideIsMarketOnly && !researchOverrideHasStructuredRoute) {
     return {
       sources: [{ type: 'non-drop', text: verifiedAggregateWiki.text, source: verifiedAggregateWiki.source }],
       recipe: recipe || null,
@@ -2070,8 +2691,10 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
       };
     }
     if (baroOverrideHasStructuredRoute && !overrideMentionsMarketRoute) {
+      const baroOverrideHasPrice = /[\d,]+\s+Credits/i.test(overrideText) && /[\d,]+\s+(?:Orokin\s+)?Ducats/i.test(overrideText);
+      const pricedText = baroOverrideHasPrice ? overrideText : (getBaroPricedAcquisitionText(displayName, dropIndexKey, wikiBaroIndex) || "Sold by Baro Ki'Teer.");
       return {
-        sources: [{ type: 'non-drop', text: "Sold by Baro Ki'Teer.", source: 'Warframe Wiki Baro acquisition index' }],
+        sources: [{ type: 'non-drop', text: pricedText, source: 'Warframe Wiki Baro acquisition index' }],
         recipe: recipe || null,
         wikiLink: getWikiLink(dropIndexKey, displayName),
       };
@@ -2086,15 +2709,39 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
       };
     }
     if (vendorOverrideHasStructuredRoute && !overrideMentionsMarketRoute) {
+      // TASK-148: the wiki vendor index only names the seller, so merge the
+      // game's own rank + price for this exact item (ExportSyndicates favour
+      // first, then the ExportVendors offer price). Nothing is invented: when
+      // the game has neither, the text is the original "Sold by <name>.".
+      const favour = syndicateIndex?.get(canonicalPath(dropIndexKey));
+      const exportOffer = (exportVendorIndex?.get(canonicalPath(dropIndexKey)) || []).find((route) => !route.viaBundle && route.priceClause);
+      const rankText = favour ? (favour.level === 0 ? ' at Rank 0 (Neutral)' : ` at Rank ${favour.level}+`) : '';
+      const priceText = favour?.standingCost > 0
+        ? ` for ${Number(favour.standingCost).toLocaleString('en-US')} standing`
+        : (exportOffer?.priceClause?.length <= 120 ? exportOffer.priceClause : '');
       return {
-        sources: [{ type: 'non-drop', text: `Sold by ${structuredVendorsForOverride.join(' and ')}.`, source: 'Warframe Wiki vendor acquisition index' }],
+        sources: [{ type: 'non-drop', text: `Sold by ${structuredVendorsForOverride.join(' and ')}${structuredVendorsForOverride.length === 1 ? rankText + priceText : ''}.`, source: 'Warframe Wiki vendor acquisition index' }],
         recipe: recipe || null,
         wikiLink: getWikiLink(dropIndexKey, displayName),
       };
     }
     const overrideRoutes = [overrideText];
+    const overrideSources = overrideRoutes.map((text) => ({ type: 'override', text, source: 'manual override' }));
+    // TASK-59-PARTS: this return used to replace everything with the
+    // hand-written sentence, so the part blueprint's own live DE reward rows
+    // (Scoria's Angel / Saya's Visions) disappeared. For the hand-routed
+    // weapon part blueprints keep those direct rows - and the DE vendor
+    // purchase - next to the override line.
+    const directDropRows = [];
+    if (isHandRoutedWeaponPartPath(dropIndexKey)) {
+      for (const key of new Set([routeParentUniqueName, canonicalPath(dropIndexKey)])) {
+        for (const source of dropIndex?.[key] || []) {
+          if (!source.part && !directDropRows.some((row) => JSON.stringify(row) === JSON.stringify(source))) directDropRows.push(source);
+        }
+      }
+    }
     return {
-      sources: overrideRoutes.map((text) => ({ type: 'override', text, source: 'manual override' })),
+      sources: [...overrideSources, ...directDropRows, ...handRoutedPartVendorRows(dropIndexKey, exportVendorIndex)],
       recipe: recipe || null,
       wikiLink: getWikiLink(dropIndexKey, displayName),
     };
@@ -2181,7 +2828,10 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
     && (dropSources.length > 0 || itemDrops?.length > 0 || bundledResource)) {
     const deSources = itemDrops?.length > 0 ? itemDrops : dropSources;
     return {
-      sources: buildResourceSources(displayName, bundledResource, deSources, wikiPageSupplementSources),
+      sources: [
+        ...buildResourceSources(displayName, bundledResource, deSources, wikiPageSupplementSources),
+        ...directVendorRowsForDrop(dropIndexKey, recipe, exportVendorIndex),
+      ],
       recipe: recipe || null,
       wikiLink: bundledResource?.url
         ? { url: bundledResource.url, isDirect: true }
@@ -2206,11 +2856,20 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
     return chanceB - chanceA;
   });
   if (dropSources && dropSources.length > 0) {
-    const sourcesWithoutInternalFields = normalizeRelicSources(dropSources).map(({ __relicSignature, state, chance, ...source }) => source);
+    // Relic normalization already removes relic-only chances. Keep the
+    // published chances on mission and other non-relic drop rows.
+    const sourcesWithoutInternalFields = normalizeRelicSources(dropSources).map(({ __relicSignature, state, ...source }) => source);
     const usedBaseRelicFallback = baseRelicDisplay && !dropIndex?.['display:' + displayLower]?.length;
     const sources = usedBaseRelicFallback
       ? [{ type: 'status', text: `Refined from ${baseRelicDisplay.replace(/\b\w/g, (c) => c.toUpperCase())} using Void Traces - not obtained directly at this quality.`, source: 'Relic refinement mechanic' }, ...sourcesWithoutInternalFields]
       : sourcesWithoutInternalFields;
+    // TASK-59-PARTS: this return outranks the late ExportVendors fallback,
+    // so a part blueprint whose only purchase record is the DE vendor
+    // manifest (Hunhow vendor / Five Fates offerings for the Wrath Blade and
+    // Amanata Handle blueprints) lost it to the reward-table rows. For the
+    // hand-routed weapon part blueprints, keep the DE vendor row next to the
+    // reward rows instead of hiding it.
+    sources.push(...directVendorRowsForDrop(dropIndexKey, recipe, exportVendorIndex));
     // recipe must travel with drop sources: both drawers hide the whole Crafting
     // Requirements section (a Warframe's Neuroptics/Chassis/Systems parts) when it is missing.
     return { sources: [...sources, ...wikiPageSupplementSources], recipe: recipe || null, wikiLink: wikiPageAcquisition?.url
@@ -2247,7 +2906,7 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
     };
   }
 
-  if (verifiedAggregateWiki) {
+  if (verifiedAggregateWiki && !verifiedAggregateWiki.appendRankIfMissing) {
     return {
       sources: [{ type: 'non-drop', text: verifiedAggregateWiki.text, source: verifiedAggregateWiki.source }],
       recipe: recipe || null,
@@ -2307,8 +2966,22 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
   const vendorKey = vendorKeys.find((key) => wikiVendorIndex?.has(key));
   const vendors = vendorKey ? wikiVendorIndex.get(vendorKey) : null;
   if (vendors?.length) {
+    // TASK-148: the wiki names the vendor but carries no price/rank of its
+    // own here, and the game export does have both for these offers. Merge
+    // them into the same sentence instead of returning a bare "Sold by X.":
+    // rank + standing come from the ExportSyndicates favour record for this
+    // exact item, the price otherwise from the item's ExportVendors offer.
+    // Never invent either half - when the game has neither, the line stays
+    // exactly as it was.
+    const key = canonicalPath(dropIndexKey);
+    const favour = syndicateIndex?.get(key);
+    const exportOffer = (exportVendorIndex?.get(key) || []).find((route) => !route.viaBundle && route.priceClause);
+    const rankText = favour ? (favour.level === 0 ? ' at Rank 0 (Neutral)' : ` at Rank ${favour.level}+`) : '';
+    const priceText = favour?.standingCost > 0
+      ? ` for ${Number(favour.standingCost).toLocaleString('en-US')} standing`
+      : (exportOffer?.priceClause?.length <= 120 ? exportOffer.priceClause : '');
     return {
-      sources: [{ type: 'non-drop', text: vendorKey === displayLower ? `Sold by ${vendors.join(' and ')}.` : `Blueprint sold by ${vendors.join(' and ')}.`, source: 'Warframe Wiki' }],
+      sources: [{ type: 'non-drop', text: vendorKey === displayLower ? `Sold by ${vendors.join(' and ')}${vendors.length === 1 ? rankText + priceText : ''}.` : `Blueprint sold by ${vendors.join(' and ')}${vendors.length === 1 ? rankText + priceText : ''}.`, source: 'Warframe Wiki' }],
       recipe: recipe || null,
       wikiLink: getWikiLink(dropIndexKey, displayName),
     };
@@ -2317,6 +2990,13 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
   // Apply only after concrete Wiki/vendor evidence has had a chance to win.
   // For example, Focus lens paths have a stable DE classification, but a
   // specific vendor record is more useful than the broad Focus-tree label.
+  if (/\/Upgrades\/Focus\/.*LensLua$/.test(dropIndexKey || '')) {
+    return {
+      sources: [{ type: 'non-drop', text: 'Blueprint reward from Lua/Apollo (Disruption), Rotation C (Rare, 7.16%); craft using an Eidolon Focus Lens.', source: 'Warframe Wiki (https://wiki.warframe.com/w/Lua_Lens)' }],
+      recipe: recipe || null,
+      wikiLink: getWikiLink(dropIndexKey, displayName),
+    };
+  }
   const nonDrop = NON_DROP_PATTERNS.find((p) => p.test(dropIndexKey));
   if (nonDrop) {
     return { sources: [{ type: 'non-drop', text: nonDrop.text, source: 'DE export path rule' }], recipe: recipe || null, wikiLink: getWikiLink(dropIndexKey, displayName) };
@@ -2337,7 +3017,7 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
   // A direct Market price is not the most useful route when the same exact
   // object has a structured Clan-research record; let that record render the
   // lab, prerequisites, costs, and research materials below.
-  if (marketPrice && !wikiResearchIndex?.has(displayLower)) {
+  if (marketPrice && !marketPrice.unpriced && !wikiResearchIndex?.has(displayLower)) {
     const amount = typeof marketPrice === 'number' ? marketPrice : marketPrice.amount;
     const currency = typeof marketPrice === 'number' ? 'Platinum' : marketPrice.currency;
     return {
@@ -2374,8 +3054,9 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
   if (wikiBaroIndex?.has(displayLower) || wikiBaroIndex?.has(baroRelicKey)
     || bundledWikiBaroIndex.has(displayLower) || bundledWikiBaroIndex.has(baroRelicKey)
     || BARO_LOGIN_MUSIC_PATTERN.test(canonicalPath(dropIndexKey) || '')) {
+    const pricedText = getBaroPricedAcquisitionText(displayName, dropIndexKey, wikiBaroIndex) || "Sold by Baro Ki'Teer.";
     return {
-      sources: [{ type: 'non-drop', text: "Sold by Baro Ki'Teer.", source: 'Warframe Wiki' }],
+      sources: [{ type: 'non-drop', text: pricedText, source: 'Warframe Wiki' }],
       recipe: recipe || null,
       wikiLink: getWikiLink(dropIndexKey, displayName),
     };
@@ -2593,7 +3274,10 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
       exaltedWeaponIndex,
       undefined,
     );
-    const parentSource = parentInfo.sources?.find((source) => source?.text && source.type !== 'status' && source.type !== 'unresearched');
+    const parentSource = parentInfo.sources?.find((source) => source?.text && source.type !== 'status' && source.type !== 'unresearched'
+      // TASK-148: the rank/price line appended for the parent's own favour is
+      // about the parent offer, not this component item.
+      && source.source !== 'DE ExportSyndicates favour');
     if (parentSource) {
       return {
         sources: [{
@@ -2632,6 +3316,26 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
           ? formatRecipeAcquisition(recipe)
           : 'Craftable in the Foundry; detailed recipe data is unavailable in the current export.',
       }],
+      recipe: recipe || null,
+      wikiLink: getWikiLink(dropIndexKey, displayName),
+    };
+  }
+
+  if (marketPrice?.unpriced) {
+    // A frame's own companion skin (e.g. Brysko's Laika) comes with the frame,
+    // like Khora's Venari; it is not sold on its own. The frame name is the
+    // path prefix (shortcut: DE codenames such as Werewolf=Voruna would show
+    // the codename; none exist for companions yet).
+    const frameCompanion = canonicalPath(dropIndexKey).match(/\/MoaPets\/([A-Z][a-z]+)HoundSkin$/);
+    if (frameCompanion) {
+      return {
+        sources: [{ type: 'non-drop', text: 'Included with owning ' + frameCompanion[1] + " (the frame's own companion, in its default look).", source: 'DE export' }],
+        recipe: recipe || null,
+        wikiLink: getWikiLink(dropIndexKey, displayName),
+      };
+    }
+    return {
+      sources: [{ type: 'non-drop', text: 'Sold in the in-game Market (price not listed in DE export).', source: 'DE export' }],
       recipe: recipe || null,
       wikiLink: getWikiLink(dropIndexKey, displayName),
     };

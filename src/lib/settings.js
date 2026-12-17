@@ -1,5 +1,6 @@
 import { invoke } from './logging/tauri'
 import { listen } from '@tauri-apps/api/event'
+import { error } from './logging/logger'
 
 let cachedSettings = null
 let listeners = new Set()
@@ -9,7 +10,9 @@ listen('settings-changed', async () => {
   try {
     cachedSettings = await invoke('load_settings')
     listeners.forEach(fn => fn(cachedSettings))
-  } catch {}
+  } catch (err) {
+    error('settings.reload.failed', {}, { error: err })
+  }
 })
 
 export function onSettingsChanged(fn) {
@@ -58,7 +61,7 @@ export async function loadSettings() {
     cachedSettings = settings
     return settings
   } catch (err) {
-    console.error('Failed to load settings:', err)
+    error('settings.load.failed', {}, { error: err })
     return cachedSettings || {}
   }
 }
@@ -77,7 +80,7 @@ export async function loadSettings() {
  * which only the single Rust backend process can hold, closes that gap.
  */
 export async function setSetting(key, value) {
-  await invoke('set_setting', { key, value }).catch((err) => console.error('Failed to save setting:', err))
+  await invoke('set_setting', { key, value }).catch((err) => error('settings.set.failed', { key }, { error: err }))
   // Optimistic local update for this window's synchronous getSetting() reads;
   // other windows pick up the real change via the settings-changed listener.
   cachedSettings = { ...(cachedSettings || {}), [key]: value }
@@ -91,7 +94,7 @@ export async function saveSettings(settings) {
     await invoke('save_settings', { settings })
     cachedSettings = settings
   } catch (err) {
-    console.error('Failed to save settings:', err)
+    error('settings.save.failed', {}, { error: err })
   }
 }
 

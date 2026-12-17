@@ -476,10 +476,11 @@ function sourceRowsFor(placeIndex, coveredItems) {
 }
 
 export function buildFarmingTargetsScreenModel({ targets = [], reservations = [], inventoryData, exportData, dropIndex, wikiResourceIndex, wikiVendorIndex, exportVendorIndex, marketIndex, acquisitionOverrides, filters = {}, placeIndex, imageMaps } = {}) {
-  const activeTargetIds = new Set(targets.filter((target) => target?.status !== 'archived' && target?.status !== 'complete').map((target) => target.id));
+  const activeTargets = targets.filter((target) => target?.status !== 'archived' && target?.status !== 'complete');
+  const activeTargetIds = new Set(activeTargets.map((target) => target.id));
   const owned = ownedMap(inventoryData);
   const recipes = recipeList(inventoryData, exportData, imageMaps);
-  const expanded = expandTargets(targets.map((target) => ({ ...target, itemType: target.itemType ?? target.uniqueName, isAcquirable: target.isAcquirable ?? true })), {
+  const expanded = expandTargets(activeTargets.map((target) => ({ ...target, itemType: target.itemType ?? target.uniqueName, isAcquirable: target.isAcquirable ?? true })), {
     recipes,
     owned,
   });

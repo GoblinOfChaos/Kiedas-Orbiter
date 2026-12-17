@@ -5,7 +5,6 @@ use std::time::Duration;
 
 const INDEX_URL: &str = "https://origin.warframe.com/PublicExport/index_en.txt.lzma";
 const MANIFEST_BASE: &str = "https://content.warframe.com/PublicExport/Manifest";
-const FIELDS: &[&str] = &["codexSecret", "excludeFromCodex", "icon"];
 
 #[derive(Debug, Default)]
 pub struct MergeSummary { pub customs_added: usize, pub flavour_added: usize, pub customs_mirror_only: usize, pub flavour_mirror_only: usize, pub images_added: usize }
@@ -27,7 +26,7 @@ fn merge_table(mirror: &Value, de: &Value, category: &str, manifest: &Value, add
         match (mirror.get(&key), de.get(&key)) {
             (None, Some(record)) => { merged.insert(key, Value::Object(ordered(record.clone()))); *added += 1; }
             (Some(record), None) => { merged.insert(key, Value::Object(ordered(record.clone()))); *mirror_only += 1; }
-            (Some(mirror_record), Some(de_record)) => { let mut result = mirror_record.clone(); for field in FIELDS { if let Some(value) = de_record.get(*field) { result.insert((*field).into(), value.clone()); } } merged.insert(key, Value::Object(ordered(result))); }
+            (Some(mirror_record), Some(de_record)) => { let mut result = mirror_record.clone(); for (field, value) in de_record { if field != "uniqueName" { result.insert(field.clone(), value.clone()); } } merged.insert(key, Value::Object(ordered(result))); }
             _ => unreachable!(),
         }
     }
@@ -54,7 +53,7 @@ pub async fn refresh_de_customs(client: &reqwest::Client, export_dir: &Path, mer
     let (de_customs, de_flavour, manifest) = {
         let index_response = client.get(INDEX_URL).header("User-Agent", "KiedasOrbiter/1.3.3").send().await.map_err(|e| e.to_string())?;
         if !index_response.status().is_success() { return Err(format!("DE customs index returned HTTP {}", index_response.status())); }
-        let index = crate::decompress_lzma(&index_response.bytes().await.map_err(|e| e.to_string())?)?;
+        let index = crate::read_index_text(index_response, "DE customs index").await?;
         let customs = fetch_asset(client, &index, "ExportCustoms_en.json").await?; let flavour = fetch_asset(client, &index, "ExportFlavour_en.json").await?; let manifest = read_json(&manifest_cache)?;
         if count(&customs, "ExportCustoms") < 100 || count(&flavour, "ExportFlavour") < 100 || count(&customs, "ExportCustoms") * 100 < count(&mirror_customs, "ExportCustoms") * 80 || count(&flavour, "ExportFlavour") * 100 < count(&mirror_flavour, "ExportFlavour") * 80 { return Err("DE customs/flavour validation failed: fewer than 100 records or below 80% of mirror".into()); }
         crate::write_export_json_atomic(&customs_cache, &customs)?; crate::write_export_json_atomic(&flavour_cache, &flavour)?; crate::write_export_json_atomic(&manifest_cache, &manifest)?;
@@ -63,4 +62,25 @@ pub async fn refresh_de_customs(client: &reqwest::Client, export_dir: &Path, mer
     let mut summary = MergeSummary::default(); let merged_customs = merge_table(&mirror_customs, &de_customs, "ExportCustoms", &manifest, &mut summary.customs_added, &mut summary.customs_mirror_only, &mut summary.images_added); let merged_flavour = merge_table(&mirror_flavour, &de_flavour, "ExportFlavour", &manifest, &mut summary.flavour_added, &mut summary.flavour_mirror_only, &mut summary.images_added);
     let mut images = mirror_images.as_object().cloned().unwrap_or_default(); if merge_images_this_run { if let Some(entries) = manifest.get("Manifest").and_then(Value::as_array) { for entry in entries { if let Some(texture) = entry.get("textureLocation").and_then(Value::as_str).and_then(|value| value.rsplit_once('!')) { if !images.contains_key(texture.0) { images.insert(texture.0.into(), serde_json::json!({"contentHash": texture.1})); } } } } }
     crate::write_export_json_atomic(&customs_path, &merged_customs)?; crate::write_export_json_atomic(&flavour_path, &merged_flavour)?; if merge_images_this_run { crate::write_export_json_atomic(&image_path, &Value::Object(ordered(images)))?; } Ok(summary)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn official_fields_win_and_both_sources_keep_extra_items() {
+        let mirror = json!({"/shared": {"name": "/key", "extra": true, "flag": true}, "/mirror": {"name": "mirror"}});
+        let official = json!({"ExportCustoms": [{"uniqueName": "/shared", "name": "Official", "flag": false, "description": "Text"}, {"uniqueName": "/official", "name": "New"}]});
+        let (mut added, mut mirror_only, mut images) = (0, 0, 0);
+        let merged = merge_table(&mirror, &official, "ExportCustoms", &json!({}), &mut added, &mut mirror_only, &mut images);
+        assert_eq!(merged["/shared"]["name"], "Official");
+        assert_eq!(merged["/shared"]["flag"], false);
+        assert_eq!(merged["/shared"]["description"], "Text");
+        assert_eq!(merged["/shared"]["extra"], true);
+        assert_eq!(merged["/shared"]["uniqueName"], "/shared");
+        assert!(merged.get("/mirror").is_some() && merged.get("/official").is_some());
+        assert_eq!((added, mirror_only), (1, 1));
+    }
 }

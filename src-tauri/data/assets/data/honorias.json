@@ -1,0 +1,2512 @@
+{
+ "_source": "Warframe Wiki Module:Honorias/data (CC BY-NC-SA 3.0)",
+ "titles": [
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ShockwaveTitle",
+   "name": "90's Kid",
+   "description": "Awarded for reaching Rank 29 in Nightwave: Amir's Shockwave",
+   "position": "Suffix",
+   "tags": [
+    "Nightwave"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleDagath",
+   "name": "Abyssal Thorn",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Vainthorn": 75
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/AirHunterTitle",
+   "name": "Ack-Ack",
+   "description": "Awarded for destroying 30 airborne units from the ground.",
+   "position": "Prefix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleOraxia",
+   "name": "Along Came",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Scuttler Husk": 100
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/Kills100Title",
+   "name": "Angel of Death",
+   "description": "Get 100 kills in a single mission.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/FollieHuntCompleteTitle",
+   "name": "Arbiter of Ink",
+   "description": "Help Aspirant Zorba read all five of Master Kozai's letters.",
+   "position": "Prefix",
+   "tags": [
+    "Follie's Hunt"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CompleteEDAMaxTitle",
+   "name": "Arcane Researcher",
+   "description": "Complete Elite Deep Archimedea with max Research points.",
+   "position": "Suffix",
+   "tags": [
+    "Archimedea"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HunhowHonoria/TitleSiriusOrion",
+   "name": "As One",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Hunhow"
+   ],
+   "price": {
+    "Crimson Talent": 10,
+    "Emerald Talent": 10
+   },
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/SecondDreamTitle",
+   "name": "Awoken Tenno",
+   "description": "Awarded for completing 'The Second Dream'.",
+   "position": "Suffix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/QorvexDeluxeTitle",
+   "name": "Berserk Crucible",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Entrati Lanthorn": "200"
+   },
+   "introduced": "44"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleCreditsBig",
+   "name": "Big Spender",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "cc": "100,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleCreditsBigger",
+   "name": "Bigger Spender",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "cc": "1,000,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleCreditsBiggest",
+   "name": "Biggest Spender",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "cc": "2,500,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/AnimalLoverTitle",
+   "name": "Biz's Business Partner",
+   "description": "Awarded for earning all 4 Conservation emblems.",
+   "position": "Suffix",
+   "tags": [
+    "Open World"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleTemple",
+   "name": "Blazing Revolutionary",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Beating Heartstrings": 150
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/AmirCampaignLootTitle",
+   "name": "Busy Monologuing",
+   "description": "{{text||Collect a special piece of loot in Fables & Frontiers.|hover=Obtain Commander Nach's Monologuing Head on Day 3.}}",
+   "position": "Suffix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/AmirCampaignButterfingersTitle",
+   "name": "Butterfingers",
+   "description": "{{text||Collect a special piece of loot in Fables & Frontiers.|hover=Obtain Sword of Greater Buttercutting on Day 2.}}",
+   "position": "Suffix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MedalRank13Title",
+   "name": "Capit",
+   "description": "Awarded for completing the Capit XIII Sporoi challenge.",
+   "position": "Prefix",
+   "tags": [
+    "Insign"
+   ],
+   "price": null,
+   "introduced": "41.0.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/LotusEatersTitle",
+   "name": "Champion of the Lotus",
+   "description": "Awarded for completing 'The Lotus Eaters'.",
+   "position": "Suffix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/OldPeaceTeaserTitle",
+   "name": "Chosen of Margulis",
+   "description": "Awarded for completing the Quest 'The Old Peace'.",
+   "position": "Suffix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ClemTitle",
+   "name": "Clem",
+   "description": "Awarded for completing 'A Man of Few Words'.",
+   "position": "Suffix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/BansheeDeluxeTitle",
+   "name": "Clionadh",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Javlok Capacitor": "50"
+   },
+   "introduced": "44"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DateMarieTitle",
+   "name": "Cœur Enflammé",
+   "description": "Awarded for beginning a relationship with Marie.",
+   "position": "Suffix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleFollie",
+   "name": "Conscience Painter",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Atramentum": "1,000"
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/BaruukTitle",
+   "name": "Conscientious Objector",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Sola Toroid": 15
+   },
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/FrostTitle",
+   "name": "Cryomancer",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Cryotic": "5,000"
+   },
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CitrinePrimeTitle",
+   "name": "Crystal Bastion",
+   "description": "Acquire Citrine Prime.",
+   "position": "Prefix",
+   "tags": [
+    "Prime"
+   ],
+   "price": null,
+   "introduced": "44"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/FromOnHighTitle",
+   "name": "Death from Above",
+   "description": "Kill 100 grounded enemies while soaring above the Plains of Eidolon, Orb Vallis, or Cambion Drift on your K-Drive or Archwing.",
+   "position": "Suffix",
+   "tags": [
+    "Open World"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/NewLokaTitle",
+   "name": "Defender of the Earth",
+   "description": "Purchased from New Loka at Rank 5 for {{sc|5000}}.",
+   "position": "Prefix",
+   "tags": [
+    "Syndicate"
+   ],
+   "price": {
+    "sc": "5,000"
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleMaphica",
+   "name": "Demoness",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Maphica": 20
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DateRoatheTitle",
+   "name": "Devil's Own",
+   "description": "Awarded for beginning a relationship with Roathe.",
+   "position": "Prefix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/PerrinSequenceTitle",
+   "name": "Diplomatic Merchant",
+   "description": "Purchased from the Perrin Sequence at Rank 5 for {{sc|5000}}.",
+   "position": "Prefix",
+   "tags": [
+    "Syndicate"
+   ],
+   "price": {
+    "sc": "5,000"
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR7Title",
+   "name": "Disciple",
+   "description": "Reach Mastery Rank 7.",
+   "position": "Prefix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/FounderLvl1Title",
+   "name": "Disciple Founder",
+   "description": "Awarded for being with us from the beginning.",
+   "position": "Prefix",
+   "tags": [
+    "Founder"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DanteDescendiaTitle",
+   "name": "Divine Comedian",
+   "description": "Awarded for completing all 21 floors of The Descendia as Dante.",
+   "position": "Suffix",
+   "tags": [
+    "Descendia"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TrinityTitle",
+   "name": "Doctor",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Squad Health Restore (Large)": 500
+   },
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/SharpShooterTitle",
+   "name": "Doesn't Miss",
+   "description": "Kill an enemy from over 100 meters away on the Plains of Eidolon.",
+   "position": "Suffix",
+   "tags": [
+    "Open World"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CompleteDescendiaUrielTitle",
+   "name": "Double Trouble",
+   "description": "Awarded for completing all 21 floors of The Descendia as Uriel.",
+   "position": "Suffix",
+   "tags": [
+    "Descendia"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR22Title",
+   "name": "Dragon",
+   "description": "Reach Mastery Rank 22.",
+   "position": "Prefix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ReferAFriendTitle",
+   "name": "Dream Catcher",
+   "description": "Awarded for recruiting one Tenno via Referral Program.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/TheNewWarTitle",
+   "name": "Drifter",
+   "description": "Awarded for completing 'The New War'.",
+   "position": "Suffix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR16Title",
+   "name": "Eagle",
+   "description": "Reach Mastery Rank 16.",
+   "position": "Prefix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleKonzu",
+   "name": "Early Lunch for",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Goopolla Spleen": 100
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RedVeilTitle",
+   "name": "Eradicator of Corruption",
+   "description": "Purchased from the Red Veil at Rank 5 for {{sc|5000}}.",
+   "position": "Suffix",
+   "tags": [
+    "Syndicate"
+   ],
+   "price": {
+    "sc": "5,000"
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/SisterKillerTitle",
+   "name": "Executive Overrider",
+   "description": "Awarded for vanquishing a Sister of Parvos.",
+   "position": "Prefix",
+   "tags": [
+    "Adversary",
+    "Tenet"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/UrielKillerTitle",
+   "name": "Exorcist",
+   "description": "Awarded for defeating Roathe in The Descendia 21 times.",
+   "position": "Suffix",
+   "tags": [
+    "Descendia"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CompleteDescendiaHardcoreTitle",
+   "name": "Facilis Descensus Averno",
+   "description": "Awarded for completing all 21 floors of Steel Path Descendia consecutively solo, and without dying.",
+   "position": "Prefix",
+   "tags": [
+    "Descendia"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleYareli",
+   "name": "Fatuous Nymph",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Heart Noctrul": 100
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HunhowHonoria/TitleMesa",
+   "name": "Feelin' Lucky",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Hunhow"
+   ],
+   "price": {
+    "Mutalist Alad V Nav Coordinate": 10
+   },
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleIgnia",
+   "name": "Fire and Brimstone",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Ignia": "1,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HunhowHonoria/TitleMag",
+   "name": "Force of Nature",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Hunhow"
+   ],
+   "price": {
+    "Circuits": "150,000"
+   },
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleArgon",
+   "name": "Forever",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Argon Crystal": 20
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/AmirCampaignCompleteTitle",
+   "name": "Forever Fablemaster",
+   "description": "Complete the Fables & Frontiers Campaign.",
+   "position": "Suffix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HardFragmentedTitle",
+   "name": "Fragmented",
+   "description": "Awarded for collecting all 6 Accolade Glyphs from The Fragmented One.",
+   "position": "Prefix",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/SentientFriendTitle",
+   "name": "Friend of Sentients",
+   "description": "Awarded for delivering 100 Energy Cores to Typholysts in The Perita Rebellion.",
+   "position": "Suffix",
+   "tags": [
+    "Perita"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/EidolonHunterTitle",
+   "name": "Giant Slayer",
+   "description": "Awarded for defeating every Eidolon in Plains of Eidolon.",
+   "position": "Suffix",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/FounderLvl4Title",
+   "name": "Grand Master Founder",
+   "description": "Awarded for being with us from the beginning.",
+   "position": "Prefix",
+   "tags": [
+    "Founder"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MedalRank17Title",
+   "name": "Grandis",
+   "description": "Awarded for completing the Grandis XVII Sporoi challenge.",
+   "position": "Prefix",
+   "tags": [
+    "Insign"
+   ],
+   "price": null,
+   "introduced": "41.0.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleKoumei",
+   "name": "Gyanbura",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Fate Pearl": 150
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/FisherTitle",
+   "name": "Hai-Luk's Wholesaler",
+   "description": "Awarded for catching 10 different Rare or Legendary Fish.",
+   "position": "Suffix",
+   "tags": [
+    "Open World"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CompleteDescendiaHarrowTitle",
+   "name": "Harrow's Shadow",
+   "description": "Awarded for completing all 21 floors of The Descendia as Harrow.",
+   "position": "Suffix",
+   "tags": [
+    "Descendia"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/FrumentariusTitle",
+   "name": "Head Cracker",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Experimental Arc-Relay": 500
+   },
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleQorvex",
+   "name": "Heart of Concrete",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Stela": 470
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/TitleVorunaPrime",
+   "name": "Heart of the Pack",
+   "description": "Acquire Voruna Prime.",
+   "position": "Suffix",
+   "tags": [
+    "Prime"
+   ],
+   "price": null,
+   "introduced": "42.0.6"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DateQuincyTitle",
+   "name": "Heart Shot",
+   "description": "Awarded for beginning a relationship with Quincy.",
+   "position": "Suffix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/OldPeaceTitle",
+   "name": "Historian of Tau",
+   "description": "Awarded for completing the [https://warframe.com/the-old-peace/history-of-tau History of Tau] sequence.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleAscarisPrime",
+   "name": "Hive-kin",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Ascaris Prime": 20
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/TitleStyanaxPrime",
+   "name": "Hoplite",
+   "description": "Acquire Styanax Prime.",
+   "position": "Suffix",
+   "tags": [
+    "Prime"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleThermalSludge",
+   "name": "Hot Sludge",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Thermal Sludge": 200
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HotwiredTitle",
+   "name": "Hotwired",
+   "description": "Awarded for stealing 20 Anarch Shuttles in The Perita Rebellion.",
+   "position": "Suffix",
+   "tags": [
+    "Perita"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR13Title",
+   "name": "Hunter",
+   "description": "Reach Mastery Rank 13.",
+   "position": "Prefix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/FounderLvl2Title",
+   "name": "Hunter Founder",
+   "description": "Awarded for being with us from the beginning.",
+   "position": "Prefix",
+   "tags": [
+    "Founder"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR1Title",
+   "name": "Initiate",
+   "description": "Reach Mastery Rank 1.",
+   "position": "Prefix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MedalRank1Title",
+   "name": "Insign",
+   "description": "Awarded for purchasing the Insign Pack.",
+   "position": "Prefix",
+   "tags": [
+    "Insign"
+   ],
+   "price": null,
+   "introduced": "41.0.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleFerrite",
+   "name": "Ironclad",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Ferrite": "400,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ForgedInFireTitle",
+   "name": "It Will Kill",
+   "description": "Craft your first Zaw.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/NovaTitle",
+   "name": "It's All Relative",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Temporal Dust": 250
+   },
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleJade",
+   "name": "Jade's Guardian",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Vestigial Motes": 200
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/JammerTitle",
+   "name": "Jammer",
+   "description": "Awarded for taking out 50 communication relays in The Perita Rebellion.",
+   "position": "Prefix",
+   "tags": [
+    "Perita"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleYaoShrub",
+   "name": "Kaithe Tamer of Duviri",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Yao Shrub": 100
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/KalymosTitle",
+   "name": "Kalymos's Best Friend",
+   "description": "Awarded for interacting with Kalymos in the Backroom.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HunhowHonoria/TitleDanteDeluxe",
+   "name": "Keeper of Secrets",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Hunhow"
+   ],
+   "price": {
+    "Bellow Voca": 50
+   },
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DuviriKingQuestTitle",
+   "name": "King of Duviri",
+   "description": "Awarded for completing 'The Duviri Paradox'.",
+   "position": "Suffix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DateAmirTitle",
+   "name": "l33t h4XX0r",
+   "description": "Awarded for beginning a relationship with Amir.",
+   "position": "Prefix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleLamentus",
+   "name": "Lamenting One",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Lamentus": 200
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/StealthKills100Title",
+   "name": "Leaves No Witnesses",
+   "description": "Successfully perform 100 stealth kills.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/AmirCampaignAnnoyTitle",
+   "name": "Legally Distinct",
+   "description": "{{text||Annoy Amir a great many times.|hover=Ring the bell to summon Amir numerous times. Each ring after the first randomly gives 3, 4, or 5 points, requires 1337 points.}}",
+   "position": "Prefix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MaxedRailjackTitle",
+   "name": "Legendary Captain",
+   "description": "Awarded for raising all Railjack Intrinsics to Rank 10.",
+   "position": "Prefix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/SteelMeridianTitle",
+   "name": "Liberated Grineer",
+   "description": "Purchased from the Steel Meridian at Rank 5 for {{sc|5000}}.",
+   "position": "Suffix",
+   "tags": [
+    "Syndicate"
+   ],
+   "price": {
+    "sc": "5,000"
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/JadeShadows2Title",
+   "name": "Like Father, Like Sons",
+   "description": "Awarded for completing the Quest 'Jade Shadows: Constellations'.",
+   "position": "Suffix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DefendLyonTitle",
+   "name": "Lyon's Savior",
+   "description": "Awarded for defending Lyon within The Descendia 3 times.",
+   "position": "Suffix",
+   "tags": [
+    "Descendia"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MaduraiFocusHoarderTitle",
+   "name": "Madurai Vanguard",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Focus"
+   ],
+   "price": {
+    "Focus": "5,000,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/GuardianTitle",
+   "name": "Make Your Own Fate",
+   "description": "Awarded for Devotion, Bravery, Sacrifice, and Death. <small>(see here)</small>",
+   "position": "Prefix",
+   "tags": [
+    "Event"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleHydroid",
+   "name": "Marauder of the Deep",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Fish Meat": 310
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DefendMarieTitle",
+   "name": "Marie's Champion",
+   "description": "Awarded for defending Marie within The Descendia 3 times.",
+   "position": "Suffix",
+   "tags": [
+    "Descendia"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/TheHexCompleteTitle",
+   "name": "Marty <NAME> McFlea",
+   "description": "Awarded for completing the Quest 'The Hex'.",
+   "position": "Suffix & Prefix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR28Title",
+   "name": "Master",
+   "description": "Reach Mastery Rank 28.",
+   "position": "Prefix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/FounderLvl3Title",
+   "name": "Master Founder",
+   "description": "Awarded for being with us from the beginning.",
+   "position": "Prefix",
+   "tags": [
+    "Founder"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/NyxTitle",
+   "name": "Master of Minds",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Tiametrite": 250
+   },
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleMotherTokens",
+   "name": "Matriarch",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Mother Token": 500
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleSaryn",
+   "name": "Matron of Malaise",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Judgement Points": 250
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleHexenon",
+   "name": "Mayor of Corpus City",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Hexenon": "2,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/TitleGaussPrime",
+   "name": "Messenger of Long Forgotten Gods",
+   "description": "Acquire Gauss Prime.",
+   "position": "Suffix",
+   "tags": [
+    "Prime"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MinesweeperTitle",
+   "name": "Minesweeper",
+   "description": "Awarded for locating and defusing 81 buried mines in The Perita Rebellion.",
+   "position": "Prefix",
+   "tags": [
+    "Perita"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/UnairuHammerTitle",
+   "name": "Mountain Soul",
+   "description": "Awarded for obtaining Cogron the Hammer of Unairu.",
+   "position": "Suffix",
+   "tags": [
+    "Tektolyst Artifact"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/PeritaHardModeTitle",
+   "name": "My Light Goes With You",
+   "description": "Awarded for clearing The Guilty.",
+   "position": "Prefix",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/NaramonFocusHoarderTitle",
+   "name": "Naramon Vanguard",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Focus"
+   ],
+   "price": {
+    "Focus": "5,000,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/NemesisOfErisTitle",
+   "name": "Nemesis Of Eris",
+   "description": "{{text||[https://www.warframe.com/taubound Attuned to your Vessel.]|hover=Complete the challenges from the Taubound teaser.}}",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleNokko",
+   "name": "Night Gardener",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Fergolyte": 150
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR4Title",
+   "name": "Novice",
+   "description": "Reach Mastery Rank 4.",
+   "position": "Suffix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleCyteZeroNine",
+   "name": "Oblivion's Kiss",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Höllvanian Pitchweave Fragment": "2,600"
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ValorEventTitle",
+   "name": "Of Golden Valor",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Event"
+   ],
+   "price": {
+    "Marks of Valiance": 80
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/LichKillerTitle",
+   "name": "of the Old Blood",
+   "description": "Awarded for vanquishing a Kuva Lich.",
+   "position": "Suffix",
+   "tags": [
+    "Adversary",
+    "Kuva"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/OllieRacerTitle",
+   "name": "Ollie's Biggest Fan",
+   "description": "Awarded for completing Ollie's Crash Course in under 1:30.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleLyoricBridge",
+   "name": "On That Far Shore Forlorn",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Lyroic Bridge": 10
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DogDaysTitle",
+   "name": "On this Beach of an Earth",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Event",
+    "Dog Days"
+   ],
+   "price": {
+    "Nakak Pearl": 300
+   },
+   "introduced": "43.0.7"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/NarinTitle",
+   "name": "On Wings of Ice",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Melica"
+   ],
+   "price": {
+    "Entropic Kuva": "500"
+   },
+   "introduced": "44"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CodaKillerTitle",
+   "name": "On-lyne Fan",
+   "description": "Awarded for vanquishing a Technocyte Coda.",
+   "position": "Prefix",
+   "tags": [
+    "Adversary",
+    "Technocyte Coda"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CodaMasteryTitle",
+   "name": "On-lyne Superfan",
+   "description": "Reach Max Rank (40) with 5 Coda Weapons.",
+   "position": "Prefix",
+   "tags": [
+    "Adversary",
+    "Technocyte Coda"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DateArthurTitle",
+   "name": "Once and Future",
+   "description": "Awarded for beginning a relationship with Arthur.",
+   "position": "Prefix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/OraxiaPreyTitle",
+   "name": "Oraxia's Prey",
+   "description": "Awarded for vanquishing Oraxia in Isleweaver.",
+   "position": "Suffix",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/OrbHunterTitle",
+   "name": "Orb Liquidator",
+   "description": "Awarded for defeating Profit-Taker and Exploiter Orb",
+   "position": "Prefix",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleOrokinCell",
+   "name": "Orokin Cell Executor",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Orokin Cell": 150
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/FollieHuntOneTitle",
+   "name": "Painted Free",
+   "description": "Complete Follie's Hunt once.",
+   "position": "Suffix",
+   "tags": [
+    "Follie's Hunt"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DateAoiTitle",
+   "name": "Paper Crane",
+   "description": "Awarded for beginning a relationship with Aoi.",
+   "position": "Suffix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/SolveCipherUnder5Title",
+   "name": "Parazon Runner",
+   "description": "Solve a Cipher in under 5 seconds.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CompleteDescendiaWispTitle",
+   "name": "Pas de Deux",
+   "description": "Awarded for completing all 21 floors of The Descendia as Wisp.",
+   "position": "Prefix",
+   "tags": [
+    "Descendia"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleFatherTokens",
+   "name": "Patriarch",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Father Token": 75
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleEntratiObols",
+   "name": "Payer of the Ferryman",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Entrati Obols": "100,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MedalRank20Title",
+   "name": "Perigone",
+   "description": "Awarded for completing the Grandis XX Perigone challenge.",
+   "position": "Prefix",
+   "tags": [
+    "Insign"
+   ],
+   "price": null,
+   "introduced": "41.0.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/TheHexFinaleTitle",
+   "name": "Pizza Time for",
+   "description": "Awarded for completing the Quest 'The Hex Finale'.",
+   "position": "Suffix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/KillPhoridTitle",
+   "name": "Plague Doctor",
+   "description": "Defeat Phorid and get to extraction.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HunhowHonoria/TitleNidus",
+   "name": "Plague-bearer",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Hunhow"
+   ],
+   "price": {
+    "Neurodes": 500
+   },
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DateLettieTitle",
+   "name": "Pleasure and Pain",
+   "description": "Awarded for beginning a relationship with Leticia.",
+   "position": "Suffix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DuviriQueenQuestTitle",
+   "name": "Queen of Duviri",
+   "description": "Awarded for completing 'The Duviri Paradox'.",
+   "position": "Suffix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/PoENightTitle",
+   "name": "Restless",
+   "description": "Survive a night on the Plains of Eidolon.",
+   "position": "Suffix",
+   "tags": [
+    "Open World"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/GrineerTrialsTitle",
+   "name": "Retributor",
+   "description": "Obtained from having completed the Law of Retribution Trial.",
+   "position": "Prefix",
+   "tags": [
+    "Trials"
+   ],
+   "price": null,
+   "introduced": "44"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MinVelTogetherTitle",
+   "name": "Rusalka's Hope",
+   "description": "Awarded for rekindling the love between Minerva and Velimir.",
+   "position": "Prefix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR25Title",
+   "name": "Sage",
+   "description": "Reach Mastery Rank 25.",
+   "position": "Suffix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleGauss",
+   "name": "Saint of Altra",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Sentirum": 110
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/PeritaHardModeSoloTitle",
+   "name": "Savior of Perita",
+   "description": "Awarded for collecting all 6 Accolade Glyphs from The Guilty.",
+   "position": "Suffix",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ZenurikGrimoireTitle",
+   "name": "Scholar of Secrets",
+   "description": "Awarded for obtaining Lorak the Zenurik Grimoire.",
+   "position": "Suffix",
+   "tags": [
+    "Tektolyst Artifact"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HunhowHonoria/TitleAsh",
+   "name": "Scoria's Saint",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Hunhow"
+   ],
+   "price": {
+    "Titanium": "50,000"
+   },
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR10Title",
+   "name": "Seeker",
+   "description": "Reach Mastery Rank 10.",
+   "position": "Prefix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ArbitersOfHexisTitle",
+   "name": "Seeker of Truth",
+   "description": "Purchased from the Arbiters of Hexis at Rank 5 for {{sc|5000}}.",
+   "position": "Prefix",
+   "tags": [
+    "Syndicate"
+   ],
+   "price": {
+    "sc": "5,000"
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleCitrine",
+   "name": "Sentinel of Passion",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Belric Crystal Fragment": 200,
+    "Rania Crystal Fragment": 200
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MedalRank5Title",
+   "name": "Servio",
+   "description": "Awarded for completing the Servio V Sporoi challenge.",
+   "position": "Prefix",
+   "tags": [
+    "Insign"
+   ],
+   "price": null,
+   "introduced": "41.0.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ShadowgrapherEventVendorTitle",
+   "name": "Shadow Conservator",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Event"
+   ],
+   "price": {
+    "Nightmare Tatters": 200
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/FollieHuntTenTitle",
+   "name": "Shadowgrapher",
+   "description": "Complete Follie's Hunt ten times.",
+   "position": "Prefix",
+   "tags": [
+    "Follie's Hunt"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DateEleanorTitle",
+   "name": "Silver Tongue",
+   "description": "Awarded for beginning a relationship with Eleanor.",
+   "position": "Prefix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/TenetMasteryTitle",
+   "name": "Sleeping in the Cold Below",
+   "description": "Reach Max Rank (40) with 5 Tenet Weapons.",
+   "position": "Suffix",
+   "tags": [
+    "Adversary",
+    "Tenet"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DateLyonTitle",
+   "name": "Soulmate",
+   "description": "Awarded for beginning a relationship with Lyon.",
+   "position": "Suffix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleNanoSpores",
+   "name": "Spore Bearer",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Nano Spores": "500,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/DeveloperTitle",
+   "name": "Staff",
+   "description": "The mark of a Digital Extremes employee.",
+   "position": "Prefix",
+   "tags": [
+    "Staff"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/VazarinStaffTitle",
+   "name": "Staffbearer",
+   "description": "Awarded for obtaining Nidri the Vazarin Staff.",
+   "position": "Suffix",
+   "tags": [
+    "Tektolyst Artifact"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleSteelEssence",
+   "name": "Steel Soldier",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Steel Essence": 200
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/StickerConquestTitle",
+   "name": "Sticker Master",
+   "description": "Awarded for collecting every Peely Pix from Temporal Archimedea.",
+   "position": "Prefix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MaduraiBowTitle",
+   "name": "Storm Archer",
+   "description": "Awarded for obtaining Thara the Madurai Bow.",
+   "position": "Prefix",
+   "tags": [
+    "Tektolyst Artifact"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HunhowHonoria/TitleVolt",
+   "name": "Strikes Twice",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Hunhow"
+   ],
+   "price": {
+    "Morphics": 500
+   },
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CaliburChicksHighScoreTitle",
+   "name": "Supreme Operative",
+   "description": "Awarded for beating Amir's High Score in Caliber Chicks 2.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/NaramonBladeTitle",
+   "name": "Swordmaster",
+   "description": "Awarded for obtaining Vexoric the Naramon Sword.",
+   "position": "Suffix",
+   "tags": [
+    "Tektolyst Artifact"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleSpectralDebris",
+   "name": "Sworn Sister",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Spectral Debris": 50
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CompleteETAMaxTitle",
+   "name": "Temporal Investigator",
+   "description": "Complete Elite Temporal Archimedea with max Research points.",
+   "position": "Suffix",
+   "tags": [
+    "Archimedea"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MedalRank9Title",
+   "name": "Tenens",
+   "description": "Awarded for completing the Tenens IX Sporoi challenge.",
+   "position": "Suffix",
+   "tags": [
+    "Insign"
+   ],
+   "price": null,
+   "introduced": "41.0.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ThousandDaysLoginRewardTitle",
+   "name": "Tenno of a Thousand Days",
+   "description": "Awarded for logging into WARFRAME for 1,000 days.",
+   "position": "Prefix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ArcaneCollectorTitle",
+   "name": "The Arcanist",
+   "description": "Awarded for getting 20 Arcanes to Max Rank.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HunhowHonoria/TitleExcalibur",
+   "name": "The Awoken Sword",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Hunhow"
+   ],
+   "price": {
+    "Alloy Plate": "500,000"
+   },
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleCoprun",
+   "name": "The Copper Kid",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Coprun": 200
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/KaboomTitle",
+   "name": "The Demolitionist",
+   "description": "Kill 10 or more enemies with a single explosion.",
+   "position": "Prefix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/UrielConfessionTitle",
+   "name": "The Devil's Confessor",
+   "description": "Awarded for listening to all 21 of Roathe's Trauma logs.",
+   "position": "Prefix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/GolemTrialsTitle",
+   "name": "The Final Verdict",
+   "description": "Obtained from having completed the Jordas Verdict Trial.",
+   "position": "Suffix",
+   "tags": [
+    "Trials"
+   ],
+   "price": null,
+   "introduced": "44"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/TitleGrendelPrime",
+   "name": "The Gallant Gourmand",
+   "description": "Acquire Grendel Prime.",
+   "position": "Prefix",
+   "tags": [
+    "Prime"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleEchoVoca",
+   "name": "The God Above Knowledge",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Echo Voca": 10
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/JadeShadowsTitle",
+   "name": "The Great & Terrible",
+   "description": "Awarded for completing the Quest 'Jade Shadows'.",
+   "position": "Suffix",
+   "tags": [
+    "Quest"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/EvilBaroTitle",
+   "name": "The Haunted",
+   "description": "{{text||Acquired from Baro Ki'Teer during Nights of Naberus.|hover=Sent via inbox message after Naberus Ki'Teer's final 2026 visit.}}",
+   "position": "Suffix",
+   "tags": [
+    "Baro Ki'Teer",
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "44.1.4.1"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleCaliban",
+   "name": "The Heir of Two Kingdoms",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Narmer Isoplast": 50
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleJuggernaut",
+   "name": "The Invincible",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Chitinous Husk": 50,
+    "Infected Palpators": 50,
+    "Pulsating Tubercles": 50,
+    "Severed Bile Sac": 50
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleDante",
+   "name": "The Learned",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Vessel Capillaries": 150
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/IcebladeTitle",
+   "name": "The Legend Of The Void",
+   "description": "{{text||Prove yourself worthy.|hover=Obtain the Neote Rapier Skin.}}",
+   "position": "Prefix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "44"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/LoverTitle",
+   "name": "The Lover",
+   "description": "Awarded for beginning a relationship with a Protoframe.",
+   "position": "Prefix",
+   "tags": [
+    "KIM"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleThraxPlasm",
+   "name": "The Mad King",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Thrax Plasm": "1,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleGanglion",
+   "name": "The Maniac of Deimos",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Ganglion": "1,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HardTankTitle",
+   "name": "The Mechanic",
+   "description": "Awarded for collecting all 6 Accolade Glyphs from H-09 Apex.",
+   "position": "Suffix",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MoonfleshTitle",
+   "name": "The Moon Killer",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Praghasa",
+    "Event"
+   ],
+   "price": {
+    "Moonflesh": "175"
+   },
+   "introduced": "44.1.2"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleNavCoordinates",
+   "name": "The Navigator",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Nav Coordinate": "1,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleKullervo",
+   "name": "The Persecuted",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Kullervo's Bane": 40
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleHarrowChasisBlueprint",
+   "name": "The Power of Harrow Compels Thee",
+   "description": "250 {{WF|Harrow}} Chassis Blueprints",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleGaruda",
+   "name": "The Scarlet Queen",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Amarast": 130
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleSalvage",
+   "name": "The Scavenger",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Salvage": "600,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleRivenSilvers",
+   "name": "The Sunderer",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Riven Sliver": 200
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/VorHardModeTitle",
+   "name": "The Void Called to Me",
+   "description": "Awarded for collecting all 6 Accolade Glyphs from Janus Captain Vor.",
+   "position": "Prefix",
+   "tags": [
+    "Boss Fight"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleLavos",
+   "name": "The Warden of Alchemy",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Xenorhast": 110
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/CephalonSudaTitle",
+   "name": "Thirst for Knowledge",
+   "description": "Purchased from Cephalon Suda at Rank 5 for {{sc|5000}}.",
+   "position": "Prefix",
+   "tags": [
+    "Syndicate"
+   ],
+   "price": {
+    "sc": "5,000"
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleDebtBond",
+   "name": "Ticker's Angel",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Familial Debt-Bond": 100
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR19Title",
+   "name": "Tiger",
+   "description": "Reach Mastery Rank 19.",
+   "position": "Prefix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/AllLegacyTrialsTitle",
+   "name": "Tried and True",
+   "description": "Obtained from having completed both the Law of Retribution and Jordas Verdict Trials.",
+   "position": "Suffix",
+   "tags": [
+    "Trials"
+   ],
+   "price": null,
+   "introduced": "44"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/MR30Title",
+   "name": "True Master",
+   "description": "Reach Mastery Rank 30.",
+   "position": "Prefix",
+   "tags": [
+    "Mastery"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/UnairuFocusHoarderTitle",
+   "name": "Unairu Vanguard",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Focus"
+   ],
+   "price": {
+    "Focus": "5,000,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/HunhullsKillerTitle",
+   "name": "Under Friendly Fire",
+   "description": "Awarded for vanquishing a Hunhullus 5 times.",
+   "position": "Suffix",
+   "tags": [
+    "Perita"
+   ],
+   "price": null,
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/GrineerNightmareTrialsTitle",
+   "name": "Vay Hek's Nightmare",
+   "description": "Obtained from having completed the Nightmare Law of Retribution Trial.",
+   "position": "Suffix",
+   "tags": [
+    "Trials"
+   ],
+   "price": null,
+   "introduced": "44"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/VazarinFocusHoarderTitle",
+   "name": "Vazarin Vanguard",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Focus"
+   ],
+   "price": {
+    "Focus": "5,000,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/BOTBEventVendor3Title",
+   "name": "Volatile Mote",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Event"
+   ],
+   "price": {
+    "Volatile Motes": 10
+   },
+   "introduced": "42.0.9"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleRailjack",
+   "name": "Voyager",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Asterite": "5,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/TheCameraAdds100Title",
+   "name": "Was Never Here",
+   "description": "Destroy 150 Security Cameras.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/KRacerTitle",
+   "name": "Wave Rider",
+   "description": "Complete every K-Drive Race in Orb Vallis.",
+   "position": "Suffix",
+   "tags": [
+    "Open World"
+   ],
+   "price": null,
+   "introduced": "43"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleGrendel",
+   "name": "Who Devours All",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Common Condroc Tag": 110
+   },
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/Mercenary5InvasionsTitle",
+   "name": "Will Do Anything For Money",
+   "description": "Earn Battle Pay from 5 unique Invasions.",
+   "position": "Suffix",
+   "tags": [
+    "Miscellaneous"
+   ],
+   "price": null,
+   "introduced": "43.5"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleVoruna",
+   "name": "Wolfmother",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Lua Thrax Plasm": 150
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/KuvaMasteryTitle",
+   "name": "Worm Queen",
+   "description": "Reach Max Rank (40) with 5 Kuva Weapons.",
+   "position": "Prefix",
+   "tags": [
+    "Adversary",
+    "Kuva"
+   ],
+   "price": null,
+   "introduced": "42"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/TitleKuva",
+   "name": "Yuvan Rising",
+   "description": "",
+   "position": "Suffix",
+   "tags": [
+    "Roathe"
+   ],
+   "price": {
+    "Kuva": "100,000"
+   },
+   "introduced": "41"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Titles/ZenurikFocusHoarderTitle",
+   "name": "Zenurik Vanguard",
+   "description": "",
+   "position": "Prefix",
+   "tags": [
+    "Focus"
+   ],
+   "price": {
+    "Focus": "5,000,000"
+   },
+   "introduced": "41"
+  }
+ ]
+}

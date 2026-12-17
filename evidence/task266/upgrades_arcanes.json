@@ -1,0 +1,1896 @@
+{
+ "ExportUpgrades": [
+  {
+   "uniqueName": "/Lotus/Types/Sentinels/SentinelPrecepts/LocateCreatures",
+   "name": "Scan Aquatic Lifeforms",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Scan Aquatic Lifeforms is a precept mod for that displays Fishing Hotspots and apply Luminous Dye on nearby fish. Hotspots are shown with a red fish icon on the map. ==St"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Antiques/SampleAntiqueUpgrade",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponElectricityDamageModExpert",
+   "name": "Primed Electrified Barrel",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "LEGENDARY",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBFireWorksMod",
+   "name": "Fizzbang Flourish",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponMeleeChannelingEfficiencyeModIntermediate",
+   "name": "Reflex Coil",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Reflex Coil is a mod that increases your melee weapon's Heavy Attack Efficiency by 10% per rank, at a maximum of 60% at rank 5. ==Stats== {| class=\"emodtable\" |- ! Rank !"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponMeleeFinisherDamageModIntermediate",
+   "name": "Finishing Touch",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Finishing Touch mod increases damage dealt by Stealth Attacks, Counterattack Finishers, and Ground Finishers performed by melee weapons equipped with it. ==Stats== {|"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponPowerDamageModIntermediate",
+   "name": "Energy Channel",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Energy Channel is a mod that converts 50% of energy used to bonus damage on next melee attack and stores up to +50 bonus damage per rank, for a maximum of 200% and +200 a"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponStunChanceModIntermediate",
+   "name": "Melee Prowess",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Melee Prowess is a mod that increases the status chance of melee weapons. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +15% || 2 |- | 1 || +30% || 3"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponArmorPiercingDamageMod",
+   "name": "Sundering Strike",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Sundering Strike is a mod that increases the damage of Melee weapons. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +25% || 2 |- | 1 || +50% || 3 |- "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponCritChanceMod",
+   "name": "True Steel",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The True Steel mod increases critical chance on a melee weapon by 20% per rank for a maximum of 120% at rank 5. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Ef"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponCritDamageMod",
+   "name": "Organ Shatter",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Organ Shatter increases the critical multiplier of a melee weapon by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Eff"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod",
+   "name": "Berserker Fury",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Berserker Fury is a mod that temporarily increases a melee weapon's attack speed for 10 to 20 seconds on killing an enemy, stacking up to two times. ==Stats== {| class=\"e"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponElectricityDamageMod",
+   "name": "Shocking Touch",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Shocking Touch increases damage on a melee weapon by 15% per rank for a maximum of 90% at rank 5. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |-"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponFireDamageMod",
+   "name": "Molten Impact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Molten Impact increases damage on a melee weapon by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect ! Cost |-"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponFreezeDamageMod",
+   "name": "North Wind",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The North Wind mod increases damage on a melee weapon by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect ! Cost |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaivePowerthrowMod",
+   "name": "Power Throw",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "{{UpdateMe| changes and add gif showcasing what a consecutive throw looks like}} Power Throw is a mod for Glaives that adds punch through when thrown and increases thrown"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponGlaiveSpeedMod",
+   "name": "Whirlwind",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Whirlwind is an Exilus Weapon Mod for Glaives that increases the Projectile Speed when thrown. As a direct result, this mod also increases throwing distance. ==Stats== {|"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeChargeRateMod",
+   "name": "Reflex Coil",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Reflex Coil is a mod that increases your melee weapon's Heavy Attack Efficiency by 10% per rank, at a maximum of 60% at rank 5. ==Stats== {| class=\"emodtable\" |- ! Rank !"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageOnHeavyKillMod",
+   "name": "Pressure Point",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Pressure Point increases damage on melee weapons by 20% per rank, at a maximum of 120% at rank 5. ==Stats== {| class=\"emodtable\" ! colspan=\"3\" |Normal |- ! Rank ! Effect "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeFinisherDamageMod",
+   "name": "Finishing Touch",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Finishing Touch mod increases damage dealt by Stealth Attacks, Counterattack Finishers, and Ground Finishers performed by melee weapons equipped with it. ==Stats== {|"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponMeleeRangeIncMod",
+   "name": "Reach",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Reach is a mod that increases the range of a Melee weapon's attacks. Glaives gain increased projectile size, while throw distance remains unchanged. For the robotic compa"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponPowerDamageMod",
+   "name": "Energy Channel",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Energy Channel is a mod that converts 50% of energy used to bonus damage on next melee attack and stores up to +50 bonus damage per rank, for a maximum of 200% and +200 a"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponSlashDamageMod",
+   "name": "Jagged Edge",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Jagged Edge is a mod that increases the damage of Melee weapons. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Slash Damage ! Cost |- | 0 || +25% || 2 |- | 1 ||"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponStunChanceMod",
+   "name": "Melee Prowess",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Melee Prowess is a mod that increases the status chance of melee weapons. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +15% || 2 |- | 1 || +30% || 3"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponPistolZoomFovModIntermediate",
+   "name": "Hawk Eye",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Hawk Eye is an Exilus mod that increases the zoom of secondary weapons. As of , Hawk Eye also increases the range at which sentinels or MOAs can shoot enemies if installe"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponStatusChanceModIntermediate",
+   "name": "Sure Shot",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Sure Shot is a mod that increases the status chance of Pistols. ==Stats== {| class=\"emodtable\" |- ! Rank ! Status Chance ! Cost |- | 0 || +15% || 2 |- | 1 || +30% || 3 |-"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/ProjectileExplosionChanceMod",
+   "name": "Cannonade",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Cannonade is a pistol mod that gives hits a chance to explode, dealing 250 damage to the target, as well as to nearby enemies within 10 meters of the blast (scaled by dis"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponAmmoMaxMod",
+   "name": "Trick Mag",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Trick Mag increases maximum ammo of a pistol by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect ! Cost |- | 0"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponArmorPiercingDamageMod",
+   "name": "No Return",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "No Return is a mod that increases the damage of Pistols. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +25% || 2 |- | 1 || +50% || 3 |- "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponCritDamageMod",
+   "name": "Target Cracker",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Target Cracker is a mod that increases the critical multiplier of a pistol by 10% for each rank for a maximum of 60% at rank 5. ==Stats== {| class=\"emodtable\" |+ Normal |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod",
+   "name": "Hornet Strike",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Hornet Strike is a mod that increases the base Damage of Secondary Weapons by 20% per rank, at a maximum of 220% at rank 10. ==Stats== {| class=\"emodtable\" |+ Normal |- !"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponElectricityDamageMod",
+   "name": "Convulsion",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Convulsion increases damage on secondary weapons. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect ! Cost |- | 0 || +15% || 6 |- | 1 || +30% || 7 |- | 2 || +45"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponFireIterationsMod",
+   "name": "Barrel Diffusion",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Barrel Diffusion is a mod that increases the multishot of pistols. These additional rounds do not consume extra ammunition. ==Stats== {| class=\"emodtable\" |- ! Rank ! Eff"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponFireRateMod",
+   "name": "Gunslinger",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Gunslinger is a mod that increases the fire rate of secondary weapons by 12% per rank for a maximum of 72% at rank 5. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponFreezeDamageMod",
+   "name": "Deep Freeze",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": ": For the Nightwave act, see . Deep Freeze increases damage on a secondary weapon by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |+ Normal"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponImpactDamageMod",
+   "name": "Concussion Rounds",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Concussion Rounds is a mod that increases the damage of Pistols. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +25% || 2 |- | 1 || +50% "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolConvertAmmoMod",
+   "name": "Pistol Ammo Mutation",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Pistol Ammo Mutation is a pistol mod that converts any unused Primary Ammo into Secondary Ammo. The affected pistol will only convert ammo while equipped, and will not co"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolZoomFovMod",
+   "name": "Hawk Eye",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Hawk Eye is an Exilus mod that increases the zoom of secondary weapons. As of , Hawk Eye also increases the range at which sentinels or MOAs can shoot enemies if installe"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPunctureDepthMod",
+   "name": "Seeker",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Seeker= |-|Arid= |-|Frontier= |-|Drekar= |-|Kuva= |-|Tusk= |-|Nightwatch= Seekers are tactical Grineer units with yellow-green armor and darker markings. Aside from using"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponRecoilReductionMod",
+   "name": "Steady Hands",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Steady Hands is a pistol mod that reduces the recoil produced from firing a weapon by 15% per rank for a maximum of 60% at rank 3. ==Stats== {| class=\"emodtable\" |- ! Ran"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponSlashDamageMod",
+   "name": "Razor Shot",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Razor Shot is a mod that increases the damage of Pistols. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +25% || 2 |- | 1 || +50% || 3 |-"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponStunChanceMod",
+   "name": "Sure Shot",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Sure Shot is a mod that increases the status chance of Pistols. ==Stats== {| class=\"emodtable\" |- ! Rank ! Status Chance ! Cost |- | 0 || +15% || 2 |- | 1 || +30% || 3 |-"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponToxinDamageMod",
+   "name": "Pathogen Rounds",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Pathogen Rounds is a mod that increases the damage of pistols by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/PvPMods/Melee/AirborneMeleeAutoTargetBonus",
+   "name": "Air Martial",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/PvPMods/Melee/GroundingMeleeMod",
+   "name": "Harrowed Hook",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/LotusArchgunRandomModRare",
+   "name": "Archgun Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+   "name": "Zaw Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+   "name": "Kitgun Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+   "name": "Pistol Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+   "name": "Rifle Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+   "name": "Shotgun Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+   "name": "Melee Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/RawArchgunRandomMod",
+   "name": "Archgun Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/RawMeleeRandomMod",
+   "name": "Melee Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/RawModularMeleeRandomMod",
+   "name": "Zaw Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/RawModularPistolRandomMod",
+   "name": "Kitgun Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/RawPistolRandomMod",
+   "name": "Pistol Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/RawRifleRandomMod",
+   "name": "Rifle Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/RawSentinelWeaponRandomMod",
+   "name": "Companion Weapon Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Randomized/RawShotgunRandomMod",
+   "name": "Shotgun Riven Mod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Expert/BowExplosionChanceModExpert",
+   "name": "Thunderbolt",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Thunderbolt is a mod that gives arrows fired from primary bows a chance of exploding on impact of a surface or an enemy. ==Stats== {| class=\"emodtable\" |- ! Rank ! Proc C"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Expert/SniperReloadDamageModExpert",
+   "name": "Primed Charged Chamber",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "LEGENDARY",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Intermediate/BowExplosionChanceModIntermediate",
+   "name": "Thunderbolt",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Thunderbolt is a mod that gives arrows fired from primary bows a chance of exploding on impact of a surface or an enemy. ==Stats== {| class=\"emodtable\" |- ! Rank ! Proc C"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponBowConvertAmmoModIntermediate",
+   "name": "Arrow Mutation",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arrow Mutation is a bow mod that converts any unused Secondary Ammo into Arrows, though does not affect their ammo capacity. The affected bow will only convert ammo while"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponStatusChanceModIntermediate",
+   "name": "Rifle Aptitude",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Rifle Aptitude is a mod that increases the status chance of Rifles. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +15% || 4 |- | 1 || +30% || 5 |- | "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponZoomFovModIntermediate",
+   "name": "Eagle Eye",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Eagle Eye is a mod that increases the zoom of a rifle by 10% per rank up to a maximum of 40% at rank 3. Eagle Eye also increases the range at which Sentinels or MOAs can "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/SniperReloadDamageMod",
+   "name": "Charged Chamber",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Charged Chamber is a sniper rifle mod that increases the damage from the first shot fired from a fresh magazine. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponAmmoMaxMod",
+   "name": "Ammo Drum",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Ammo Drum increases the maximum amount of rifle ammunition your Warframe can carry for that weapon. ==Stats== {| class=\"emodtable\" |+Normal |- ! Rank ! Effect ! Cost |- |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponArmorPiercingDamageMod",
+   "name": "Piercing Hit",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Piercing Hit is a mod that increases the damage of Rifles. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +25% || 4 |- | 1 || +50% || 5 |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponBowConvertAmmoMod",
+   "name": "Arrow Mutation",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arrow Mutation is a bow mod that converts any unused Secondary Ammo into Arrows, though does not affect their ammo capacity. The affected bow will only convert ammo while"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponCritChanceMod",
+   "name": "Point Strike",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Point Strike is a mod that increases a primary weapon's critical chance by 25% per rank for a maximum of 150% at rank 5. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponCritDamageMod",
+   "name": "Vital Sense",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Vital Sense mod increases critical multiplier on rifles by 20% per rank for a maximum of 120% at Rank 5. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponDamageAmountMod",
+   "name": "Serration",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Serration is a mod that increases the base damage of primary weapons (excluding shotguns) by 15% per rank, at a maximum of 165% at rank 10. ==Stats== {| class=\"emodtable\""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponElectricityDamageMod",
+   "name": "Stormbringer",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": ": For the update of the same name, see Update 7: Stormbringer. Stormbringer increases damage for Rifles by 15% per rank for a maximum of 90% at Rank 5. ==Stats== ===Norma"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponFactionDamageCorpus",
+   "name": "Bane of Corpus",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Bane of Corpus is a mod that increases the Faction Damage of rifles against . ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect ! Cost |- | 0 || x1.05 || 4 |- |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponFactionDamageGrineer",
+   "name": "Bane of Grineer",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Bane of Grineer is a mod that increases the Faction Damage of rifles against . ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect ! Cost |- | 0 || x1.05 || 4 |- "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponFactionDamageInfested",
+   "name": "Bane of Infested",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Bane of Infested is a mod that increases the Faction Damage of rifles against . ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || x1.05 || 4 |- | 1 || x1"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponFireDamageMod",
+   "name": "Hellfire",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Hellfire mod increases damage by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect ! Cost |- | 0 || +15% || 6 |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponFireIterationsMod",
+   "name": "Split Chamber",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Split Chamber is a mod that increases the chance of multishot on rifles by 15% per rank for a maximum of 90% at Rank 5. These additional rounds do not consume extra ammun"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponFireRateMod",
+   "name": "Speed Trigger",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Speed Trigger is a mod that increases a primary weapon's fire rate by 10% per rank for a maximum of 60% at Rank 5. ==Stats== {| class=\"emodtable\" |- ! Rank ! Fire rate (R"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponImpactDamageMod",
+   "name": "Rupture",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Rupture is a mod that increases the damage of Rifles. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +25% || 4 |- | 1 || +50% || 5 |- | 2"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponPunctureDepthMod",
+   "name": "Metal Auger",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Metal Auger is a mod that increases punch through for Rifles. ==Stats== {| class=\"emodtable\" |- ! Rank ! Punch Through Bonus ! Cost |- | 0 || 0.4 || 10 |- | 1 || 0.7 || 1"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponRecoilReductionMod",
+   "name": "Stabilizer",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Stabilizer is a rifle mod that reduces the recoil produced from firing a weapon by 15% per rank for a maximum of 60% at Rank 3. ==Stats== {| class=\"emodtable\" |- ! Rank !"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponRifleConvertAmmoMod",
+   "name": "Rifle Ammo Mutation",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Rifle Ammo Mutation is an assault rifle mod that converts any unused Secondary Ammo into Primary Ammo. The affected rifle will only convert ammo while equipped, and will "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponSlashDamageMod",
+   "name": "Sawtooth Clip",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Sawtooth Clip is a mod that increases the damage of Rifles. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +25% || 4 |- | 1 || +50% || 5 "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponSnipersConvertAmmoMod",
+   "name": "Sniper Ammo Mutation",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Sniper Ammo Mutation is a sniper rifle mod that converts any unused Secondary Ammo into Primary Ammo. The affected weapon will only convert ammo while equipped, and will "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponStunChanceMod",
+   "name": "Rifle Aptitude",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Rifle Aptitude is a mod that increases the status chance of Rifles. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +15% || 4 |- | 1 || +30% || 5 |- | "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponToxinDamageMod",
+   "name": "Infected Clip",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Infected Clip is a mod that increases damage of rifles by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponZoomFovMod",
+   "name": "Eagle Eye",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Eagle Eye is a mod that increases the zoom of a rifle by 10% per rank up to a maximum of 40% at rank 3. Eagle Eye also increases the range at which Sentinels or MOAs can "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/ChargerFinisherMod",
+   "name": "Helminth Ferocity",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "Allows the Kubrow to use Finisher attacks on an enemy.",
+   "wikiPage": true,
+   "wikiIntro": "{{ArchModBox |image = Helminth Ferocity 19.7.1.png |polarity = |rarity = Rare |droppedby = |transmutable = No}} {{Successor |succeededby=Proboscis |succeededbysince= }} T"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+   "name": "Primed Blunderbuss",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "LEGENDARY",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponAmmoMaxMod",
+   "name": "Shell Compression",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Shell Compression mod increases maximum ammo of a shotgun by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponArmorPiercingDamageMod",
+   "name": "Flechette",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Flechette is a mod that increases the damage of Shotguns. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +25% || 4 |- | 1 || +50% || 5 |-"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponFireDamageMod",
+   "name": "Incendiary Coat",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Incendiary Coat mod increases damage of a shotgun by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect ! Cost |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponFireIterationsMod",
+   "name": "Hell's Chamber",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Hell's Chamber is a mod that increases the Multishot percentage of Shotguns. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +20% || 10 |- | 1 || +40% "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponFireRateMod",
+   "name": "Shotgun Barrage",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Shotgun Barrage is an uncommon shotgun mod that increases the fire rate of a primary shotgun weapon, bearing a polarity mod. An amalgam mod version of Shotgun Barrage exi"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponImpactDamageMod",
+   "name": "Disruptor",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Disruptor is a mod that increases the damage of Shotguns. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +25% || 4 |- | 1 || +50% || 5 |-"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponPunctureDepthMod",
+   "name": "Seeking Force",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Seeking Force is a mod that increases punch through of a shotgun starting at 0.4 meters, with a maximum of 2.1 meters at rank 5. ==Stats== {| class=\"emodtable\" ! Rank ! E"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunConvertAmmoMod",
+   "name": "Shotgun Ammo Mutation",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Shotgun Ammo Mutation is a shotgun mod that converts any unused Secondary Ammo into Primary Ammo. The affected shotgun will only convert ammo while equipped, and will not"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponSlashDamageMod",
+   "name": "Shredder",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Shredder is a mod that increases the damage of Shotguns. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +25% || 4 |- | 1 || +50% || 5 |- "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponStunChanceMod",
+   "name": "Shotgun Savvy",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Shotgun Savvy is a mod that increases Shotgun status chance. ==Stats== {| class=\"emodtable\" |- ! Rank ! Status Chance ! Cost |- | 0 || +15% || 4 |- | 1 || +30% || 5 |- | "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponToxinDamageMod",
+   "name": "Contagious Spread",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Contagious Spread increases the damage of shotguns by 15% per rank for a maximum of 90% at rank 5. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +15%"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Syndicate/BallisticaMod",
+   "name": "Soaring Truth",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/AvatarResistanceOnDamageMod",
+   "name": "Adaptation",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is a Warframe mod that grants damage resistance to damage types received recently, stacking up to 90%. ==Stats== {| class=\"emodtable\" |- ! Rank ! Damage Resistance ! Dura"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarAbilityRangeModExpert",
+   "name": "Stretch",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Stretch is a mod that increases Ability Range of Warframe abilities. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect ! Cost |- | 0 || +7.5% || 4 |- | 1 || +15"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarAbilityStrengthModExpert",
+   "name": "Intensify",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "increases the of Warframe abilities. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! ! Cost ! Strength/Cost |- | 0 || +5% || 6 || 0.8% |- | 1 || +10% || 7 || 1.4%"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarChanceToLootExpert",
+   "name": "Master Thief",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Master Thief is a Exilus mod that grants a chance of unlocking locked lockers. ==Stats== {| class=\"emodtable\" |+ |- ! Rank ! Effect ! Cost |- | 0 || +10% || 10 |- | 1 || "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageReductionInAirExpert",
+   "name": "Aviator",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Aviator is an Exilus mod that reduces damage taken while airborne. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || -10% || 4 |- | 1 || -20% || 5 |- | 2"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageResistanceElectricityExpert",
+   "name": "Lightning Rod",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Lightning Rod increases the damage resistance of a Warframe's health and shields. ==Stats== {| class=\"emodtable\" |- ! Rank ! Resistance ! Cost |- | 0 || +10% || 4 |- | 1 "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageResistanceFireExpert",
+   "name": "Flame Repellent",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Flame Repellent increases the resistance of a Warframe's health and shields. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +10% || 4 |- | 1 || +20% |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageResistanceIceExpert",
+   "name": "Insulation",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Insulation increases the damage resistance of a Warframe's health and shields. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +10% || 4 |- | 1 || +20%"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageResistanceLaserExpert",
+   "name": "Diamond Skin",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Diamond Skin increases the damage resistance of a Warframe's shield and health. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +7.5% || 4 |- | 1 || +1"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageResistancePoisonExpert",
+   "name": "Antitoxin",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Antitoxin can refer to: * – A mod that grants resistance to damage. *Antitoxin (Gear) – Gear items that can be used in Grineer Forest Sabotage missions."
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarDamageToEnergyModExpert",
+   "name": "Rage",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is a Warframe mod that converts a percentage of damage received into Energy. If the user has no Shields, damage taken to granted from an ally is converted into Energy. =="
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarEnemyRadarModExpert",
+   "name": "Enemy Sense",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Enemy Sense is an Exilus mod that increases Enemy Radar radius. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +5m || 2 |- | 1 || +10m ||"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarFallingImpactModExpert",
+   "name": "Heavy Impact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Heavy Impact is a Exilus mod that allows a Warframe to create shockwave from Hard Landings that knocks foes off their feet. ==Stats== {| class=\"emodtable\" |+ Normal |- ! "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownRecoveryModExpert",
+   "name": "Handspring",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Handspring is an Exilus mod that speeds up a Warframe's knockdown recovery rate. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +40% || 6 |- | 1 || +8"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarLootRadarModExpert",
+   "name": "Thief's Wit",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "Minimap shows loot crates.",
+   "wikiPage": true,
+   "wikiIntro": "Thief's Wit is an Exilus mod which adds a Loot Radar to the minimap. The loot radar will display resources, lootable canisters, chests, crates, lootable corpses (which on"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarMissionSpecificResistanceIceExpert",
+   "name": "Warm Coat",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Warm Coat is a Exilus mod that increases a Warframe's shield resistance against the cryogenic temperatures environmental hazard. ==Stats== {| class=\"emodtable\" |- ! Rank "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarParryMeleeModExpert",
+   "name": "Parry",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Parry is an Exilus Weapon Mod for melee that increases the chance to counter incoming melee attacks, opening an enemy to a melee finisher when blocking. ==Stats== {| clas"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarParryReflectModExpert",
+   "name": "Reflection",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Reflection is a mod that has a chance to stagger and stun the attackers on block. ==Stats== {| class=\"emodtable\" |- ! Rank ! Chance to Stagger ! Chance to Stun ! Cost |- "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarRevengeDamageMeleeExpert",
+   "name": "Retribution",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Retribution is an Exilus Mod that grants a chance to deal damage to enemies when they deal Shield damage to a Warframe via a melee attack. ==Stats== {| class=\"emodtable\" "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldRechargeRateModExpert",
+   "name": "Primed Fast Deflection",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "LEGENDARY",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarSprintSpeedModExpert",
+   "name": "Rush",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Rush is an Exilus mod that increases the sprint speed of a Warframe. Rush also increases the distance that both vertical and horizontal wall running maneuvers can cover. "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarArmourModIntermediate",
+   "name": "Steel Fiber",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Base= |-|Flawed= Steel Fiber is a mod that increases the armor of a Warframe. ==Stats== {| class=\"emodtable\" |+ Normal |- ! Rank ! Effect ! Cost |- | 0 || +9% || 4 |- | 1"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarChanceToLootIntermediate",
+   "name": "Master Thief",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Master Thief is a Exilus mod that grants a chance of unlocking locked lockers. ==Stats== {| class=\"emodtable\" |+ |- ! Rank ! Effect ! Cost |- | 0 || +10% || 10 |- | 1 || "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarDamageReductionInAirIntermediate",
+   "name": "Aviator",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Aviator is an Exilus mod that reduces damage taken while airborne. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || -10% || 4 |- | 1 || -20% || 5 |- | 2"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarDamageResistanceKnockdownIntermediate",
+   "name": "Shock Absorbers",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Shock Absorbers is a Warframe mod that increases their , , and damage resistance. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +5% || 4 |- | 1 || +1"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarDamageToEnergyModIntermediate",
+   "name": "Rage",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is a Warframe mod that converts a percentage of damage received into Energy. If the user has no Shields, damage taken to granted from an ally is converted into Energy. =="
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarGroundFireDmgModIntermediate",
+   "name": "Provoked",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Provoked is a mod that increases the damage dealt by a Warframe while in bleedout. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +10% || 4 |- | 1 || "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarHealthMaxModIntermediate",
+   "name": "Vitality",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Vitality increases the Maximum Health of a Warframe. ==Stats== ===Normal=== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +9% || 2 |- | 1 || +18% || 3 |- | 2 |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarKnockdownRecoveryModIntermediate",
+   "name": "Handspring",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Handspring is an Exilus mod that speeds up a Warframe's knockdown recovery rate. ==Stats== {| class=\"emodtable\" |- ! Rank ! Effect ! Cost |- | 0 || +40% || 6 |- | 1 || +8"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarKnockdownResistanceModIntermediate",
+   "name": "Sure Footed",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Sure Footed is an Exilus mod that increases a Warframe's chance to resist knockdowns and staggers. Knockdown and stagger animations will not be played when a player succe"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarMissionSpecificResistanceIceIntermediate",
+   "name": "Warm Coat",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Warm Coat is a Exilus mod that increases a Warframe's shield resistance against the cryogenic temperatures environmental hazard. ==Stats== {| class=\"emodtable\" |- ! Rank "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarParryMeleeModIntermediate",
+   "name": "Parry",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Parry is an Exilus Weapon Mod for melee that increases the chance to counter incoming melee attacks, opening an enemy to a melee finisher when blocking. ==Stats== {| clas"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarRevengeDamageMeleeIntermediate",
+   "name": "Retribution",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Retribution is an Exilus Mod that grants a chance to deal damage to enemies when they deal Shield damage to a Warframe via a melee attack. ==Stats== {| class=\"emodtable\" "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarShieldMaxModIntermediate",
+   "name": "Redirection",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Redirection increases the Maximum Shield Capacity of a Warframe. It is the first normal Mod that all new players receive in Warframe, where it is automatically given upon"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Tau/HealthPickupGivesArmourMax",
+   "name": "Health Conversion",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "Health Orbs grant |ARMOUR| Armor, stacking up to |STACKS|x. Taking damage will consume a stack after |DURATION|s.",
+   "wikiPage": true,
+   "wikiIntro": "Health Conversion is a Warframe mod that grants additional Armor for every Health Orb picked up, up to a maximum of 3 stacks of bonus armor. Taking health damage when a s"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/CrewShip/CrewShipInnateDamageRandomMod",
+   "name": "Unfused Artifact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/CrewShip/CrewShipInnateFireRateRandomMod",
+   "name": "Unfused Artifact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/ElectricTetherInnateDamageRandomMod",
+   "name": "Unfused Artifact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamInnateDamageRandomMod",
+   "name": "Unfused Artifact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterInnateDamageRandomMod",
+   "name": "Unfused Artifact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgunInnateDamageRandomMod",
+   "name": "Unfused Artifact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserInnateDamageRandomMod",
+   "name": "Unfused Artifact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannonInnateDamageRandomMod",
+   "name": "Unfused Artifact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgunInnateDamageRandomMod",
+   "name": "Unfused Artifact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Grineer/KuvaLich/Upgrades/InnateDamageRandomMod",
+   "name": "Unfused Artifact",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  }
+ ],
+ "ExportArcanes": [
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/AmmoEfficencyDuringUltimate",
+   "name": "Zid-an Haras",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is an Arcane Enhancement for Tektolyst Artifacts that increases Ammo Efficiency for all Warframe weapons and Amps on Tauron Strike. ==Effect== {| class=\"emodtable\" |- ! R"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/HeatStatusProcOnUltimateKill",
+   "name": "Zid-an Uskos",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is an Arcane Enhancement for Tektolyst Artifacts that grants bonus Damage for Secondary Weapons on Operator and/or Tauron Strike kill, to a max of 250%. ==Effect== {| cla"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/StatusChanceOnUltimateHit",
+   "name": "Zid-an Asheir",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is an Arcane Enhancement for Tektolyst Artifacts that increases Status Chance for all Warframe weapons on Tauron Strike hit. ==Effect== {| class=\"emodtable\" |- ! Rank ! S"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/UltimateInvisibilty",
+   "name": "Zid-an Sek-eel",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is an Arcane Enhancement for Tektolyst Artifacts that grants Invisibility for 30s on Tauron Strike and increases Tauron Strike Charge Rate. ==Effect== {| class=\"emodtable"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/VoidSlingsOverguardStrip",
+   "name": "Zid-an Osbok",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is an Arcane Enhancement for Tektolyst Artifacts that strips enemies of their when hit with a Void Sling, and temporarily increases Amp Critical Damage when stripping Ove"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CorrosiveProcResist",
+   "name": "Arcane Protection",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageReductionWhileExalted",
+   "name": "Arcane Barricade",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Barricade is an Arcane Enhancement for Warframes that sets to a fixed value while an Exalted Weapon is equipped, ignoring all other sources of Damage Reduction. =="
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GasProcResist",
+   "name": "Arcane Liquid",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ImpactProcResist",
+   "name": "Arcane Shield",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "UNCOMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MaxDPSTakenForArmour",
+   "name": "Arcane Persistence",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Persistence is an Arcane Enhancement for Warframes that restricts damage taken while is at least 700 , at the cost of losing all . ==Effect== {| class=\"emodtable\" "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/PoisonProcResist",
+   "name": "Arcane Detoxifier",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/PunctureProcResist",
+   "name": "Arcane Defense",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills",
+   "name": "Secondary Targe",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Secondary Targe is an Arcane Enhancement for Pistols that restores maximum Shields upon Weak Point kills for 3 seconds. ==Effect== {| class=\"emodtable\" |- ! Rank ! Max Sh"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldMaxForAbilityStrength",
+   "name": "Arcane Expertise",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Expertise is an Arcane Enhancement for Warframes that increases Shields based on Ability Strength. ==Effect== {| class=\"emodtable\" |- !Rank!!Conversion Rate |- |0|"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/StealDefensiveStatsOnRoll",
+   "name": "Arcane Circumvent",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Circumvent is an Arcane Enhancement for Warframes that allows Rolling to pass through enemies, stealing a percentage of enemy Armor, Shields, and Overguard from ea"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+   "name": "Arcane Rapport",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Rapport is an Arcane Enhancement for Warframes that increases Companion Weapon damage for 5 seconds upon Ability Damage. ==Effect== {| class=\"emodtable\" |- ! Rank "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage",
+   "name": "Secondary Dauntless",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Secondary Dauntless is an Arcane Enhancement for Pistols that spends the Warframe's to increase the weapon's base damage by 200% of the consumed Overguard. ==Effect== {| "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageForBonusArmour",
+   "name": "Primary Bulwark",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Primary Bulwark is an Primary Arcane that grants weapon damage based on the Warframe's Armor. ==Effect== {| class=\"emodtable\" |- ! Rank ! Damage Bonus Per Armor over 1000"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+   "name": "Primary Darkshot",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Primary Darkshot is an Arcane Enhancement for Primary weapons that provides a Critical Chance buff while the player is Invisible and damaging . ==Effect== {| class=\"emodt"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+   "name": "Arcane Excision",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Excision is an Arcane Enhancement for Warframes that grants Health regeneration per second when dealing damage with Warframe abilities. ==Effect== {| class=\"emodta"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyAttackDamageAndShieldOnShieldBreak",
+   "name": "Melee Assimilation",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "{{ArcaneBox|name=}} is a Melee Arcane Enhancement that increases Heavy Attack damage and restores Shields on Heavy Attack kills for 20 seconds after the user's Shields br"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForMaxEnergy",
+   "name": "Primary Overcharge",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Primary Overcharge is an Primary Arcane that grants Multishot while Energy is above 90%. ==Effect== {| class=\"emodtable\" |- ! Rank ! Multishot Cap !Max Energy Required to"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+   "name": "Arcane Glacier",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is an Arcane Enhancement for Warframes that increases Ability Damage for 7 seconds whenever an ability inflicts a status effect. ==Effect== {| class=\"emodtable\" |- ! Rank"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PickupOrbDmgBuff",
+   "name": "Arcane Thermodynamic",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Thermodynamic is a Warframe Arcane Enhancement that gives and Weapon Damage when collecting Energy and Health Orbs. ==Effect== {| class=\"emodtable\" ! Rank ! / Weap"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RadialDamageOnMaxRadiationStackHit",
+   "name": "Secondary Irradiate",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Secondary Irradiate is a Secondary Arcane that, upon hitting an enemy with 10 stacks, deals a percentage of the hit damage to other enemies within a certain distance. == "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
+   "name": "Melee Scourge",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Melee Scourge is a Melee Arcane Enhancement that adds a 15% chance to inflict random Status Effects on hit while the Combo Multiplier is lower than 5x. ==Effect== {| clas"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
+   "name": "Shotgun Chipflip",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Shotgun Chipflip is an Arcane Enhancement for Shotguns that provides two buffs: on Weak Point hits with 8 pellets, additional Status Chance on non-weak point hits for 4 s"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit",
+   "name": "Primary Debilitate",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Primary Debilitate is an Primary Arcane that applies additional status effects when a Combined Element status is at 10 stacks or more. ==Effect== {| class=\"emodtable\" |- "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/VoidSlingDamageImpact",
+   "name": "Magus Phase",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is an Arcane Enhancement for the Operator. On Void Sling, passing through an enemy deals damage to other enemies within 15 meters, scaled to a percentage of the victim's "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityDurationOnCast",
+   "name": "Arcane Concentration",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Concentration is an Arcane Enhancement for Warframes that grants additional Ability Duration for 3 seconds after casting an Ability. ==Effect== {| class=\"emodtable"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityEfficiencyOnAbilityObjectCreation",
+   "name": "Arcane Sculptor",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "{{ArcaneBox|name=}} is an Arcane Enhancement for Warframes that locks a Warframe's Ability Efficiency at up to 175% when creating an object using a Warframe ability. ==Ef"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvergeRadialAttackOnAim",
+   "name": "Primary Compression",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Primary Compression is an Arcane Enhancement for Primaries that reduces the explosion radius of the weapon's shots by 80% while aiming, while increasing the weapon's dama"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvertHealthIntoEnergy",
+   "name": "Arcane Transposition",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is an Arcane Enhancement for Warframes that passively drains above 1000 to grant regeneration. ==Effect== {| class=\"emodtable\" |- ! Rank ! rate |- | 0 || 1/s |- | 1 || 2/"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/DamageReductionDuringRevive",
+   "name": "Arcane Temperance",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyPickupIncreaseMaxEnergy",
+   "name": "Arcane Investment",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "is a Warframe Arcane Enhancement that increases maximum after collecting an Energy Orb. ==Effect== {| class=\"emodtable\" |- ! Rank ! per Orb ! Maximum Energy |- | 0 || 2 |"
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll",
+   "name": "Melee Careen",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Melee Careen is a Melee Arcane Enhancement that grants a damage multiplier against frozen targets (enemies afflicted with 10 stacks) and passively allows Rolling to pass "
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceAbility1Listener",
+   "name": "Arcane Steadfast",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Steadfast is an Arcane Enhancement for Warframes that provides a chance for the next 3 Ability casts to not cost Energy upon using an Ability. ==Effect== {| class="
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceAbility2Listener",
+   "name": "Arcane Steadfast",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Steadfast is an Arcane Enhancement for Warframes that provides a chance for the next 3 Ability casts to not cost Energy upon using an Ability. ==Effect== {| class="
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceAbility3Listener",
+   "name": "Arcane Steadfast",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Steadfast is an Arcane Enhancement for Warframes that provides a chance for the next 3 Ability casts to not cost Energy upon using an Ability. ==Effect== {| class="
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceAbility4Listener",
+   "name": "Arcane Steadfast",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "RARE",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "Arcane Steadfast is an Arcane Enhancement for Warframes that provides a chance for the next 3 Ability casts to not cost Energy upon using an Ability. ==Effect== {| class="
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/SlowerBleedOutOnPredeath",
+   "name": "Arcane Survival",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "COMMON",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  }
+ ]
+}

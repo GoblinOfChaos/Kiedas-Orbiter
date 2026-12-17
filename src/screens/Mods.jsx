@@ -1,4 +1,5 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { usePanelClosingRule } from '../lib/panelClosingRule';
+import { useState, useMemo, useEffect, useRef, useLayoutEffect } from 'react';
 import { useUi } from '../contexts/UiContext'
 import { Search, ArrowUpDown, Filter, Layers, LayoutGrid, List } from 'lucide-react';
 import { PageLayout, Input, Tabs, MonitorState } from '../components/UI';
@@ -13,6 +14,8 @@ import PreviewAcquisitionDrawer from '../preview/acquisition/PreviewAcquisitionD
 import { MOD_WIKI_TAGS } from '../lib/modWikiTags';
 import { IS_PREVIEW } from '../lib/buildProfile';
 import PreviewModsLayout from '../components/PreviewModsLayout';
+import { useSidePanelRoom } from '../lib/useSidePanelRoom';
+import { scrollRowIntoView } from '../lib/scrollRowIntoView';
 
 const CARD_WIDTH = 200;
 const COL_GAP = 50;
@@ -66,6 +69,7 @@ export default function Mods() {
       .catch(() => setAcquisitionOverrides({ components: {}, mods: {} }));
   }, []);
   const { openKey, toggle, close } = useAcquisitionDrawer();
+  usePanelClosingRule({ open: !!openKey, onClose: close, cardSelector: '[data-preview-mod-card]', enabled: IS_PREVIEW, escape: false });
   const [framesPath, setFramesPath] = useState('');
   const [iconsPath, setIconsPath] = useState('');
 
@@ -80,12 +84,18 @@ export default function Mods() {
   const pageScrollRef = useRef(null);
   const [virtualRoot, setVirtualRoot] = useState(null);
   const [windowMetrics, setWindowMetrics] = useState({ scrollTop: 0, viewportHeight: 0, columns: 1 });
+  // Measured width of the content column hosting the card list (reported by
+  // PreviewModsLayout's ResizeObserver) - drives the item panel's room
+  // decision below. Excludes the category navigator column.
+  const [sectionWidth, setSectionWidth] = useState(0);
   const mods = useMemo(() => (inventoryData?.mods_catalog ?? inventoryData?.mods ?? [])
     // Peely Pix/Archimedea stickers have their own tab. They are represented
     // alongside mods in the parser for inventory compatibility, but must not
     // be rendered as mods.
     .filter((mod) => !mod?._isSticker), [inventoryData]);
   const modPrices = allPrices;
+  const getModPrice = (m) => (m.rank != null ? modPrices?.[`${m.unique_name}::r${m.rank}`] : undefined) ?? modPrices?.[m.unique_name] ?? 0;
+  const getModRankLabel = (m) => (m.rank != null ? modPrices?.[`${m.unique_name}::r${m.rank}::label`] : undefined) ?? modPrices?.[`${m.unique_name}::label`] ?? null;
   const loadingPrices = isPriceLoading;
 
   useEffect(() => {
@@ -135,8 +145,8 @@ export default function Mods() {
         av = order.indexOf((a.rarity ?? '').toLowerCase());
         bv = order.indexOf((b.rarity ?? '').toLowerCase());
       } else if (sortCriteria === 'value') {
-        av = modPrices?.[a.unique_name] ?? 0;
-        bv = modPrices?.[b.unique_name] ?? 0;
+        av = getModPrice(a);
+        bv = getModPrice(b);
       } else {
         av = a[sortCriteria] ?? '';
         bv = b[sortCriteria] ?? '';
@@ -219,6 +229,31 @@ export default function Mods() {
     };
   }, [openKey, filtered, cardImagesPath, dropIndex, acquisitionOverrides, recipeResultIndex, marketIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, exportVendorIndex, alwaysAvailableIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, relicStateIndex, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, exportComponentIndex]);
 
+  // TASK-131: when the section is wide enough to hold the item panel plus a
+  // card column, the panel opens side-by-side (no backdrop): the list
+  // reserves a right gap equal to the panel width and re-flows so no card
+  // sits under it. Otherwise the panel keeps today's floating-overlay
+  // behaviour (backdrop + focus trap).
+  const { reserve: panelReserve, sideBySide } = useSidePanelRoom({ enabled: IS_PREVIEW, open: !!openItem, sectionWidth });
+
+  // After an item opens (or the reserve re-flows the list), scroll its card
+  // into view inside the page scroll area so it stays fully visible in the
+  // part of the list the open panel does not cover.
+  // The grid only draws rows near the screen, so scroll by the open card's
+  // row (from its position in the list and the current column count) rather
+  // than looking for a drawn card.
+  const panelItemOpen = !!openItem;
+  useLayoutEffect(() => {
+    if (!IS_PREVIEW || !panelItemOpen) return;
+    scrollRowIntoView({
+      container: pageScrollRef.current,
+      root: virtualRoot,
+      index: filtered.findIndex((m) => m.unique_name === openKey),
+      columns: windowMetrics.columns,
+      rowStride
+    });
+  }, [IS_PREVIEW, panelItemOpen, openKey, panelReserve, windowMetrics.columns, virtualRoot, rowStride]);
+
   const handleSortChange = (id) => {
     if (id === sortCriteria) {
       setSortDirection((d) => d === 'desc' ? 'asc' : 'desc');
@@ -234,7 +269,7 @@ export default function Mods() {
   // sharing it, so this stays isolated from the already-verified header.
   const renderCategoryNavigator = () =>
   <nav
-    className="hidden lg:flex flex-col gap-1 w-48 flex-shrink-0 overflow-y-auto py-1 custom-scrollbar"
+    className="hidden lg:flex flex-col gap-1 w-48 shrink-0 overflow-y-auto py-1 custom-scrollbar"
     aria-label={t('screen.mods')}>
     {CATEGORIES.map(({ label, icon, category }) => {
       const iconUrl = iconsPath ? convertFileSrc(`${iconsPath}/Categories/${icon}.png`) : null;
@@ -249,7 +284,7 @@ export default function Mods() {
           'bg-kronos-accent text-kronos-bg' :
           'text-kronos-dim hover:text-white hover:bg-white/5'}`
           }>
-          {iconUrl && <img src={iconUrl} alt="" className="w-4 h-4 object-contain flex-shrink-0" />}
+          {iconUrl && <img src={iconUrl} alt="" className="w-4 h-4 object-contain shrink-0" />}
           <span className="truncate">{label}</span>
         </button>
       );
@@ -434,20 +469,25 @@ export default function Mods() {
                 justifyContent: 'center'
               }}>
 
-          {windowedMods.map((mod, i) => (
+          {windowedMods.map((mod, i) => {
+          const isOpen = IS_PREVIEW && mod.unique_name === openKey;
+          const isListOpen = isListView && isOpen;
+          return (
           isListView ?
           // Dense list row: same underlying mod, a single-line alternative to
           // ModCard for aligning name/polarity/rank/owned/value across many
           // mods at once for comparison.
           <div
             key={`${mod.unique_name}_${mod.rank}_${firstRow * windowMetrics.columns + i}`}
-            className={`relative flex items-center gap-3 px-3 py-2 rounded-xl border border-white/5 bg-black/20 cursor-pointer transition-all hover:bg-white/5 ${mod.owned ? '' : 'grayscale opacity-60'}`}
+            className={`relative flex items-center gap-3 px-3 py-2 rounded-xl border border-white/5 bg-black/20 cursor-pointer transition-all hover:bg-white/5 scroll-my-4 ${mod.owned ? '' : 'grayscale opacity-60'}${isListOpen ? ' outline-2 outline-kronos-accent outline-offset-4' : ''}`}
             onClick={() => toggle(mod.unique_name)}
             onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(mod.unique_name); } }}
             role="button"
             tabIndex={0}
-            aria-label={mod.name}>
-            <div className="w-9 h-9 flex-shrink-0 flex items-center justify-center bg-kronos-panel/30 rounded overflow-hidden">
+            aria-label={mod.name}
+            data-preview-mod-card={IS_PREVIEW ? '' : undefined}
+            data-preview-mod-open={isListOpen ? '' : undefined}>
+            <div className="w-9 h-9 shrink-0 flex items-center justify-center bg-kronos-panel/30 rounded overflow-hidden">
               {mod.image && (
                 <ItemImage
                   src={mod.icon?.startsWith('http') ? mod.icon
@@ -460,16 +500,20 @@ export default function Mods() {
               )}
             </div>
             <h4 className="font-bold text-xs uppercase text-kronos-text truncate flex-1 min-w-0">{mod.name}</h4>
-            <div className="flex items-center gap-3 flex-shrink-0 text-[10px] font-black uppercase">
+            <div className="flex items-center gap-3 shrink-0 text-[10px] font-black uppercase">
               {mod.polarity && <span className="text-kronos-dim">{mod.polarity}</span>}
               {mod.max_rank > 0 && <span className={mod.rank >= mod.max_rank ? 'text-blue-400' : 'text-kronos-dim'}>R{mod.rank ?? 0}/{mod.max_rank}</span>}
               <span className={mod.owned ? 'text-kronos-accent' : 'text-kronos-dim/30'}>{mod.owned ? (mod.quantity > 1 ? `×${mod.quantity}` : t('ui.inventory.filter_owned')) : t('ui.inventory.unowned')}</span>
-              {(modPrices?.[mod.unique_name] ?? 0) > 0 && <span className="text-kronos-accent">{modPrices[mod.unique_name]}p</span>}
+              {getModPrice(mod) > 0 && (
+                <span className="text-kronos-accent" title="24-hour median">
+                  {getModPrice(mod)}p{getModRankLabel(mod) === 'max rank' ? ' (max rank)' : ''} · 24-hour median
+                </span>
+              )}
             </div>
           </div> :
           <div
             key={`${mod.unique_name}_${mod.rank}_${firstRow * windowMetrics.columns + i}`}
-            className={`relative cursor-pointer ${mod.owned ? '' : 'grayscale opacity-60'}`}
+            className={`relative cursor-pointer scroll-my-4 ${mod.owned ? '' : 'grayscale opacity-60'}${isOpen ? ' outline-2 outline-kronos-accent outline-offset-4' : ''}`}
             onClick={() => toggle(mod.unique_name)}
             onKeyDown={IS_PREVIEW ? (event) => {
               if (event.key === 'Enter' || event.key === ' ') {
@@ -480,7 +524,8 @@ export default function Mods() {
             role={IS_PREVIEW ? 'button' : undefined}
             tabIndex={IS_PREVIEW ? 0 : undefined}
             aria-label={IS_PREVIEW ? mod.name : undefined}
-            data-preview-mod-card={IS_PREVIEW ? '' : undefined}>
+            data-preview-mod-card={IS_PREVIEW ? '' : undefined}
+            data-preview-mod-open={isOpen ? '' : undefined}>
             <ModCard
               mod={mod}
               framesPath={framesPath}
@@ -488,10 +533,12 @@ export default function Mods() {
               cardImagesPath={cardImagesPath}
               width={CARD_WIDTH}
               exportTextIcons={ExportTextIcons}
-              platValue={modPrices?.[mod.unique_name] ?? 0}
+              platValue={getModPrice(mod)}
+              platRankLabel={getModRankLabel(mod)}
               pricesLoading={loadingPrices} />
           </div>
-            ))}
+            );
+          })}
             </div>
           </div>
         </>
@@ -512,18 +559,18 @@ export default function Mods() {
       <div className="flex gap-4 flex-1 min-h-0 h-full">
         {renderCategoryNavigator()}
         <div className="flex-1 min-w-0 min-h-0 flex flex-col">
-          <PreviewModsLayout enabled={IS_PREVIEW}>
+          <PreviewModsLayout enabled={IS_PREVIEW} onSectionWidth={IS_PREVIEW ? setSectionWidth : undefined} reserveRight={panelReserve}>
             <PageLayout {...pageLayoutProps}>{mainContent}</PageLayout>
           </PreviewModsLayout>
         </div>
       </div>
     ) : (
-      <PreviewModsLayout enabled={IS_PREVIEW}>
+      <PreviewModsLayout enabled={IS_PREVIEW} onSectionWidth={IS_PREVIEW ? setSectionWidth : undefined} reserveRight={panelReserve}>
         <PageLayout {...pageLayoutProps}>{mainContent}</PageLayout>
       </PreviewModsLayout>
     )}
     {openItem && (IS_PREVIEW
-      ? <PreviewAcquisitionDrawer item={openItem} onClose={close} />
+      ? <PreviewAcquisitionDrawer item={openItem} onClose={close} sideBySide={sideBySide} />
       : <AcquisitionDrawer item={openItem} onClose={close} />)}
     </>);
 

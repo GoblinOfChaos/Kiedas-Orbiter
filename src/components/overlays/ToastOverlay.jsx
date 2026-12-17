@@ -3,6 +3,7 @@ import { useUi } from '../../contexts/UiContext'
 import { listen } from '@tauri-apps/api/event';
 import { invoke } from '../../lib/logging/tauri';
 import { getCurrentWindow } from '@tauri-apps/api/window';
+import { event } from '../../lib/logging/logger';
 import { Bell } from 'lucide-react';
 
 const TOAST_MS = 5000;
@@ -69,6 +70,16 @@ export default function ToastOverlay({ position }) {
       if (IS_LINUX) {
         invoke('start_notif_autoclose_timer', { id: next.id, seconds: 6 }).catch(console.error);
       }
+      // TASK-30 diagnostic: this window is actually displaying a card.
+      // One click should produce exactly one of these per screen; more
+      // than one means the same message reached more than one window
+      // (label differs) or arrived more than once (toast-listed count).
+      event('toast.listed', {
+        label: myLabel,
+        position,
+        toast_id: next.id,
+        request_id: next.requestId
+      }, { source: 'frontend' });
     }
   }, [visibleToasts.length, queue]);
 
@@ -106,6 +117,20 @@ export default function ToastOverlay({ position }) {
 
     subs.push(listen('new-notification', (e) => {
       const { position: notifPos = 'top-right', title = '', message = '', image = '' } = e.payload;
+      // TASK-30 diagnostic: log EVERY receipt of 'new-notification' in every
+      // window (before the position filter tells this window to ignore it).
+      // One click should give one received line per overlay window, but only
+      // ONE 'toast.listed' at the window matching the position. Comparing the
+      // received lines' 'to' position and the request_id shows whether two
+      // cards came from two windows, two copies of the app, or a doubled
+      // message; the matching Rust 'request.begin'/'request.emit' lines in
+      // the same log show whether the Rust command itself ran twice.
+      event('toast.received', {
+        label: myLabel,
+        position,
+        to: notifPos,
+        request_id: e.payload?.id ?? ''
+      }, { source: 'frontend' });
       if (notifPos !== position) return;
 
       const newNotif = {
@@ -113,6 +138,7 @@ export default function ToastOverlay({ position }) {
         title,
         message,
         image,
+        requestId: e.payload?.id ?? '',
         createdAt: Date.now()
       };
       setQueue((prev) => [...prev, newNotif]);

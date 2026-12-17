@@ -10,7 +10,7 @@ const ICONS = {
 export default function PreviewDataState({ state = 'empty', title, detail, action, compact = false }) {
   const Icon = ICONS[state] || AlertCircle;
   return (
-    <div className={`preview-data-state preview-data-state--${state}${compact ? ' preview-data-state--compact' : ''}`} role={state === 'error' ? 'alert' : 'status'}>
+    <div data-screen-loading={state === 'loading' || undefined} className={`preview-data-state preview-data-state--${state}${compact ? ' preview-data-state--compact' : ''}`} role={state === 'error' ? 'alert' : 'status'}>
       <Icon aria-hidden="true" className={state === 'loading' ? 'preview-spin' : ''} />
       <div>
         <strong>{title}</strong>

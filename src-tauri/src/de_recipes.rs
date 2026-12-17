@@ -5,13 +5,6 @@ use std::time::Duration;
 
 const INDEX_URL: &str = "https://origin.warframe.com/PublicExport/index_en.txt.lzma";
 const MANIFEST_BASE: &str = "https://content.warframe.com/PublicExport/Manifest";
-const RECIPE_FIELDS: &[&str] = &[
-    "resultType",
-    "buildPrice",
-    "buildTime",
-    "num",
-    "ingredients",
-];
 
 #[derive(Debug, Default)]
 pub struct MergeSummary {
@@ -93,13 +86,10 @@ fn merge_recipes(mirror: &Value, de: &Value, summary: &mut MergeSummary) -> Valu
             (Some(mirror_record), Some(de_record)) => {
                 let mut result = mirror_record.clone();
                 let mut changed = false;
-                for field in RECIPE_FIELDS {
-                    if let Some(value) = de_record.get(*field) {
-                        if result.get(*field) != Some(value) {
-                            changed = true;
-                        }
-                        result.insert((*field).into(), value.clone());
-                    }
+                for (field, value) in de_record {
+                    if field == "uniqueName" { continue; }
+                    if result.get(field) != Some(value) { changed = true; }
+                    result.insert(field.clone(), value.clone());
                 }
                 if changed {
                     summary.recipes_changed += 1;
@@ -144,16 +134,14 @@ fn merge_resources(
             .cloned()
             .or_else(|| de.get(&key).cloned())
             .unwrap_or_default();
-        // DE is the primary source for what a Prime part sells for in ducats.
-        // The mirror's record is otherwise kept as is, which left the Bronco
-        // Prime Barrel at 45 ducats when DE's own export says 25 (checked
-        // 2026-10-23: the only difference among 431 priced resources).
-        if mirror.contains_key(&key) {
-            if let Some(price) = de
-                .get(&key)
-                .and_then(|record| record.get("primeSellingPrice"))
-            {
-                record.insert("primeSellingPrice".into(), price.clone());
+        if let Some(de_record) = de.get(&key) {
+            for (field, value) in de_record {
+                // Existing language keys are needed for dictionary lookups.
+                if field == "uniqueName" ||
+                    (["name", "description"].contains(&field.as_str()) && record.contains_key(field)) {
+                    continue;
+                }
+                record.insert(field.clone(), value.clone());
             }
         }
         if !mirror.contains_key(&key) {
@@ -262,7 +250,7 @@ pub async fn refresh_de_recipes(
             index_response.status()
         ));
     }
-    let index = crate::decompress_lzma(&index_response.bytes().await.map_err(|e| e.to_string())?)?;
+    let index = crate::read_index_text(index_response, "DE recipes index").await?;
     let de_recipes = fetch_asset(client, &index, "ExportRecipes_en.json").await?;
     let de_resources = fetch_asset(client, &index, "ExportResources_en.json").await?;
     let de_manifest: Value = serde_json::from_slice(&std::fs::read(export_dir.join("de/ExportManifest.json")).map_err(|e| format!("read DE manifest cache: {}", e))?).map_err(|e| format!("parse DE manifest cache: {}", e))?;
@@ -322,8 +310,37 @@ pub async fn refresh_de_recipes(
 
 #[cfg(test)]
 mod tests {
-    use super::{merge_resources, MergeSummary};
+    use super::{merge_recipes, merge_resources, MergeSummary};
     use serde_json::json;
+
+    #[test]
+    fn recipes_take_all_official_fields_and_keep_mirror_extras() {
+        let mirror = json!({"shared": {"uniqueName": "shared", "buildPrice": 1, "tradable": true}, "mirror": {"uniqueName": "mirror"}});
+        let de = json!({"ExportRecipes": [{"uniqueName": "shared", "buildPrice": 2, "secretIngredients": [], "newField": 3, "ingredients": [{"ItemType": "x", "ItemCount": 1, "ProductCategory": "y"}]}, {"uniqueName": "official"}]});
+        let mut summary = MergeSummary::default();
+        let result = merge_recipes(&mirror, &de, &mut summary);
+        assert_eq!(result["shared"]["buildPrice"], 2);
+        assert_eq!(result["shared"]["newField"], 3);
+        assert!(result["shared"]["secretIngredients"].is_array());
+        assert_eq!(result["shared"]["ingredients"][0]["ProductCategory"], "y");
+        assert_eq!(result["shared"]["tradable"], true);
+        assert!(result["mirror"].is_object() && result["official"].is_object());
+    }
+
+    #[test]
+    fn resources_take_official_fields_preserve_keys_and_mirror_extras() {
+        let mirror = json!({"shared": {"uniqueName": "shared", "name": "/name", "description": "/desc", "icon": "icon", "showInInventory": false}});
+        let de = json!({"ExportResources": [{"uniqueName": "shared", "name": "Name", "description": "Description", "showInInventory": true, "longDescription": "Long", "newField": 4}, {"uniqueName": "official"}]});
+        let mut summary = MergeSummary::default();
+        let result = merge_resources(&mirror, &de, &json!({"Manifest": []}), &mut summary);
+        assert_eq!(result["shared"]["name"], "/name");
+        assert_eq!(result["shared"]["description"], "/desc");
+        assert_eq!(result["shared"]["showInInventory"], true);
+        assert_eq!(result["shared"]["longDescription"], "Long");
+        assert_eq!(result["shared"]["newField"], 4);
+        assert_eq!(result["shared"]["icon"], "icon");
+        assert!(result["official"].is_object());
+    }
 
     #[test]
     fn de_prime_selling_price_replaces_the_mirror_value() {

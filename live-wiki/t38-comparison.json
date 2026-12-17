@@ -1,0 +1,2712 @@
+{
+ "results": [
+  {
+   "name": "Zid-an Haras",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/AmmoEfficencyDuringUltimate",
+   "status": "agree",
+   "appText": "Listed by Triad Exchange vendor.",
+   "wikiSection": "Tektolyst Artifact Arcanes",
+   "wikiSource": "location-column",
+   "wikiText": "The Perita Rebellion (Rotation C) - 20%",
+   "wikiLinks": [
+    "The Perita Rebellion"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Zid-an Uskos",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/HeatStatusProcOnUltimateKill",
+   "status": "agree",
+   "appText": "Listed by Triad Exchange vendor.",
+   "wikiSection": "Tektolyst Artifact Arcanes",
+   "wikiSource": "location-column",
+   "wikiText": "The Perita Rebellion (Rotation C) - 20%",
+   "wikiLinks": [
+    "The Perita Rebellion"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Zid-an Asheir",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/StatusChanceOnUltimateHit",
+   "status": "agree",
+   "appText": "Listed by Triad Exchange vendor.",
+   "wikiSection": "Tektolyst Artifact Arcanes",
+   "wikiSource": "location-column",
+   "wikiText": "The Perita Rebellion (Rotation C) - 20%",
+   "wikiLinks": [
+    "The Perita Rebellion"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Zid-an Sek-eel",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/UltimateInvisibilty",
+   "status": "agree",
+   "appText": "Listed by Triad Exchange vendor.",
+   "wikiSection": "Tektolyst Artifact Arcanes",
+   "wikiSource": "location-column",
+   "wikiText": "The Perita Rebellion (Rotation C) - 20%",
+   "wikiLinks": [
+    "The Perita Rebellion"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Zid-an Osbok",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/VoidSlingsOverguardStrip",
+   "status": "agree",
+   "appText": "Listed by Triad Exchange vendor.",
+   "wikiSection": "Tektolyst Artifact Arcanes",
+   "wikiSource": "location-column",
+   "wikiText": "The Perita Rebellion (Rotation C) - 20%",
+   "wikiLinks": [
+    "The Perita Rebellion"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Guardian",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst | Eidolon Gantulyst (Capture) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Kill) - 15.68% Gantulyst (Capture) - 11.92% Orphix Neptune Proxima - 6.90% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Neptune Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Protection",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CorrosiveProcResist",
+   "status": "not_on_live_page",
+   "appText": "",
+   "wikiSection": null,
+   "wikiSource": null,
+   "wikiText": null,
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Avenger",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+   "status": "agree",
+   "appText": "Eidolon Hydrolyst | Eidolon Hydrolyst (Capture) | Duviri/Endless: Tier 9 (Normal) | Pluto/Khufu Envoy (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Hydrolyst (Kill) - 11.70% Hydrolyst (Capture) - 11.24% Orphix Pluto Proxima - 3.33% Orphix Veil Proxima - 2.82%",
+   "wikiLinks": [
+    "Eidolon Hydrolyst",
+    "Orphix (Mission)",
+    "Pluto Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Double Back",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageResistanceStacksOverTime",
+   "status": "partial",
+   "appText": "Mars/Tyana Pass (Defense), Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Mirror Defense (Rotation C) - 5.1% Otak 's Unearth Citrine Shop",
+   "wikiLinks": [
+    "Mirror Defense",
+    "Otak"
+   ],
+   "missingWikiSources": [
+    "Otak"
+   ]
+  },
+  {
+   "name": "Arcane Resistance",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+   "status": "agree",
+   "appText": "Venus/Vesper Strait (Skirmish), Rotation C | Eidolon Teralyst | Eidolon Teralyst (Capture) | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Teralyst (Kill) 6.78% Teralyst (Capture) - 6.02% Orphix Venus Proxima - 6.9% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Teralyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Ice",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FireProcResist",
+   "status": "agree",
+   "appText": "Sister Of Parvos (Ascension Hard Mode) | Eidolon Teralyst | Eidolon Teralyst (Capture) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Venus/Vesper Strait (Skirmish), Rotation C | Pluto/Khufu Envoy (Skirmish), Rotation C | Sister Of Parvos (Ascension Mode) | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Teralyst (Kill) - 14.95% Teralyst (Capture) - 12.05% Orphix Venus Proxima - 10.34% Orphix Neptune Proxima - 10.34% Orphix Pluto Proxima - 10%",
+   "wikiLinks": [
+    "Eidolon Teralyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Neptune Proxima",
+    "Pluto Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Warmth",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FreezeProcResist",
+   "status": "agree",
+   "appText": "Eidolon Teralyst | Eidolon Teralyst (Capture) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Venus/Vesper Strait (Skirmish), Rotation C | Pluto/Khufu Envoy (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Teralyst (Kill) - 14.95% Teralyst (Capture) - 12.05% Orphix Venus Proxima - 10.34% Orphix Neptune Proxima - 10.34% Orphix Pluto Proxima - 10%",
+   "wikiLinks": [
+    "Eidolon Teralyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Neptune Proxima",
+    "Pluto Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Liquid",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GasProcResist",
+   "status": "not_on_live_page",
+   "appText": "",
+   "wikiSection": null,
+   "wikiSource": null,
+   "wikiText": null,
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Aegis",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GolemArcaneShieldRegenOnDamage",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst (Capture) | Venus/Vesper Strait (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Capture) - 5.92% Orphix Venus Proxima - 3.45% Orphix Veil Proxima - 2.82%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Grace",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+   "status": "agree",
+   "appText": "Eidolon Hydrolyst (Capture) | Veil/Erato (Skirmish), Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Hydrolyst (Capture) - 5%) Orphix Veil Proxima - 1.41%",
+   "wikiLinks": [
+    "Eidolon Hydrolyst",
+    "Orphix (Mission)",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Shield",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ImpactProcResist",
+   "status": "not_on_live_page",
+   "appText": "",
+   "wikiSection": null,
+   "wikiSource": null,
+   "wikiText": null,
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Blessing",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/IncreaseMaxHealthOnHealthPickup",
+   "status": "partial",
+   "appText": "Lua/Circulus (Survival), Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Conjunction Survival (Circulus, Rotation C) - 10.20% Archimedean Yonta Shop",
+   "wikiLinks": [
+    "Archimedean Yonta"
+   ],
+   "missingWikiSources": [
+    "Archimedean Yonta"
+   ]
+  },
+  {
+   "name": "Arcane Barrier",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+   "status": "agree",
+   "appText": "Eidolon Hydrolyst (Capture) | Veil/Erato (Skirmish), Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Hydrolyst (Capture) - 5% Orphix Veil Proxima - 1.41%",
+   "wikiLinks": [
+    "Eidolon Hydrolyst",
+    "Orphix (Mission)",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Escapist",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InvulnerabilityOnDeathOnMercyKill",
+   "status": "partial",
+   "appText": "Temporal Archimedea Arcane Rewards | Temporal Archimedea Silver Rewards | Temporal Archimedea Gold Rewards",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Temporal Archimedea (Rotation A) - 8.64% Temporal Archimedea (Rotation B) - 8.51% Temporal Archimedea (Rotation C) - 13.66% Kaya Shop - 5 Pix Chip",
+   "wikiLinks": [
+    "Temporal Archimedea",
+    "Kaya",
+    "Pix Chip",
+    "Pix Chip"
+   ],
+   "missingWikiSources": [
+    "Kaya"
+   ]
+  },
+  {
+   "name": "Arcane Nullifier",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MagneticProcResist",
+   "status": "agree",
+   "appText": "Eidolon Teralyst | Eidolon Teralyst (Capture) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Venus/Vesper Strait (Skirmish), Rotation C | Pluto/Khufu Envoy (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Teralyst (Kill) - 14.95% Teralyst (Capture) - 12.05% Orphix Venus Proxima - 10.34% Orphix Neptune Proxima - 10.34% Orphix Pluto Proxima - 10%",
+   "wikiLinks": [
+    "Eidolon Teralyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Neptune Proxima",
+    "Pluto Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Persistence",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MaxDPSTakenForArmour",
+   "status": "partial",
+   "appText": "Sold by Roathe.",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "The Descendia (Steel Path) Roathe Shop - 5 Maphica",
+   "wikiLinks": [
+    "The Descendia",
+    "Roathe",
+    "Maphica",
+    "Maphica"
+   ],
+   "missingWikiSources": [
+    "The Descendia"
+   ]
+  },
+  {
+   "name": "Arcane Detoxifier",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/PoisonProcResist",
+   "status": "not_on_live_page",
+   "appText": "",
+   "wikiSection": null,
+   "wikiSource": null,
+   "wikiText": null,
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Defense",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/PunctureProcResist",
+   "status": "not_on_live_page",
+   "appText": "",
+   "wikiSection": null,
+   "wikiSource": null,
+   "wikiText": null,
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Truculence",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadialViralAttackOnOverguardGain",
+   "status": "partial",
+   "appText": "H-09 Apex | H-09 Efervon Tank | Höllvania/Antivirus Bounty (Caches) | Höllvania/Exterminate: Scaldra (Caches) | Höllvania/Exterminate: Techrot (Caches) | Scaldra Screamer",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "1999 Calendar events ?% Techrot Safes 12.5% Scaldra Caches 12.5% H-09 Efervon Tank 12.5% Eleanor Shop Scaldra Screamer 12.5%",
+   "wikiLinks": [
+    "1999 Calendar",
+    "H-09 Efervon Tank",
+    "Eleanor",
+    "Scaldra Screamer"
+   ],
+   "missingWikiSources": [
+    "1999 Calendar",
+    "Eleanor"
+   ]
+  },
+  {
+   "name": "Arcane Healing",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+   "status": "agree",
+   "appText": "Neptune/Mammon's Prospect (Skirmish), Rotation C | Eidolon Teralyst (Capture) | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Teralyst (Capture) - 6.02% Orphix Neptune Proxima - 6.90% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Teralyst",
+    "Orphix (Mission)",
+    "Neptune Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Expertise",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldMaxForAbilityStrength",
+   "status": "partial",
+   "appText": "Sold by Roathe.",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "The Descendia (Steel Path) Roathe Shop - 5 Maphica",
+   "wikiLinks": [
+    "The Descendia",
+    "Roathe",
+    "Maphica",
+    "Maphica"
+   ],
+   "missingWikiSources": [
+    "The Descendia"
+   ]
+  },
+  {
+   "name": "Arcane Deflection",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+   "status": "agree",
+   "appText": "Pluto/Khufu Envoy (Skirmish), Rotation C | Eidolon Teralyst (Capture) | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Teralyst (Capture) - 6.02% Orphix Pluto Proxima - 5.67% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Teralyst",
+    "Orphix (Mission)",
+    "Pluto Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Agility",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst | Eidolon Gantulyst (Capture) | Pluto/Khufu Envoy (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Kill)- 10.20% Gantulyst (Capture) - 9.25% Orphix Pluto Proxima - 6.67% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Pluto Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Phantasm",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst | Eidolon Gantulyst (Capture) | Pluto/Khufu Envoy (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Kill) - 10.20% Gantulyst (Capture) - 9.25% Orphix Pluto Proxima - 6.67% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Pluto Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Circumvent",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/StealDefensiveStatsOnRoll",
+   "status": "partial",
+   "appText": "Sold by Roathe.",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "The Descendia (Steel Path) Roathe Shop - 5 Maphica",
+   "wikiLinks": [
+    "The Descendia",
+    "Roathe",
+    "Maphica",
+    "Maphica"
+   ],
+   "missingWikiSources": [
+    "The Descendia"
+   ]
+  },
+  {
+   "name": "Arcane Hot Shot",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityHeatProcsGiveCritChance",
+   "status": "partial",
+   "appText": "Temporal Archimedea Arcane Rewards | Temporal Archimedea Silver Rewards | Temporal Archimedea Gold Rewards",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Temporal Archimedea (Rotation A) - 8.64% Temporal Archimedea (Rotation B) - 8.51% Temporal Archimedea (Rotation C) - 13.66% Kaya Shop - 5 Pix Chip",
+   "wikiLinks": [
+    "Temporal Archimedea",
+    "Kaya",
+    "Pix Chip",
+    "Pix Chip"
+   ],
+   "missingWikiSources": [
+    "Kaya"
+   ]
+  },
+  {
+   "name": "Arcane Ice Storm",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityPowerOnFreeze",
+   "status": "partial",
+   "appText": "Sister Of Parvos (Ascension Hard Mode) | Sister Of Parvos (Ascension Mode)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Ascension Sisters of Parvos - 6.60% Ascension Sisters of Parvos ( The Steel Path ) - 20% Ordis Shop",
+   "wikiLinks": [
+    "Ascension",
+    "Sisters of Parvos (Ascension Mode)",
+    "The Steel Path",
+    "Ordis"
+   ],
+   "missingWikiSources": [
+    "Ordis"
+   ]
+  },
+  {
+   "name": "Arcane Bellicose",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityStrengthForMaxHealth",
+   "status": "partial",
+   "appText": "H-09 Apex | H-09 Efervon Tank | Höllvania/Antivirus Bounty (Caches) | Höllvania/Exterminate: Scaldra (Caches) | Höllvania/Exterminate: Techrot (Caches) | Scaldra Screamer",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "1999 Calendar events ?% Techrot Safes 12.5% Scaldra Caches 12.5% H-09 Efervon Tank 12.5% Eleanor Shop Scaldra Screamer 12.5%",
+   "wikiLinks": [
+    "1999 Calendar",
+    "H-09 Efervon Tank",
+    "Eleanor",
+    "Scaldra Screamer"
+   ],
+   "missingWikiSources": [
+    "1999 Calendar",
+    "Eleanor"
+   ]
+  },
+  {
+   "name": "Arcane Power Ramp",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityStrengthOnCast",
+   "status": "agree",
+   "appText": "Duviri/Endless: Repeated Rewards (Hard) | Duviri/Endless: Tier 6 (Hard) | Duviri/Endless: Tier 7 (Hard) | Duviri/Endless: Tier 1 (Hard) | Duviri/Endless: Tier 3 (Hard) | Duviri/Endless: Tier 4 (Hard)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Camisado",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityStrengthOnSummonAttack",
+   "status": "partial",
+   "appText": "H-09 Apex | H-09 Efervon Tank | Höllvania/Antivirus Bounty (Caches) | Höllvania/Exterminate: Scaldra (Caches) | Höllvania/Exterminate: Techrot (Caches) | Scaldra Screamer",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "1999 Calendar events ?% Techrot Safes 12.5% Scaldra Caches 12.5% H-09 Efervon Tank 12.5% Eleanor Shop Scaldra Screamer 12.5%",
+   "wikiLinks": [
+    "1999 Calendar",
+    "H-09 Efervon Tank",
+    "Eleanor",
+    "Scaldra Screamer"
+   ],
+   "missingWikiSources": [
+    "1999 Calendar",
+    "Eleanor"
+   ]
+  },
+  {
+   "name": "Arcane Pistoleer",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnPistolHeadshot",
+   "status": "agree",
+   "appText": "Arbitrations, Rotation A | Arbitrations, Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Arbitrations (Rotation A) - 5% Arbitrations (Rotation C) - 5%",
+   "wikiLinks": [
+    "Arbitrations"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Akimbo Slip Shot",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnSliding",
+   "status": "agree",
+   "appText": "Duviri/Endless: Repeated Rewards (Hard) | Duviri/Endless: Tier 6 (Hard) | Duviri/Endless: Tier 7 (Hard) | Duviri/Endless: Tier 1 (Hard) | Duviri/Endless: Tier 3 (Hard) | Duviri/Endless: Tier 4 (Hard)",
+   "wikiSection": "Akimbo",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Tanker",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ArmorOnHeavyGunEquipped",
+   "status": "agree",
+   "appText": "Arbitrations, Rotation A | Arbitrations, Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Arbitrations (Rotation A) - 5% Arbitrations (Rotation C) - 5%",
+   "wikiLinks": [
+    "Arbitrations"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Melee Fortification",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ArmorOnMeleeKill",
+   "status": "partial",
+   "appText": "Mocking Whisper | Scathing Whisper | The Fragmented Suzerain",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "Mocking Whisper - 12.5% Scathing Whisper - 12.5% The Fragmented - 12.5% Gruzzling - ?% 5,000 Standing 5,000",
+   "wikiLinks": [
+    "Mocking Whisper",
+    "Scathing Whisper",
+    "The Fragmented",
+    "Gruzzling",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": [
+    "Gruzzling"
+   ]
+  },
+  {
+   "name": "Secondary Surge",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/BonusDamageNextShotForCurEnergy",
+   "status": "partial",
+   "appText": "Sister Of Parvos (Ascension Hard Mode) | Sister Of Parvos (Ascension Mode)",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "Ascension Sisters of Parvos - 6.60% Ascension Sisters of Parvos ( The Steel Path ) - 20% Ordis Shop",
+   "wikiLinks": [
+    "Ascension",
+    "Sisters of Parvos (Ascension Mode)",
+    "The Steel Path",
+    "Ordis"
+   ],
+   "missingWikiSources": [
+    "Ordis"
+   ]
+  },
+  {
+   "name": "Exodia Brave",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ChannelKillEnergyRate",
+   "status": "wiki_prose_only",
+   "appText": "Ostron (Hok), Kin",
+   "wikiSection": "Exodia",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Exodia Arcanes affect Zaws . Exodia Arcanes are purchasable from Hok for 10,000 Standing 10,000 Ostron standing requiring Rank 5 - Kin , with the exceptions of Exodia Contagion and Exodia Epidemic which are exclusive to Operation: Plague Star and Nights of Naberus events.",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Theorem Infection",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnResidualContact",
+   "status": "agree",
+   "appText": "Found at Theorem Infection can be acquired from Rotation C of Isolation Vault Bounties (normal and Arcana). | Cambion Drift (Level 30 - 40 Arcana Isolation Vault) | Cambion Drift (Level 40 - 50 Arcana Isolation Vault) | Cambion Drift (Level 50 - 60 Arcana Isolation Vault) | Cambion Drift (Level 30 - 40 Isolation Vault) | Cambion Drift (Level 40 - 50 Isolation Vault)",
+   "wikiSection": "Theorem",
+   "wikiSource": "location-column",
+   "wikiText": "Arcana Isolation Vault",
+   "wikiLinks": [
+    "Isolation Vault"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Melee Exposure",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CorrosiveMeleePerAbilityCast",
+   "status": "partial",
+   "appText": "Mocking Whisper | Scathing Whisper | The Fragmented Suzerain",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "Mocking Whisper - 6.25% Scathing Whisper - 6.25% The Fragmented - 6.25% Gruzzling - ?% 7,500 Standing 7,500",
+   "wikiLinks": [
+    "Mocking Whisper",
+    "Scathing Whisper",
+    "The Fragmented",
+    "Gruzzling",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": [
+    "Gruzzling"
+   ]
+  },
+  {
+   "name": "Exodia Valor",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritChannelingDamage",
+   "status": "wiki_prose_only",
+   "appText": "Ostron (Hok), Kin",
+   "wikiSection": "Exodia",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Exodia Arcanes affect Zaws . Exodia Arcanes are purchasable from Hok for 10,000 Standing 10,000 Ostron standing requiring Rank 5 - Kin , with the exceptions of Exodia Contagion and Exodia Epidemic which are exclusive to Operation: Plague Star and Nights of Naberus events.",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Melee Doughty",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus",
+   "status": "partial",
+   "appText": "H-09 Apex | H-09 Efervon Tank | Höllvania/Antivirus Bounty (Caches) | Höllvania/Exterminate: Scaldra (Caches) | Höllvania/Exterminate: Techrot (Caches) | Scaldra Screamer",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "1999 Calendar events ?% Techrot Safes 12.5% Scaldra Caches 12.5% H-09 Efervon Tank 12.5% Eleanor Shop Scaldra Screamer 12.5%",
+   "wikiLinks": [
+    "1999 Calendar",
+    "H-09 Efervon Tank",
+    "Eleanor",
+    "Scaldra Screamer"
+   ],
+   "missingWikiSources": [
+    "1999 Calendar",
+    "Eleanor"
+   ]
+  },
+  {
+   "name": "Primary Bulwark",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageForBonusArmour",
+   "status": "partial",
+   "appText": "Sold by Roathe.",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "The Descendia (Steel Path) Roathe Shop - 5 Maphica",
+   "wikiLinks": [
+    "The Descendia",
+    "Roathe",
+    "Maphica",
+    "Maphica"
+   ],
+   "missingWikiSources": [
+    "The Descendia"
+   ]
+  },
+  {
+   "name": "Melee Afflictions",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DuplicateStatusOnKnock",
+   "status": "partial",
+   "appText": "Sister Of Parvos (Ascension Hard Mode) | Sister Of Parvos (Ascension Mode)",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "Ascension Sisters of Parvos - 6.60% Ascension Sisters of Parvos ( The Steel Path ) - 20% Ordis Shop",
+   "wikiLinks": [
+    "Ascension",
+    "Sisters of Parvos (Ascension Mode)",
+    "The Steel Path",
+    "Ordis"
+   ],
+   "missingWikiSources": [
+    "Ordis"
+   ]
+  },
+  {
+   "name": "Pax Soar",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/EyeInTheSky",
+   "status": "wiki_prose_only",
+   "appText": "Sold by Rude Zuud.",
+   "wikiSection": "Pax",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Pax Arcanes are usable on Kitguns . Pax Arcanes are purchasable from Rude Zuud for 10,000 Standing 10,000 Solaris United standing requiring Rank 5 - Old Mate .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Exodia Might",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/FinisherLifesteal",
+   "status": "wiki_prose_only",
+   "appText": "Ostron (Hok), Kin",
+   "wikiSection": "Exodia",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Exodia Arcanes affect Zaws . Exodia Arcanes are purchasable from Hok for 10,000 Standing 10,000 Ostron standing requiring Rank 5 - Kin , with the exceptions of Exodia Contagion and Exodia Epidemic which are exclusive to Operation: Plague Star and Nights of Naberus events.",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Ultimatum",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneArmorOnFinisher",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst (Capture) | Duviri/Endless: Tier 9 (Normal) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Capture) - 5.92% Orphix Neptune Proxima - 3.45% Orphix Veil Proxima - 2.82%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Neptune Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Fury",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+   "status": "agree",
+   "appText": "Eidolon Hydrolyst | Eidolon Hydrolyst (Capture) | Duviri/Endless: Tier 9 (Normal) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Hydrolyst (Kill) - 13.76% Hydrolyst (Capture) - 11.24% Orphix Neptune Proxima - 3.45% Orphix Veil Proxima - 2.82%",
+   "wikiLinks": [
+    "Eidolon Hydrolyst",
+    "Orphix (Mission)",
+    "Neptune Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Precision",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst | Eidolon Gantulyst (Capture) | Duviri/Endless: Tier 9 (Normal) | Venus/Vesper Strait (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Kill) - 7.02% Gantulyst (Capture) - 5.92% Orphix Venus Proxima - 3.45% Orphix Veil Proxima - 2.82%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Velocity",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+   "status": "agree",
+   "appText": "Eidolon Hydrolyst | Eidolon Hydrolyst (Capture) | Pluto/Khufu Envoy (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Hydrolyst (Kill) - 22.23% Hydrolyst (Capture) - 16.79% Orphix Pluto Proxima - 6.67% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Hydrolyst",
+    "Orphix (Mission)",
+    "Pluto Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Tempo",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit",
+   "status": "agree",
+   "appText": "Eidolon Teralyst | Eidolon Teralyst (Capture) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Venus/Vesper Strait (Skirmish), Rotation C | Pluto/Khufu Envoy (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Teralyst (Kill) - 18.5% Teralyst (Capture) - 15.68% Orphix Venus Proxima - 10.34% Orphix Neptune Proxima - 10.34% Orphix Pluto Proxima - 10%",
+   "wikiLinks": [
+    "Eidolon Teralyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Neptune Proxima",
+    "Pluto Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Momentum",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneSniperSpeedOnCrit",
+   "status": "agree",
+   "appText": "Eidolon Teralyst | Eidolon Teralyst (Capture) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Venus/Vesper Strait (Skirmish), Rotation C | Pluto/Khufu Envoy (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Teralyst (Kill) - 14.95% Teralyst (Capture) - 12.05% Orphix Venus Proxima - 10.34% Orphix Neptune Proxima - 10.34% Orphix Pluto Proxima - 10%",
+   "wikiLinks": [
+    "Eidolon Teralyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Neptune Proxima",
+    "Pluto Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Exodia Hunt",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GroundSlamPull",
+   "status": "wiki_prose_only",
+   "appText": "Ostron (Hok), Kin",
+   "wikiSection": "Exodia",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Exodia Arcanes affect Zaws . Exodia Arcanes are purchasable from Hok for 10,000 Standing 10,000 Ostron standing requiring Rank 5 - Kin , with the exceptions of Exodia Contagion and Exodia Epidemic which are exclusive to Operation: Plague Star and Nights of Naberus events.",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Bodyguard",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealCompanionOnSixMeleeKills",
+   "status": "agree",
+   "appText": "Arbitrations, Rotation A | Arbitrations, Rotation B",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Arbitrations (Rotation A) - 5% Arbitrations (Rotation B) - 5%",
+   "wikiLinks": [
+    "Arbitrations"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Victory",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+   "status": "agree",
+   "appText": "Venus/Vesper Strait (Skirmish), Rotation C | Eidolon Teralyst (Capture) | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Teralyst (Kill) - 6.02% Orphix Venus Proxima - 6.90% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Teralyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Melee Assimilation",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyAttackDamageAndShieldOnShieldBreak",
+   "status": "partial",
+   "appText": "Listed by Hunhow vendor. | Price listed in the export: 10x Emerald Talent and 10x Crimson Talent.",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "The Kuva Wytch - 25% Scoria's Angel - 25% Hunhow Shop - 10 Emerald Talent and 10 Crimson Talent",
+   "wikiLinks": [
+    "The Kuva Wytch",
+    "Scoria's Angel",
+    "Pontis Tower",
+    "Emerald Talent",
+    "Emerald Talent",
+    "Crimson Talent",
+    "Crimson Talent"
+   ],
+   "missingWikiSources": [
+    "The Kuva Wytch",
+    "Scoria's Angel",
+    "Pontis Tower"
+   ]
+  },
+  {
+   "name": "Melee Animosity",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyCritOnRegularMelee",
+   "status": "partial",
+   "appText": "Mocking Whisper | Scathing Whisper | The Fragmented Suzerain",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "Mocking Whisper - 6.25% Scathing Whisper - 6.25% The Fragmented - 6.25% Gruzzling - ?% 7,500 Standing 7,500",
+   "wikiLinks": [
+    "Mocking Whisper",
+    "Scathing Whisper",
+    "The Fragmented",
+    "Gruzzling",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": [
+    "Gruzzling"
+   ]
+  },
+  {
+   "name": "Arcane Trickery",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+   "status": "agree",
+   "appText": "Eidolon Hydrolyst | Eidolon Hydrolyst (Capture) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Hydrolyst (Kill) - 24.78% Hydrolyst (Capture) - 20.24% Orphix Neptune Proxima - 6.90% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Hydrolyst",
+    "Orphix (Mission)",
+    "Neptune Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Rage",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+   "status": "agree",
+   "appText": "Eidolon Hydrolyst | Eidolon Hydrolyst (Capture) | Duviri/Endless: Tier 9 (Normal) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Hydrolyst (Kill) - 13.76% Hydrolyst (Capture) - 12.74% Orphix Neptune Proxima - 3.45% Orphix Veil Proxima - 2.82%",
+   "wikiLinks": [
+    "Eidolon Hydrolyst",
+    "Orphix (Mission)",
+    "Neptune Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Acceleration",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst | Eidolon Gantulyst (Capture) | Venus/Vesper Strait (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Kill) - 10.20% Gantulyst (Capture) - 9.25% Orphix Venus Proxima - 6.9% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Longbow Sharpshot",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot",
+   "status": "agree",
+   "appText": "Duviri/Endless: Tier 2 (Hard) | Duviri/Endless: Tier 8 (Hard) | Duviri/Endless: Tier 6 (Hard) | Duviri/Endless: Tier 7 (Hard)",
+   "wikiSection": "Longbow",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Battery",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MaxEnergyForArmor",
+   "status": "partial",
+   "appText": "Sister Of Parvos (Ascension Hard Mode) | Sister Of Parvos (Ascension Mode)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Ascension Sisters of Parvos - 6.60% Ascension Sisters of Parvos ( The Steel Path ) - 20% Ordis Shop",
+   "wikiLinks": [
+    "Ascension",
+    "Sisters of Parvos (Ascension Mode)",
+    "The Steel Path",
+    "Ordis"
+   ],
+   "missingWikiSources": [
+    "Ordis"
+   ]
+  },
+  {
+   "name": "Exodia Contagion",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeArcaneProjectileOnJump",
+   "status": "wiki_prose_only",
+   "appText": "Operational Supply, Defender",
+   "wikiSection": "Exodia",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Exodia Arcanes affect Zaws . Exodia Arcanes are purchasable from Hok for 10,000 Standing 10,000 Ostron standing requiring Rank 5 - Kin , with the exceptions of Exodia Contagion and Exodia Epidemic which are exclusive to Operation: Plague Star and Nights of Naberus events.",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Exodia Epidemic",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeArcaneShockwaveOnJump",
+   "status": "wiki_prose_only",
+   "appText": "Operational Supply, Defender",
+   "wikiSection": "Exodia",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Exodia Arcanes affect Zaws . Exodia Arcanes are purchasable from Hok for 10,000 Standing 10,000 Ostron standing requiring Rank 5 - Kin , with the exceptions of Exodia Contagion and Exodia Epidemic which are exclusive to Operation: Plague Star and Nights of Naberus events.",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Melee Retaliation",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDamageForActiveShields",
+   "status": "partial",
+   "appText": "Mocking Whisper | Scathing Whisper | The Fragmented Suzerain",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "Mocking Whisper - 12.5% Scathing Whisper - 12.5% The Fragmented - 12.5% Gruzzling - ?% 5,000 Standing 5,000",
+   "wikiLinks": [
+    "Mocking Whisper",
+    "Scathing Whisper",
+    "The Fragmented",
+    "Gruzzling",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": [
+    "Gruzzling"
+   ]
+  },
+  {
+   "name": "Arcane Blade Charger",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDmgOnRifleKill",
+   "status": "agree",
+   "appText": "Arbitrations, Rotation B | Arbitrations, Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Arbitrations (Rotation B) - 5% Arbitrations (Rotation C) - 5%",
+   "wikiLinks": [
+    "Arbitrations"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Melee Influence",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread",
+   "status": "partial",
+   "appText": "Mocking Whisper | Scathing Whisper | The Fragmented Suzerain",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "Mocking Whisper - 6.25% Scathing Whisper - 6.25% The Fragmented - 6.25% Gruzzling - ?% 7,500 Standing 7,500",
+   "wikiLinks": [
+    "Mocking Whisper",
+    "Scathing Whisper",
+    "The Fragmented",
+    "Gruzzling",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": [
+    "Gruzzling"
+   ]
+  },
+  {
+   "name": "Arcane Strike",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst | Eidolon Gantulyst (Capture) | Venus/Vesper Strait (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Kill) - 18.25% Gantulyst (Capture) - 14.63% Orphix Venus Proxima - 6.90% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Secondary Outburst",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForCombo",
+   "status": "agree",
+   "appText": "Duviri/Endless: Repeated Rewards (Hard) | Duviri/Endless: Tier 6 (Hard) | Duviri/Endless: Tier 7 (Hard) | Duviri/Endless: Tier 1 (Hard) | Duviri/Endless: Tier 3 (Hard) | Duviri/Endless: Tier 4 (Hard)",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Primary Overcharge",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForMaxEnergy",
+   "status": "partial",
+   "appText": "Sold by Roathe.",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "The Descendia (Steel Path) Roathe Shop - 5 Maphica",
+   "wikiLinks": [
+    "The Descendia",
+    "Roathe",
+    "Maphica",
+    "Maphica"
+   ],
+   "missingWikiSources": [
+    "The Descendia"
+   ]
+  },
+  {
+   "name": "Magus Aggress",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OperatorHeavyMeleeDamageOnTransference",
+   "status": "agree",
+   "appText": "Duviri/Endless: Repeated Rewards (Hard) | Duviri/Endless: Tier 1 (Hard) | Duviri/Endless: Tier 3 (Hard) | Duviri/Endless: Tier 4 (Hard)",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Theorem Contagion",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+   "status": "agree",
+   "appText": "Found at Theorem Contagion can be acquired from Rotation A of Isolation Vault Bounties (normal and Arcana). | Cambion Drift (Level 30 - 40 Arcana Isolation Vault) | Cambion Drift (Level 40 - 50 Arcana Isolation Vault) | Cambion Drift (Level 50 - 60 Arcana Isolation Vault)",
+   "wikiSection": "Theorem",
+   "wikiSource": "location-column",
+   "wikiText": "Arcana Isolation Vault",
+   "wikiLinks": [
+    "Isolation Vault"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Secondary Fortifier",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OverguardSteal",
+   "status": "partial",
+   "appText": "Sister Of Parvos (Ascension Hard Mode) | Sister Of Parvos (Ascension Mode)",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "Ascension Sisters of Parvos - 6.60% Ascension Sisters of Parvos ( The Steel Path ) - 20% Ordis Shop Deepmines Bounties (Rotation B) - 4% Deepmines Bounties (Rotation C) - 8% Deepmines Bounties ( The Steel Path , Rotation B) - 8% Deepmines Bounties (The Steel Path, Rotation C) - 10% Nightcap Shop",
+   "wikiLinks": [
+    "Ascension",
+    "Sisters of Parvos (Ascension Mode)",
+    "The Steel Path",
+    "Ordis",
+    "Bounty",
+    "The Steel Path",
+    "Nightcap"
+   ],
+   "missingWikiSources": [
+    "Ordis",
+    "Bounty",
+    "Nightcap"
+   ]
+  },
+  {
+   "name": "Melee Crescendo",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher",
+   "status": "agree",
+   "appText": "Deep Archimedea Arcane | Deep Archimedea Gold Rewards | Deep Archimedea Silver Rewards | Entrati Netracell Coffer (Level 0 - 100)",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "Netracells - 10% Deep Archimedea (Silver) - 10% Deep Archimedea (Gold) - 15% Deep Archimedea (Diamond) - 25%",
+   "wikiLinks": [
+    "Netracells",
+    "Deep Archimedea"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Molt Augmented",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PowerStrengthOnKill",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Angel | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Molt",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 10,000 Standing 10,000",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Primary Frostbite",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryCritDmgAndMultishotOnColdProc",
+   "status": "partial",
+   "appText": "Lua/Circulus (Survival), Rotation C",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "Conjunction Survival (Circulus, Rotation C) - 10.20% Archimedean Yonta Shop Deepmines Bounties (Rotation B) - 4% Deepmines Bounties (Rotation C) - 8% Deepmines Bounties ( The Steel Path , Rotation B) - 8% Deepmines Bounties (The Steel Path, Rotation C) - 10% Nightcap Shop",
+   "wikiLinks": [
+    "Archimedean Yonta",
+    "Bounty",
+    "The Steel Path",
+    "Nightcap"
+   ],
+   "missingWikiSources": [
+    "Archimedean Yonta",
+    "Bounty",
+    "The Steel Path",
+    "Nightcap"
+   ]
+  },
+  {
+   "name": "Primary Merciless",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnKill",
+   "status": "agree",
+   "appText": "Angst (Level 0 - 100) | Malice (Level 0 - 100) | Mania (Level 0 - 100) | Misery (Level 0 - 100) | Torment (Level 0 - 100) | Violence (Level 0 - 100)",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "Acolytes - 16.6%",
+   "wikiLinks": [
+    "Acolytes"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Primary Dexterity",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnMeleeKill",
+   "status": "agree",
+   "appText": "Angst (Level 0 - 100) | Malice (Level 0 - 100) | Mania (Level 0 - 100) | Misery (Level 0 - 100) | Torment (Level 0 - 100) | Violence (Level 0 - 100)",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "Acolytes - 16.6%",
+   "wikiLinks": [
+    "Acolytes"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Primary Deadhead",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnNoMelee",
+   "status": "agree",
+   "appText": "Angst (Level 0 - 100) | Malice (Level 0 - 100) | Mania (Level 0 - 100) | Misery (Level 0 - 100) | Torment (Level 0 - 100) | Violence (Level 0 - 100)",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "Acolytes - 16.6%",
+   "wikiLinks": [
+    "Acolytes"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Primary Plated Round",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamagePerAmmoOnReload",
+   "status": "partial",
+   "appText": "Mars/Tyana Pass (Defense), Rotation B",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "Mirror Defense (Rotation B) - 5.4% Otak 's Unearth Citrine Shop",
+   "wikiLinks": [
+    "Mirror Defense",
+    "Otak"
+   ],
+   "missingWikiSources": [
+    "Otak"
+   ]
+  },
+  {
+   "name": "Arcane Primary Charger",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDmgOnMeleeKill",
+   "status": "agree",
+   "appText": "Arbitrations, Rotation B | Arbitrations, Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Arbitrations (Rotation B) - 5% Arbitrations (Rotation C) - 5%",
+   "wikiLinks": [
+    "Arbitrations"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Primary Exhilarate",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryEnergyRegenOnImpactProc",
+   "status": "agree",
+   "appText": "Duviri/Endless: Repeated Rewards (Hard) | Duviri/Endless: Tier 1 (Hard) | Duviri/Endless: Tier 3 (Hard) | Duviri/Endless: Tier 4 (Hard)",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Primary Blight",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryHeadshotCritMultOnHeadshot",
+   "status": "partial",
+   "appText": "Duviri/Endless: Repeated Rewards (Hard) | Duviri/Endless: Tier 6 (Hard) | Duviri/Endless: Tier 7 (Hard) | Duviri/Endless: Tier 1 (Hard) | Duviri/Endless: Tier 3 (Hard) | Duviri/Endless: Tier 4 (Hard)",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop Deepmines Bounties (Rotation B) - 4% Deepmines Bounties (Rotation C) - 8% Deepmines Bounties ( The Steel Path , Rotation B) - 8% Deepmines Bounties (The Steel Path, Rotation C) - 10% Nightcap Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis",
+    "Bounty",
+    "The Steel Path",
+    "Nightcap"
+   ],
+   "missingWikiSources": [
+    "Bounty",
+    "Nightcap"
+   ]
+  },
+  {
+   "name": "Primary Obstruct",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryJamEnemyWeaponsOnMagneticProc",
+   "status": "agree",
+   "appText": "Duviri/Endless: Repeated Rewards (Hard) | Duviri/Endless: Tier 1 (Hard) | Duviri/Endless: Tier 3 (Hard) | Duviri/Endless: Tier 4 (Hard)",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Melee Vortex",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PullEnemiesOnMeleeKill",
+   "status": "partial",
+   "appText": "Mocking Whisper | Scathing Whisper | The Fragmented Suzerain",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "Mocking Whisper - 6.25% Scathing Whisper - 6.25% The Fragmented - 6.25% Gruzzling - ?% 7,500 Standing 7,500",
+   "wikiLinks": [
+    "Mocking Whisper",
+    "Scathing Whisper",
+    "The Fragmented",
+    "Gruzzling",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": [
+    "Gruzzling"
+   ]
+  },
+  {
+   "name": "Secondary Irradiate",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RadialDamageOnMaxRadiationStackHit",
+   "status": "partial",
+   "appText": "Sold by Roathe.",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "The Descendia (Steel Path) Roathe Shop - 5 Maphica",
+   "wikiLinks": [
+    "The Descendia",
+    "Roathe",
+    "Maphica",
+    "Maphica"
+   ],
+   "missingWikiSources": [
+    "The Descendia"
+   ]
+  },
+  {
+   "name": "Melee Duplicate",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits",
+   "status": "agree",
+   "appText": "Deep Archimedea Arcane | Deep Archimedea Gold Rewards | Deep Archimedea Silver Rewards | Entrati Netracell Coffer (Level 0 - 100)",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "Netracells - 10% Deep Archimedea (Silver) - 10% Deep Archimedea (Gold) - 15% Deep Archimedea (Diamond) - 25%",
+   "wikiLinks": [
+    "Netracells",
+    "Deep Archimedea"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Secondary Cryogenic",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryColdOnPuncture",
+   "status": "partial",
+   "appText": "Listed by Hunhow vendor. | Price listed in the export: 10x Emerald Talent and 10x Crimson Talent.",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "The Kuva Wytch - 25% Scoria's Angel - 25%. Hunhow 's Shop - 10 Emerald Talent and 10 Crimson Talent",
+   "wikiLinks": [
+    "The Kuva Wytch",
+    "Scoria's Angel",
+    "Hunhow",
+    "Emerald Talent",
+    "Emerald Talent",
+    "Crimson Talent",
+    "Crimson Talent"
+   ],
+   "missingWikiSources": [
+    "The Kuva Wytch",
+    "Scoria's Angel"
+   ]
+  },
+  {
+   "name": "Secondary Kinship",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritChancePerBuff",
+   "status": "partial",
+   "appText": "Mars/Tyana Pass (Defense), Rotation B",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "Mirror Defense (Rotation B) - 5.4% Otak 's Unearth Citrine Shop",
+   "wikiLinks": [
+    "Mirror Defense",
+    "Otak"
+   ],
+   "missingWikiSources": [
+    "Otak"
+   ]
+  },
+  {
+   "name": "Secondary Enervate",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritOnHit",
+   "status": "partial",
+   "appText": "H-09 Apex | H-09 Efervon Tank | Höllvania/Antivirus Bounty (Caches) | Höllvania/Exterminate: Scaldra (Caches) | Höllvania/Exterminate: Techrot (Caches) | Scaldra Screamer",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "1999 Calendar events ?% Techrot Safes 12.5% Scaldra Caches 12.5% H-09 Efervon Tank 12.5% Eleanor Shop Scaldra Screamer 12.5%",
+   "wikiLinks": [
+    "1999 Calendar",
+    "H-09 Efervon Tank",
+    "Eleanor",
+    "Scaldra Screamer"
+   ],
+   "missingWikiSources": [
+    "1999 Calendar",
+    "Eleanor"
+   ]
+  },
+  {
+   "name": "Cascadia Flare",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnHeatProc",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Watcher | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Cascadia",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 5,500 Standing 5,500",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Secondary Merciless",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnKill",
+   "status": "agree",
+   "appText": "Angst (Level 0 - 100) | Malice (Level 0 - 100) | Mania (Level 0 - 100) | Misery (Level 0 - 100) | Torment (Level 0 - 100) | Violence (Level 0 - 100)",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "Acolytes - 16.6%",
+   "wikiLinks": [
+    "Acolytes"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Secondary Dexterity",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnMeleeKill",
+   "status": "agree",
+   "appText": "Angst (Level 0 - 100) | Malice (Level 0 - 100) | Mania (Level 0 - 100) | Misery (Level 0 - 100) | Torment (Level 0 - 100) | Violence (Level 0 - 100)",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "Acolytes - 16.6%",
+   "wikiLinks": [
+    "Acolytes"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Secondary Deadhead",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnNoMelee",
+   "status": "agree",
+   "appText": "Angst (Level 0 - 100) | Malice (Level 0 - 100) | Mania (Level 0 - 100) | Misery (Level 0 - 100) | Torment (Level 0 - 100) | Violence (Level 0 - 100)",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "Acolytes - 16.6%",
+   "wikiLinks": [
+    "Acolytes"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Secondary Shiver",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryExtraDamagePerFreezeStack",
+   "status": "agree",
+   "appText": "Duviri/Endless: Tier 2 (Hard) | Duviri/Endless: Tier 8 (Hard) | Duviri/Endless: Tier 6 (Hard) | Duviri/Endless: Tier 7 (Hard)",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Conjunction Voltage",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryReloadSpeedAndMultishotOnElectricProc",
+   "status": "partial",
+   "appText": "Lua/Circulus (Survival), Rotation B",
+   "wikiSection": "Conjunction",
+   "wikiSource": "location-column",
+   "wikiText": "Conjunction Survival (Circulus, Rotation B) - 7.94% Archimedean Yonta Shop Deepmines Bounties (Rotation B) - 4% Deepmines Bounties (Rotation C) - 8% Deepmines Bounties ( The Steel Path , Rotation B) - 8% Deepmines Bounties (The Steel Path, Rotation C) - 10% Nightcap Shop",
+   "wikiLinks": [
+    "Archimedean Yonta",
+    "Bounty",
+    "The Steel Path",
+    "Nightcap"
+   ],
+   "missingWikiSources": [
+    "Archimedean Yonta",
+    "Bounty",
+    "The Steel Path",
+    "Nightcap"
+   ]
+  },
+  {
+   "name": "Pax Seeker",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SeekerProjOnHeadshotKill",
+   "status": "wiki_prose_only",
+   "appText": "Solaris United (Rude Zuud), Old Mate",
+   "wikiSection": "Pax",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Pax Arcanes are usable on Kitguns . Pax Arcanes are purchasable from Rude Zuud for 10,000 Standing 10,000 Solaris United standing requiring Rank 5 - Old Mate .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Shotgun Vendetta",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill",
+   "status": "agree",
+   "appText": "Duviri/Endless: Repeated Rewards (Hard) | Duviri/Endless: Tier 1 (Hard) | Duviri/Endless: Tier 3 (Hard) | Duviri/Endless: Tier 4 (Hard)",
+   "wikiSection": "Shotgun",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Primary Debilitate",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit",
+   "status": "partial",
+   "appText": "Sold by Roathe.",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "The Descendia (Steel Path) Roathe Shop - 5 Maphica",
+   "wikiLinks": [
+    "The Descendia",
+    "Roathe",
+    "Maphica",
+    "Maphica"
+   ],
+   "missingWikiSources": [
+    "The Descendia"
+   ]
+  },
+  {
+   "name": "Primary Crux",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusAndAmmoEfficiencyOnWeakpointHit",
+   "status": "partial",
+   "appText": "H-09 Apex | H-09 Efervon Tank | Höllvania/Antivirus Bounty (Caches) | Höllvania/Exterminate: Scaldra (Caches) | Höllvania/Exterminate: Techrot (Caches) | Scaldra Screamer",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "1999 Calendar events ?% Techrot Safes 12.5% Scaldra Caches 12.5% H-09 Efervon Tank 12.5% Eleanor Shop Scaldra Screamer 12.5%",
+   "wikiLinks": [
+    "1999 Calendar",
+    "H-09 Efervon Tank",
+    "Eleanor",
+    "Scaldra Screamer"
+   ],
+   "missingWikiSources": [
+    "1999 Calendar",
+    "Eleanor"
+   ]
+  },
+  {
+   "name": "Exodia Triumph",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusChannelingDamage",
+   "status": "wiki_prose_only",
+   "appText": "Ostron (Hok), Kin",
+   "wikiSection": "Exodia",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Exodia Arcanes affect Zaws . Exodia Arcanes are purchasable from Hok for 10,000 Standing 10,000 Ostron standing requiring Rank 5 - Kin , with the exceptions of Exodia Contagion and Exodia Epidemic which are exclusive to Operation: Plague Star and Nights of Naberus events.",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Exodia Force",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusTriggerRadialDamage",
+   "status": "wiki_prose_only",
+   "appText": "Ostron (Hok), Kin",
+   "wikiSection": "Exodia",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Exodia Arcanes affect Zaws . Exodia Arcanes are purchasable from Hok for 10,000 Standing 10,000 Ostron standing requiring Rank 5 - Kin , with the exceptions of Exodia Contagion and Exodia Epidemic which are exclusive to Operation: Plague Star and Nights of Naberus events.",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Theorem Demulcent",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/WeaponDamageOnResidualContact",
+   "status": "agree",
+   "appText": "Found at Theorem Demulcent can be acquired from Rotation C of Isolation Vault Bounties (normal and Arcana). | Cambion Drift (Level 30 - 40 Arcana Isolation Vault) | Cambion Drift (Level 40 - 50 Arcana Isolation Vault) | Cambion Drift (Level 50 - 60 Arcana Isolation Vault) | Cambion Drift (Level 30 - 40 Isolation Vault) | Cambion Drift (Level 40 - 50 Isolation Vault)",
+   "wikiSection": "Theorem",
+   "wikiSource": "location-column",
+   "wikiText": "Arcana Isolation Vault",
+   "wikiLinks": [
+    "Isolation Vault"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Virtuos Tempo",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/AttackSpeedOnKill",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Observer",
+   "wikiSection": "Virtuos",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Virtuos Arcanes affect the Operator's Amps. Virtuos Arcanes are purchasable from The Quills and Vox Solaris .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Virtuos Shadow",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/CriticalChanceOnHeadshot",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Architect",
+   "wikiSection": "Virtuos",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Virtuos Arcanes affect the Operator's Amps. Virtuos Arcanes are purchasable from The Quills and Vox Solaris .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Virtuos Strike",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/IncreasedCriticalDamageOnCriticalStrike",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Instrument",
+   "wikiSection": "Virtuos",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Virtuos Arcanes affect the Operator's Amps. Virtuos Arcanes are purchasable from The Quills and Vox Solaris .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Virtuos Fury",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/IncreasedDamageOnStatusProc",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Adherent",
+   "wikiSection": "Virtuos",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Virtuos Arcanes affect the Operator's Amps. Virtuos Arcanes are purchasable from The Quills and Vox Solaris .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Virtuos Null",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/OperatorAmmoRegenOnKill",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Mote",
+   "wikiSection": "Virtuos",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Virtuos Arcanes affect the Operator's Amps. Virtuos Arcanes are purchasable from The Quills and Vox Solaris .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Virtuos Ghost",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/StatusChanceOnHeadshot",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Architect",
+   "wikiSection": "Virtuos",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Virtuos Arcanes affect the Operator's Amps. Virtuos Arcanes are purchasable from The Quills and Vox Solaris .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Virtuos Surge",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToElectricDamage",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Agent",
+   "wikiSection": "Virtuos",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Virtuos Arcanes affect the Operator's Amps. Virtuos Arcanes are purchasable from The Quills and Vox Solaris .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Virtuos Forge",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToHeatDamage",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Hand",
+   "wikiSection": "Virtuos",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Virtuos Arcanes affect the Operator's Amps. Virtuos Arcanes are purchasable from The Quills and Vox Solaris .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Virtuos Spike",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToPunctureDamage",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Agent",
+   "wikiSection": "Virtuos",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Virtuos Arcanes affect the Operator's Amps. Virtuos Arcanes are purchasable from The Quills and Vox Solaris .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Virtuos Trojan",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToViralDamage",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Hand",
+   "wikiSection": "Virtuos",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Virtuos Arcanes affect the Operator's Amps. Virtuos Arcanes are purchasable from The Quills and Vox Solaris .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Husk",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ArmourOnOperatorMode",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Observer",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "5,000 Standing 5,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Firewall",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/DamageReductionOnVoidMode",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Instrument",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Elevate",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnTransferenceIn",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Architect",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Nourish",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnTransferenceOut",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Architect",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Replenish",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidDash",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Instrument",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Repair",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidMode",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Shadow",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Vigor",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealthOnOperatorMode",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Mote",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "2,500 Standing 2,500",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Reaper",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealthRegenAndArmorOnMeleeKill",
+   "status": "agree",
+   "appText": "Duviri/Endless: Tier 2 (Hard) | Duviri/Endless: Tier 8 (Hard) | Duviri/Endless: Tier 6 (Hard) | Duviri/Endless: Tier 7 (Hard)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Melt",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HeatDamageOnDash",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Shadow",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Accelerant",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HeatResistOnBlast",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Shadow",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Drive",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HoverboardSpeedOnTransferenceIn",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Instrument",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Cloud",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ImmunityFallDamageOnVoidDash",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Instrument",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Glitch",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/NoPenaltyOnDeath",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Shadow",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Destruct",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ProcResistOnBlast",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Instrument",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Anomaly",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/PullOnTransferenceIn",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Instrument",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Revert",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ReverseOnDash",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Shadow",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Overload",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/RobotStunOnBlast",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Shadow",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Cadence",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/SpeedOnVoidDash",
+   "status": "wiki_prose_only",
+   "appText": "The Quills, Instrument",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Magus Lockdown",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/TetherMineOnDash",
+   "status": "wiki_prose_only",
+   "appText": "Vox Solaris, Instrument",
+   "wikiSection": "Magus",
+   "wikiSource": "location-column",
+   "wikiText": "10,000 Standing 10,000",
+   "wikiLinks": [
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Concentration",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityDurationOnCast",
+   "status": "partial",
+   "appText": "Sold by Roathe.",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "The Descendia (Steel Path) Roathe Shop - 5 Maphica",
+   "wikiLinks": [
+    "The Descendia",
+    "Roathe",
+    "Maphica",
+    "Maphica"
+   ],
+   "missingWikiSources": [
+    "The Descendia"
+   ]
+  },
+  {
+   "name": "Arcane Sculptor",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityEfficiencyOnAbilityObjectCreation",
+   "status": "partial",
+   "appText": "Listed by Hunhow vendor. | Price listed in the export: 10x Emerald Talent and 10x Crimson Talent.",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "The Kuva Wytch - 25% Scoria's Angel - 25% Hunhow Shop - 10 Crimson Talent and 10 Emerald Talent",
+   "wikiLinks": [
+    "The Kuva Wytch",
+    "Scoria's Angel",
+    "Hunhow",
+    "Crimson Talent",
+    "Crimson Talent",
+    "Emerald Talent",
+    "Emerald Talent"
+   ],
+   "missingWikiSources": [
+    "The Kuva Wytch",
+    "Scoria's Angel"
+   ]
+  },
+  {
+   "name": "Arcane Universal Fallout",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityRadiationProcsCreateUniversalOrbsOnKill",
+   "status": "partial",
+   "appText": "Temporal Archimedea Arcane Rewards | Temporal Archimedea Silver Rewards | Temporal Archimedea Gold Rewards",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Temporal Archimedea (Rotation A) - 8.64% Temporal Archimedea (Rotation B) - 8.51% Temporal Archimedea (Rotation C) - 13.66% Kaya Shop - 5 Pix Chip",
+   "wikiLinks": [
+    "Temporal Archimedea",
+    "Kaya",
+    "Pix Chip",
+    "Pix Chip"
+   ],
+   "missingWikiSources": [
+    "Kaya"
+   ]
+  },
+  {
+   "name": "Arcane Impetus",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityStatusProcsGiveAbilityStrengthAndEfficiency",
+   "status": "partial",
+   "appText": "H-09 Apex | H-09 Efervon Tank | Höllvania/Antivirus Bounty (Caches) | Höllvania/Exterminate: Scaldra (Caches) | Höllvania/Exterminate: Techrot (Caches) | Scaldra Screamer",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "1999 Calendar events ?% Techrot Safes 12.5% Scaldra Caches 12.5% H-09 Efervon Tank 12.5% Eleanor Shop Scaldra Screamer 12.5%",
+   "wikiLinks": [
+    "1999 Calendar",
+    "H-09 Efervon Tank",
+    "Eleanor",
+    "Scaldra Screamer"
+   ],
+   "missingWikiSources": [
+    "1999 Calendar",
+    "Eleanor"
+   ]
+  },
+  {
+   "name": "Arcane Crepuscular",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityStrengthAndCritDamageWhenInvisible",
+   "status": "partial",
+   "appText": "H-09 Apex | H-09 Efervon Tank | Höllvania/Antivirus Bounty (Caches) | Höllvania/Exterminate: Scaldra (Caches) | Höllvania/Exterminate: Techrot (Caches) | Scaldra Screamer",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "1999 Calendar events ?% Techrot Safes 12.5% Scaldra Caches 12.5% H-09 Efervon Tank 12.5% Eleanor Shop Scaldra Screamer 12.5%",
+   "wikiLinks": [
+    "1999 Calendar",
+    "H-09 Efervon Tank",
+    "Eleanor",
+    "Scaldra Screamer"
+   ],
+   "missingWikiSources": [
+    "1999 Calendar",
+    "Eleanor"
+   ]
+  },
+  {
+   "name": "Pax Charge",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/BulletToBattery",
+   "status": "wiki_prose_only",
+   "appText": "Sold by Rude Zuud.",
+   "wikiSection": "Pax",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Pax Arcanes are usable on Kitguns . Pax Arcanes are purchasable from Rude Zuud for 10,000 Standing 10,000 Solaris United standing requiring Rank 5 - Old Mate .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Residual Boils",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/BurningCystOnKill",
+   "status": "wiki_prose_only",
+   "appText": "Deimos/Cambion Drift (Level 30 - 40 Arcana Isolation Vault), Rotation A | Deimos/Cambion Drift (Level 40 - 50 Arcana Isolation Vault), Rotation A | Deimos/Cambion Drift (Level 50 - 60 Arcana Isolation Vault), Rotation A | Deimos/Cambion Drift (Level 30 - 40 Isolation Vault), Rotation A | Deimos/Cambion Drift (Level 40 - 50 Isolation Vault), Rotation A",
+   "wikiSection": "Residual",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Residual Arcanes are Kitgun Arcanes introduced in Update 29.5 (2020-11-19), obtainable from Arcana Isolation Vaults .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Primary Compression",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvergeRadialAttackOnAim",
+   "status": "partial",
+   "appText": "Listed by Hunhow vendor. | Price listed in the export: 15x Emerald Talent and 15x Crimson Talent.",
+   "wikiSection": "Primary",
+   "wikiSource": "location-column",
+   "wikiText": "The Kuva Wytch - 25% Scoria's Angel - 25% Hunhow Shop - 15 Crimson Talent and 15 Emerald Talent",
+   "wikiLinks": [
+    "The Kuva Wytch",
+    "Scoria's Angel",
+    "Hunhow",
+    "Crimson Talent",
+    "Crimson Talent",
+    "Emerald Talent",
+    "Emerald Talent"
+   ],
+   "missingWikiSources": [
+    "The Kuva Wytch",
+    "Scoria's Angel"
+   ]
+  },
+  {
+   "name": "Arcane Temperance",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/DamageReductionDuringRevive",
+   "status": "not_on_live_page",
+   "appText": "",
+   "wikiSection": null,
+   "wikiSource": null,
+   "wikiText": null,
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Pax Bolt",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyEfficiencyOnHeadshot",
+   "status": "wiki_prose_only",
+   "appText": "Sold by Rude Zuud.",
+   "wikiSection": "Pax",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Pax Arcanes are usable on Kitguns . Pax Arcanes are purchasable from Rude Zuud for 10,000 Standing 10,000 Solaris United standing requiring Rank 5 - Old Mate .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Secondary Encumber",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ExtraProcOnProc",
+   "status": "partial",
+   "appText": "Mars/Tyana Pass (Defense), Rotation C",
+   "wikiSection": "Secondary",
+   "wikiSource": "location-column",
+   "wikiText": "Mirror Defense (Rotation C) - 5.1% Otak 's Unearth Citrine Shop Deepmines Bounties (Rotation B) - 4% Deepmines Bounties (Rotation C) - 8% Deepmines Bounties ( The Steel Path , Rotation B) - 8% Deepmines Bounties (The Steel Path, Rotation C) - 10% Nightcap Shop",
+   "wikiLinks": [
+    "Mirror Defense",
+    "Otak",
+    "Bounty",
+    "The Steel Path",
+    "Nightcap"
+   ],
+   "missingWikiSources": [
+    "Otak",
+    "Bounty",
+    "The Steel Path",
+    "Nightcap"
+   ]
+  },
+  {
+   "name": "Melee Careen",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll",
+   "status": "partial",
+   "appText": "Sold by Roathe.",
+   "wikiSection": "Melee",
+   "wikiSource": "location-column",
+   "wikiText": "The Descendia (Steel Path) Roathe Shop - 5 Maphica",
+   "wikiLinks": [
+    "The Descendia",
+    "Roathe",
+    "Maphica",
+    "Maphica"
+   ],
+   "missingWikiSources": [
+    "The Descendia"
+   ]
+  },
+  {
+   "name": "Arcane Consequence",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneAimGlideOnHeadshot",
+   "status": "agree",
+   "appText": "Eidolon Teralyst | Eidolon Teralyst (Capture) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Venus/Vesper Strait (Skirmish), Rotation C | Pluto/Khufu Envoy (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Teralyst (Kill) - 14.95% Teralyst (Capture) - 12.05% Orphix Venus Proxima - 10.34% Orphix Neptune Proxima - 10.34% Orphix Pluto Proxima - 10%",
+   "wikiLinks": [
+    "Eidolon Teralyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Neptune Proxima",
+    "Pluto Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Arachne",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneBonusDamageOnWallLatch",
+   "status": "agree",
+   "appText": "Eidolon Hydrolyst | Eidolon Hydrolyst (Capture) | Duviri/Endless: Tier 9 (Normal) | Pluto/Khufu Envoy (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Hydrolyst (Kill) - 13.76% Hydrolyst (Capture) - 12.74% Orphix Pluto Proxima - 3.33% Orphix Veil Proxima - 2.82%",
+   "wikiLinks": [
+    "Eidolon Hydrolyst",
+    "Orphix (Mission)",
+    "Pluto Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Energize",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup",
+   "status": "agree",
+   "appText": "Eidolon Hydrolyst (Capture) | Veil/Erato (Skirmish), Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Hydrolyst (Capture) - 5% Orphix Veil Proxima - 1.41%",
+   "wikiLinks": [
+    "Eidolon Hydrolyst",
+    "Orphix (Mission)",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Molt Reconstruct",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/HealAlliesOnEnergySpent",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Seraph | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Molt",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 8,500 Standing 8,500",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Intention",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/HealthWhileUsingChanneledAbilities",
+   "status": "agree",
+   "appText": "Duviri/Endless: Repeated Rewards (Hard) | Duviri/Endless: Tier 1 (Hard) | Duviri/Endless: Tier 3 (Hard) | Duviri/Endless: Tier 4 (Hard)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "The Circuit 's The Steel Path Acrithis Shop",
+   "wikiLinks": [
+    "The Circuit",
+    "The Steel Path",
+    "Acrithis"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Residual Malodor",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/IceMistOnKill",
+   "status": "wiki_prose_only",
+   "appText": "Deimos/Cambion Drift (Level 30 - 40 Arcana Isolation Vault), Rotation B | Deimos/Cambion Drift (Level 40 - 50 Arcana Isolation Vault), Rotation B | Deimos/Cambion Drift (Level 50 - 60 Arcana Isolation Vault), Rotation B | Deimos/Cambion Drift (Level 30 - 40 Isolation Vault), Rotation B | Deimos/Cambion Drift (Level 40 - 50 Isolation Vault), Rotation B",
+   "wikiSection": "Residual",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Residual Arcanes are Kitgun Arcanes introduced in Update 29.5 (2020-11-19), obtainable from Arcana Isolation Vaults .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Residual Shock",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/LightningStrikeOnKill",
+   "status": "wiki_prose_only",
+   "appText": "Deimos/Cambion Drift (Level 30 - 40 Arcana Isolation Vault), Rotation A | Deimos/Cambion Drift (Level 40 - 50 Arcana Isolation Vault), Rotation A | Deimos/Cambion Drift (Level 50 - 60 Arcana Isolation Vault), Rotation A | Deimos/Cambion Drift (Level 30 - 40 Isolation Vault), Rotation A | Deimos/Cambion Drift (Level 40 - 50 Isolation Vault), Rotation A",
+   "wikiSection": "Residual",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Residual Arcanes are Kitgun Arcanes introduced in Update 29.5 (2020-11-19), obtainable from Arcana Isolation Vaults .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Rise",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/LongGunDamageOnReload",
+   "status": "partial",
+   "appText": "Lua/Circulus (Survival), Rotation B",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Conjunction Survival (Circulus, Rotation B) - 7.94% Archimedean Yonta Shop",
+   "wikiLinks": [
+    "Archimedean Yonta"
+   ],
+   "missingWikiSources": [
+    "Archimedean Yonta"
+   ]
+  },
+  {
+   "name": "Arcane Steadfast",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceAbility1Listener",
+   "status": "partial",
+   "appText": "Sold by Unearth Citrine.",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Mirror Defense (Rotation C) - 5.1% Otak 's Unearth Citrine Shop",
+   "wikiLinks": [
+    "Mirror Defense",
+    "Otak"
+   ],
+   "missingWikiSources": [
+    "Mirror Defense"
+   ]
+  },
+  {
+   "name": "Arcane Steadfast",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceAbility2Listener",
+   "status": "partial",
+   "appText": "Sold by Unearth Citrine.",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Mirror Defense (Rotation C) - 5.1% Otak 's Unearth Citrine Shop",
+   "wikiLinks": [
+    "Mirror Defense",
+    "Otak"
+   ],
+   "missingWikiSources": [
+    "Mirror Defense"
+   ]
+  },
+  {
+   "name": "Arcane Steadfast",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceAbility3Listener",
+   "status": "partial",
+   "appText": "Sold by Unearth Citrine.",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Mirror Defense (Rotation C) - 5.1% Otak 's Unearth Citrine Shop",
+   "wikiLinks": [
+    "Mirror Defense",
+    "Otak"
+   ],
+   "missingWikiSources": [
+    "Mirror Defense"
+   ]
+  },
+  {
+   "name": "Arcane Steadfast",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceAbility4Listener",
+   "status": "partial",
+   "appText": "Sold by Unearth Citrine.",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Mirror Defense (Rotation C) - 5.1% Otak 's Unearth Citrine Shop",
+   "wikiLinks": [
+    "Mirror Defense",
+    "Otak"
+   ],
+   "missingWikiSources": [
+    "Mirror Defense"
+   ]
+  },
+  {
+   "name": "Arcane Steadfast",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceOnCast",
+   "status": "partial",
+   "appText": "Mars/Tyana Pass (Defense), Rotation C",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Mirror Defense (Rotation C) - 5.1% Otak 's Unearth Citrine Shop",
+   "wikiLinks": [
+    "Mirror Defense",
+    "Otak"
+   ],
+   "missingWikiSources": [
+    "Otak"
+   ]
+  },
+  {
+   "name": "Arcane Awakening",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst | Eidolon Gantulyst (Capture) | Neptune/Mammon's Prospect (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Kill) - 18.25% Gantulyst (Capture) - 14.63% Orphix Neptune Proxima - 6.90% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Neptune Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Pulse",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst (Capture) | Duviri/Endless: Tier 9 (Normal) | Venus/Vesper Strait (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Capture) - 5.92% Orphix Venus Proxima - 3.45% Orphix Veil Proxima - 2.82%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Venus Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Eruption",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialKnockdownOnEnergyPickup",
+   "status": "agree",
+   "appText": "Eidolon Gantulyst | Eidolon Gantulyst (Capture) | Pluto/Khufu Envoy (Skirmish), Rotation C | Veil/Erato (Skirmish), Rotation C | Duviri/Endless: Tier 9 (Normal) | Duviri/Endless: Tier 1 (Normal) | Duviri/Endless: Tier 3 (Normal)",
+   "wikiSection": "Arcane",
+   "wikiSource": "location-column",
+   "wikiText": "Gantulyst (Kill) - 10.20% Gantulyst (Capture) - 9.25% Orphix Pluto Proxima - 6.67% Orphix Veil Proxima - 5.63%",
+   "wikiLinks": [
+    "Eidolon Gantulyst",
+    "Orphix (Mission)",
+    "Pluto Proxima",
+    "Veil Proxima"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Arcane Survival",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/SlowerBleedOutOnPredeath",
+   "status": "not_on_live_page",
+   "appText": "",
+   "wikiSection": null,
+   "wikiSource": null,
+   "wikiText": null,
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Residual Viremia",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ToxicBloodOnKill",
+   "status": "wiki_prose_only",
+   "appText": "Deimos/Cambion Drift (Level 30 - 40 Arcana Isolation Vault), Rotation B | Deimos/Cambion Drift (Level 40 - 50 Arcana Isolation Vault), Rotation B | Deimos/Cambion Drift (Level 50 - 60 Arcana Isolation Vault), Rotation B | Deimos/Cambion Drift (Level 30 - 40 Isolation Vault), Rotation B | Deimos/Cambion Drift (Level 40 - 50 Isolation Vault), Rotation B",
+   "wikiSection": "Residual",
+   "wikiSource": "section-prose",
+   "wikiText": "[ edit | edit ] Residual Arcanes are Kitgun Arcanes introduced in Update 29.5 (2020-11-19), obtainable from Arcana Isolation Vaults .",
+   "wikiLinks": [],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Eternal Onslaught",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/AmpOnEnergyDepletedCritChance",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Watcher | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Eternal",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 5,500 Standing 5,500",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Eternal Logistics",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/AmpOnVoidSlingAmpAmmoEfficiency",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Seraph | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Eternal",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 8,500 Standing 8,500",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Emergence Dissipate",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/EnergyOnGhostDissipate",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Angel | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Emergence",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 10,000 Standing 10,000",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Emergence Savior",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnDeathInvulnerability",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Fallen | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Emergence",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 5,000 Standing 5,000",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Emergence Renewed",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnEnergyDepletedRegenEnergy",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Guardian | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Emergence",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 7,500 Standing 7,500",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Eternal Eradicate",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnOperatorAbilityIncreaseDamage",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Fallen | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Eternal",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 5,000 Standing 5,000",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Fractalized Reset",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/PrimaryOnAbilityReloadSpeed",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Fallen | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Fractalized",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 5,000 Standing 5,000",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Cascadia Overcharge",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnOvershieldCritChance",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Angel | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Cascadia",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 10,000 Standing 10,000",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Cascadia Accuracy",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnRollCritChanceOnHeadshot",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Fallen | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Cascadia",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 5,000 Standing 5,000",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Cascadia Empowered",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnStatusProcBonusDamage",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Guardian | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Cascadia",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 7,500 Standing 7,500",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Molt Vigor",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/WarframeOnOperatorAbilityPowerStrength",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Fallen | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Molt",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 5,000 Standing 5,000",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  },
+  {
+   "name": "Molt Efficiency",
+   "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/WarframeOnShieldUptimePowerDuration",
+   "status": "agree",
+   "appText": "The Holdfasts (Cavalero), Guardian | Void Angel | Ravenous Void Angel | Thrax Centurion | Thrax Legatus",
+   "wikiSection": "Molt",
+   "wikiSource": "location-column",
+   "wikiText": "Void Angel - 1.67% Ravenous Void Angel - 0.67% Thrax Centurion - 0.33% Thrax Legatus - 0.33% 7,500 Standing 7,500",
+   "wikiLinks": [
+    "Void Angel",
+    "Thrax Centurion",
+    "Thrax Legatus",
+    "Standing",
+    "Standing"
+   ],
+   "missingWikiSources": []
+  }
+ ]
+}

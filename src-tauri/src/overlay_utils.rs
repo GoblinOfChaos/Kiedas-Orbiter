@@ -2,7 +2,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 #[cfg(target_os = "linux")]
 use std::time::Duration;
-use tauri::{AppHandle, Manager, PhysicalPosition, WebviewWindow, WebviewUrl, WebviewWindowBuilder};
+use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, WebviewWindow, WebviewUrl, WebviewWindowBuilder};
 
 static AOT_KEEPER_INSTALLED: Mutex<Vec<String>> = Mutex::new(Vec::new());
 static SHOWN_OVERLAYS: Mutex<Vec<String>> = Mutex::new(Vec::new());
@@ -15,6 +15,50 @@ use std::sync::LazyLock;
 /// for ALL windows after any `add_child` call corrupts the internal registry.
 static CACHED_OVERLAY_WINDOWS: LazyLock<Mutex<HashMap<String, WebviewWindow>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
+
+// Settings tests keep the chosen screen through content-driven resizing.
+static TEST_OVERLAY_MONITORS: LazyLock<Mutex<HashMap<String, tauri::Monitor>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
+
+pub(crate) fn clear_test_overlay_monitor(label: &str) {
+    TEST_OVERLAY_MONITORS.lock().unwrap().remove(label);
+}
+
+pub(crate) fn show_test_overlay_window(app: &AppHandle, label: &str) -> Result<(), String> {
+    if !matches!(label, "overlay-relic" | "overlay-relic-picker" | "overlay-riven-current" | "overlay-riven-new") {
+        return Err("unsupported test overlay".to_string());
+    }
+    let monitor = get_overlay_monitor(app, "overlay-tr")?;
+    TEST_OVERLAY_MONITORS.lock().unwrap().insert(label.to_string(), monitor);
+    let result = show_window_internal(app, label);
+    if result.is_err() { clear_test_overlay_monitor(label); }
+    result
+}
+
+/// Record each synchronous notification step without changing its thread or result.
+/// A begin without a matching result identifies the operation that did not return.
+pub(crate) fn notification_step<T>(
+    label: &str,
+    step: &str,
+    action: impl FnOnce() -> Result<T, String>,
+) -> Result<T, String> {
+    if !matches!(label, "overlay-tl" | "overlay-tr" | "overlay-tc") {
+        return action();
+    }
+    let thread = std::thread::current();
+    let context = format!("[NOTIFICATION] label={label} step={step} thread={:?} name={}",
+        thread.id(), thread.name().unwrap_or("unnamed"));
+    let started = std::time::Instant::now();
+    let phase = "begin";
+    crate::logger::log_message(&format!("{context} phase={phase}"));
+    let result = action();
+    let phase = match &result {
+        Ok(_) => "ok".to_string(),
+        Err(error) => format!("error error={error}"),
+    };
+    crate::logger::log_message(&format!("{context} phase={phase} elapsed_ms={}", started.elapsed().as_millis()));
+    result
+}
 
 fn get_or_create_overlay_window(app_handle: &AppHandle, label: &str) -> Result<WebviewWindow, String> {
     // Check cache first — bypasses Tauri's corrupted registry.
@@ -104,6 +148,9 @@ fn stop_sidebar_ungrab_timer() {
 }
 
 pub fn get_overlay_monitor(app_handle: &AppHandle, label: &str) -> Result<tauri::Monitor, String> {
+    if let Some(monitor) = TEST_OVERLAY_MONITORS.lock().unwrap().get(label).cloned() {
+        return Ok(monitor);
+    }
     let monitors = app_handle
         .available_monitors()
         .map_err(|e| e.to_string())?;
@@ -283,7 +330,6 @@ extern "C" {
 }
 
 #[cfg(target_os = "linux")]
-#[allow(dead_code)]
 pub fn init_x11_threading() {
     unsafe { XInitThreads(); }
 }
@@ -485,12 +531,13 @@ fn create_overlay_window(app_handle: &AppHandle, label: &str) -> Result<tauri::W
         .skip_taskbar(true)
         .resizable(true)
         .visible(false);
-    let window = builder.build().map_err(|e| format!("failed to create overlay '{}': {}", label, e))?;
+    let window = notification_step(label, "create.build", || builder.build()
+        .map_err(|e| format!("failed to create overlay '{}': {}", label, e)))?;
 
-    window.show().map_err(|e| e.to_string())?;
+    notification_step(label, "create.initial-show", || window.show().map_err(|e| e.to_string()))?;
     #[cfg(target_os = "linux")]
-    { let _ = crate::ensure_gtk_overlay_wrapper(&window); }
-    window.hide().map_err(|e| e.to_string())?;
+    { let _ = notification_step(label, "create.gtk-wrapper", || crate::ensure_gtk_overlay_wrapper(&window)); }
+    notification_step(label, "create.initial-hide", || window.hide().map_err(|e| e.to_string()))?;
 
     Ok(window)
 }
@@ -518,13 +565,13 @@ pub fn show_window_internal(app_handle: &AppHandle, label: &str) -> Result<(), S
         return show_sidebar_internal(app_handle, &side, width);
     }
 
-    let window = get_or_create_overlay_window(app_handle, label)?;
+    let window = notification_step(label, "show.window", || get_or_create_overlay_window(app_handle, label))?;
 
     #[cfg_attr(target_os = "linux", allow(unused_variables))]
-    let already_visible = window.is_visible().unwrap_or(false);
+    let already_visible = notification_step(label, "show.visibility", || window.is_visible().map_err(|e| e.to_string())).unwrap_or(false);
 
     // Install AOT keeper once per window
-    {
+    notification_step(label, "show.aot-keeper", || {
         let mut installed = AOT_KEEPER_INSTALLED.lock().unwrap();
         if !installed.contains(&label.to_string()) {
             let w = window.clone();
@@ -540,21 +587,23 @@ pub fn show_window_internal(app_handle: &AppHandle, label: &str) -> Result<(), S
             });
             installed.push(label.to_string());
         }
-    }
+        Ok(())
+    })?;
 
     // Track that this overlay has been shown (for resurrection on main deiconify).
-    {
+    notification_step(label, "show.track", || {
         let mut shown = SHOWN_OVERLAYS.lock().unwrap();
         if !shown.contains(&label.to_string()) {
             shown.push(label.to_string());
         }
-    }
+        Ok(())
+    })?;
 
     // Shield: on main-window state change, re-show tracked overlays on the next
     // idle tick - never synchronously inside main's own state transition, which
     // can corrupt KWin's client-list bookkeeping (WithdrawnState vs IconicState).
     #[cfg(target_os = "linux")]
-    {
+    notification_step(label, "show.main-shield", || {
         use gtk::prelude::*;
         let mut installed = AOT_KEEPER_INSTALLED.lock().unwrap();
         if !installed.contains(&"main-win-shield".to_string()) {
@@ -582,9 +631,10 @@ pub fn show_window_internal(app_handle: &AppHandle, label: &str) -> Result<(), S
             }
             installed.push("main-win-shield".to_string());
         }
-    }
+        Ok(())
+    })?;
 
-    let monitor = get_overlay_monitor(app_handle, label)?;
+    let monitor = notification_step(label, "show.monitor", || get_overlay_monitor(app_handle, label))?;
     let (w, h) = get_last_overlay_size(label).unwrap_or_else(|| overlay_size(label));
     let pos = calculate_position(label, &monitor, w, h);
 
@@ -597,12 +647,12 @@ pub fn show_window_internal(app_handle: &AppHandle, label: &str) -> Result<(), S
 
     #[cfg(target_os = "linux")]
     {
-        let was_visible = window.is_visible().unwrap_or(false);
+        let was_visible = notification_step(label, "show.linux-visibility", || window.is_visible().map_err(|e| e.to_string())).unwrap_or(false);
 
         // Keep track of which window had focus before we show the overlay
-        main_had_focus = app_handle.get_webview_window("main")
+        main_had_focus = notification_step(label, "show.main-focus", || Ok(app_handle.get_webview_window("main")
             .and_then(|w| w.is_focused().ok())
-            .unwrap_or(false);
+            .unwrap_or(false)))?;
 
         // Transient for main window so KWin iconifies the overlay together
         // with the main window - deiconify handler catches the ICONIFIED
@@ -611,24 +661,33 @@ pub fn show_window_internal(app_handle: &AppHandle, label: &str) -> Result<(), S
         // event, so the handler never fires.
         let is_notification = matches!(label, "overlay-tl" | "overlay-tr" | "overlay-tc");
         if is_notification {
-            if let Some(main_win) = app_handle.get_webview_window("main") {
-                set_transient_for(&window, &main_win);
-            }
+            notification_step(label, "show.transient", || {
+                if let Some(main_win) = app_handle.get_webview_window("main") {
+                    set_transient_for(&window, &main_win);
+                }
+                Ok(())
+            })?;
         }
 
         // --- Override Redirect ---
         // Detach from KWin's placement policy so it cannot center the window.
         use gtk::prelude::*;
-        if let Ok(gtk_win) = window.gtk_window() {
-            gtk_win.realize();
-            if let Some(gdk_win) = gtk_win.window() {
-                gdk_win.set_override_redirect(true);
+        notification_step(label, "show.override-redirect", || {
+            if let Ok(gtk_win) = window.gtk_window() {
+                gtk_win.realize();
+                if let Some(gdk_win) = gtk_win.window() {
+                    gdk_win.set_override_redirect(true);
+                }
             }
-        }
+            Ok(())
+        })?;
 
-        if let Some((xdisplay, xid)) = get_x11_ids(&window) {
-            apply_x11_overlay_hints(xdisplay, xid, was_visible, None);
-        }
+        notification_step(label, "show.x11-hints", || {
+            if let Some((xdisplay, xid)) = get_x11_ids(&window) {
+                apply_x11_overlay_hints(xdisplay, xid, was_visible, None);
+            }
+            Ok(())
+        })?;
 
         // Position is set via single authoritative X11 XMoveWindow call after
         // show/map - no Tauri set_position call here to avoid racing with X11.
@@ -636,28 +695,31 @@ pub fn show_window_internal(app_handle: &AppHandle, label: &str) -> Result<(), S
 
         if !was_visible {
             // First show: Tauri's show() acts as the XMapWindow
-            window.show().map_err(|e| format!("show() failed: {e}"))?;
+            notification_step(label, "show.window-show", || window.show().map_err(|e| format!("show() failed: {e}")))?;
             // Let KWin finish any MapNotify processing before we force the
             // position - the XSync + sleep window ensures our move wins.
-            unsafe {
-                if let Some((xdisplay, _)) = get_x11_ids(&window) {
-                    XSync(xdisplay, 0);
+            notification_step(label, "show.x11-sync", || {
+                unsafe {
+                    if let Some((xdisplay, _)) = get_x11_ids(&window) {
+                        XSync(xdisplay, 0);
+                    }
                 }
-            }
+                Ok(())
+            })?;
             std::thread::sleep(std::time::Duration::from_millis(50));
         }
         // If was_visible, apply_x11_overlay_hints already did unmap+remap
 
         // Override position via XMoveWindow (more reliable than GTK for ARGB windows)
-        force_position_x11(&window, pos.x, pos.y);
-        install_deiconify_handler(&window, label);
+        notification_step(label, "show.position", || { force_position_x11(&window, pos.x, pos.y); Ok(()) })?;
+        notification_step(label, "show.deiconify", || { install_deiconify_handler(&window, label); Ok(()) })?;
     }
 
     #[cfg(not(target_os = "linux"))]
     {
-        let _ = force_position_tauri(&window, pos.x, pos.y);
+        let _ = notification_step(label, "show.position", || force_position_tauri(&window, pos.x, pos.y));
         if !already_visible {
-            window.show().map_err(|e| format!("show() failed: {e}"))?;
+            notification_step(label, "show.window-show", || window.show().map_err(|e| format!("show() failed: {e}")))?;
         }
     }
 
@@ -678,34 +740,60 @@ pub fn show_window_internal(app_handle: &AppHandle, label: &str) -> Result<(), S
     // set_size.  Must stay above the game window at all times.
     #[cfg(target_os = "linux")]
     {
-        raise_x11(&window);
-        window.set_always_on_top(true)
-            .map_err(|e| format!("set_always_on_top failed: {e}"))?;
+        notification_step(label, "show.raise", || { raise_x11(&window); Ok(()) })?;
+        notification_step(label, "show.always-on-top", || window.set_always_on_top(true)
+            .map_err(|e| format!("set_always_on_top failed: {e}")))?;
     }
     // Sidebar overlay must stay interactive (click-through breaks nav/screens).
     if label != "overlay-sidebar" {
-        window.set_ignore_cursor_events(true)
-            .map_err(|e| format!("set_ignore_cursor_events failed: {e}"))?;
+        notification_step(label, "show.click-through", || window.set_ignore_cursor_events(true)
+            .map_err(|e| format!("set_ignore_cursor_events failed: {e}")))?;
     }
     #[cfg(target_os = "linux")]
-    window.set_skip_taskbar(true)
-        .map_err(|e| format!("set_skip_taskbar failed: {e}"))?;
+    notification_step(label, "show.skip-taskbar", || window.set_skip_taskbar(true)
+        .map_err(|e| format!("set_skip_taskbar failed: {e}")))?;
 
-    apply_platform_patches(&window)?;
+    notification_step(label, "show.platform-patches", || apply_platform_patches(&window))?;
 
     // Restore main window focus if it was focused before showing overlay
     if main_had_focus {
-        if let Some(main_win) = app_handle.get_webview_window("main") {
-            let _ = main_win.set_focus();
-        }
+        notification_step(label, "show.restore-focus", || {
+            if let Some(main_win) = app_handle.get_webview_window("main") {
+                let _ = main_win.set_focus();
+            }
+            Ok(())
+        })?;
     }
 
     Ok(())
 }
 
 // ── Sidebar overlay window (dedicated window, never mutates main) ────────────
-// Uses a fresh overlay-sidebar window with OSD hints via apply_x11_overlay_hints
-// (same path as the working notification overlays).  Main is never touched.
+// Reuses one cached overlay-sidebar window. Main is never touched.
+
+fn log_sidebar_window(app: &AppHandle, window: &WebviewWindow, action: &str) {
+    #[cfg(target_os = "linux")]
+    let xid = get_x11_ids(window).map(|(_, xid)| xid);
+    #[cfg(not(target_os = "linux"))]
+    let xid: Option<u64> = None;
+    crate::logger::log_to_disk(app, &format!(
+        "[SIDEBAR] action={action} pid={} xid={xid:?} size={:?} position={:?} visible={:?}",
+        std::process::id(), window.inner_size(), window.outer_position(), window.is_visible()
+    ));
+}
+
+fn sidebar_geometry(monitor: &tauri::Monitor, entry_width: u32, side: &str) -> (i32, i32, u32, u32) {
+    let mon_x = monitor.position().x;
+    let mon_y = monitor.position().y;
+    let mon_w = monitor.size().width;
+    let mon_h = monitor.size().height;
+    let phys_w = entry_width.max(200).min((mon_w as f64 * 0.9) as u32).max(1);
+    let target_x = match side {
+        "right" => mon_x + mon_w as i32 - phys_w as i32,
+        _ => mon_x,
+    };
+    (target_x, mon_y, phys_w, mon_h)
+}
 
 pub fn show_sidebar_internal(
     app_handle: &AppHandle,
@@ -713,20 +801,20 @@ pub fn show_sidebar_internal(
     entry_width: u32,
 ) -> Result<(), String> {
     let window = get_or_create_overlay_window(app_handle, "overlay-sidebar")?;
+    show_existing_sidebar(app_handle, window, side, entry_width)
+}
 
-    let was_visible = window.is_visible().unwrap_or(false);
-
+fn show_existing_sidebar(
+    app_handle: &AppHandle,
+    window: WebviewWindow,
+    side: &str,
+    entry_width: u32,
+) -> Result<(), String> {
     let monitor = get_overlay_monitor(app_handle, "overlay-sidebar")?;
-    let mon_x = monitor.position().x;
-    let mon_y = monitor.position().y;
-    let mon_w = monitor.size().width as i32;
-    let mon_h = monitor.size().height;
-
-    let phys_w = entry_width.max(200).min((mon_w as f64 * 0.9) as u32);
-    let target_x = match side {
-        "right" => mon_x + mon_w - phys_w as i32,
-        _       => mon_x,
-    };
+    let (target_x, mon_y, phys_w, mon_h) = sidebar_geometry(&monitor, entry_width, side);
+    crate::logger::log_to_disk(app_handle, &format!(
+        "[SIDEBAR] action=show-request side={side} size={phys_w}x{mon_h} position={target_x},{mon_y}"
+    ));
 
     // Register in SHOWN_OVERLAYS so the focus watcher can track this window (deduplicated).
     {
@@ -737,7 +825,11 @@ pub fn show_sidebar_internal(
     }
 
     let win = window.clone();
+    let app = app_handle.clone();
     window.run_on_main_thread(move || {
+        // Re-check after queued hotkey/focus operations, not on the caller thread.
+        if !sidebar_expected(&app) { return; }
+        let was_visible = win.is_visible().unwrap_or(false);
         #[cfg(target_os = "linux")]
         let x11_ids;
 
@@ -752,18 +844,20 @@ pub fn show_sidebar_internal(
             }
             x11_ids = get_x11_ids(&win);
             if let Some((xdisplay, xid)) = x11_ids {
-                apply_x11_overlay_hints(xdisplay, xid, was_visible,
+                // Sidebar hides explicitly below. Re-showing an already visible
+                // window must not unmap/remap it and leave a stale painted copy.
+                apply_x11_overlay_hints(xdisplay, xid, false,
                     Some((target_x, mon_y, phys_w, mon_h)));
             }
         }
 
-        let _ = win.set_size(tauri::Size::Physical(tauri::PhysicalSize { width: phys_w, height: mon_h }));
-        let _ = win.set_position(tauri::Position::Physical(tauri::PhysicalPosition { x: target_x, y: mon_y }));
+        let size_result = win.set_size(tauri::Size::Physical(tauri::PhysicalSize { width: phys_w, height: mon_h }));
+        let position_result = win.set_position(tauri::Position::Physical(tauri::PhysicalPosition { x: target_x, y: mon_y }));
         let _ = win.set_always_on_top(true);
         let _ = win.set_skip_taskbar(true);
         if !was_visible {
             if let Err(e) = win.show() {
-                eprintln!("[SIDEBAR] win.show() failed: {}", e);
+                crate::logger::log_to_disk(&app, &format!("[SIDEBAR] action=show error={e}"));
             }
         }
 
@@ -793,20 +887,71 @@ pub fn show_sidebar_internal(
                 XSync(xdisplay, 0);
             }
         }
+        crate::logger::log_to_disk(&app, &format!(
+            "[SIDEBAR] action=show-result size={size_result:?} position={position_result:?}"
+        ));
+        log_sidebar_window(&app, &win, "show");
+        start_sidebar_ungrab_timer();
     }).map_err(|e| format!("run_on_main_thread failed: {e}"))?;
-
-    // Background timer: periodically release Wine's X grab so clicks
-    // keep reaching the sidebar while it's visible.
-    start_sidebar_ungrab_timer();
 
     Ok(())
 }
 
+pub fn resize_sidebar_internal(app_handle: &AppHandle, side: &str, entry_width: u32) -> Result<(), String> {
+    let window = find_overlay_window(app_handle, "overlay-sidebar")
+        .ok_or_else(|| "sidebar window not found".to_string())?;
+    let monitor = get_overlay_monitor(app_handle, "overlay-sidebar")?;
+    let (target_x, mon_y, phys_w, mon_h) = sidebar_geometry(&monitor, entry_width, side);
+    crate::logger::log_to_disk(app_handle, &format!(
+        "[SIDEBAR] action=resize side={side} size={phys_w}x{mon_h} position={target_x},{mon_y}"
+    ));
+    let win = window.clone();
+    let app = app_handle.clone();
+    window.run_on_main_thread(move || {
+        if !sidebar_expected(&app) { return; }
+        let size_result = win.set_size(tauri::Size::Physical(tauri::PhysicalSize { width: phys_w, height: mon_h }));
+        let position_result = win.set_position(tauri::Position::Physical(tauri::PhysicalPosition { x: target_x, y: mon_y }));
+        // Update GTK's bookkeeping above and the override-redirect X11 window
+        // itself below. Resizing must never map a focus-hidden sidebar.
+        #[cfg(target_os = "linux")]
+        if let Some((xdisplay, xid)) = get_x11_ids(&win) {
+            unsafe {
+                XMoveResizeWindow(xdisplay, xid, target_x, mon_y, phys_w, mon_h);
+                XSync(xdisplay, 0);
+            }
+        }
+        crate::logger::log_to_disk(&app, &format!(
+            "[SIDEBAR] action=resize-result size={size_result:?} position={position_result:?}"
+        ));
+        log_sidebar_window(&app, &win, "resize-applied");
+    }).map_err(|e| e.to_string())
+}
+
 pub fn hide_sidebar_internal(app_handle: &AppHandle) {
-    stop_sidebar_ungrab_timer();
     clear_shown_overlay("overlay-sidebar");
+    hide_sidebar_window(app_handle, "hotkey");
+}
+
+fn hide_sidebar_window(app_handle: &AppHandle, reason: &'static str) {
     if let Some(window) = find_overlay_window(app_handle, "overlay-sidebar") {
-        let _ = window.hide();
+        let win = window.clone();
+        let app = app_handle.clone();
+        let result = window.run_on_main_thread(move || {
+            stop_sidebar_ungrab_timer();
+            let result = win.hide();
+            #[cfg(target_os = "linux")]
+            if let Some((xdisplay, xid)) = get_x11_ids(&win) {
+                unsafe {
+                    XUnmapWindow(xdisplay, xid);
+                    XSync(xdisplay, 0);
+                }
+            }
+            crate::logger::log_to_disk(&app, &format!("[SIDEBAR] action=hide reason={reason} result={result:?}"));
+            log_sidebar_window(&app, &win, "hide-applied");
+        });
+        if let Err(error) = result {
+            crate::logger::log_to_disk(app_handle, &format!("[SIDEBAR] action=hide error={error}"));
+        }
     }
 }
 
@@ -826,18 +971,41 @@ fn overlay_size(label: &str) -> (f64, f64) {
 
 
 
+/// Whether a `resize_overlay_window` request carries a real size that should
+/// be remembered. Hide requests — the tiny size (1x1) the card page sends to
+/// hide the window — must NOT overwrite the last real remembered size: the
+/// next `show_window_internal` reads the remembered size to compute the
+/// top-right position, and a remembered width of 1 maps the window ~420 px
+/// too far right before the real card size snaps it back. The height
+/// threshold is the exact same one the hide branch of
+/// `resize_overlay_window` uses (height > 40.0), so the remember decision and
+/// the hide decision can never disagree.
+fn should_remember_overlay_size(height: f64) -> bool {
+    height > 40.0
+}
+
 pub fn resize_overlay_window(
     app_handle: &AppHandle,
     label: &str,
     width: f64,
     height: f64,
 ) -> Result<(), String> {
-    set_last_overlay_size(label, width, height);
+    notification_step(label, "resize.remember-size", || {
+        // FIX 1: a hide request (the tiny 1x1 size the card page sends to
+        // hide the window) must NOT poison the remembered window size.
+        // Only remember real sizes — the ones the resize branch below will
+        // actually apply; a hide keeps the last real size (and a
+        // never-resized window keeps its default untouched).
+        if should_remember_overlay_size(height) {
+            set_last_overlay_size(label, width, height);
+        }
+        Ok(())
+    })?;
 
-    let window = get_or_create_overlay_window(app_handle, label)?;
+    let window = notification_step(label, "resize.window", || get_or_create_overlay_window(app_handle, label))?;
 
-    if height > 40.0 {
-        let monitor = get_overlay_monitor(app_handle, label)?;
+    if should_remember_overlay_size(height) {
+        let monitor = notification_step(label, "resize.monitor", || get_overlay_monitor(app_handle, label))?;
         let pos = calculate_position(label, &monitor, width, height);
         let scale = monitor.scale_factor();
         let phys_w = (width * scale) as u32;
@@ -847,47 +1015,66 @@ pub fn resize_overlay_window(
         
         #[cfg(target_os = "linux")]
         {
-            let was_visible = window.is_visible().unwrap_or(false);
-            if let Some((xdisplay, xid)) = get_x11_ids(&window) {
-                apply_x11_overlay_hints(xdisplay, xid, was_visible, None);
-            }
+            let was_visible = notification_step(label, "resize.visibility", || window.is_visible().map_err(|e| e.to_string())).unwrap_or(false);
+            // FIX 2: a notification window that is already visible and was
+            // already painted was also already given its X11 hints (above,
+            // sticky, undecorated) by show_window_internal moments earlier
+            // in the same request. Unmapping and remapping it here — only
+            // ~10-30 ms after the card painted — makes the window system
+            // keep the old frame while the overlay is remapped, which shows
+            // up as a duplicate "ghost" notification card. For such windows
+            // we pass already_mapped = false, which rewrites the very same
+            // properties (XChangeProperty in replace mode is idempotent)
+            // without ever unmapping. Non-notification overlays (relic,
+            // riven, sidebar) keep the unmap/remap so KWin re-evaluates
+            // their window layer, and a window that was hidden still gets
+            // its hints applied here, with the show() below acting as the
+            // first map.
+            let is_notification = matches!(label, "overlay-tl" | "overlay-tr" | "overlay-tc");
+            let hints_already_mapped = was_visible && !is_notification;
+            notification_step(label, "resize.x11-hints", || {
+                if let Some((xdisplay, xid)) = get_x11_ids(&window) {
+                    apply_x11_overlay_hints(xdisplay, xid, hints_already_mapped, None);
+                }
+                Ok(())
+            })?;
             if !was_visible {
-                window.show().map_err(|e| format!("show failed: {e}"))?;
+                notification_step(label, "resize.show", || window.show().map_err(|e| format!("show failed: {e}")))?;
             }
-            force_position_x11(&window, pos.x, pos.y);
+            notification_step(label, "resize.position", || { force_position_x11(&window, pos.x, pos.y); Ok(()) })?;
         }
 
         #[cfg(not(target_os = "linux"))]
         {
-            let _ = force_position_tauri(&window, pos.x, pos.y);
-            window.show().map_err(|e| format!("show failed: {e}"))?;
+            let _ = notification_step(label, "resize.position", || force_position_tauri(&window, pos.x, pos.y));
+            notification_step(label, "resize.show", || window.show().map_err(|e| format!("show failed: {e}")))?;
         }
 
         // Only force backing-store invalidation (1x1 resize) when the window
         // was hidden — incremental resizes on a visible window don't need it
         // and the 1x1 flash is visually jarring.
-        if !window.is_visible().unwrap_or(false) {
-            let _ = window.set_size(tauri::Size::Physical(tauri::PhysicalSize { width: 1, height: 1 }));
+        if !notification_step(label, "resize.current-visibility", || window.is_visible().map_err(|e| e.to_string())).unwrap_or(false) {
+            let _ = notification_step(label, "resize.invalidate", || window.set_size(tauri::Size::Physical(tauri::PhysicalSize { width: 1, height: 1 })).map_err(|e| e.to_string()));
         }
-        window
+        notification_step(label, "resize.size", || window
             .set_size(tauri::Size::Physical(tauri::PhysicalSize { width: phys_w, height: phys_h }))
-            .map_err(|e| format!("set_size failed: {e}"))?;
+            .map_err(|e| format!("set_size failed: {e}")))?;
 
         // Raise, AOT, and click-through AFTER size is final so KWin doesn't
         // undo XRaiseWindow on ConfigureNotify from the set_size above.
         #[cfg(target_os = "linux")]
         {
-            raise_x11(&window);
-            window.set_always_on_top(true)
-                .map_err(|e| format!("set_always_on_top failed: {e}"))?;
-            window.set_skip_taskbar(true)
-                .map_err(|e| format!("set_skip_taskbar failed: {e}"))?;
+            notification_step(label, "resize.raise", || { raise_x11(&window); Ok(()) })?;
+            notification_step(label, "resize.always-on-top", || window.set_always_on_top(true)
+                .map_err(|e| format!("set_always_on_top failed: {e}")))?;
+            notification_step(label, "resize.skip-taskbar", || window.set_skip_taskbar(true)
+                .map_err(|e| format!("set_skip_taskbar failed: {e}")))?;
         }
-        window.set_ignore_cursor_events(true)
-            .map_err(|e| format!("set_ignore_cursor_events failed: {e}"))?;
+        notification_step(label, "resize.click-through", || window.set_ignore_cursor_events(true)
+            .map_err(|e| format!("set_ignore_cursor_events failed: {e}")))?;
     } else {
-        clear_shown_overlay(label);
-        window.hide().map_err(|e| format!("hide failed: {e}"))?;
+        notification_step(label, "resize.hide.clear-tracking", || { clear_shown_overlay(label); Ok(()) })?;
+        notification_step(label, "resize.hide", || window.hide().map_err(|e| format!("hide failed: {e}")))?;
     }
 
     Ok(())
@@ -1116,9 +1303,14 @@ fn focus_decision(focused_now: bool, was_focused: bool, active_window_is_ours: b
     }
 }
 
-/// Start a background thread that monitors Warframe's window position and focus
-/// state.  When Warframe loses focus, all non-notification overlays are hidden;
-/// when it regains focus, previously-tracked overlays are re-shown.
+fn sidebar_expected(app_handle: &AppHandle) -> bool {
+    // Drop the saved-state lock before taking the shown-list lock.
+    let active = app_handle.state::<crate::AppState>().sidebar_saved.lock().unwrap().active;
+    active && SHOWN_OVERLAYS.lock().unwrap().iter().any(|label| label == "overlay-sidebar")
+}
+
+
+/// Monitor Warframe focus, hiding and restoring the tracked game overlays.
 pub fn spawn_focus_watcher(app_handle: &AppHandle) {
     if FOCUS_WATCHER_RUNNING.swap(true, Ordering::SeqCst) {
         return;
@@ -1169,7 +1361,8 @@ pub fn spawn_focus_watcher(app_handle: &AppHandle) {
                 FocusDecision::Hide => {
                 crate::logger::log_to_disk(&ah, "[FOCUS_WATCHER] transition: focused -> unfocused, hiding overlays");
                 had_visible.clear();
-                for label in SHOWN_OVERLAYS.lock().unwrap().iter() {
+                let shown = SHOWN_OVERLAYS.lock().unwrap().clone();
+                for label in shown.iter() {
                     let is_notification = matches!(
                         label.as_str(),
                         "overlay-tl" | "overlay-tr" | "overlay-tc"
@@ -1179,12 +1372,22 @@ pub fn spawn_focus_watcher(app_handle: &AppHandle) {
                         continue;
                     }
                     if !is_notification {
-                        had_visible.push(label.clone());
                         if is_sidebar {
-                            stop_sidebar_ungrab_timer();
-                        }
-                        if let Some(w) = find_overlay_window(&ah, label) {
-                            let _ = w.hide();
+                            hide_sidebar_window(&ah, "focus-loss");
+                            {
+                                let state = ah.state::<crate::AppState>();
+                                let mut saved = state.sidebar_saved.lock().unwrap();
+                                saved.active = false;
+                                saved.side = None;
+                            }
+                            clear_shown_overlay("overlay-sidebar");
+                            let _ = ah.emit("sidebar-visible", serde_json::json!({ "visible": false }));
+                            crate::logger::log_to_disk(&ah, "[SIDEBAR] action=focus-loss-close");
+                        } else {
+                            had_visible.push(label.clone());
+                            if let Some(w) = find_overlay_window(&ah, label) {
+                                let _ = w.hide();
+                            }
                         }
                     }
                 }
@@ -1200,7 +1403,7 @@ pub fn spawn_focus_watcher(app_handle: &AppHandle) {
 
 #[cfg(test)]
 mod tests {
-    use super::{focus_decision, FocusDecision};
+    use super::{focus_decision, should_remember_overlay_size, FocusDecision};
 
     #[test]
     fn focus_decision_covers_all_transition_states() {
@@ -1208,6 +1411,19 @@ mod tests {
         assert_eq!(focus_decision(false, true, true), FocusDecision::KeepWaiting);
         assert_eq!(focus_decision(false, true, false), FocusDecision::Hide);
         assert_eq!(focus_decision(false, false, false), FocusDecision::Nothing);
+    }
+
+    #[test]
+    fn hide_requests_do_not_poison_the_remembered_size() {
+        // The tiny 1x1 size the card page sends to hide the window must not
+        // be remembered as a real size.
+        assert!(!should_remember_overlay_size(1.0));
+        // At or below the small-height threshold the hide branch uses (40).
+        assert!(!should_remember_overlay_size(40.0));
+        assert!(!should_remember_overlay_size(39.0));
+        // Just above the threshold, and a real card height, are remembered.
+        assert!(should_remember_overlay_size(41.0));
+        assert!(should_remember_overlay_size(150.0));
     }
 }
 

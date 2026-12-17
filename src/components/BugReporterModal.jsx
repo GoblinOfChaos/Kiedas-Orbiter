@@ -41,7 +41,7 @@ export default function BugReporterModal({ isOpen, onClose, initialDescription =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div data-bug-reporter-modal className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
       <div className="bg-kronos-base w-full max-w-lg rounded-2xl border border-white/10 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 bg-kronos-panel/30">
           <div className="flex items-center gap-3 text-kronos-accent">
@@ -63,7 +63,7 @@ export default function BugReporterModal({ isOpen, onClose, initialDescription =
             </label>
             <textarea
               autoFocus
-              className="w-full h-32 bg-[#12161f] text-white border border-white/20 rounded-xl p-4 text-sm focus:outline-none focus:border-kronos-accent resize-none transition-all placeholder:text-zinc-500"
+              className="w-full h-32 bg-[#12161f] text-white border border-white/20 rounded-xl p-4 text-sm focus:outline-hidden focus:border-kronos-accent resize-none transition-all placeholder:text-zinc-500"
               style={{ backgroundColor: "#12161f", color: "#ffffff" }}
               placeholder={t('bug_reporter.description_placeholder')}
               value={description}

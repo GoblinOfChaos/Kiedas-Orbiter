@@ -7,16 +7,16 @@
 # a manual finish. Run it FROM INSIDE kiedas-orbiter:
 #
 #   distrobox enter kiedas-orbiter
-#   bash /var/home/jedwards/kiedas-orbiter/.preview-work/stage4-command-center/scripts/rebuild-appimage.sh
+#   bash /home/jedwards/kiedas-orbiter/.preview-work/stage4-command-center/scripts/rebuild-appimage.sh
 #
 # pnpm tauri build's own internal linuxdeploy call can fail at the very end
 # (a known upstream Tauri/linuxdeploy quirk) - this script picks up where it
 # leaves off and finishes packaging manually.
 set -euo pipefail
 
-REPO="/var/home/jedwards/kiedas-orbiter/.preview-work/stage4-command-center"
+REPO="/home/jedwards/kiedas-orbiter/.preview-work/stage4-command-center"
 BUNDLE_DIR="$REPO/src-tauri/target/release/bundle/appimage"
-LINUXDEPLOY="/var/home/jedwards/.cache/tauri/linuxdeploy-x86_64.AppImage"
+LINUXDEPLOY="/home/jedwards/.cache/tauri/linuxdeploy-x86_64.AppImage"
 
 cd "$REPO"
 export PATH="/home/jedwards/.local/share/pnpm/bin:$PATH"
@@ -24,12 +24,13 @@ export APPIMAGE_EXTRACT_AND_RUN=1
 export NO_STRIP=1
 export ARCH=x86_64
 
-BUILD_CPUS="0-3"
 export CARGO_BUILD_JOBS=4
 export RAYON_NUM_THREADS=4
 
+# CPU limits come from the container quota (podman --cpus 4); cpuset pinning is
+# unavailable on this host, so only nice/ionice are applied here.
 run_low_impact() {
-  nice -n 10 ionice -c 3 taskset -c "$BUILD_CPUS" "$@"
+  nice -n 19 ionice -c 3 "$@"
 }
 
 echo "==> Building preview (the bundler's own linuxdeploy step will likely fail at the end - that's expected)"

@@ -3,11 +3,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { toCurrentSourceSentences } from '../src/lib/acquisitionText.js'
+import { readXmlPages, resourceInputsFromPages, rawSections } from './lib/xml-resource-inputs.mjs'
 
 const ROOT = path.resolve(new URL('.', import.meta.url).pathname, '..')
-const inputPages = path.join(ROOT, 'scratchwiki/wiki-resource-pages.json')
-const inputSections = path.join(ROOT, 'scratchwiki/wiki-resource-sections.json')
-const outputFile = path.join(ROOT, 'src-tauri/data/assets/data/wiki-resource-sources.json')
+const outputFile = path.join(process.env.OUT_DIR || path.join(ROOT, 'src-tauri/data/assets/data'), 'wiki-resource-sources.json')
 
 function decodeEntities(value) {
   const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
@@ -135,7 +134,8 @@ function parseMissionDrops(section) {
       drops.push({
         missionType,
         source,
-        rotationOrTable: rotationIndex >= 0 ? plainHtml(values[rotationIndex]) : null,
+        // The game files every Entrati Lab bounty reward under rotation C (final stage); the wiki table writes A.
+        rotationOrTable: missionType === 'Sanctum Anatomica Bounty' ? 'C' : rotationIndex >= 0 ? plainHtml(values[rotationIndex]) : null,
         chance: parseChance(values[chanceIndex]),
         quantity: quantityIndex >= 0 ? parseQuantity(values[quantityIndex]) : null,
         nodes: nodesIndex >= 0 ? parseNodes(values[nodesIndex]) : [],
@@ -155,12 +155,24 @@ function parseWikitextSections(wikitext) {
     .filter((section) => section.heading && section.text.trim() && sourceLikeHeading(section.heading))
 }
 
+// Headings whose wiki text is only an interactive map ({{Map|...}}). The saved rendering of such a section holds the
+// whole map's pop-up notes (player tips, quiz questions), which are not ways to get the resource.
+function mapOnlyHeadings(wikitext) {
+  const out = new Set()
+  for (const m of String(wikitext || '').matchAll(/^==\s*([^=\n]+?)\s*==\s*\n([\s\S]*?)(?=^==|$(?![\s\S]))/gm)) {
+    if (/\{\{\s*Map\s*\|/i.test(m[2])) out.add(m[1].trim().toLowerCase())
+  }
+  return out
+}
+
 function collectOtherSections(page, renderedSections) {
   const sections = []
   const seen = new Set()
+  const mapHeadings = mapOnlyHeadings(page.wikitext)
   for (const rendered of renderedSections || []) {
     const heading = headerText(rendered)
     if (!heading || /mission drop tables/i.test(heading) || !sourceLikeHeading(heading)) continue
+    if (mapHeadings.has(heading.trim().toLowerCase())) continue
     const text = toCurrentSourceSentences(sectionBody(rendered)).join(' ')
     if (!text) continue
     const key = `${heading}\n${text}`
@@ -181,16 +193,35 @@ function collectOtherSections(page, renderedSections) {
   return sections
 }
 
-function makeEntry(name, page, rendered, fetched) {
-  const drops = (rendered || []).filter((section) => /mission drop tables/i.test(headerText(section))).flatMap(parseMissionDrops)
-  const otherSections = collectOtherSections(page, rendered)
-  const foundText = foundTextFromIntro(page.wikitext)
+// Pages whose text is cut after the first sentence: the rest is wiki flavor text, not a way to get the item
+// (Melee Upgrade Segment: "Installing it adds a Melee Arcane Slot..." showed up as a second source).
+const FIRST_SENTENCE_ONLY = new Set(['melee upgrade segment'])
+const firstSentence = (text) => String(text).replace(/^(.*?[.!?])(\s.*)?$/s, '$1')
+
+function makeEntry(name, page, rendered, fetched, previous) {
+  const hasTemplate = Boolean(previous) && /\{\{\s*DropLocations\b/i.test(page.wikitext)
+  const parsedDrops = (rendered || []).filter((section) => /mission drop tables/i.test(headerText(section))).flatMap(parseMissionDrops)
+  // Never lose saved drops: keep the old list when the page holds the unexpanded template, or when the new page gives none.
+  const carryDrops = Boolean(previous) && (hasTemplate || (parsedDrops.length === 0 && (previous.drops || []).length > 0))
+  const drops = carryDrops ? previous.drops || [] : parsedDrops
+  const cut = FIRST_SENTENCE_ONLY.has(name.toLowerCase())
+  const otherSections = collectOtherSections(page, rendered).map((s) => (cut ? { ...s, text: firstSentence(s.text) } : s))
+  const isDropTable = (section) => /^(?:mission|enemy) drop tables$/i.test(section.heading.trim())
+  const savedTables = previous ? (previous.otherSections || []).filter(isDropTable) : []
+  const newHasTables = otherSections.some(isDropTable)
+  const carryTables = hasTemplate || (!newHasTables && savedTables.length > 0)
+  if (carryTables) {
+    for (let i = otherSections.length - 1; i >= 0; i--) if (isDropTable(otherSections[i])) otherSections.splice(i, 1)
+    otherSections.push(...savedTables)
+  }
+  const foundText = cut ? firstSentence(foundTextFromIntro(page.wikitext) || '') : foundTextFromIntro(page.wikitext)
   if (!foundText && drops.length === 0 && otherSections.length === 0) return null
   return {
     name,
     url: page.url || rendered?.url || `https://wiki.warframe.com/w/${encodeURIComponent(name.replaceAll(' ', '_'))}`,
     revid: page.revid ?? rendered?.revid ?? null,
     fetched: page.fetched || fetched || null,
+    ...(page.timestamp ? { timestamp: page.timestamp, source: 'xml-wiki/pages.jsonl' } : {}),
     ...(foundText ? { foundText } : {}),
     drops,
     otherSections,
@@ -208,22 +239,84 @@ function writeCompactObject(entries) {
   return lines.join('\n')
 }
 
-export function buildWikiResourceSources(pagesData, sectionsData = { pages: {} }) {
-  const entries = {}
+// Pages about a mission key: their reward lists describe what the mission gives, not how to get the key itself
+// (the key's own route is the Market/Baro line in the missing-routes data).
+const SKIPPED_PAGES = new Set(['Baro Void-Signal', "Enter Nihil's Oubliette"])
+
+export function buildWikiResourceSources(pagesData, sectionsData = { pages: {} }, previous = {}, counts = {}) {
+  const entries = { ...previous }
+  let rebuilt = 0
+  let carried = 0
   for (const name of Object.keys(pagesData.pages || {}).sort((a, b) => a.localeCompare(b))) {
+    if (SKIPPED_PAGES.has(name)) continue
     const page = pagesData.pages[name]
-    const entry = makeEntry(name, page, sectionsData.pages?.[name]?.sections_html, pagesData.fetched)
-    if (entry) entries[name.toLowerCase()] = entry
+    const key = name.toLowerCase()
+    const entry = makeEntry(name, page, sectionsData.pages?.[name]?.sections_html, pagesData.fetched, previous[key])
+    if (entry) {
+      entries[key] = entry
+      rebuilt++
+      if (previous[key] && /\{\{\s*DropLocations\b/i.test(page.wikitext)) carried++
+    }
   }
+  counts.rebuilt = rebuilt
+  counts.kept = Object.keys(previous).filter(key => entries[key] === previous[key]).length
+  counts.carried = carried
   return writeCompactObject(entries)
+}
+
+// Arcane pages use either Acquisition template arguments, prose below an
+// empty template, or a normal Acquisition heading. Read only that area;
+// effects, notes and patch history are never acquisition evidence.
+export function buildWikiArcaneAcquisitions(pages, previous = {}) {
+  const result = { ...previous }
+  for (const [title, page] of pages) {
+    const text = String(page.wikitext || '').replace(/<!--[\s\S]*?-->/g, '')
+    if (page.ns !== 0 || !/\{\{\s*ArcaneBox\b/i.test(text)) continue
+    const chunks = rawSections(text).filter(section => /^Acquisition$/i.test(section.heading.trim())).map(section => section.text)
+    // Balance templates so links and nested currency templates keep their
+    // own pipes and closing braces inside the Acquisition argument.
+    const start = /\{\{\s*Acquisition\s*(?=[|}])/gi
+    for (const match of text.matchAll(start)) {
+      let depth = 1
+      let end = match.index + match[0].length
+      for (; end < text.length && depth; end++) {
+        if (text.slice(end, end + 2) === '{{') { depth++; end++ }
+        else if (text.slice(end, end + 2) === '}}') { depth--; end++ }
+      }
+      if (depth) continue
+      const argument = text.slice(match.index + match[0].length, end - 2).replace(/^\|/, '')
+      if (argument.trim()) chunks.push(argument)
+      // An empty template may be followed by vendor bullets without a heading.
+      const following = text.slice(end).split(/^={2,6}[^\n]*$/m)[0]
+      chunks.push(following)
+    }
+    const sources = [...new Set(chunks.flatMap(chunk => toCurrentSourceSentences(chunk
+      .replace(/^\s*\*+\s*/gm, '')
+      .replace(/\{\{\s*PAGENAME\s*\}\}/gi, title))))]
+      .filter(line => /\b(?:awarded|purchased|bought|sold|reward|obtained|acquired|dropped)\b/i.test(line))
+      .map(text => ({ text, source: 'Warframe Wiki saved XML' }))
+    if (!sources.length) continue
+    result[title.toLowerCase()] = {
+      name: title, section: 'Acquisition', sources,
+      url: `https://wiki.warframe.com/w/${encodeURIComponent(title.replaceAll(' ', '_'))}`,
+      ...(page.timestamp ? { timestamp: page.timestamp } : {}),
+    }
+  }
+  return result
 }
 
 // Only run when launched directly (node scripts/build-wiki-resource-sources.mjs),
 // never as a side effect of importing buildWikiResourceSources in a test.
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
-  const pagesData = JSON.parse(fs.readFileSync(inputPages, 'utf8'))
-  const sectionsData = fs.existsSync(inputSections) ? JSON.parse(fs.readFileSync(inputSections, 'utf8')) : { pages: {} }
-  const output = buildWikiResourceSources(pagesData, sectionsData)
+  const pages = await readXmlPages(process.env.WIKI_ROOT ? path.join(process.env.WIKI_ROOT, 'wiki_store/pages.jsonl') : undefined)
+  const { pagesData, sectionsData } = resourceInputsFromPages(pages)
+  const previous = JSON.parse(fs.readFileSync(outputFile, 'utf8'))
+  const pageOutputFile = path.join(path.dirname(outputFile), 'wiki-page-acquisition.json')
+  const previousPages = fs.existsSync(pageOutputFile) ? JSON.parse(fs.readFileSync(pageOutputFile, 'utf8')) : {}
+  const pageOutput = buildWikiArcaneAcquisitions(pages, previousPages)
+  const counts = {}
+  const output = buildWikiResourceSources(pagesData, sectionsData, previous, counts)
   fs.writeFileSync(outputFile, output)
-  console.log(`wrote ${output.split('\n').length - 3} wiki resource entries to ${path.relative(ROOT, outputFile)}`)
+  fs.writeFileSync(pageOutputFile, `${JSON.stringify(pageOutput, null, 2)}\n`)
+  console.log(`wrote ${output.split('\n').length - 3} wiki resource entries to ${path.relative(ROOT, outputFile)}: ${counts.rebuilt} rebuilt, ${counts.kept} kept entirely, ${counts.carried} with drop tables carried forward`)
 }

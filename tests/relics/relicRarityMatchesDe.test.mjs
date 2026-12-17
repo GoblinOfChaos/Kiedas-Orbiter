@@ -1,9 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
-import os from 'node:os'
 import path from 'node:path'
-import { applyMerges } from '../../scripts/de-export/apply-merges.mjs'
 import { loadRealHarness, DEFAULT_DATA_DIR } from '../../scripts/lib/real-data-harness.mjs'
 import { discoverSubjects, checkMatrixItem } from '../../scripts/item-completeness.mjs'
 import { parseInventory } from '../../src/lib/inventoryParser.js'
@@ -24,6 +22,7 @@ test('every relic row of every Prime part has the DE ExportRelics tier for that 
     return
   }
 
+  // Keep every official tier: DE lists Forma twice in Meso D1.
   const truth = new Map()
   const rewardItems = new Set()
   for (const relic of en) {
@@ -31,33 +30,35 @@ test('every relic row of every Prime part has the DE ExportRelics tier for that 
     const relicName = relic.name.slice(0, -' Relic'.length)
     for (const reward of relic.relicRewards) {
       const key = `${relicName}|${canon(reward.rewardName)}`
-      if (!truth.has(key)) truth.set(key, reward.rarity)
+      if (!truth.has(key)) truth.set(key, new Set())
+      truth.get(key).add(reward.rarity)
       rewardItems.add(canon(reward.rewardName))
     }
   }
 
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'relic-rarity-'))
-  try {
-    const merged = await applyMerges({ dataDir, out: root, cacheDir: process.env.KIEDAS_DE_EXPORT_CACHE })
-    const harness = await loadRealHarness({ exportDir: merged.exportDir, dataDir: root })
-    const parsed = parseInventory({}, harness.exportsBundle, harness.dict, 'en', null)
-    const subjects = discoverSubjects(harness).filter((subject) => rewardItems.has(canon(subject.uniqueName)))
-    assert.ok(subjects.length > 0, 'expected relic reward items in the harness')
+  // Check the saved files the app uses against their matching DE export;
+  // merging a separate cache first can hide an outdated saved reward pool.
+  const harness = await loadRealHarness({ dataDir, locale: 'en' })
+  const parsed = parseInventory({}, harness.exportsBundle, harness.dict, 'en', null)
+  const subjects = discoverSubjects(harness).filter((subject) => rewardItems.has(canon(subject.uniqueName)))
+  assert.ok(subjects.length > 0, 'expected relic reward items in the harness')
 
-    const wrong = []
-    for (const subject of subjects) {
-      const result = await checkMatrixItem({ harness, subject, parsed, syntheticOwned: false })
-      for (const row of result.acquisition?.result?.sources || []) {
-        if (row.type !== 'relic') continue
-        const relicName = String(row.relicName || '').replace(/\s+Relic.*$/, '').replace(/\s*\(.*\)$/, '').trim()
-        const expected = truth.get(`${relicName}|${canon(subject.uniqueName)}`)
-        if (expected && String(row.rarity || '').toUpperCase() !== expected) {
-          wrong.push(`${subject.name} in ${relicName}: shows ${row.rarity || 'nothing'}, DE says ${expected}`)
-        }
+  const wrong = []
+  let checked = 0
+  for (const subject of subjects) {
+    const result = await checkMatrixItem({ harness, subject, parsed, syntheticOwned: false })
+    for (const row of result.acquisition?.result?.sources || []) {
+      if (row.type !== 'relic') continue
+      const relicName = String(row.relicName || '').replace(/\s+Relic.*$/, '').replace(/\s*\(.*\)$/, '').trim()
+      const expected = truth.get(`${relicName}|${canon(subject.uniqueName)}`)
+      if (expected) checked += 1
+      if (expected && !expected.has(String(row.rarity || '').toUpperCase())) {
+        wrong.push(`${subject.name} in ${relicName}: shows ${row.rarity || 'nothing'}, DE says ${[...expected].join(' / ')}`)
       }
     }
-    assert.deepEqual(wrong.slice(0, 10), [], `${wrong.length} relic rows disagree with DE`)
-  } finally {
-    await fs.rm(root, { recursive: true, force: true })
   }
+  for (const mismatch of wrong) console.log(mismatch)
+  console.log(`DE relic rarity: ${subjects.length} subjects, ${checked} matched rows, ${wrong.length} mismatches`)
+  assert.ok(checked > 0, 'expected relic rows matched to DE rewards')
+  assert.equal(wrong.length, 0, `${wrong.length} relic rows disagree with DE\n${wrong.join('\n')}`)
 })

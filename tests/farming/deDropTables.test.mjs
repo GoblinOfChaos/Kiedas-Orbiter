@@ -212,3 +212,33 @@ test('syndicate offerings from the previous DropsAll ride along because DE\'s pa
   assert.deepEqual(convertDeDropTables({ sections: {} }, legacy).syndicates, legacy.syndicates)
   assert.equal(convertDeDropTables({ sections: {} }).syndicates, undefined)
 })
+
+test('a new bounty table from the official page reaches the drop index under its own name', () => {
+  const tau = { place: 'Level 55 - 60 Tau Fornax Docks Bounty', rotation: 'Rotation A', stage: 'Final stage', item: 'Kuva', rarity: 'Uncommon', chance: 0.1316 }
+  const converted = convertDeDropTables({ sections: { ...fixture.sections, tauRewards: [tau] }, stats: fixture.stats })
+  assert.ok(converted.bountySections.includes('tauRewards'))
+  assert.ok(converted.bountySections.includes('hexRewards'))
+  assert.equal(converted.tauRewards[0].rewards.A[0].itemName, 'Kuva')
+  const index = buildDropIndex({ DropsAll: converted, ExportResources: { '/Lotus/Types/Items/MiscItems/Kuva': { name: 'Kuva' } } })
+  const sources = Object.values(index).flat()
+  assert.ok(sources.some((s) => s.type === 'bounty' && /Tau Fornax/.test(s.bountyLevel)), 'Tau bounty row should be in the drop index')
+})
+
+test('an item only the fan drop list has is filled from it and marked; official items are left alone', () => {
+  const official = convertDeDropTables(fixture)
+  const fan = { missionRewards: { Earth: { Mantle: { gameMode: 'Excavation', isEvent: false, rewards: { A: [
+    { itemName: 'Oxium', rarity: 'Common', chance: 50 },
+    { itemName: 'Kuva', rarity: 'Common', chance: 50 },
+  ] } } } } }
+  const ExportResources = {
+    '/Lotus/Types/Items/MiscItems/Kuva': { name: 'Kuva' },
+    '/Lotus/Types/Items/MiscItems/Oxium': { name: 'Oxium' },
+  }
+  const index = buildDropIndex({ DropsAll: official, FanDropsAll: fan, ExportResources })
+  const oxium = index['/Lotus/Types/Items/MiscItems/Oxium'] || []
+  assert.equal(oxium.length, 1, 'Oxium should get its one fan line')
+  assert.equal(oxium[0].fanFill, true)
+  assert.equal(oxium[0].nodeName, 'Mantle')
+  const kuva = index['/Lotus/Types/Items/MiscItems/Kuva'] || []
+  assert.ok(kuva.length > 0 && kuva.every((s) => !s.fanFill), 'Kuva is on the official page, so no fan lines')
+})

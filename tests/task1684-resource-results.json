@@ -1,0 +1,14 @@
+[
+  {
+    "name": "real data: Alloy Plate keeps all ten DE rows and adds the wiki found-on row",
+    "result": "pass"
+  },
+  {
+    "name": "wiki resource source data is complete and has a stable provenance record",
+    "result": "pass"
+  },
+  {
+    "name": "wiki resource source generator is deterministic",
+    "result": "pass"
+  }
+]

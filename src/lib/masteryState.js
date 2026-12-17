@@ -42,11 +42,12 @@ function listedPrefix(name) {
 // with their Warframe, and the Drifter copy and story/alternate-mode records
 // share a masterable weapon's name (#92).
 export function neverAwardsMastery(item) {
-  return item?.exalted_weapon === true || item?.drifter_version === true || item?.no_mastery === true
+  return item?.category === 'railjack' || item?.exalted_weapon === true || item?.drifter_version === true || item?.no_mastery === true
 }
 
 export function awardsMastery(item) {
   if (!item?.name) return false
+  if (item.category === 'railjack') return false
   if (NEVER.has(item.category)) return false
   // The Drifter's copy of a Duviri melee shares the Warframe weapon's name, so
   // the name list would match it; only the Warframe version earns mastery (#92).

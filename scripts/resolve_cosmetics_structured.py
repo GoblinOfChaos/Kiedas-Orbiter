@@ -11,9 +11,9 @@ Whatever isn't found in either table is left to the wikitext-prose fallback
 import json
 from vendor_format import format_cost
 
-wiki = json.load(open('wiki_module_json/Module_Cosmetics_data.json'))['Cosmetics']
-baro = json.load(open('wiki_module_json/Module_Baro_data.json'))['Items']
-vendors = json.load(open('wiki_module_json/Module_Vendors_data.json'))['Vendors']
+wiki = json.load(open('wiki_xml_export/module-json/Module_Cosmetics_data.json'))['Cosmetics']
+baro = json.load(open('wiki_xml_export/module-json/Module_Baro_data.json'))['Items']
+vendors = json.load(open('wiki_xml_export/module-json/Module_Vendors_data.json'))['Vendors']
 
 
 def canon(p):

@@ -177,6 +177,16 @@ export const WIKI_VERIFIED_ACQUISITIONS = new Map([
     url: 'https://wiki.warframe.com/w/Excalibur/Prime',
     source: 'Warframe Wiki exact Excalibur Prime acquisition section + DE export exact Warframe identity',
   }],
+  ['/Lotus/Weapons/Tenno/Pistol/LatoPrime', {
+    text: 'In the global build, available only to owners of the Grand Master Founders package offered from December 19, 2012 to November 1, 2013; no longer obtainable through that package.',
+    url: 'https://wiki.warframe.com/w/Lato_Prime',
+    source: 'Warframe Wiki exact Lato Prime acquisition section + DE export exact weapon identity',
+  }],
+  ['/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime', {
+    text: 'Only available to owners of the Master or Grand Master Founders package offered from December 19, 2012 to November 1, 2013; no longer obtainable through that package.',
+    url: 'https://wiki.warframe.com/w/Skana_Prime',
+    source: 'Warframe Wiki exact Skana Prime acquisition section + DE export exact weapon identity',
+  }],
   ['/Lotus/Powersuits/Excalibur/ExcaliburUmbra', {
     text: 'Blueprint given during the first mission of The Sacrifice quest; building is enabled after the second mission and the completed Warframe is granted during the penultimate mission.',
     url: 'https://wiki.warframe.com/w/Excalibur/Umbra',
@@ -223,7 +233,7 @@ export const WIKI_VERIFIED_ACQUISITIONS = new Map([
     source: 'Warframe Wiki exact Vacuum acquisition section + DE export exact mod identity',
   }],
   ['/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownResistanceModExpert', {
-    text: 'Daily Tribute login reward, awarded at the day 400, 600, or 900 milestone until selected.',
+    text: 'Daily Tribute login reward, awarded at the day 400, 600, and 900 milestone until selected.',
     url: 'https://wiki.warframe.com/w/Primed_Sure_Footed',
     source: 'Warframe Wiki exact Primed Sure Footed acquisition section + DE export exact mod identity',
   }],
@@ -267,7 +277,7 @@ export const WIKI_VERIFIED_ACQUISITIONS = new Map([
     source: 'Warframe Wiki exact Sun & Moon acquisition section + DE export exact weapon identity',
   }]),
   ['/Lotus/Weapons/Tenno/Melee/MeleeTrees/DualKatanaCmbOneMeleeTree', {
-    text: "Reward for completing The Duviri Paradox quest; this is the Mountain's Edge stance's exact Wiki acquisition route.",
+    text: "Reward for completing The Duviri Paradox quest.",
     url: 'https://wiki.warframe.com/w/Mountain%27s_Edge',
     source: "Warframe Wiki exact Mountain's Edge acquisition section + DE export exact mod identity",
   }],
@@ -293,7 +303,7 @@ export const WIKI_VERIFIED_ACQUISITIONS = new Map([
     ['/Lotus/Weapons/Orokin/BallasSword/BallasSwordWeapon', 'Paracesis', "Chimera Prologue quest blueprint reward"],
     ['/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana', 'Skiajati', "The Sacrifice penultimate mission reward"],
   ].map(([path, name, route]) => [path, {
-    text: `${route}; this is the ${name} weapon's exact Wiki acquisition route.`,
+    text: `${route}.`,
     url: `https://wiki.warframe.com/w/${name.replaceAll(' ', '_')}`,
     source: `Warframe Wiki exact ${name} acquisition section + DE export exact weapon identity`,
   }]),
@@ -306,7 +316,7 @@ export const WIKI_VERIFIED_ACQUISITIONS = new Map([
     ['/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModSpeed', 'Speed Drift', 'Speed'],
     ['/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModStealth', 'Stealth Drift', 'Stealth'],
   ].map(([path, name, test]) => [path, {
-    text: `Reward for completing the ${test} Test in the Orokin Moon (Halls of Ascension); this is the ${name} mod's exact Wiki acquisition route.`,
+    text: `Reward for completing the ${test} Test in the Orokin Moon (Halls of Ascension).`,
     url: `https://wiki.warframe.com/w/${name.replaceAll(' ', '_')}`,
     source: `Warframe Wiki exact ${name} acquisition section + DE export exact mod identity`,
   }]),
@@ -320,7 +330,7 @@ export const WIKI_VERIFIED_ACQUISITIONS = new Map([
     ['/Lotus/Types/Friendly/Pets/CreaturePets/CreaturePrecepts/VulpineInfestedCatbrowRespawn', 'Sly Devolution', 'Sly Vulpaphyla'],
     ['/Lotus/Types/Friendly/Pets/CreaturePets/CreaturePrecepts/InfestedCatbrowEvasionBuffPrecept', 'Survival Instinct', 'Sly Vulpaphyla and undergoing revivification'],
   ].map(([path, name, companion]) => [path, {
-    text: `Automatically acquired upon obtaining a ${companion}; this is the ${name} precept's exact Wiki acquisition route.`,
+    text: `Automatically acquired upon obtaining a ${companion}.`,
     url: `https://wiki.warframe.com/w/${name.replaceAll(' ', '_')}${name === 'Neutralize' ? '_(Mod)' : ''}`,
     source: `Warframe Wiki exact ${name} acquisition section + DE export exact precept identity`,
   }]),
@@ -335,7 +345,7 @@ export const WIKI_VERIFIED_ACQUISITIONS = new Map([
     ['/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetPrecepts/ZanukaPetDisarmPulsePrecept', 'Repo Audit', 'Dorma Model'],
     ['/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetPrecepts/ZanukaPetTeslaShotPrecept', 'Synergized Prospectus', 'Hinta Stabilizer'],
   ].map(([path, name, component]) => [path, {
-    text: `Automatically acquired upon obtaining a Hound built with the ${component}; this is the ${name} precept's exact Wiki acquisition route.`,
+    text: `Automatically acquired upon obtaining a Hound built with the ${component}.`,
     url: `https://wiki.warframe.com/w/${name.replaceAll(' ', '_')}`,
     source: `Warframe Wiki exact ${name} acquisition section states the ${component} route + DE export exact precept identity`,
   }]),
@@ -349,7 +359,7 @@ export const WIKI_VERIFIED_ACQUISITIONS = new Map([
     ['/Lotus/Types/Friendly/Pets/MoaPets/MoaPetPrecept/MoaStasisFieldPrecept', 'Stasis Field', 'Lambeo'],
     ['/Lotus/Types/Friendly/Pets/MoaPets/MoaPetPrecept/MoaTetherVaccumMinePrecept', 'Whiplash Mine', 'Para'],
   ].map(([path, name, model]) => [path, {
-    text: `Automatically acquired upon obtaining a MOA built with the ${model} Model; this is the ${name} precept's exact Wiki acquisition route.`,
+    text: `Automatically acquired upon obtaining a MOA built with the ${model} Model.`,
     url: `https://wiki.warframe.com/w/${name.replaceAll(' ', '_')}`,
     source: `Warframe Wiki exact ${name} acquisition section states the ${model} Model route + DE ExportUpgrades exact precept identity`,
   }]),
@@ -1894,6 +1904,67 @@ for (const [uniqueName, text, url, source] of [
   ['/Lotus/Types/AvatarImages/SavePopcornGlyph', 'This is a legacy promotional glyph, not a normal Market item. The exact non-tradable record has no current universal public code or active route.', 'https://wiki.warframe.com/w/Save_Popcorn_Glyph', 'WFCD exact glyph identity + current export route absence'],
 ]) {
   WIKI_VERIFIED_ACQUISITIONS.set(uniqueName, { text, url, source });
+}
+
+// TASK-148.1: Nightcap and Kahl's Garrison (Chipper) have no favours in
+// ExportSyndicates, so their required rank comes from the Warframe Wiki.
+// Marked appendRankIfMissing so getAcquisitionInfo appends the rank line
+// without altering or removing any existing drawer lines.
+for (const [uniqueName, rankLabel, price] of [
+  ['/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint', 'Rank 2 (Encampment)', '60 Stock'],
+  ['/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint', 'Rank 3 (Fort)', '60 Stock'],
+  ['/Lotus/Upgrades/Mods/Warframe/Kahl/KahlAvatarAbilityDurationMod', 'Rank 3 (Fort)', '40 Stock'],
+  ['/Lotus/Upgrades/Mods/Warframe/Kahl/KahlAvatarAbilityRangeMod', 'Rank 3 (Fort)', '40 Stock'],
+  ['/Lotus/Upgrades/Mods/Warframe/Kahl/KahlAvatarAbilityStrengthMod', 'Rank 3 (Fort)', '40 Stock'],
+  ['/Lotus/Upgrades/Mods/Warframe/Kahl/KahlAvatarHealthMaxMod', 'Rank 3 (Fort)', '40 Stock'],
+  ['/Lotus/Upgrades/Mods/Warframe/Kahl/KahlAvatarPowerMaxMod', 'Rank 3 (Fort)', '40 Stock'],
+  ['/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint', 'Rank 4 (Settlement)', '60 Stock'],
+  ['/Lotus/Types/Items/Ships/GrineerShip', 'Rank 5 (Home)', '120 Stock'],
+  ['/Lotus/Upgrades/Skins/Effects/SmokeEphemera', 'Rank 5 (Home)', '45 Stock'],
+  ['/Lotus/Upgrades/Skins/Effects/ArchonShardEphemera', 'Rank 5 (Home)', '45 Stock'],
+  ['/Lotus/Upgrades/Skins/Effects/ArchonShardEphemeraB', 'Rank 5 (Home)', '45 Stock'],
+]) {
+  WIKI_VERIFIED_ACQUISITIONS.set(uniqueName, {
+    text: `Sold by Kahl's Garrison at ${rankLabel} for ${price}.`,
+    url: 'https://wiki.warframe.com/w/Kahl%27s_Garrison',
+    source: "Warframe Wiki (Kahl's Garrison / Chipper Wares) + DE ExportVendors",
+    appendRankIfMissing: true,
+  });
+}
+
+for (const [uniqueName, rankLabel, price] of [
+  ['/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint', 'Rank 4 (Gardener)', '160 Fergolyte'],
+  ['/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint', 'Rank 4 (Gardener)', '160 Fergolyte'],
+  ['/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint', 'Rank 4 (Gardener)', '160 Fergolyte'],
+  ['/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunBarrelBlueprint', 'Rank 3 (Seeker)', '150 Fergolyte'],
+  ['/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunReceiverBlueprint', 'Rank 3 (Seeker)', '150 Fergolyte'],
+  ['/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunStockBlueprint', 'Rank 3 (Seeker)', '150 Fergolyte'],
+  ['/Lotus/Upgrades/Skins/Effects/NokkoFootstepsEphemera', 'Rank 5 (Steward)', '150 Fergolyte'],
+  ['/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryCritDmgAndMultishotOnColdProc', 'Rank 3 (Seeker)', '10 Fergolyte'],
+  ['/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryHeadshotCritMultOnHeadshot', 'Rank 3 (Seeker)', '10 Fergolyte'],
+  ['/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryReloadSpeedAndMultishotOnElectricProc', 'Rank 3 (Seeker)', '10 Fergolyte'],
+  ['/Lotus/Upgrades/CosmeticEnhancers/Utility/ExtraProcOnProc', 'Rank 3 (Seeker)', '10 Fergolyte'],
+  ['/Lotus/Upgrades/CosmeticEnhancers/Offensive/OverguardSteal', 'Rank 3 (Seeker)', '10 Fergolyte'],
+  ['/Lotus/Types/Items/ShipDecos/NokkoAPoster', 'Rank 2 (Curious)', '25 Fergolyte'],
+  ['/Lotus/Types/Items/ShipDecos/NokkoBPoster', 'Rank 2 (Curious)', '25 Fergolyte'],
+  ['/Lotus/Types/Items/ShipDecos/NokkoCPoster', 'Rank 2 (Curious)', '25 Fergolyte'],
+  ['/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerNokkoA', 'Rank 2 (Curious)', '25 Fergolyte'],
+  ['/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerNokkoB', 'Rank 2 (Curious)', '25 Fergolyte'],
+  ['/Lotus/Types/Recipes/Components/BronzeSpectreBlueprint', 'Rank 2 (Curious)', '50 Fergolyte'],
+  ['/Lotus/Types/Items/MiscItems/Kuva', 'Rank 3 (Seeker)', '75 Fergolyte'],
+  ['/Lotus/Types/Items/FusionTreasures/OroFusexI', 'Rank 3 (Seeker)', '75 Fergolyte'],
+  ['/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothNokkoColonyEntrance', 'Rank 5 (Steward)', '60 Fergolyte'],
+  ['/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothNokkoColony', 'Rank 5 (Steward)', '60 Fergolyte'],
+  ['/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothNokkoLab', 'Rank 5 (Steward)', '60 Fergolyte'],
+  ['/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothNokkoBase', 'Rank 5 (Steward)', '60 Fergolyte'],
+  ['/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothNokkoPlant', 'Rank 5 (Steward)', '60 Fergolyte'],
+]) {
+  WIKI_VERIFIED_ACQUISITIONS.set(uniqueName, {
+    text: `Sold by Nightcap at ${rankLabel} for ${price}.`,
+    url: 'https://wiki.warframe.com/w/Nightcap',
+    source: 'Warframe Wiki (Nightcap Wares) + DE ExportVendors',
+    appendRankIfMissing: true,
+  });
 }
 
 // These exact records describe a verified disposition rather than a route a

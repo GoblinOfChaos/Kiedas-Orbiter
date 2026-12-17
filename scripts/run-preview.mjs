@@ -7,6 +7,19 @@ import os from 'node:os';
 const command = process.argv[2];
 if (!['dev', 'build', 'deploy'].includes(command)) throw new Error('Expected dev, build, or deploy');
 
+// Build lock: builds and dev runs only happen in the kiedas-orbiter box (glibc 2.35) and only
+// from the real source folder. Anything else makes apps that fail on other systems.
+if (command !== 'deploy') {
+  const realRoot = fs.realpathSync(path.join(os.homedir(), 'kiedas-orbiter/.preview-work/stage4-command-center'));
+  const here = fs.realpathSync(fileURLToPath(new URL('..', import.meta.url)));
+  if (process.env.CONTAINER_ID !== 'kiedas-orbiter' || here !== realRoot) {
+    console.error(`BUILD REFUSED: builds only run inside the kiedas-orbiter box, from ${realRoot}.`);
+    console.error(`(box: ${process.env.CONTAINER_ID || 'none, this is the host'}; folder: ${here})`);
+    console.error('Use: distrobox enter kiedas-orbiter -- bash -lc "cd ~/kiedas-orbiter/.preview-work/stage4-command-center && nice -n 19 pnpm run preview:build"');
+    process.exit(3);
+  }
+}
+
 function deployLatestAppImage() {
   if (process.platform !== 'linux') throw new Error('deploy only supports the Linux AppImage target');
   const bundleDir = fileURLToPath(new URL('../src-tauri/target/release/bundle/appimage/', import.meta.url));

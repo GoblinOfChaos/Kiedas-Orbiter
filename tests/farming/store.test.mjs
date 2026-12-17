@@ -43,6 +43,32 @@ test('old-version backup is timestamped and written once per version', async () 
   assert.match(writes[0][0], /farming-targets\.json\.bak-1700000000000-v1$/);
 });
 
+test('failed migration backup keeps later loads read-only until a backup succeeds', async () => {
+  const backupWrites = [];
+  let failBackup = true;
+  const store = createFarmingTargetsStore({
+    read: async () => new TextEncoder().encode(JSON.stringify({ version: 1, targets: [] })),
+    write: async (path, data) => {
+      if (/\.bak-/.test(path)) {
+        if (failBackup) throw new Error('disk full');
+        backupWrites.push([path, data]);
+      }
+    },
+    now: () => 1700000000000,
+  });
+  const first = await store.load();
+  assert.equal(first.readOnlyBackup, true);
+  const second = await store.load();
+  assert.equal(second.readOnlyBackup, true, 'second load: ' + JSON.stringify(second).slice(0, 200));
+  failBackup = false;
+  const third = await store.load();
+  assert.equal(third.readOnlyBackup, undefined, 'third load: ' + JSON.stringify(third).slice(0, 200));
+  assert.equal(backupWrites.length, 1);
+  assert.match(backupWrites[0][0], /farming-targets\.json\.bak-1700000000000-v1$/);
+  const saved = await store.save(third);
+  assert.equal(saved.version, 2);
+});
+
 test('shared mutation reloads before each queued mutation', async () => {
   let raw = JSON.stringify({ version: 2, targets: [], reservations: [], priorities: {} });
   const store = createFarmingTargetsStore({

@@ -19,3 +19,14 @@ test('sorts records and exposes a stable allow-list', () => {
   assert.ok(WEAPON_APP_FIELDS.includes('damagePerShot'))
   assert.ok(!WEAPON_APP_FIELDS.includes('behaviours'))
 })
+
+test('keeps the ExportRailjackWeapons section alongside ExportWeapons', () => {
+  const railjackKey = '/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierB'
+  const result = adaptWeapons({
+    ExportWeapons: [{ uniqueName: key, name: 'Test', totalDamage: 10 }],
+    ExportRailjackWeapons: [{ uniqueName: railjackKey, name: 'Zetki Talyn MK II', productCategory: 'CrewShipWeapons', totalDamage: 239 }],
+  })
+  assert.deepEqual(Object.keys(result).sort(), [key, railjackKey].sort())
+  assert.equal(result[railjackKey].name, 'Zetki Talyn MK II')
+  assert.equal(result[railjackKey].productCategory, 'CrewShipWeapons')
+})

@@ -1,3 +1,5 @@
+import { sectionKind } from './parse.js'
+
 // Convert normalized DE rows to the legacy DropsAll contract. This module is
 // deliberately pure so it can run in the data worker without Node, Tauri,
 // fetch, or filesystem access.
@@ -151,6 +153,13 @@ export function convertDeDropTables(snapshot, legacy = null) {
   output.transientRewards = transientRewards(sections.transientRewards)
   output.sortieRewards = (sections.sortieRewards || []).map(reward)
   for (const [input, outputName] of Object.entries(BOUNTY_OUTPUTS)) output[outputName] = bountyRewards(sections[input])
+  // Bounty tables of new regions keep their own name; readers use this list.
+  output.bountySections = Object.values(BOUNTY_OUTPUTS)
+  for (const [input, rows] of Object.entries(sections)) {
+    if (BOUNTY_OUTPUTS[input] || sectionKind(input) !== 'bounty') continue
+    output[input] = bountyRewards(rows)
+    output.bountySections.push(input)
+  }
 
   const modByAvatar = avatarRows(sections.modByAvatar)
   const modChance = new Map((sections.modByAvatar || []).map((row) => [row.source, row.sourceChance]))

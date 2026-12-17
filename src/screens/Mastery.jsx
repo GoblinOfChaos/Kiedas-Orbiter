@@ -164,7 +164,7 @@ export default function Mastery() {
         items.reduce((acc, item) => {
           // Use sanitized name to collapse duplicates (e.g. Grimoire)
           // Modular items already have the mastery part as their unique_name
-          const isModular = ['kitguns', 'zaws', 'amps', 'moas', 'hounds', 'beasts', 'kdrives'].includes(cat);
+          const isModular = ['kitguns', 'zaws', 'amps', 'moas', 'hounds', 'beasts', 'companions', 'kdrives'].includes(cat);
           const key = isModular ? item.unique_name : (item.name || "").trim().toLowerCase();
 
           if (!acc[key] || (item.mastery_xp || 0) > (acc[key].mastery_xp || 0)) {
@@ -342,20 +342,20 @@ export default function Mastery() {
           {isRankUpReady &&
           <div
             data-preview-mastery-rank-state={IS_PREVIEW ? 'ready' : undefined}
-            className="flex flex-col md:flex-row relative overflow-hidden bg-gradient-to-br from-kronos-accent/20 via-kronos-accent/5 to-transparent min-h-[400px]">
+            className="flex flex-col md:flex-row relative overflow-hidden bg-linear-to-br from-kronos-accent/20 via-kronos-accent/5 to-transparent min-h-[400px]">
               {/* Content on the left */}
 
-              <div className="relative z-10 flex-1 p-10 flex flex-col items-start text-left">
-                <div className="flex items-center gap-12 mb-8">
+              <div className="relative z-10 flex-1 p-4 sm:p-10 flex flex-col items-start text-left">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-12 mb-6 sm:mb-8">
                   <div className="relative">
                     <img src={getMRIcon(currentRank, iconsPath)} alt="" className="w-20 h-20 opacity-40 grayscale contrast-125" />
                     <p className="text-[10px] text-kronos-dim uppercase font-black mt-2">{t('mastery.current_rank')}: {currentRank}</p>
                   </div>
 
                   <div className="flex flex-col items-center">
-                    <div className="w-12 h-px bg-gradient-to-r from-transparent via-kronos-accent to-transparent mb-1" />
+                    <div className="w-12 h-px bg-linear-to-r from-transparent via-kronos-accent to-transparent mb-1" />
                     <div className="text-kronos-accent font-black text-sm">{t('ui.inventory.ready_status')}</div>
-                    <div className="w-12 h-px bg-gradient-to-r from-transparent via-kronos-accent to-transparent mt-1" />
+                    <div className="w-12 h-px bg-linear-to-r from-transparent via-kronos-accent to-transparent mt-1" />
                   </div>
 
                   <div className="relative">
@@ -364,7 +364,7 @@ export default function Mastery() {
                   </div>
                 </div>
 
-                <h2 className="text-4xl font-black text-kronos-text uppercase tracking-tighter mb-2 max-w-lg leading-none">{t('mastery.rank_up_available')}
+                <h2 className="text-2xl sm:text-4xl font-black text-kronos-text uppercase tracking-tighter mb-2 max-w-lg leading-none">{t('mastery.rank_up_available')}
 
               </h2>
                 <p className="text-xl text-kronos-accent font-bold italic mb-6">
@@ -393,22 +393,22 @@ export default function Mastery() {
           {!isRankUpReady &&
           <div
             data-preview-mastery-rank-state={IS_PREVIEW ? 'progress' : undefined}
-            className="bg-gradient-to-br from-kronos-accent/10 via-transparent to-transparent p-6">
+            className="bg-linear-to-br from-kronos-accent/10 via-transparent to-transparent p-4 sm:p-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
-                <div className="flex items-center gap-6">
-                  <div className="relative w-20 h-20 flex items-center justify-center">
+                <div className="flex items-center gap-3 sm:gap-6">
+                  <div className="relative w-14 h-14 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center">
                     <img
                     src={getMRIcon(currentRank, iconsPath)}
                     alt=""
-                    className="w-20 h-20 object-contain relative z-10 drop-shadow-[0_0_15px_rgba(var(--color-accent-rgb),0.6)]" />
+                    className="w-14 h-14 sm:w-20 sm:h-20 object-contain relative z-10 drop-shadow-[0_0_15px_rgba(var(--color-accent-rgb),0.6)]" />
                   
                   </div>
-                  <div>
-                    <div className="text-[10px] text-kronos-accent uppercase font-black tracking-[0.3em] mb-1 opacity-80">{t('mastery.current_rank')}</div>
-                    <h2 className="text-4xl font-black text-kronos-text leading-none tracking-tight">
+                  <div className="min-w-0">
+                    <div className="text-[10px] text-kronos-accent uppercase font-black tracking-[0.2em] sm:tracking-[0.3em] mb-1 opacity-80">{t('mastery.current_rank')}</div>
+                    <h2 className="text-2xl sm:text-4xl font-black text-kronos-text leading-none tracking-tight">
                       {currentRank > 30 ? t('mastery.heading_legendary_rank', { rank: currentRank - 30 }) : t('mastery.heading_mastery_rank', { rank: currentRank })}
                     </h2>
-                    <p className="text-lg text-kronos-dim mt-1 font-bold italic tracking-wider flex items-center gap-2">
+                    <p className="text-base sm:text-lg text-kronos-dim mt-1 font-bold italic tracking-wider flex items-center gap-2">
                       {currentTitle}
                     </p>
                   </div>
@@ -435,9 +435,9 @@ export default function Mastery() {
                   {/* Floating Label (Top) */}
                   <div
                   className="absolute top-0 flex flex-col items-center -translate-x-1/2 transition-all duration-1000 ease-out"
-                  style={{ left: `${Math.min(Math.max(progress, 15), 85)}%` }}>
+                  style={{ left: `clamp(max(15%, 85px), ${progress}%, min(85%, calc(100% - 85px)))` }}>
                   
-                    <div className="text-xs font-black text-kronos-accent uppercase whitespace-nowrap bg-kronos-bg/80 backdrop-blur-md px-3 py-1 rounded border border-kronos-accent/30 mb-1 shadow-lg">
+                    <div className="text-[10px] sm:text-xs font-black text-kronos-accent uppercase whitespace-nowrap bg-kronos-bg/80 backdrop-blur-md px-2 sm:px-3 py-1 rounded border border-kronos-accent/30 mb-1 shadow-lg">
                       {formatNumber(totalXP, locale)} {t('mastery.progress_unit')} | {formatNumber(xpUntilNext, locale)} {t('checklist.left')}
                   </div>
                     <div className="w-px h-3 bg-kronos-accent/60" />
@@ -469,7 +469,7 @@ export default function Mastery() {
                   </div>
 
                   {/* Floor/Ceiling Labels */}
-                  <div className="flex justify-between mt-3 px-1 items-center">
+                  <div className="flex justify-between gap-3 mt-3 px-1 items-center">
                     <span className="text-sm text-kronos-dim font-black uppercase tracking-widest opacity-60">{formatNumber(xpAtCurrent, locale)}</span>
                     <span className="text-sm text-kronos-dim font-black uppercase tracking-widest opacity-60">{formatNumber(getXPForRank(nextRank), locale)}</span>
                   </div>
@@ -492,7 +492,7 @@ export default function Mastery() {
       {/* Detail Modal */}
       {selectedCategory &&
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-kronos-bg/80 backdrop-blur-sm animate-in fade-in duration-200"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-kronos-bg/80 backdrop-blur-xs animate-in fade-in duration-200"
         role={IS_PREVIEW ? 'dialog' : undefined}
         aria-modal={IS_PREVIEW ? true : undefined}
         aria-labelledby={IS_PREVIEW ? 'preview-mastery-dialog-title' : undefined}
@@ -573,8 +573,8 @@ export default function Mastery() {
                         <div key={node.tag} className={`flex items-center justify-between p-2 rounded bg-kronos-panel/10 border border-kronos-panel/20 mb-1 ${completed ? 'opacity-50' : ''}`}>
                               <div className="flex items-center gap-2">
                                 {completed ?
-                            <Check size={14} className="text-green-500 flex-shrink-0" /> :
-                            <Circle size={14} className="text-kronos-dim flex-shrink-0" />}
+                            <Check size={14} className="text-green-500 shrink-0" /> :
+                            <Circle size={14} className="text-kronos-dim shrink-0" />}
                                 <span className={`text-xs font-medium ${completed ? 'text-kronos-dim line-through' : 'text-kronos-text'}`}>
                                   {node.name}
                                 </span>

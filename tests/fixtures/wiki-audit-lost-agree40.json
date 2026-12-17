@@ -1,0 +1,1605 @@
+[
+ {
+  "number": 1,
+  "name": "Primed Redirection",
+  "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldMaxModExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from Baro Ki'Teer for 225,000 and 350. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Redirection is listed in Module:Baro/data with 13 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 2,
+  "name": "Ammo Case",
+  "uniqueName": "/Lotus/Types/Sentinels/SentinelPrecepts/ItemVacum",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "Ammo Case is automatically acquired upon obtaining Carrier or Carrier Prime.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "Dropped by Corrupted Lancer.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Corrupted Butcher.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   }
+  ]
+ },
+ {
+  "number": 3,
+  "name": "Primed Venomous Clip",
+  "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponToxinDamageModExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from the Void Trader Baro Ki'Teer for 210,000 and 390. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer",
+     "void trader baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Venomous Clip is listed in Module:Baro/data with 4 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 4,
+  "name": "Zylok",
+  "uniqueName": "/Lotus/Weapons/Tenno/Pistols/ConclaveLeverPistol/ConclaveLeverPistol",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Zylok is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for 200,000 and 500. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The weapon can be traded, but only for unranked copies without Forma and Orokin Catalyst installed. The trading recipient must also have a Mastery Rank of at least 6.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Zylok is listed in Module:Baro/data with 36 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Zylok is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for and.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 5,
+  "name": "Protect",
+  "uniqueName": "/Lotus/Types/Friendly/Pets/KubrowPetPrecepts/KubrowShieldPrecept",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "Protect is automatically acquired upon obtaining a Raksa Kubrow.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "Dropped by Corrupted Drahk.",
+    "source": "manual override",
+    "chance": 0.0022
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Drahk.",
+    "source": "manual override",
+    "chance": 0.0022
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Kubrow.",
+    "source": "manual override",
+    "chance": 0.0022
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Kuva Drahk.",
+    "source": "manual override",
+    "chance": 0.0022
+   }
+  ]
+ },
+ {
+  "number": 6,
+  "name": "Vericres",
+  "uniqueName": "/Lotus/Weapons/Tenno/Melee/Warfan/TnMoonWarfan/MoonWarfanWeapon",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Vericres is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for 200,000 and 410. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Vericres is listed in Module:Baro/data with 14 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Vericres is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for and.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 7,
+  "name": "Longwinder Lathe Coagulant",
+  "uniqueName": "/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishLatheCoogulantItem",
+  "category": "resources",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "Lathe Coagulant is acquired by dismantling Longwinders caught through Fishing. Go to The Business in Fortuna, select the desired amount of Longwinders available, and select the \"Dismantle\" option to extract the components.",
+    "entities": [
+     "dismantling longwinders caught through fishing"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "Each Longwinder yields one Lathe Coagulant.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Longwinder Lathe Coagulant is a Resource extracted from Longwinder, a Servofish found in lakes during warm weather in Orb Vallis.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Longwinder_Lathe_Coagulant)"
+   },
+   {
+    "type": "mission",
+    "text": "Exploiter Orb \u2014 Uncommon",
+    "location": "Exploiter Orb",
+    "source": "warframe-items",
+    "chance": 0.5001,
+    "rarity": "Uncommon"
+   },
+   {
+    "type": "non-drop",
+    "text": "Lathe Coagulant is acquired by dismantling Longwinders caught through Fishing.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Longwinder_Lathe_Coagulant)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Go to The Business in Fortuna, select the desired amount of Longwinders available, and select the \" Dismantle \" option to extract the components.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Longwinder_Lathe_Coagulant)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Each Longwinder yields one Lathe Coagulant.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Longwinder_Lathe_Coagulant)"
+   }
+  ]
+ },
+ {
+  "number": 8,
+  "name": "Prisma Dual Cleavers",
+  "uniqueName": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/PrismaDualCleavers",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Prisma Dual Cleavers is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for 200,000 and 490. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The weapon can be traded, but only for unranked copies without Forma and Orokin Catalyst installed. The trading recipient must also have a Mastery Rank of at least 9.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Prisma Dual Cleavers is listed in Module:Baro/data with 64 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Prisma Dual Cleavers is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for and.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 9,
+  "name": "Primed Ammo Chain",
+  "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingRifleAmmoMaxModExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from the Void Trader Baro Ki'Teer for 210,000 and 390. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer",
+     "void trader baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Ammo Chain is listed in Module:Baro/data with 3 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 10,
+  "name": "Primed Heated Charge",
+  "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponFireDamageModExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from the Void Trader Baro Ki'Teer for 175,000 and 350. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer",
+     "void trader baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Heated Charge is listed in Module:Baro/data with 57 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 11,
+  "name": "Primed Bane Of Corpus",
+  "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Expert/PrimedWeaponFactionDamageCorpus",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from the Void Trader Baro Ki'Teer for 140,000 and 400. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer",
+     "void trader baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Bane of Corpus is listed in Module:Baro/data with 58 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Found at Baro Ki'Teer (Void Trader) \u2014 Appears bi-weekly at Tenno Relays (purchased with Ducats & Credits).",
+    "source": "Warframe Wiki (https://wiki.warframe.com/index.php?search=Primed%20Bane%20Of%20Corpus)"
+   }
+  ]
+ },
+ {
+  "number": 12,
+  "name": "Primed Firestorm",
+  "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponIncreaseRadialExplosionModExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from the Void Trader Baro Ki'Teer for 175,000 and 350. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer",
+     "void trader baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Firestorm is listed in Module:Baro/data with 22 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 13,
+  "name": "EFV-5 Jupiter",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/LasGooAKPlayerWeaponBlueprint",
+  "category": "recipes",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_partial",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "EFV-5 Jupiter's blueprints can be purchased from Minerva of The Hex for Standing; component blueprints for 5,000 and the main blueprint for 15,000 to a total of 30,000, all requiring Rank 5 - Pizza Party.",
+    "entities": [
+     "minerva of the hex"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "This weapon is also part of the Scaldra Dominance Pack for 655.",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Listed by The Hex Scaldra weapons vendor in H\u00f6llvania.",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/TheHex/HexScaldranWeaponsVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 14,
+  "name": "Vastilok",
+  "uniqueName": "/Lotus/Weapons/Grineer/Melee/GunBlade/GrnGunBlade/GrnGunblade",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Vastilok is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for 325,000 and 550. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The weapon can be traded, but only for unranked copies without any Forma and Orokin Catalyst installed. The trading recipient must also have a Mastery Rank of at least 9.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Vastilok is listed in Module:Baro/data with 23 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Vastilok is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for and.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 15,
+  "name": "War Hilt",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/WarHilt",
+  "category": "resources",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "Rewards: War Hilt",
+    "detail": "Listed in Summulyst; Aerolyst; Ortholyst; Conculyst",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "mission",
+    "text": "Aerolyst \u2014 Common",
+    "source": "drops.wf",
+    "chance": 0.5,
+    "rarity": "Common"
+   },
+   {
+    "type": "mission",
+    "text": "Summulyst \u2014 Common",
+    "source": "drops.wf",
+    "chance": 0.5,
+    "rarity": "Common"
+   },
+   {
+    "type": "mission",
+    "text": "Ortholyst \u2014 Common",
+    "source": "drops.wf",
+    "chance": 0.5,
+    "rarity": "Common"
+   },
+   {
+    "type": "mission",
+    "text": "Conculyst \u2014 Common",
+    "source": "drops.wf",
+    "chance": 0.5,
+    "rarity": "Common"
+   },
+   {
+    "type": "mission",
+    "text": "Decaying Conculyst \u2014 Common",
+    "source": "drops.wf",
+    "chance": 0.5,
+    "rarity": "Common"
+   },
+   {
+    "type": "mission",
+    "text": "Typholyst \u2014 Common",
+    "source": "drops.wf",
+    "chance": 0.5,
+    "rarity": "Common"
+   },
+   {
+    "type": "mission",
+    "text": "Archimedean Itzam \u2014 Common",
+    "source": "drops.wf",
+    "chance": 0.5,
+    "rarity": "Common"
+   },
+   {
+    "type": "mission",
+    "text": "Cephalon Simaris - Cephalon Simaris, Complete The Second Dream (50,000 Standing) \u2014 Common",
+    "source": "drops.wf",
+    "chance": 1,
+    "rarity": "Common"
+   }
+  ]
+ },
+ {
+  "number": 16,
+  "name": "Primed Fast Hands",
+  "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Expert/WeaponReloadSpeedModExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from the Void Trader Baro Ki'Teer for 120,000 and 375. Note that Baro Ki'Teer's stock changes with each visit, and he will not have this mod available on every appearance.",
+    "entities": [
+     "baro ki'teer",
+     "void trader baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Fast Hands is listed in Module:Baro/data with 50 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 17,
+  "name": "Primed Animal Instinct",
+  "uniqueName": "/Lotus/Upgrades/Mods/Sentinel/SentinelLootRadarEnemyRadarExpertMod",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from the Void Trader Baro Ki'Teer for 200,000 and 300. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer",
+     "void trader baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Animal Instinct is listed in Module:Baro/data with 34 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 18,
+  "name": "Primed Expel Grineer",
+  "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponPistolFactionDamageGrineerExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from Baro Ki'Teer for 140,000 and 350. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Expel Grineer is listed in Module:Baro/data with 29 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 19,
+  "name": "Fass Residue",
+  "uniqueName": "/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitA",
+  "category": "gear",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "After Vome kills Fass to begin the Vome cycle on the Cambion Drift, small zones of orange energy will appear in various locations. Entering a zone will cover the edges of the screen in orange sludge. Multiple deposits of Fass Residue will spawn inside each zone and can be destroyed to acquire 1 Fass Residue each.",
+    "entities": []
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "Note that if one stays in the Cambion Drift for long enough, there may be Fass Residue on the map even though Fass is active.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "mission",
+    "text": "Entrati (Daughter), Associate \u2014 Common",
+    "location": "Entrati (Daughter), Associate",
+    "source": "warframe-items",
+    "chance": 1,
+    "rarity": "Common"
+   },
+   {
+    "type": "mission",
+    "text": "Cambion Drift (Level 30 - 40 Cambion Drift Bounty) \u2014 Deimos \u2014 Rot A \u2014 Rare",
+    "location": "Deimos/Cambion Drift (Level 30 - 40 Cambion Drift Bounty), Rotation A",
+    "source": "warframe-items",
+    "chance": 0.075,
+    "rarity": "Rare"
+   },
+   {
+    "type": "non-drop",
+    "text": "Necralisk Bounty Lvl 30-40 Stage 4, A, 5x \u2014 Cambion Drift/Necralisk, Deimos (talk to Mother)",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Fass_Residue)",
+    "chance": 0.0323
+   },
+   {
+    "type": "non-drop",
+    "text": "Necralisk Bounty Lvl 30-40 Stage 2 & 3, A, 5x \u2014 Cambion Drift/Necralisk, Deimos (talk to Mother)",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Fass_Residue)",
+    "chance": 0.0411
+   },
+   {
+    "type": "non-drop",
+    "text": "Necralisk Bounty Lvl 30-40 Stage 1, A, 5x \u2014 Cambion Drift/Necralisk, Deimos (talk to Mother)",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Fass_Residue)",
+    "chance": 0.075
+   },
+   {
+    "type": "non-drop",
+    "text": "After Vome kills Fass to begin the Vome cycle on the Cambion Drift, small zones of orange energy will appear in various locations.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Fass_Residue)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Entering a zone will cover the edges of the screen in orange sludge.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Fass_Residue)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Multiple deposits of Fass Residue will spawn inside each zone and can be destroyed to acquire 1 Fass Residue each.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Fass_Residue)"
+   }
+  ]
+ },
+ {
+  "number": 20,
+  "name": "Peculiar Audience",
+  "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Peculiars/EvilSpiritMod",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from Baro Ki'Teer for 200,000 and 250. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Peculiar Audience is listed in Module:Baro/data with 17 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 21,
+  "name": "Prisma Tetra",
+  "uniqueName": "/Lotus/Weapons/Corpus/LongGuns/CorpusUMP/PrismaCorpusUMP",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Prisma Tetra is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for 50,000 and 400. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The weapon can be traded, but only for unranked copies without Forma and Orokin Catalyst installed. The trading recipient must also have a Mastery Rank of at least 4.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Prisma Tetra is listed in Module:Baro/data with 62 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Prisma Tetra is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for and.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 22,
+  "name": "Primed Expel Orokin",
+  "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponPistolFactionDamageCorruptedExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from Baro Ki'Teer for 140,000 and 350. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Expel Orokin is listed in Module:Baro/data with 28 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 23,
+  "name": "Prisma Dual Decurions",
+  "uniqueName": "/Lotus/Weapons/Tenno/Archwing/Primary/ArchwingHeavyPistols/Prisma/PrismaArchHeavyPistols",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Prisma Dual Decurions is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for 175,000 and 525. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The weapon can be traded, but only for unranked copies without Forma and Orokin Catalyst installed.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Prisma Dual Decurions is listed in Module:Baro/data with 21 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Prisma Dual Decurions is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for and.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 24,
+  "name": "Hunhow's Trinket",
+  "uniqueName": "/Lotus/Types/Recipes/HunhowTrinketBlueprint",
+  "category": "recipes",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_partial",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "craft",
+    "where": "crafting or blueprint",
+    "detail": "Crafting Hunhow's Trinket will reward you {{SpoilerText|a prebuilt War Prime, which comes pre-installed with Orokin Catalyst}}.",
+    "entities": []
+   },
+   {
+    "kind": "market",
+    "where": "Market",
+    "detail": "|market=N/A",
+    "entities": [
+     "market"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Blueprint listed by the Warframe Wiki.",
+    "source": "Warframe Wiki"
+   },
+   {
+    "type": "non-drop",
+    "text": "Build cost: 15,000 Credits.",
+    "source": "Warframe Wiki"
+   },
+   {
+    "type": "non-drop",
+    "text": "Build time: 12h.",
+    "source": "Warframe Wiki"
+   },
+   {
+    "type": "non-drop",
+    "text": "Rush: 50 Platinum.",
+    "source": "Warframe Wiki"
+   },
+   {
+    "type": "non-drop",
+    "text": "Components: 1x Orokin Cell, 1x Argon Crystal, 5x Nitain Extract.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 25,
+  "name": "Cedo",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/TnAlchemistShotgunBlueprint",
+  "category": "recipes",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "unclassified",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "craft",
+    "where": "crafting or blueprint",
+    "detail": "Cedo's blueprint and components are available from Father with Entrati standing. The main blueprint requires players to be at Rank 4 - Friend, while components require Rank 5 - Family. Each item costs 5,000 Standing, totaling to 20,000. The blueprint and all components can be traded.",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "Each item costs 5,000 Standing, totaling to 20,000 Standing.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 26,
+  "name": "Primed Smite Infested",
+  "uniqueName": "/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeFactionDamageInfestedExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from Baro Ki'Teer for 140,000 and 350. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Smite Infested is listed in Module:Baro/data with 24 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 27,
+  "name": "Cedo",
+  "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/TnAlchemistShotgun/TnAlchemistShotgun",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "craft",
+    "where": "crafting or blueprint",
+    "detail": "Cedo's blueprint and components are available from Father with Entrati standing. The main blueprint requires players to be at Rank 4 - Friend, while components require Rank 5 - Family. Each item costs 5,000 Standing, totaling to 20,000. The blueprint and all components can be traded.",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold fully built in the in-game Market for 240 Platinum.",
+    "source": "DE export Market price"
+   },
+   {
+    "type": "override",
+    "text": "Each item costs 5,000 Standing, totaling to 20,000 Standing.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 28,
+  "name": "Primed Deadly Efficiency",
+  "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Rifle/PrimedArchwingDamageOnReloadMod",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from the Void Trader Baro Ki'Teer for 300,000 and 375. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available every time.",
+    "entities": [
+     "baro ki'teer",
+     "void trader baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Deadly Efficiency is listed in Module:Baro/data with 10 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 29,
+  "name": "Dual Viciss",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/LasGooSicklesPlayerWeaponBlueprint",
+  "category": "recipes",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_partial",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "Dual Viciss's blueprints can be purchased from Minerva of The Hex for Standing; 2 copies of the component blueprints for 5,000 each and the main blueprint for 15,000 to a total of 35,000, all requiring Rank 5 - Pizza Party.",
+    "entities": [
+     "minerva of the hex"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "This weapon is also part of the Scaldra Dominance Pack for 655.",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Listed by The Hex Scaldra weapons vendor in H\u00f6llvania.",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/TheHex/HexScaldranWeaponsVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 30,
+  "name": "Prisma Machete",
+  "uniqueName": "/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/PrismaMachete",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Prisma Machete can be purchased from Baro Ki'Teer in the Concourse section of the Tenno Relay for 200,000 and 400. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Prisma Machete is listed in Module:Baro/data with 24 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Prisma Machete can be purchased from Baro Ki'Teer in the Concourse section of the Tenno Relay for and.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 31,
+  "name": "Prisma Grinlok",
+  "uniqueName": "/Lotus/Weapons/Grineer/LongGuns/GrineerLeverActionRifle/PrismaGrinlokWeapon",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Prisma Grinlok is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for 220,000 and \u200d500. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The weapon can be traded, but only for unranked copies without Forma and Orokin Catalyst installed. The trading recipient must also have a Mastery Rank of at least 11.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Prisma Grinlok is listed in Module:Baro/data with 39 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Prisma Grinlok is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for and \u200d.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 32,
+  "name": "Primed Chamber",
+  "uniqueName": "/Lotus/Upgrades/Mods/Rifle/EventSniperReloadDamageMod",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from Baro Ki'Teer for 2,995 and 1,000,000. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available every time.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Chamber is listed in Module:Baro/data with 10 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 33,
+  "name": "Primed Regen",
+  "uniqueName": "/Lotus/Types/Sentinels/SentinelPrecepts/PrimedRegen",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from the Void Trader Baro Ki'Teer for 220,000 and 300. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer",
+     "void trader baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Regen is listed in Module:Baro/data with 45 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 34,
+  "name": "Primed Quickdraw",
+  "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Expert/WeaponReloadSpeedModExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from the Void Trader Baro Ki'Teer for 120,000 and 375. Note that Baro Ki'Teer's stock changes with each visit, and he will not have this mod available on every appearance.",
+    "entities": [
+     "baro ki'teer",
+     "void trader baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Quickdraw is listed in Module:Baro/data with 39 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 35,
+  "name": "Vome Residue",
+  "uniqueName": "/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitA",
+  "category": "gear",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "After Fass kills Vome to begin the Fass cycle on the Cambion Drift, small zones of blue energy will appear in various locations. Entering a zone will cover the edges of the screen in blue sludge and grant a temporary %? movement speed bonus to all Infested and Necramechs (both player-controlled and AI-controlled) within the zone, as well as a speed penalty to all Tenno (including Warframes, Operators, and Archwings, though K-Drives are exempt). Multiple deposits of Vome Residue will spawn inside each zone and can be destroyed to acquire 1 Vome Residue each.",
+    "entities": []
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "Note that if one stays in the Cambion Drift for long enough, there may be Vome Residue on the map even though Vome is active.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "mission",
+    "text": "Entrati (Daughter), Friend \u2014 Common",
+    "location": "Entrati (Daughter), Friend",
+    "source": "warframe-items",
+    "chance": 1,
+    "rarity": "Common"
+   },
+   {
+    "type": "mission",
+    "text": "Cambion Drift (Level 30 - 40 Cambion Drift Bounty) \u2014 Deimos \u2014 Rot B \u2014 Rare",
+    "location": "Deimos/Cambion Drift (Level 30 - 40 Cambion Drift Bounty), Rotation B",
+    "source": "warframe-items",
+    "chance": 0.075,
+    "rarity": "Rare"
+   },
+   {
+    "type": "non-drop",
+    "text": "Necralisk Bounty Lvl 30-40 Stage 4, B, 5x \u2014 Cambion Drift/Necralisk, Deimos (talk to Mother)",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Vome_Residue)",
+    "chance": 0.0323
+   },
+   {
+    "type": "non-drop",
+    "text": "Necralisk Bounty Lvl 30-40 Stage 2 & 3, B, 5x \u2014 Cambion Drift/Necralisk, Deimos (talk to Mother)",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Vome_Residue)",
+    "chance": 0.0411
+   },
+   {
+    "type": "non-drop",
+    "text": "Necralisk Bounty Lvl 30-40 Stage 1, B, 5x \u2014 Cambion Drift/Necralisk, Deimos (talk to Mother)",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Vome_Residue)",
+    "chance": 0.075
+   },
+   {
+    "type": "non-drop",
+    "text": "After Fass kills Vome to begin the Fass cycle on the Cambion Drift, small zones of blue energy will appear in various locations.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Vome_Residue)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Entering a zone will cover the edges of the screen in blue sludge and grant a temporary %?",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Vome_Residue)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Movement speed bonus to all Infested and Necramechs (both player-controlled and AI-controlled) within the zone, as well as a speed penalty to all Tenno (including Warframes, Operators, and Archwings, though K-Drives are exempt).",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Vome_Residue)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Multiple deposits of Vome Residue will spawn inside each zone and can be destroyed to acquire 1 Vome Residue each.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Vome_Residue)"
+   }
+  ]
+ },
+ {
+  "number": 36,
+  "name": "Prisma Grakata",
+  "uniqueName": "/Lotus/Weapons/VoidTrader/PrismaGrakata",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Prisma Grakata is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for 100,000 and 610. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The weapon can be traded, but only when unranked and without Forma or Orokin Catalyst installed. The trading recipient must also have a Mastery Rank of at least 11.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Prisma Grakata is listed in Module:Baro/data with 60 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Prisma Grakata is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for and.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 37,
+  "name": "Cat's Eye",
+  "uniqueName": "/Lotus/Types/Friendly/Pets/CatbrowPetPrecepts/CatbrowCatsEyePrecept",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "Cat's Eye is automatically acquired upon obtaining a Adarza Kavat.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "Dropped by Kavat.",
+    "source": "manual override",
+    "chance": 0.0417
+   }
+  ]
+ },
+ {
+  "number": 38,
+  "name": "Primed Cleanse Infested",
+  "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponShotgunFactionDamageInfestedExpert",
+  "category": "mods",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod can be purchased unranked from Baro Ki'Teer for 140,000 and 350. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Primed Cleanse Infested is listed in Module:Baro/data with 21 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Baro Ki'Teer.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 39,
+  "name": "Prisma Obex",
+  "uniqueName": "/Lotus/Weapons/Corpus/Melee/KickAndPunch/PrismaObex",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Prisma Obex is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for 175,000 and 500. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The weapon can be traded, but only for unranked copies without Forma and Orokin Catalyst installed. The trading recipient must also have a Mastery Rank of at least 10.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Prisma Obex is listed in Module:Baro/data with 54 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Prisma Obex is potentially sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for and.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 40,
+  "name": "Prisma Angstrum",
+  "uniqueName": "/Lotus/Weapons/Corpus/Pistols/CrpHandRL/PrismaAngstrum",
+  "category": "weapons",
+  "statusBeforeFix": "agree",
+  "statusAfterFix": "app_extra",
+  "expected": "stay_agree",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "The Prisma Angstrum can be sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for 210,000 and 475. Note that Baro Ki'Teer's stock changes with each appearance, and this weapon may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The weapon can be traded, but only for unranked copies without Forma and Orokin Catalyst installed. The trading recipient must also have a Mastery Rank of at least 8.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Prisma Angstrum is listed in Module:Baro/data with 46 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "The Prisma Angstrum can be sold by Baro Ki'Teer in the Concourse section of the Tenno Relay for and.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ }
+]

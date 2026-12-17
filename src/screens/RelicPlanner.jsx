@@ -35,7 +35,8 @@ export default function RelicPlanner() {
     invoke('get_icons_path').then((path) => setIconsPath(path)).catch(() => {});
   }, []);
 
-  const iconSrc = (name) => iconsPath ? convertFileSrc(`${iconsPath}/${name}.png`) : null;
+  // Vanguard relics are Axi relics (owner ruling 2026-12-09), and there is no Vanguard.png.
+  const iconSrc = (name) => iconsPath ? convertFileSrc(`${iconsPath}/${name === 'Vanguard' ? 'Axi' : name}.png`) : null;
 
   // Catalog of distinct prime parts
   const allParts = useMemo(() => {
@@ -75,7 +76,7 @@ export default function RelicPlanner() {
 
   const filteredParts = useMemo(() => {
     const q = debouncedSearch.trim().toLowerCase();
-    let parts = q ? allParts.filter((p) => p.name.toLowerCase().includes(q) || p.uniqueName.toLowerCase().includes(q)) : allParts;
+    let parts = q ? allParts.filter((p) => p.name.toLowerCase().includes(q)) : allParts;
     if (partFilter === 'never-obtained') {
       parts = parts.filter((p) => !getPartStatus(p.uniqueName).everObtained);
     } else if (partFilter === 'missing') {
@@ -166,7 +167,7 @@ export default function RelicPlanner() {
         vaulted: relic.vaulted,
       });
     }
-    out.sort((a, b) => (b.ownedCount - a.ownedCount) || (b.matches.length - a.matches.length));
+    out.sort((a, b) => (b.matches.length - a.matches.length) || (b.ownedCount - a.ownedCount));
     return out;
   }, [relicCatalog, ownedRelics, needKeys, ownershipFilter]);
 
@@ -199,7 +200,7 @@ export default function RelicPlanner() {
           const Icon = s.icon;
           return (
             <Card key={s.label} className="p-3 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-kronos-accent/10 flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-kronos-accent/10 flex items-center justify-center shrink-0">
                 <Icon size={18} className="text-kronos-accent" />
               </div>
               <div>
@@ -258,7 +259,7 @@ export default function RelicPlanner() {
                       disabled={needKeys.has(p.uniqueName)}
                       className={`w-full flex items-center gap-2 text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors ${needKeys.has(p.uniqueName) ? 'bg-kronos-accent/10 text-kronos-dim' : 'text-kronos-text hover:bg-white/5'}`}
                     >
-                      <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${owned ? 'bg-green-400' : 'bg-white/15'}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${owned ? 'bg-green-400' : 'bg-white/15'}`} />
                       <span className="truncate flex-1">{p.name}</span>
                     </button>
                   );
@@ -285,7 +286,7 @@ export default function RelicPlanner() {
                 <div key={n.uniqueName} className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-black/20 border border-white/5">
                   <span className="text-xs text-kronos-text truncate">{n.name}</span>
                   {IS_PREVIEW && <FarmingTargetAction item={{ uniqueName: n.uniqueName, name: n.name }} />}
-                  <button onClick={() => removePart(n.uniqueName)} aria-label={IS_PREVIEW ? t('relic_planner.remove_part', { name: n.name }) : undefined} className="text-kronos-dim hover:text-red-400 flex-shrink-0">
+                  <button onClick={() => removePart(n.uniqueName)} aria-label={IS_PREVIEW ? t('relic_planner.remove_part', { name: n.name }) : undefined} className="text-kronos-dim hover:text-red-400 shrink-0">
                     <X size={14} />
                   </button>
                 </div>
@@ -332,18 +333,18 @@ export default function RelicPlanner() {
             <>
               <div className="flex-1 overflow-y-auto space-y-2 min-h-0 custom-scrollbar">
                 {results.map((r) => (
-                  <div key={r.key} className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-white/5 bg-white/[0.02]" data-preview-relic-planner-result={IS_PREVIEW ? '' : undefined}>
-                    <div className="w-10 h-10 rounded-lg bg-kronos-accent/10 flex items-center justify-center flex-shrink-0">
+                  <div key={r.key} className="flex items-center gap-3 px-3 py-2.5 rounded-xl border border-white/5 bg-white/2" data-preview-relic-planner-result={IS_PREVIEW ? '' : undefined}>
+                    <div className="w-10 h-10 rounded-lg bg-kronos-accent/10 flex items-center justify-center shrink-0">
                       {iconSrc(r.era) ? <img src={iconSrc(r.era)} alt="" className="w-6 h-6 object-contain opacity-90" /> : <Package size={16} className="text-kronos-accent" />}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-bold text-kronos-text truncate">{r.era} {r.name}</span>
                         {r.ownedCount > 0 && (
-                          <span className="text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/25 flex-shrink-0">{r.ownedCount} owned</span>
+                          <span className="text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/25 shrink-0">{r.ownedCount} owned</span>
                         )}
                         {r.vaulted === true && (
-                          <span className="text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 flex-shrink-0">{t('relics.vaulted')}</span>
+                          <span className="text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">{t('relics.vaulted')}</span>
                         )}
                       </div>
                       <div className="mt-1.5 flex flex-wrap gap-1">
@@ -354,7 +355,7 @@ export default function RelicPlanner() {
                         ))}
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold text-kronos-dim flex-shrink-0 font-mono">{t('relic_planner.needed_count', { n: r.matches.length })}</span>
+                    <span className="text-[10px] font-bold text-kronos-dim shrink-0 font-mono">{t('relic_planner.needed_count', { n: r.matches.length })}</span>
                   </div>
                 ))}
               </div>

@@ -8,7 +8,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const DEFAULT_AUDIT = path.resolve(ROOT, '../wiki-audit/scripts/wiki-audit/out/audit-report.json')
 const DEFAULT_PAGES = '/home/jedwards/kiedas-orbiter/wiki_store/pages.jsonl'
 const DATA = path.join(ROOT, 'src-tauri/data/assets/data')
-const GROUPS = ['resources', 'cosmetics', 'other']
+const GROUPS = ['resources', 'cosmetics', 'other', 'hand-added'] // hand-added = entries added straight to the combined file in October 2026
 // `cosmetics` is the only cosmetic category in scripts/item-completeness.mjs
 // CATEGORY_RULES. Its appearance_catalog and landing_craft_catalog values are
 // app buckets, not additional audit categories.
@@ -253,9 +253,9 @@ function sortedObject(value) {
   return Object.fromEntries(Object.entries(value).sort(([left], [right]) => left.localeCompare(right)))
 }
 
-function writeOutputs(groups, skipped, reportFile) {
+function writeOutputs(groups, skipped, reportFile, dataDir = DATA) {
   for (const group of GROUPS) {
-    fs.writeFileSync(path.join(DATA, `verified-routes.${group}.json`), `${JSON.stringify(groups[group], null, 1)}\n`)
+    fs.writeFileSync(path.join(dataDir, `verified-routes.${group}.json`), `${JSON.stringify(groups[group], null, 1)}\n`)
   }
   const merged = {}
   for (const group of GROUPS) {
@@ -264,7 +264,7 @@ function writeOutputs(groups, skipped, reportFile) {
       merged[key] = value
     }
   }
-  fs.writeFileSync(path.join(DATA, 'verified-routes.json'), `${JSON.stringify(sortedObject(merged), null, 1)}\n`)
+  fs.writeFileSync(path.join(dataDir, 'verified-routes.json'), `${JSON.stringify(sortedObject(merged), null, 1)}\n`)
   fs.writeFileSync(reportFile, skipped.length
     ? `# Wiki route skips\n\n${skipped.map((entry) => `- **${entry.name}** (${entry.uniqueName}): ${entry.reason}`).join('\n')}\n`
     : '# Wiki route skips\n\nNone.\n')
@@ -274,7 +274,6 @@ export function generate({ auditFile = process.env.AUDIT_REPORT || DEFAULT_AUDIT
   const audit = readJson(auditFile)
   const pages = pageIndex(pagesFile)
   const groups = Object.fromEntries(GROUPS.map((group) => [group, readJson(path.join(dataDir, `verified-routes.${group}.json`))]))
-  groups.cosmetics = Object.fromEntries(Object.entries(groups.cosmetics).filter(([, entry]) => !entry.routes?.some((route) => route.source?.archive === 'wiki_store')))
   const existing = new Set(GROUPS.flatMap((group) => Object.keys(groups[group])))
   const selected = cleanCoreItems(audit.items)
   const skipped = []
@@ -295,7 +294,7 @@ export function generate({ auditFile = process.env.AUDIT_REPORT || DEFAULT_AUDIT
       skipped.push({ name: item.name, uniqueName: item.uniqueName, reason: 'Partial route: the source contains a number or template value; the generated sentence deliberately drops that value.' })
     }
   }
-  if (write) writeOutputs(groups, skipped, reportFile)
+  if (write) writeOutputs(groups, skipped, reportFile, dataDir)
   return { selected, generated, skipped, groups }
 }
 

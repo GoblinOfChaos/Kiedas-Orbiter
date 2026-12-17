@@ -19,7 +19,7 @@ untouched - never guessed at.
 """
 import json
 
-wiki = json.load(open('wiki_module_json/Module_Cosmetics_data.json'))['Cosmetics']
+wiki = json.load(open('wiki_xml_export/module-json/Module_Cosmetics_data.json'))['Cosmetics']
 de = json.load(open('/tmp/ExportCustoms.json'))['ExportCustoms']
 
 

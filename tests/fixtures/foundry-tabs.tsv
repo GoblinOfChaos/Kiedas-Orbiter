@@ -1,0 +1,1204 @@
+name	recipe_path	result_path	expected_tab	quest_item
+Elytron Harness	/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingChassisBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingChassisComponent	Arch	
+Elytron Systems	/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingSystemsComponent	Arch	
+Elytron Wings	/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingWingsBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/DemolitionArchwing/DemolitionArchwingWingsComponent	Arch	
+Odonata Prime Harness	/Lotus/Types/Recipes/ArchwingRecipes/PrimeArchwing/PrimeArchwingChassisBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/PrimeArchwing/PrimeArchwingChassisComponent	Arch	
+Odonata Prime Systems	/Lotus/Types/Recipes/ArchwingRecipes/PrimeArchwing/PrimeArchwingSystemsBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/PrimeArchwing/PrimeArchwingSystemsComponent	Arch	
+Odonata Prime Wings	/Lotus/Types/Recipes/ArchwingRecipes/PrimeArchwing/PrimeArchwingWingsBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/PrimeArchwing/PrimeArchwingWingsComponent	Arch	
+Odonata Harness	/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingChassisBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingChassisComponent	Arch	
+Odonata Systems	/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingSystemsBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingSystemsComponent	Arch	
+Odonata Wings	/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingWingsBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/StandardArchwing/StandardArchwingWingsComponent	Arch	
+Itzal Harness	/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingChassisBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingChassisComponent	Arch	
+Itzal Systems	/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingSystemsComponent	Arch	
+Itzal Wings	/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingWingsBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/StealthArchwing/StealthArchwingWingsComponent	Arch	
+Amesha Harness	/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingChassisBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingChassisComponent	Arch	
+Amesha Systems	/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingSystemsComponent	Arch	
+Amesha Wings	/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingWingsBlueprint	/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingWingsComponent	Arch	
+Voidrig Casing	/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartChassisBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/NecromechPartChassisItem	Arch	
+Voidrig Capsule	/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartSystemsBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/NecromechPartSystemsItem	Arch	
+Bonewidow Casing	/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechPartChassisBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanomechPartChassisItem	Arch	
+Bonewidow Capsule	/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechPartSystemsBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanomechPartSystemsItem	Arch	
+Loid Sentinel Wing	/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelWingsBlueprint	/Lotus/Upgrades/Skins/Sentinels/Wings/ThanoTechWings	Appearance	
+Lavos Cordatus Helmet	/Lotus/Types/Recipes/Helmets/AlchemistAltHelmetBlueprint	/Lotus/Upgrades/Skins/Alchemist/AlchemistAltHelmet	Appearance	
+Equinox Solstice Helmet	/Lotus/Types/Recipes/Helmets/AnimaAltHelmetBlueprint	/Lotus/Upgrades/Skins/Anima/AnimaAltHelmet	Appearance	
+Arcane Scorpion Helmet	/Lotus/Types/Recipes/Helmets/AshAltHelmetBlueprint	/Lotus/Upgrades/Skins/Ninja/NinjaHelmetAlt	Appearance	
+Arcane Reverb Helmet	/Lotus/Types/Recipes/Helmets/BansheeAltHelmetBlueprint	/Lotus/Upgrades/Skins/Decree/DecreeAltHelmet	Appearance	
+Octavia Cadenza Helmet	/Lotus/Types/Recipes/Helmets/BardAltHelmetBlueprint	/Lotus/Upgrades/Skins/Bard/BardAltHelmet	Appearance	
+Atlas Tartarus Helmet	/Lotus/Types/Recipes/Helmets/BrawlerAltHelmetBlueprint	/Lotus/Upgrades/Skins/Brawler/BrawlerAltHelmet	Appearance	
+Atlas Shikoro Helmet	/Lotus/Types/Recipes/Helmets/BrawlerAltTwoHelmetBlueprint	/Lotus/Upgrades/Skins/Brawler/BrawlerAlt2Helmet	Appearance	
+Caliban Cranion Helmet	/Lotus/Types/Recipes/Helmets/CalibanAltHelmetBlueprint	/Lotus/Upgrades/Skins/Sentient/CalibanAltHelmet	Appearance	
+Chroma Amaru Helmet	/Lotus/Types/Recipes/Helmets/ChromaAltBHelmetBlueprint	/Lotus/Upgrades/Skins/Dragon/ChromaAltBHelmet	Appearance	
+Citrine Kalite Helmet	/Lotus/Types/Recipes/Helmets/CitrineAltHelmetBlueprint	/Lotus/Upgrades/Skins/Geode/GeodeAltHelmet	Appearance	
+Nova Flux Helmet	/Lotus/Types/Recipes/Helmets/ConversionAntiAltHelmetBlueprint	/Lotus/Upgrades/Skins/AntiMatter/AntiAltHelmetStatless	Appearance	
+Saryn Hemlock Helmet	/Lotus/Types/Recipes/Helmets/ConversionAspAltHelmetBlueprint	/Lotus/Upgrades/Skins/Asp/AspAltHelmetStatless	Appearance	
+Banshee Reverb Helmet	/Lotus/Types/Recipes/Helmets/ConversionDecreeAltHelmetBlueprint	/Lotus/Upgrades/Skins/Decree/DecreeAltHelmetStatless	Appearance	
+Mesa Longhorn Helmet	/Lotus/Types/Recipes/Helmets/CowgirlAltHelmetBlueprint	/Lotus/Upgrades/Skins/Cowgirl/CowgirlAltHelmet	Appearance	
+Dagath Ganceann Helmet	/Lotus/Types/Recipes/Helmets/DagathAltHelmetBlueprint	/Lotus/Upgrades/Skins/Dagath/DagathAltHelmet	Appearance	
+Dante Cantist Helmet	/Lotus/Types/Recipes/Helmets/DanteAltHelmetBlueprint	/Lotus/Upgrades/Skins/Pagemaster/PagemasterAltHelmet	Appearance	
+Chroma Drac Helmet	/Lotus/Types/Recipes/Helmets/DragonAltHelmetBlueprint	/Lotus/Upgrades/Skins/Dragon/DragonAltHelmet	Appearance	
+Arcane Phoenix Helmet	/Lotus/Types/Recipes/Helmets/EmberAltHelmetBlueprint	/Lotus/Upgrades/Skins/Ember/EmberHelmetAlt	Appearance	
+Arcane Avalon Helmet	/Lotus/Types/Recipes/Helmets/ExcaliburAltHelmetBlueprint	/Lotus/Upgrades/Skins/Excalibur/ExcaliburHelmetAlt	Appearance	
+Excalibur Mordred Helmet	/Lotus/Types/Recipes/Helmets/ExcaliburMordredHelmetBlueprint	/Lotus/Upgrades/Skins/Excalibur/ExcaliburHelmetMordred	Appearance	
+Titania Aurai Helmet	/Lotus/Types/Recipes/Helmets/FairyAltHelmetBlueprint	/Lotus/Upgrades/Skins/Fairy/FairyAltHelmet	Appearance	
+Titania Mab Helmet	/Lotus/Types/Recipes/Helmets/FairyAltTwoHelmetBlueprint	/Lotus/Upgrades/Skins/Fairy/FaerieAltHelm	Appearance	
+Follie Sfumato Helmet	/Lotus/Types/Recipes/Helmets/FollieAltHelmetBlueprint	/Lotus/Upgrades/Skins/Inkblot/InkblotAltHelmet	Appearance	
+Arcane Aurora Helmet	/Lotus/Types/Recipes/Helmets/FrostAltHelmetBlueprint	/Lotus/Upgrades/Skins/Frost/FrostHelmetAlt	Appearance	
+Cyte-09 Espricor Helmet	/Lotus/Types/Recipes/Helmets/FrumentariusAltHelmetBlueprint	/Lotus/Upgrades/Skins/Frumentarius/FrumentariusAltHelmet	Appearance	
+Garuda Bathory Helmet	/Lotus/Types/Recipes/Helmets/GarudaAltHelmetBlueprint	/Lotus/Upgrades/Skins/Garuda/GarudaAltHelmet	Appearance	
+Gauss Mag Helmet	/Lotus/Types/Recipes/Helmets/GaussAltHelmetBlueprint	/Lotus/Upgrades/Skins/Runner/RunnerAltHelmet	Appearance	
+Gara Virago Helmet	/Lotus/Types/Recipes/Helmets/GlassAltHelmetBlueprint	/Lotus/Upgrades/Skins/Glass/GlassAltHelmet	Appearance	
+Grendel Glutt Helmet	/Lotus/Types/Recipes/Helmets/GrendelAltHelmetBlueprint	/Lotus/Upgrades/Skins/Devourer/DevourerAltHelmet	Appearance	
+Gyre Automaton Helmet	/Lotus/Types/Recipes/Helmets/GyreAltHelmetBlueprint	/Lotus/Upgrades/Skins/Gyre/GyreAltHelmetA	Appearance	
+Mirage Harlequin Helmet	/Lotus/Types/Recipes/Helmets/HarlequinAltHelmetBlueprint	/Lotus/Upgrades/Skins/Harlequin/HarlequinHelmetAlt	Appearance	
+Hildryn Asuron Helmet	/Lotus/Types/Recipes/Helmets/HildrynAltHelmetBlueprint	/Lotus/Upgrades/Skins/IronFrame/ShieldAltHelmet	Appearance	
+Jade Aureolt Helmet	/Lotus/Types/Recipes/Helmets/JadeAltHelmetBlueprint	/Lotus/Upgrades/Skins/Choir/ChoirAltHelmet	Appearance	
+Khora Delphi Helmet	/Lotus/Types/Recipes/Helmets/KhoraAltHelmetBlueprint	/Lotus/Upgrades/Skins/Khora/KhoraAltHelmet	Appearance	
+Koumei Orihime Helmet	/Lotus/Types/Recipes/Helmets/KoumeiAltHelmetBlueprint	/Lotus/Upgrades/Skins/Koumei/KoumeiAltHelmet	Appearance	
+Kullervo Usvah Helmet	/Lotus/Types/Recipes/Helmets/KullervoAltHelmetBlueprint	/Lotus/Upgrades/Skins/PaxDuviricus/PaxDuviricusAltHelmet	Appearance	
+Limbo Magrite Helmet	/Lotus/Types/Recipes/Helmets/LimboAltBHelmetBlueprint	/Lotus/Upgrades/Skins/Magician/MagicianAltBHelmet	Appearance	
+Limbo Aristeas Helmet	/Lotus/Types/Recipes/Helmets/LimboAristeasHelmetBlueprint	/Lotus/Upgrades/Skins/Magician/MagicianAristeasHelmet	Appearance	
+Arcane Essence Helmet	/Lotus/Types/Recipes/Helmets/LokiAltHelmetBlueprint	/Lotus/Upgrades/Skins/Loki/LokiHelmetAlt	Appearance	
+Loki Enigma Helmet	/Lotus/Types/Recipes/Helmets/LokiEnigmaHelmetBlueprint	/Lotus/Upgrades/Skins/Loki/LokiEnigmaHelmet	Appearance	
+Arcane Coil Helmet	/Lotus/Types/Recipes/Helmets/MagAltHelmetBlueprint	/Lotus/Upgrades/Skins/Mag/MagHelmetAlt	Appearance	
+Mesa Ovis Helmet	/Lotus/Types/Recipes/Helmets/MesaAltBHelmetBlueprint	/Lotus/Upgrades/Skins/Cowgirl/MesaAltBHelmet	Appearance	
+Mirage Trivelin Helmet	/Lotus/Types/Recipes/Helmets/MirageAltBHelmetBlueprint	/Lotus/Upgrades/Skins/Harlequin/MirageAltBHelmet	Appearance	
+Wukong Macak Helmet	/Lotus/Types/Recipes/Helmets/MonkeyKingAltBHelmetBlueprint	/Lotus/Upgrades/Skins/MonkeyKing/MonkeyKingAltHelmetB	Appearance	
+Nekros Raknis Helmet	/Lotus/Types/Recipes/Helmets/NekrosAraknidHelmetBlueprint	/Lotus/Upgrades/Skins/Necro/NecroAraknidHelmet	Appearance	
+Nekros Shroud Helmet	/Lotus/Types/Recipes/Helmets/NekrosShroudHelmetBlueprint	/Lotus/Upgrades/Skins/Necro/NecroShroudHelmet	Appearance	
+Nezha Jinza Helmet	/Lotus/Types/Recipes/Helmets/NezhaAlt2HelmetBlueprint	/Lotus/Upgrades/Skins/Nezha/NezhaAlt2Helmet	Appearance	
+Nezha Circa Helmet	/Lotus/Types/Recipes/Helmets/NezhaAltHelmetBlueprint	/Lotus/Upgrades/Skins/Nezha/NezhaAltHelmet	Appearance	
+Nidus Prion Helmet	/Lotus/Types/Recipes/Helmets/NidusAltHelmetBlueprint	/Lotus/Upgrades/Skins/Infestation/InfestationAltHelmet	Appearance	
+Nidus Myxini Helmet	/Lotus/Types/Recipes/Helmets/NidusAltTwoHelmetBlueprint	/Lotus/Upgrades/Skins/Infestation/NidusAltHelmet	Appearance	
+Nokko Mycorrhiza Helmet	/Lotus/Types/Recipes/Helmets/NokkoAltHelmetBlueprint	/Lotus/Upgrades/Skins/Nokko/NokkoAltHelmet	Appearance	
+Arcane Flux Helmet	/Lotus/Types/Recipes/Helmets/NovaAltHelmetBlueprint	/Lotus/Upgrades/Skins/AntiMatter/AntiAltHelmet	Appearance	
+Nova Quantum Helmet	/Lotus/Types/Recipes/Helmets/NovaQuantumHelmetBlueprint	/Lotus/Upgrades/Skins/AntiMatter/NovaQuantumHelmet	Appearance	
+Nova Slipstream Helmet	/Lotus/Types/Recipes/Helmets/NovaSlipstreamHelmetBlueprint	/Lotus/Upgrades/Skins/AntiMatter/NovaSlipstreamHelmet	Appearance	
+Arcane Menticide Helmet	/Lotus/Types/Recipes/Helmets/NyxAltHelmetBlueprint	/Lotus/Upgrades/Skins/Jade/JadeHelmetAlt	Appearance	
+Oberon Markhor Helmet	/Lotus/Types/Recipes/Helmets/OberonAltBHelmetBlueprint	/Lotus/Upgrades/Skins/Paladin/PaladinHelmetAltB	Appearance	
+Oberon Oryx Helmet	/Lotus/Types/Recipes/Helmets/OberonAltHelmetBlueprint	/Lotus/Upgrades/Skins/Paladin/PaladinHelmetAlt	Appearance	
+Oraxia Chelicera Helmet	/Lotus/Types/Recipes/Helmets/OraxiaAltHelmetBlueprint	/Lotus/Upgrades/Skins/Oraxia/OraxiaAltHelmet	Appearance	
+Baruuk Meroe Helmet	/Lotus/Types/Recipes/Helmets/PacifistAltHelmetBlueprint	/Lotus/Upgrades/Skins/Pacifist/PacifistAltHelmet	Appearance	
+Hydroid Ketos Helmet	/Lotus/Types/Recipes/Helmets/PirateAltBHelmetBlueprint	/Lotus/Upgrades/Skins/Pirate/PirateAltBHelmet	Appearance	
+Hydroid Triton Helmet	/Lotus/Types/Recipes/Helmets/PirateAltHelmetBlueprint	/Lotus/Upgrades/Skins/Pirate/PirateAltHelmet	Appearance	
+Harrow Crucis Helmet	/Lotus/Types/Recipes/Helmets/PriestAlt2HelmetBlueprint	/Lotus/Upgrades/Skins/Priest/PriestAlt2Helmet	Appearance	
+Harrow Suffragan Helmet	/Lotus/Types/Recipes/Helmets/PriestAltHelmetBlueprint	/Lotus/Upgrades/Skins/Priest/PriestHelmetAlt	Appearance	
+Protea Mavv Helmet	/Lotus/Types/Recipes/Helmets/ProteaAlt2HelmetBlueprint	/Lotus/Upgrades/Skins/Odalisk/OdaliskAlt2Helmet	Appearance	
+Protea Telema Helmet	/Lotus/Types/Recipes/Helmets/ProteaAltHelmetBlueprint	/Lotus/Upgrades/Skins/Odalisk/OdaliskAltHelmet	Appearance	
+Qorvex Raxpart Helmet	/Lotus/Types/Recipes/Helmets/QorvexAltHelmetBlueprint	/Lotus/Upgrades/Skins/ConcreteFrame/ConcreteFrameAltHelmet	Appearance	
+Ivara Zirastra Helmet	/Lotus/Types/Recipes/Helmets/RangerAltBHelmetBlueprint	/Lotus/Upgrades/Skins/Ranger/RangerAlt02Helmet	Appearance	
+Ivara Loxley Helmet	/Lotus/Types/Recipes/Helmets/RangerAltHelmetBlueprint	/Lotus/Upgrades/Skins/Ranger/RangerAltHelmet	Appearance	
+Revenant Vania Helmet	/Lotus/Types/Recipes/Helmets/RevenantAltHelmetBlueprint	/Lotus/Upgrades/Skins/Revenant/RevenantHelmetAlt	Appearance	
+Arcane Thrak Helmet	/Lotus/Types/Recipes/Helmets/RhinoAltHelmetBlueprint	/Lotus/Upgrades/Skins/Rhino/RhinoHelmetAlt	Appearance	
+Inaros Canopic Helmet	/Lotus/Types/Recipes/Helmets/SandmanAltBHelmetBlueprint	/Lotus/Upgrades/Skins/Sandman/SandmanAlt02Helmet	Appearance	
+Inaros Anubis Helmet	/Lotus/Types/Recipes/Helmets/SandmanAltHelmetBlueprint	/Lotus/Upgrades/Skins/Sandman/SandmanAltHelmet	Appearance	
+Arcane Hemlock Helmet	/Lotus/Types/Recipes/Helmets/SarynAltHelmetBlueprint	/Lotus/Upgrades/Skins/Asp/AspAltHelmet	Appearance	
+Sevagoth Lucifuge Helmet	/Lotus/Types/Recipes/Helmets/SevagothAltHelmetBlueprint	/Lotus/Upgrades/Skins/Wraith/WraithAltHelmet	Appearance	
+Ash Scorpion Helmet	/Lotus/Types/Recipes/Helmets/StatlessAshAltHelmetBlueprint	/Lotus/Upgrades/Skins/Ninja/NinjaHelmetAltStatless	Appearance	
+Banshee Reverb Helmet	/Lotus/Types/Recipes/Helmets/StatlessBansheeAltHelmetBlueprint	/Lotus/Upgrades/Skins/Decree/DecreeAltHelmetStatless	Appearance	
+Ember Phoenix Helmet	/Lotus/Types/Recipes/Helmets/StatlessEmberAltHelmetBlueprint	/Lotus/Upgrades/Skins/Ember/EmberHelmetAltStatless	Appearance	
+Excalibur Avalon Helmet	/Lotus/Types/Recipes/Helmets/StatlessExcaliburAltHelmetBlueprint	/Lotus/Upgrades/Skins/Excalibur/ExcaliburHelmetAltStatless	Appearance	
+Frost Aurora Helmet	/Lotus/Types/Recipes/Helmets/StatlessFrostAltHelmetBlueprint	/Lotus/Upgrades/Skins/Frost/FrostHelmetAltStatless	Appearance	
+Loki Essence Helmet	/Lotus/Types/Recipes/Helmets/StatlessLokiAltHelmetBlueprint	/Lotus/Upgrades/Skins/Loki/LokiHelmetAltStatless	Appearance	
+Mag Coil Helmet	/Lotus/Types/Recipes/Helmets/StatlessMagAltHelmetBlueprint	/Lotus/Upgrades/Skins/Mag/MagHelmetAltStatless	Appearance	
+Nova Flux Helmet	/Lotus/Types/Recipes/Helmets/StatlessNovaAltHelmetBlueprint	/Lotus/Upgrades/Skins/AntiMatter/AntiAltHelmetStatless	Appearance	
+Nyx Menticide Helmet	/Lotus/Types/Recipes/Helmets/StatlessNyxAltHelmetBlueprint	/Lotus/Upgrades/Skins/Jade/JadeHelmetAltStatless	Appearance	
+Rhino Thrak Helmet	/Lotus/Types/Recipes/Helmets/StatlessRhinoAltHelmetBlueprint	/Lotus/Upgrades/Skins/Rhino/RhinoHelmetAltStatless	Appearance	
+Saryn Hemlock Helmet	/Lotus/Types/Recipes/Helmets/StatlessSarynAltHelmetBlueprint	/Lotus/Upgrades/Skins/Asp/AspAltHelmetStatless	Appearance	
+Trinity Aura Helmet	/Lotus/Types/Recipes/Helmets/StatlessTrinityAltHelmetBlueprint	/Lotus/Upgrades/Skins/Trinity/TrinityHelmetAltStatless	Appearance	
+Ash Locust Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2AshAltHelmetBlueprint	/Lotus/Upgrades/Skins/Ninja/NinjaHelmetAltBStatless	Appearance	
+Banshee Chorus Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2BansheeAltHelmetBlueprint	/Lotus/Upgrades/Skins/Decree/DecreeAltHelmetBStatless	Appearance	
+Ember Backdraft Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2EmberAltHelmetBlueprint	/Lotus/Upgrades/Skins/Ember/EmberHelmetAltBStatless	Appearance	
+Excalibur Pendragon Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2ExcaliburAltHelmetBlueprint	/Lotus/Upgrades/Skins/Excalibur/ExcaliburHelmetAltBStatless	Appearance	
+Frost Squall Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2FrostAltHelmetBlueprint	/Lotus/Upgrades/Skins/Frost/FrostHelmetAltBStatless	Appearance	
+Loki Swindle Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2LokiAltHelmetBlueprint	/Lotus/Upgrades/Skins/Loki/LokiHelmetAltBStatless	Appearance	
+Mag Gauss Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2MagAltHelmetBlueprint	/Lotus/Upgrades/Skins/Mag/MagHelmetAltBStatless	Appearance	
+Nyx Vespa Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2NyxAltHelmetBlueprint	/Lotus/Upgrades/Skins/Jade/JadeHelmetAltBStatless	Appearance	
+Rhino Vanguard Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2RhinoAltHelmetBlueprint	/Lotus/Upgrades/Skins/Rhino/RhinoHelmetAltBStatless	Appearance	
+Saryn Chlora Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2SarynAltHelmetBlueprint	/Lotus/Upgrades/Skins/Asp/AspAltHelmetBStatless	Appearance	
+Trinity Meridian Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2TrinityAltHelmetBlueprint	/Lotus/Upgrades/Skins/Trinity/TrinityHelmetAltBStatless	Appearance	
+Vauban Gambit Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2VaubanAltHelmetBlueprint	/Lotus/Upgrades/Skins/Trapper/TrapperHelmetAltBStatless	Appearance	
+Volt Pulse Helmet	/Lotus/Types/Recipes/Helmets/StatlessV2VoltAltHelmetBlueprint	/Lotus/Upgrades/Skins/Volt/VoltHelmetAltBStatless	Appearance	
+Vauban Esprit Helmet	/Lotus/Types/Recipes/Helmets/StatlessVaubanAltHelmetBlueprint	/Lotus/Upgrades/Skins/Trapper/TrapperHelmetAltStatless	Appearance	
+Volt Storm Helmet	/Lotus/Types/Recipes/Helmets/StatlessVoltAltHelmetBlueprint	/Lotus/Upgrades/Skins/Volt/VoltHelmetAltStatless	Appearance	
+Styanax Agogean Helmet	/Lotus/Types/Recipes/Helmets/StyanaxAltCHelmetBlueprint	/Lotus/Upgrades/Skins/Hoplite/HopliteAltCHelmet	Appearance	
+Styanax Gerousic Helmet	/Lotus/Types/Recipes/Helmets/StyanaxAltDHelmetBlueprint	/Lotus/Upgrades/Skins/Hoplite/HopliteAltDHelmet	Appearance	
+Styanax Synmora Helmet	/Lotus/Types/Recipes/Helmets/StyanaxAltHelmetBlueprint	/Lotus/Upgrades/Skins/Hoplite/HopliteAltBHelmet	Appearance	
+Temple Rockett Helmet	/Lotus/Types/Recipes/Helmets/TempleAltHelmetBlueprint	/Lotus/Upgrades/Skins/Temple/TempleAltHelmet	Appearance	
+Arcane Aura Helmet	/Lotus/Types/Recipes/Helmets/TrinityAltHelmetBlueprint	/Lotus/Upgrades/Skins/Trinity/TrinityHelmetAlt	Appearance	
+Uriel Asmodion Helmet	/Lotus/Types/Recipes/Helmets/UrielAltHelmetBlueprint	/Lotus/Upgrades/Skins/DemonFrame/DemonFrameAltHelmet	Appearance	
+Equinox Clisthert Helm	/Lotus/Types/Recipes/Helmets/V2AnimaAltHelmetBlueprint	/Lotus/Upgrades/Skins/Anima/AnimaAltHelmetTwo	Appearance	
+Arcane Locust Helmet	/Lotus/Types/Recipes/Helmets/V2AshAltHelmetBlueprint	/Lotus/Upgrades/Skins/Ninja/NinjaHelmetAltB	Appearance	
+Arcane Chorus Helmet	/Lotus/Types/Recipes/Helmets/V2BansheeAltHelmetBlueprint	/Lotus/Upgrades/Skins/Decree/DecreeAltHelmetB	Appearance	
+Arcane Backdraft Helmet	/Lotus/Types/Recipes/Helmets/V2EmberAltHelmetBlueprint	/Lotus/Upgrades/Skins/Ember/EmberHelmetAltB	Appearance	
+Arcane Pendragon Helmet	/Lotus/Types/Recipes/Helmets/V2ExcaliburAltHelmetBlueprint	/Lotus/Upgrades/Skins/Excalibur/ExcaliburHelmetAltB	Appearance	
+Arcane Squall Helmet	/Lotus/Types/Recipes/Helmets/V2FrostAltHelmetBlueprint	/Lotus/Upgrades/Skins/Frost/FrostHelmetAltB	Appearance	
+Arcane Swindle Helmet	/Lotus/Types/Recipes/Helmets/V2LokiAltHelmetBlueprint	/Lotus/Upgrades/Skins/Loki/LokiHelmetAltB	Appearance	
+Arcane Mag Gauss Helmet	/Lotus/Types/Recipes/Helmets/V2MagAltHelmetBlueprint	/Lotus/Upgrades/Skins/Mag/MagHelmetAltB	Appearance	
+Arcane Vespa Helmet	/Lotus/Types/Recipes/Helmets/V2NyxAltHelmetBlueprint	/Lotus/Upgrades/Skins/Jade/JadeHelmetAltB	Appearance	
+Arcane Vanguard Helmet	/Lotus/Types/Recipes/Helmets/V2RhinoAltHelmetBlueprint	/Lotus/Upgrades/Skins/Rhino/RhinoHelmetAltB	Appearance	
+Arcane Chlora Helmet	/Lotus/Types/Recipes/Helmets/V2SarynAltHelmetBlueprint	/Lotus/Upgrades/Skins/Asp/AspAltHelmetB	Appearance	
+Arcane Meridian Helmet	/Lotus/Types/Recipes/Helmets/V2TrinityAltHelmetBlueprint	/Lotus/Upgrades/Skins/Trinity/TrinityHelmetAltB	Appearance	
+Arcane Gambit Helmet	/Lotus/Types/Recipes/Helmets/V2VaubanAltHelmetBlueprint	/Lotus/Upgrades/Skins/Trapper/TrapperHelmetAltB	Appearance	
+Arcane Pulse Helmet	/Lotus/Types/Recipes/Helmets/V2VoltAltHelmetBlueprint	/Lotus/Upgrades/Skins/Volt/VoltHelmetAltB	Appearance	
+Valkyr Kara Helmet	/Lotus/Types/Recipes/Helmets/ValkyrAltBHelmetBlueprint	/Lotus/Upgrades/Skins/Berserker/ValkyrAltBHelmet	Appearance	
+Valkyr Bastet Helmet	/Lotus/Types/Recipes/Helmets/ValkyrBastetHelmetBlueprint	/Lotus/Upgrades/Skins/Berserker/BerserkerBastetHelmet	Appearance	
+Arcane Esprit Helmet	/Lotus/Types/Recipes/Helmets/VaubanAltHelmetBlueprint	/Lotus/Upgrades/Skins/Trapper/TrapperHelmetAlt	Appearance	
+Arcane Storm Helmet	/Lotus/Types/Recipes/Helmets/VoltAltHelmetBlueprint	/Lotus/Upgrades/Skins/Volt/VoltHelmetAlt	Appearance	
+Voruna Anukas Helmet	/Lotus/Types/Recipes/Helmets/VorunaAltHelmetBlueprint	/Lotus/Upgrades/Skins/Werewolf/WerewolfAltHelmet	Appearance	
+Wisp Gaoth Helmet	/Lotus/Types/Recipes/Helmets/WispAltHelmetBlueprint	/Lotus/Upgrades/Skins/Wisp/WispAltHelmet	Appearance	
+Wukong Macak Helmet	/Lotus/Types/Recipes/Helmets/WukongAltBHelmetBlueprint	/Lotus/Upgrades/Skins/MonkeyKing/MonkeyKingAltHelmetB	Appearance	
+Wukong Dasheng Helmet	/Lotus/Types/Recipes/Helmets/WukongAltHelmetBlueprint	/Lotus/Upgrades/Skins/MonkeyKing/MonkeyKingAltHelmet	Appearance	
+Xaku Kintsu Helmet	/Lotus/Types/Recipes/Helmets/XakuAltHelmetBlueprint	/Lotus/Upgrades/Skins/BrokenFrame/BrokenFrameAltHelmet	Appearance	
+Yareli Physalia Helmet	/Lotus/Types/Recipes/Helmets/YareliAltHelmetBlueprint	/Lotus/Upgrades/Skins/Yareli/YareliAltHelmet	Appearance	
+Zephyr Cierzo Helmet	/Lotus/Types/Recipes/Helmets/ZephyrCierzoHelmetBlueprint	/Lotus/Upgrades/Skins/Tengu/TenguAltHelmet	Appearance	
+Zephyr Tengu Helmet	/Lotus/Types/Recipes/Helmets/ZephyrTenguHelmetBlueprint	/Lotus/Upgrades/Skins/Tengu/TenguAltBHelmet	Appearance	
+Equinox Night Chassis	/Lotus/Types/Recipes/WarframeRecipes/AnimaChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AnimaChassisComponent	Warframe	
+Equinox Night Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/AnimaHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AnimaHelmetComponent	Warframe	
+Equinox Night Systems	/Lotus/Types/Recipes/WarframeRecipes/AnimaSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AnimaSystemsComponent	Warframe	
+Equinox Day Chassis	/Lotus/Types/Recipes/WarframeRecipes/AnimusChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AnimusChassisComponent	Warframe	
+Equinox Day Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/AnimusHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AnimusHelmetComponent	Warframe	
+Equinox Day Systems	/Lotus/Types/Recipes/WarframeRecipes/AnimusSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AnimusSystemsComponent	Warframe	
+Ash Chassis	/Lotus/Types/Recipes/WarframeRecipes/AshChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AshChassisComponent	Warframe	
+Ash Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/AshHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AshHelmetComponent	Warframe	
+Ash Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/AshPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AshPrimeChassisComponent	Warframe	
+Ash Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/AshPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AshPrimeHelmetComponent	Warframe	
+Ash Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/AshPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AshPrimeSystemsComponent	Warframe	
+Ash Systems	/Lotus/Types/Recipes/WarframeRecipes/AshSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AshSystemsComponent	Warframe	
+Atlas Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/AtlasPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AtlasPrimeChassisComponent	Warframe	
+Atlas Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/AtlasPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AtlasPrimeHelmetComponent	Warframe	
+Atlas Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/AtlasPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AtlasPrimeSystemsComponent	Warframe	
+Banshee Chassis	/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisComponent	Warframe	
+Banshee Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetComponent	Warframe	
+Banshee Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/BansheePrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BansheePrimeChassisComponent	Warframe	
+Banshee Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/BansheePrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BansheePrimeHelmetComponent	Warframe	
+Banshee Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/BansheePrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BansheePrimeSystemsComponent	Warframe	
+Banshee Systems	/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsComponent	Warframe	
+Baruuk Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/BaruukPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BaruukPrimeChassisComponent	Warframe	
+Baruuk Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/BaruukPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BaruukPrimeHelmetComponent	Warframe	
+Baruuk Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/BaruukPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BaruukPrimeSystemsComponent	Warframe	
+Valkyr Chassis	/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisComponent	Warframe	
+Valkyr Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetComponent	Warframe	
+Valkyr Systems	/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsComponent	Warframe	
+Atlas Chassis	/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisComponent	Warframe	
+Atlas Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetComponent	Warframe	
+Atlas Systems	/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsComponent	Warframe	
+Xaku Chassis	/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisComponent	Warframe	
+Xaku Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetComponent	Warframe	
+Xaku Systems	/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsComponent	Warframe	
+Caliban Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/CalibanPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/CalibanPrimeChassisComponent	Warframe	
+Caliban Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/CalibanPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/CalibanPrimeHelmetComponent	Warframe	
+Caliban Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/CalibanPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/CalibanPrimeSystemsComponent	Warframe	
+Jade Chassis	/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisComponent	Warframe	
+Jade Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetComponent	Warframe	
+Jade Systems	/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsComponent	Warframe	
+Chroma Chassis	/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisComponent	Warframe	
+Chroma Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetComponent	Warframe	
+Chroma Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/ChromaPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChromaPrimeChassisComponent	Warframe	
+Chroma Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/ChromaPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChromaPrimeHelmetComponent	Warframe	
+Chroma Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/ChromaPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChromaPrimeSystemsComponent	Warframe	
+Chroma Systems	/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsComponent	Warframe	
+Citrine Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/CitrinePrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/CitrinePrimeChassisComponent	Warframe	
+Citrine Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/CitrinePrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/CitrinePrimeHelmetComponent	Warframe	
+Citrine Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/CitrinePrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/CitrinePrimeSystemsComponent	Warframe	
+Qorvex Chassis	/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisComponent	Warframe	
+Qorvex Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetComponent	Warframe	
+Qorvex Systems	/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsComponent	Warframe	
+Cyte-09 Chassis	/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisComponent	Warframe	
+Cyte-09 Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetComponent	Warframe	
+Cyte-09 Systems	/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsComponent	Warframe	
+Dagath Chassis	/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/DagathChassisComponent	Warframe	
+Dagath Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetComponent	Warframe	
+Dagath Systems	/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsComponent	Warframe	
+Ember Chassis	/Lotus/Types/Recipes/WarframeRecipes/EmberChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/EmberChassisComponent	Warframe	
+Ember Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetComponent	Warframe	
+Ember Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/EmberPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/EmberPrimeChassisComponent	Warframe	
+Ember Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/EmberPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/EmberPrimeHelmetComponent	Warframe	
+Ember Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/EmberPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/EmberPrimeSystemsComponent	Warframe	
+Ember Systems	/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsComponent	Warframe	
+Equinox Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/EquinoxPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/EquinoxPrimeChassisComponent	Warframe	
+Equinox Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/EquinoxPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/EquinoxPrimeHelmetComponent	Warframe	
+Equinox Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/EquinoxPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/EquinoxPrimeSystemsComponent	Warframe	
+Excalibur Chassis	/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisComponent	Warframe	
+Excalibur Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetComponent	Warframe	
+Excalibur Systems	/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsComponent	Warframe	
+Titania Chassis	/Lotus/Types/Recipes/WarframeRecipes/FairyChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FairyChassisComponent	Warframe	
+Titania Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetComponent	Warframe	
+Titania Systems	/Lotus/Types/Recipes/WarframeRecipes/FairySystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FairySystemsComponent	Warframe	
+Follie Chassis	/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FollieChassisComponent	Warframe	
+Follie Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetComponent	Warframe	
+Follie Systems	/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsComponent	Warframe	
+Frost Chassis	/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FrostChassisComponent	Warframe	
+Frost Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetComponent	Warframe	
+Frost Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/FrostPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FrostPrimeChassisComponent	Warframe	
+Frost Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/FrostPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FrostPrimeHelmetComponent	Warframe	
+Frost Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/FrostPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FrostPrimeSystemsComponent	Warframe	
+Frost Systems	/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsComponent	Warframe	
+Gara Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/GaraPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GaraPrimeChassisComponent	Warframe	
+Gara Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GaraPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GaraPrimeHelmetComponent	Warframe	
+Gara Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/GaraPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GaraPrimeSystemsComponent	Warframe	
+Garuda Chassis	/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisComponent	Warframe	
+Garuda Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetComponent	Warframe	
+Garuda Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/GarudaPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GarudaPrimeChassisComponent	Warframe	
+Garuda Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GarudaPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GarudaPrimeHelmetComponent	Warframe	
+Garuda Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/GarudaPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GarudaPrimeSystemsComponent	Warframe	
+Garuda Systems	/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsComponent	Warframe	
+Gauss Chassis	/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GaussChassisComponent	Warframe	
+Gauss Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetComponent	Warframe	
+Gauss Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/GaussPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GaussPrimeChassisComponent	Warframe	
+Gauss Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GaussPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GaussPrimeHelmetComponent	Warframe	
+Gauss Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/GaussPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GaussPrimeSystemsComponent	Warframe	
+Gauss Systems	/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsComponent	Warframe	
+Citrine Chassis	/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisComponent	Warframe	
+Citrine Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetComponent	Warframe	
+Citrine Systems	/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsComponent	Warframe	
+Gara Chassis	/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GlassChassisComponent	Warframe	
+Gara Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetComponent	Warframe	
+Gara Systems	/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsComponent	Warframe	
+Grendel Chassis	/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisComponent	Warframe	
+Grendel Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetComponent	Warframe	
+Grendel Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/GrendelPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GrendelPrimeChassisComponent	Warframe	
+Grendel Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GrendelPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GrendelPrimeHelmetComponent	Warframe	
+Grendel Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/GrendelPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GrendelPrimeSystemsComponent	Warframe	
+Grendel Systems	/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsComponent	Warframe	
+Mesa Chassis	/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisComponent	Warframe	
+Mesa Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetComponent	Warframe	
+Mesa Systems	/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsComponent	Warframe	
+Gyre Chassis	/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GyreChassisComponent	Warframe	
+Gyre Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetComponent	Warframe	
+Gyre Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/GyrePrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GyrePrimeChassisComponent	Warframe	
+Gyre Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/GyrePrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GyrePrimeHelmetComponent	Warframe	
+Gyre Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/GyrePrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GyrePrimeSystemsComponent	Warframe	
+Gyre Systems	/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsComponent	Warframe	
+Mirage Chassis	/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisComponent	Warframe	
+Mirage Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetComponent	Warframe	
+Mirage Systems	/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsComponent	Warframe	
+Harrow Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/HarrowPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HarrowPrimeChassisComponent	Warframe	
+Harrow Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/HarrowPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HarrowPrimeHelmetComponent	Warframe	
+Harrow Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/HarrowPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HarrowPrimeSystemsComponent	Warframe	
+Hildryn Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/HildrynPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HildrynPrimeChassisComponent	Warframe	
+Hildryn Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/HildrynPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HildrynPrimeHelmetComponent	Warframe	
+Hildryn Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/HildrynPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HildrynPrimeSystemsComponent	Warframe	
+Hydroid Chassis	/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisComponent	Warframe	
+Hydroid Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetComponent	Warframe	
+Hydroid Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/HydroidPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HydroidPrimeChassisComponent	Warframe	
+Hydroid Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/HydroidPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HydroidPrimeHelmetComponent	Warframe	
+Hydroid Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/HydroidPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HydroidPrimeSystemsComponent	Warframe	
+Hydroid Systems	/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsComponent	Warframe	
+Inaros Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/InarosPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/InarosPrimeChassisComponent	Warframe	
+Inaros Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/InarosPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/InarosPrimeHelmetComponent	Warframe	
+Inaros Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/InarosPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/InarosPrimeSystemsComponent	Warframe	
+Hildryn Chassis	/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisComponent	Warframe	
+Hildryn Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetComponent	Warframe	
+Hildryn Systems	/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsComponent	Warframe	
+Ivara Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/IvaraPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/IvaraPrimeChassisComponent	Warframe	
+Ivara Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/IvaraPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/IvaraPrimeHelmetComponent	Warframe	
+Ivara Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/IvaraPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/IvaraPrimeSystemsComponent	Warframe	
+Khora Chassis	/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisComponent	Warframe	
+Khora Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetComponent	Warframe	
+Khora Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/KhoraPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/KhoraPrimeChassisComponent	Warframe	
+Khora Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/KhoraPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/KhoraPrimeHelmetComponent	Warframe	
+Khora Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/KhoraPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/KhoraPrimeSystemsComponent	Warframe	
+Khora Systems	/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsComponent	Warframe	
+Koumei Chassis	/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisComponent	Warframe	
+Koumei Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetComponent	Warframe	
+Koumei Systems	/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsComponent	Warframe	
+Loki Chassis	/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisComponent	Warframe	
+Loki Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetComponent	Warframe	
+Loki Systems	/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsComponent	Warframe	
+Lavos Chassis	/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LavosChassisComponent	Warframe	
+Lavos Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetComponent	Warframe	
+Lavos Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/LavosPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LavosPrimeChassisComponent	Warframe	
+Lavos Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/LavosPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LavosPrimeHelmetComponent	Warframe	
+Lavos Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/LavosPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LavosPrimeSystemsComponent	Warframe	
+Lavos Systems	/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsComponent	Warframe	
+Limbo Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/LimboPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LimboPrimeChassisComponent	Warframe	
+Limbo Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/LimboPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LimboPrimeHelmetComponent	Warframe	
+Limbo Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/LimboPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LimboPrimeSystemsComponent	Warframe	
+Loki Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/LokiPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LokiPrimeChassisComponent	Warframe	
+Loki Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/LokiPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LokiPrimeHelmetComponent	Warframe	
+Loki Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/LokiPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/LokiPrimeSystemsComponent	Warframe	
+Mag Chassis	/Lotus/Types/Recipes/WarframeRecipes/MagChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MagChassisComponent	Warframe	
+Mag Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/MagHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MagHelmetComponent	Warframe	
+Mag Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/MagPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MagPrimeChassisComponent	Warframe	
+Mag Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/MagPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MagPrimeHelmetComponent	Warframe	
+Mag Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/MagPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MagPrimeSystemsComponent	Warframe	
+Mag Systems	/Lotus/Types/Recipes/WarframeRecipes/MagSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MagSystemsComponent	Warframe	
+Limbo Chassis	/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisComponent	Warframe	
+Limbo Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetComponent	Warframe	
+Limbo Systems	/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsComponent	Warframe	
+Mesa Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/MesaPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MesaPrimeChassisComponent	Warframe	
+Mesa Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/MesaPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MesaPrimeHelmetComponent	Warframe	
+Mesa Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/MesaPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MesaPrimeSystemsComponent	Warframe	
+Mirage Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/MiragePrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MiragePrimeChassisComponent	Warframe	
+Mirage Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/MiragePrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MiragePrimeHelmetComponent	Warframe	
+Mirage Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/MiragePrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MiragePrimeSystemsComponent	Warframe	
+Inaros Chassis	/Lotus/Types/Recipes/WarframeRecipes/MummyChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MummyChassisComponent	Warframe	
+Inaros Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetComponent	Warframe	
+Inaros Systems	/Lotus/Types/Recipes/WarframeRecipes/MummySystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/MummySystemsComponent	Warframe	
+Narin Chassis	/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent	Warframe	
+Narin Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent	Warframe	
+Narin Systems	/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent	Warframe	
+Nekros Chassis	/Lotus/Types/Recipes/WarframeRecipes/NecroChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NecroChassisComponent	Warframe	
+Nekros Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetComponent	Warframe	
+Nekros Systems	/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsComponent	Warframe	
+Nekros Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/NekrosPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NekrosPrimeChassisComponent	Warframe	
+Nekros Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NekrosPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NekrosPrimeHelmetComponent	Warframe	
+Nekros Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/NekrosPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NekrosPrimeSystemsComponent	Warframe	
+Nezha Chassis	/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisComponent	Warframe	
+Nezha Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetComponent	Warframe	
+Nezha Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/NezhaPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NezhaPrimeChassisComponent	Warframe	
+Nezha Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NezhaPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NezhaPrimeHelmetComponent	Warframe	
+Nezha Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/NezhaPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NezhaPrimeSystemsComponent	Warframe	
+Nezha Systems	/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsComponent	Warframe	
+Nidus Chassis	/Lotus/Types/Recipes/WarframeRecipes/NidusChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NidusChassisComponent	Warframe	
+Nidus Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetComponent	Warframe	
+Nidus Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/NidusPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NidusPrimeChassisComponent	Warframe	
+Nidus Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NidusPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NidusPrimeHelmetComponent	Warframe	
+Nidus Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/NidusPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NidusPrimeSystemsComponent	Warframe	
+Nidus Systems	/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsComponent	Warframe	
+Nokko Chassis	/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisComponent	Warframe	
+Nokko Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetComponent	Warframe	
+Nokko Systems	/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsComponent	Warframe	
+Nova Chassis	/Lotus/Types/Recipes/WarframeRecipes/NovaChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NovaChassisComponent	Warframe	
+Nova Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetComponent	Warframe	
+Nova Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/NovaPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NovaPrimeChassisComponent	Warframe	
+Nova Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NovaPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NovaPrimeHelmetComponent	Warframe	
+Nova Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/NovaPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NovaPrimeSystemsComponent	Warframe	
+Nova Systems	/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsComponent	Warframe	
+Nyx Chassis	/Lotus/Types/Recipes/WarframeRecipes/NyxChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NyxChassisComponent	Warframe	
+Nyx Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetComponent	Warframe	
+Nyx Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/NyxPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NyxPrimeChassisComponent	Warframe	
+Nyx Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/NyxPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NyxPrimeHelmetComponent	Warframe	
+Nyx Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/NyxPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NyxPrimeSystemsComponent	Warframe	
+Nyx Systems	/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsComponent	Warframe	
+Oberon Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/OberonPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OberonPrimeChassisComponent	Warframe	
+Oberon Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/OberonPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OberonPrimeHelmetComponent	Warframe	
+Oberon Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/OberonPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OberonPrimeSystemsComponent	Warframe	
+Octavia Chassis	/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisComponent	Warframe	
+Octavia Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetComponent	Warframe	
+Octavia Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/OctaviaPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OctaviaPrimeChassisComponent	Warframe	
+Octavia Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/OctaviaPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OctaviaPrimeHelmetComponent	Warframe	
+Octavia Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/OctaviaPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OctaviaPrimeSystemsComponent	Warframe	
+Octavia Systems	/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsComponent	Warframe	
+Oraxia Chassis	/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisComponent	Warframe	
+Oraxia Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetComponent	Warframe	
+Oraxia Systems	/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsComponent	Warframe	
+Baruuk Chassis	/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisComponent	Warframe	
+Baruuk Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetComponent	Warframe	
+Baruuk Systems	/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsComponent	Warframe	
+Dante Chassis	/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisComponent	Warframe	
+Dante Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetComponent	Warframe	
+Dante Systems	/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsComponent	Warframe	
+Oberon Chassis	/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisComponent	Warframe	
+Oberon Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetComponent	Warframe	
+Oberon Systems	/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsComponent	Warframe	
+Kullervo Chassis	/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisComponent	Warframe	
+Kullervo Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetComponent	Warframe	
+Kullervo Systems	/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsComponent	Warframe	
+Harrow Chassis	/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PriestChassisComponent	Warframe	
+Harrow Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetComponent	Warframe	
+Harrow Systems	/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsComponent	Warframe	
+Protea Chassis	/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisComponent	Warframe	
+Protea Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetComponent	Warframe	
+Protea Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/ProteaPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ProteaPrimeChassisComponent	Warframe	
+Protea Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/ProteaPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ProteaPrimeHelmetComponent	Warframe	
+Protea Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/ProteaPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ProteaPrimeSystemsComponent	Warframe	
+Protea Systems	/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsComponent	Warframe	
+Ivara Chassis	/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RangerChassisComponent	Warframe	
+Ivara Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetComponent	Warframe	
+Ivara Systems	/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsComponent	Warframe	
+Revenant Chassis	/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisComponent	Warframe	
+Revenant Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetComponent	Warframe	
+Revenant Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/RevenantPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RevenantPrimeChassisComponent	Warframe	
+Revenant Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/RevenantPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RevenantPrimeHelmetComponent	Warframe	
+Revenant Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/RevenantPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RevenantPrimeSystemsComponent	Warframe	
+Revenant Systems	/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsComponent	Warframe	
+Rhino Chassis	/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisComponent	Warframe	
+Rhino Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetComponent	Warframe	
+Rhino Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeChassisComponent	Warframe	
+Rhino Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetComponent	Warframe	
+Rhino Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeSystemsComponent	Warframe	
+Rhino Systems	/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsComponent	Warframe	
+Saryn Chassis	/Lotus/Types/Recipes/WarframeRecipes/SarynChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SarynChassisComponent	Warframe	
+Saryn Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetComponent	Warframe	
+Saryn Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/SarynPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SarynPrimeChassisComponent	Warframe	
+Saryn Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/SarynPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SarynPrimeHelmetComponent	Warframe	
+Saryn Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/SarynPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SarynPrimeSystemsComponent	Warframe	
+Saryn Systems	/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsComponent	Warframe	
+Caliban Chassis	/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SentientChassisComponent	Warframe	
+Caliban Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetComponent	Warframe	
+Caliban Systems	/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsComponent	Warframe	
+Sevagoth Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/SevagothPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SevagothPrimeChassisComponent	Warframe	
+Sevagoth Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/SevagothPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SevagothPrimeHelmetComponent	Warframe	
+Sevagoth Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/SevagothPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SevagothPrimeSystemsComponent	Warframe	
+Sirius & Orion Chassis	/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisComponent	Warframe	
+Sirius & Orion Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetComponent	Warframe	
+Sirius & Orion Systems	/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsComponent	Warframe	
+Styanax Chassis	/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisComponent	Warframe	
+Styanax Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetComponent	Warframe	
+Styanax Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/StyanaxPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/StyanaxPrimeChassisComponent	Warframe	
+Styanax Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/StyanaxPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/StyanaxPrimeHelmetComponent	Warframe	
+Styanax Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/StyanaxPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/StyanaxPrimeSystemsComponent	Warframe	
+Styanax Systems	/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsComponent	Warframe	
+Temple Chassis	/Lotus/Types/Recipes/WarframeRecipes/TempleChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TempleChassisComponent	Warframe	
+Temple Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetComponent	Warframe	
+Temple Systems	/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsComponent	Warframe	
+Zephyr Chassis	/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TenguChassisComponent	Warframe	
+Zephyr Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetComponent	Warframe	
+Zephyr Systems	/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsComponent	Warframe	
+Titania Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/TitaniaPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TitaniaPrimeChassisComponent	Warframe	
+Titania Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/TitaniaPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TitaniaPrimeHelmetComponent	Warframe	
+Titania Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/TitaniaPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TitaniaPrimeSystemsComponent	Warframe	
+Vauban Chassis	/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisComponent	Warframe	
+Vauban Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetComponent	Warframe	
+Vauban Systems	/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsComponent	Warframe	
+Trinity Chassis	/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisComponent	Warframe	
+Trinity Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetComponent	Warframe	
+Trinity Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/TrinityPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TrinityPrimeChassisComponent	Warframe	
+Trinity Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/TrinityPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TrinityPrimeHelmetComponent	Warframe	
+Trinity Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/TrinityPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TrinityPrimeSystemsComponent	Warframe	
+Trinity Systems	/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsComponent	Warframe	
+Uriel Chassis	/Lotus/Types/Recipes/WarframeRecipes/UrielChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/UrielChassisComponent	Warframe	
+Uriel Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetComponent	Warframe	
+Uriel Systems	/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsComponent	Warframe	
+Volt Chassis	/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisComponent	Warframe	
+Volt Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetComponent	Warframe	
+Volt Systems	/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsComponent	Warframe	
+Valkyr Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/ValkyrPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ValkyrPrimeChassisComponent	Warframe	
+Valkyr Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/ValkyrPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ValkyrPrimeHelmetComponent	Warframe	
+Valkyr Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/ValkyrPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ValkyrPrimeSystemsComponent	Warframe	
+Vauban Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/VaubanPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VaubanPrimeChassisComponent	Warframe	
+Vauban Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/VaubanPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VaubanPrimeHelmetComponent	Warframe	
+Vauban Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/VaubanPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VaubanPrimeSystemsComponent	Warframe	
+Volt Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/VoltPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VoltPrimeChassisComponent	Warframe	
+Volt Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/VoltPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VoltPrimeHelmetComponent	Warframe	
+Volt Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/VoltPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VoltPrimeSystemsComponent	Warframe	
+Voruna Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/VorunaPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VorunaPrimeChassisComponent	Warframe	
+Voruna Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/VorunaPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VorunaPrimeHelmetComponent	Warframe	
+Voruna Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/VorunaPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/VorunaPrimeSystemsComponent	Warframe	
+Wisp Chassis	/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WispChassisComponent	Warframe	
+Wisp Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WispHelmetComponent	Warframe	
+Wisp Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/WispPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WispPrimeChassisComponent	Warframe	
+Wisp Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/WispPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WispPrimeHelmetComponent	Warframe	
+Wisp Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/WispPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WispPrimeSystemsComponent	Warframe	
+Wisp Systems	/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WispSystemsComponent	Warframe	
+Voruna Chassis	/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisComponent	Warframe	
+Voruna Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetComponent	Warframe	
+Voruna Systems	/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsComponent	Warframe	
+Sevagoth Chassis	/Lotus/Types/Recipes/WarframeRecipes/WraithChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WraithChassisComponent	Warframe	
+Sevagoth Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetComponent	Warframe	
+Sevagoth Systems	/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsComponent	Warframe	
+Wukong Chassis	/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WukongChassisComponent	Warframe	
+Wukong Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetComponent	Warframe	
+Wukong Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/WukongPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WukongPrimeChassisComponent	Warframe	
+Wukong Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/WukongPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WukongPrimeHelmetComponent	Warframe	
+Wukong Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/WukongPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WukongPrimeSystemsComponent	Warframe	
+Wukong Systems	/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsComponent	Warframe	
+Xaku Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/XakuPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/XakuPrimeChassisComponent	Warframe	
+Xaku Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/XakuPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/XakuPrimeHelmetComponent	Warframe	
+Xaku Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/XakuPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/XakuPrimeSystemsComponent	Warframe	
+Yareli Chassis	/Lotus/Types/Recipes/WarframeRecipes/YareliChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/YareliChassisComponent	Warframe	
+Yareli Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetComponent	Warframe	
+Yareli Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/YareliPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/YareliPrimeChassisComponent	Warframe	
+Yareli Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/YareliPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/YareliPrimeHelmetComponent	Warframe	
+Yareli Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/YareliPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/YareliPrimeSystemsComponent	Warframe	
+Yareli Systems	/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsComponent	Warframe	
+Zephyr Prime Chassis	/Lotus/Types/Recipes/WarframeRecipes/ZephyrPrimeChassisBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ZephyrPrimeChassisComponent	Warframe	
+Zephyr Prime Neuroptics	/Lotus/Types/Recipes/WarframeRecipes/ZephyrPrimeHelmetBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ZephyrPrimeHelmetComponent	Warframe	
+Zephyr Prime Systems	/Lotus/Types/Recipes/WarframeRecipes/ZephyrPrimeSystemsBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ZephyrPrimeSystemsComponent	Warframe	
+Ghoulsaw Chassis	/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassisBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawChassis	Melee	
+Processed Fass Residue	/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitBBlueprint	/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitB	Gear	
+Processed Vome Residue	/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitBBlueprint	/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitB	Gear	
+Luminous Dye	/Lotus/Types/Items/Fish/Eidolon/Boosters/AnglerVisionBlueprint	/Lotus/Types/Restoratives/Consumable/FishingBoosts/AnglerVision	Gear	
+Pharoma	/Lotus/Types/Items/Fish/Eidolon/Boosters/SoftTouchBlueprint	/Lotus/Types/Restoratives/Consumable/FishingBoosts/SoftTouch	Gear	
+Focused Nosam Cutter	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBBlueprint	/Lotus/Types/Restoratives/Consumable/MiningLaserB	Gear	
+Advanced Nosam Cutter	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserCBlueprint	/Lotus/Types/Restoratives/Consumable/MiningLaserC	Gear	
+Murkray Bait	/Lotus/Types/Recipes/Fishing/FishBaits/BothRareFishBaitABlueprint	/Lotus/Types/Game/FishBait/BothRareFishBaitAItem	Gear	
+Twilight Bait	/Lotus/Types/Recipes/Fishing/FishBaits/BothUncommonFishBaitBlueprint	/Lotus/Types/Game/FishBait/BothUncommonFishBaitItem	Gear	
+Peppered Bait	/Lotus/Types/Recipes/Fishing/FishBaits/GenericFishBaitBlueprint	/Lotus/Types/Game/FishBait/GenericFishBait	Gear	
+Glappid Bait	/Lotus/Types/Recipes/Fishing/FishBaits/NightLegendaryFishBaitBlueprint	/Lotus/Types/Game/FishBait/NightLegendaryFishBaitItem	Gear	
+Norg Bait	/Lotus/Types/Recipes/Fishing/FishBaits/NightRareFishBaitABlueprint	/Lotus/Types/Game/FishBait/NightRareFishBaitAItem	Gear	
+Cuthol Bait	/Lotus/Types/Recipes/Fishing/FishBaits/NightRareFishBaitBBlueprint	/Lotus/Types/Game/FishBait/NightRareFishBaitBItem	Gear	
+Sunpoint Plasma Drill	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/MiningLaserSolarisBlueprint	/Lotus/Types/Restoratives/Consumable/MiningLaserSolaris	Gear	
+Shockprod Fishing Spear	/Lotus/Types/Restoratives/Consumable/RobofishSpearBBlueprint	/Lotus/Types/Restoratives/Consumable/RobofishSpearB	Gear	
+Stunna Fishing Spear	/Lotus/Types/Restoratives/Consumable/RobofishSpearCBlueprint	/Lotus/Types/Restoratives/Consumable/RobofishSpearC	Gear	
+Tulok Fishing Spear	/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBBlueprint	/Lotus/Types/Restoratives/Consumable/SpearFishingSpearB	Gear	
+Lanzo Fishing Spear	/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBlueprint	/Lotus/Types/Restoratives/Consumable/SpearFishingSpear	Gear	
+Peram Fishing Spear	/Lotus/Types/Restoratives/Consumable/SpearFishingSpearCBlueprint	/Lotus/Types/Restoratives/Consumable/SpearFishingSpearC	Gear	
+Passionate Void Offering	/Lotus/Types/StoreItems/Consumables/Restoratives/CreditChipLargeBlueprint	/Lotus/Types/Restoratives/Consumable/CreditChipLarge	Gear	
+Faithful Void Offering	/Lotus/Types/StoreItems/Consumables/Restoratives/CreditChipMediumBlueprint	/Lotus/Types/Restoratives/Consumable/CreditChipMedium	Gear	
+Refract Stim	/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/CloakingBuffBlueprint	/Lotus/Types/Restoratives/Consumable/NpcBuffs/CloakingBuff	Gear	
+Clotra Stim	/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/ReviveBuffBlueprint	/Lotus/Types/Restoratives/Consumable/NpcBuffs/ReviveBuff	Gear	
+Adrenal Stim	/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/SpeedBuffArmorDebuffBlueprint	/Lotus/Types/Restoratives/Consumable/NpcBuffs/SpeedBuffArmorDebuff	Gear	
+Greater Madurai Lens	/Lotus/Types/Recipes/Lens/AttackLensGreaterBlueprint	/Lotus/Upgrades/Focus/AttackLensGreater	Miscellaneous	
+Lua Madurai Lens	/Lotus/Types/Recipes/Lens/AttackLensLuaBlueprint	/Lotus/Upgrades/Focus/AttackLensLua	Miscellaneous	
+Eidolon Madurai Lens	/Lotus/Types/Recipes/Lens/AttackLensOstronBlueprint	/Lotus/Upgrades/Focus/AttackLensOstron	Miscellaneous	
+Eidolon Madurai Lens	/Lotus/Types/Recipes/Lens/AttackLensOstronConvertBlueprint	/Lotus/Upgrades/Focus/AttackLensOstron	Miscellaneous	
+Greater Vazarin Lens	/Lotus/Types/Recipes/Lens/DefenseLensGreaterBlueprint	/Lotus/Upgrades/Focus/DefenseLensGreater	Miscellaneous	
+Lua Vazarin Lens	/Lotus/Types/Recipes/Lens/DefenseLensLuaBlueprint	/Lotus/Upgrades/Focus/DefenseLensLua	Miscellaneous	
+Eidolon Vazarin Lens	/Lotus/Types/Recipes/Lens/DefenseLensOstronBlueprint	/Lotus/Upgrades/Focus/DefenseLensOstron	Miscellaneous	
+Eidolon Vazarin Lens	/Lotus/Types/Recipes/Lens/DefenseLensOstronConvertBlueprint	/Lotus/Upgrades/Focus/DefenseLensOstron	Miscellaneous	
+Lua Lens	/Lotus/Types/Recipes/Lens/GenericLensLuaBlueprint	/Lotus/Types/Items/MiscItems/FocusLensLua	Miscellaneous	
+Greater Zenurik Lens	/Lotus/Types/Recipes/Lens/PowerLensGreaterBlueprint	/Lotus/Upgrades/Focus/PowerLensGreater	Miscellaneous	
+Lua Zenurik Lens	/Lotus/Types/Recipes/Lens/PowerLensLuaBlueprint	/Lotus/Upgrades/Focus/PowerLensLua	Miscellaneous	
+Eidolon Zenurik Lens	/Lotus/Types/Recipes/Lens/PowerLensOstronBlueprint	/Lotus/Upgrades/Focus/PowerLensOstron	Miscellaneous	
+Eidolon Zenurik Lens	/Lotus/Types/Recipes/Lens/PowerLensOstronConvertBlueprint	/Lotus/Upgrades/Focus/PowerLensOstron	Miscellaneous	
+Greater Naramon Lens	/Lotus/Types/Recipes/Lens/TacticLensGreaterBlueprint	/Lotus/Upgrades/Focus/TacticLensGreater	Miscellaneous	
+Lua Naramon Lens	/Lotus/Types/Recipes/Lens/TacticLensLuaBlueprint	/Lotus/Upgrades/Focus/TacticLensLua	Miscellaneous	
+Eidolon Naramon Lens	/Lotus/Types/Recipes/Lens/TacticLensOstronBlueprint	/Lotus/Upgrades/Focus/TacticLensOstron	Miscellaneous	
+Eidolon Naramon Lens	/Lotus/Types/Recipes/Lens/TacticLensOstronConvertBlueprint	/Lotus/Upgrades/Focus/TacticLensOstron	Miscellaneous	
+Greater Unairu Lens	/Lotus/Types/Recipes/Lens/WardLensGreaterBlueprint	/Lotus/Upgrades/Focus/WardLensGreater	Miscellaneous	
+Lua Unairu Lens	/Lotus/Types/Recipes/Lens/WardLensLuaBlueprint	/Lotus/Upgrades/Focus/WardLensLua	Miscellaneous	
+Eidolon Unairu Lens	/Lotus/Types/Recipes/Lens/WardLensOstronBlueprint	/Lotus/Upgrades/Focus/WardLensOstron	Miscellaneous	
+Eidolon Unairu Lens	/Lotus/Types/Recipes/Lens/WardLensOstronConvertBlueprint	/Lotus/Upgrades/Focus/WardLensOstron	Miscellaneous	
+Alchemist Vial Ability	/Lotus/Types/Recipes/AbilityOverrides/AlchemistVialBlueprint	/Lotus/Powersuits/Alchemist/Abilities/AlchemistVialAbility	NOT-IN-FOUNDRY	
+Glaive Ability	/Lotus/Types/Recipes/AbilityOverrides/AshShurikenBlueprint	/Lotus/Powersuits/Ninja/Abilities/GlaiveAbility	NOT-IN-FOUNDRY	
+Brawler Gaze Ability	/Lotus/Types/Recipes/AbilityOverrides/AtlasPetrifyBlueprint	/Lotus/Powersuits/Brawler/Abilities/BrawlerGazeAbility	NOT-IN-FOUNDRY	
+Silence Ability	/Lotus/Types/Recipes/AbilityOverrides/BansheeSilenceBlueprint	/Lotus/Powersuits/Banshee/Abilities/SilenceAbility	NOT-IN-FOUNDRY	
+Pacifist Wave Ability	/Lotus/Types/Recipes/AbilityOverrides/BaruukLullBlueprint	/Lotus/Powersuits/Pacifist/Abilities/PacifistWaveAbility	NOT-IN-FOUNDRY	
+Choir Eyes Ability	/Lotus/Types/Recipes/AbilityOverrides/ChoirEyesBlueprint	/Lotus/Powersuits/Choir/Abilities/ChoirEyesAbility	NOT-IN-FOUNDRY	
+Dragon Luck Ability	/Lotus/Types/Recipes/AbilityOverrides/ChromaElementalWardBlueprint	/Lotus/Powersuits/Dragon/Abilities/DragonLuckAbility	NOT-IN-FOUNDRY	
+Concrete Pillar Ability	/Lotus/Types/Recipes/AbilityOverrides/ConcretePillarBlueprint	/Lotus/Powersuits/ConcreteFrame/Abilities/ConcretePillarAbility	NOT-IN-FOUNDRY	
+Dagath Volley Ability	/Lotus/Types/Recipes/AbilityOverrides/DagathVolleyBlueprint	/Lotus/Powersuits/Dagath/Abilities/DagathVolleyAbility	NOT-IN-FOUNDRY	
+Demon Frame Heal Ability	/Lotus/Types/Recipes/AbilityOverrides/DemonFrameHealBlueprint	/Lotus/Powersuits/DemonFrame/Abilities/DemonFrameHealAbility	NOT-IN-FOUNDRY	
+Fire Blast Ability	/Lotus/Types/Recipes/AbilityOverrides/EmberFireBlastBlueprint	/Lotus/Powersuits/Ember/Abilities/FireBlastAbility	NOT-IN-FOUNDRY	
+Yin Yang Target Ability	/Lotus/Types/Recipes/AbilityOverrides/EquinoxRestAndRageBlueprint	/Lotus/Powersuits/YinYang/Abilities/YinYangTargetAbility	NOT-IN-FOUNDRY	
+Radial Blind Ability	/Lotus/Types/Recipes/AbilityOverrides/ExcaliburRadialBlindBlueprint	/Lotus/Powersuits/Excalibur/Abilities/RadialBlindAbility	NOT-IN-FOUNDRY	
+Ice Spike Ability	/Lotus/Types/Recipes/AbilityOverrides/FrostIceWaveBlueprint	/Lotus/Powersuits/Frost/Abilities/IceSpikeAbility	NOT-IN-FOUNDRY	
+Frumentarius Cloak Ability	/Lotus/Types/Recipes/AbilityOverrides/FrumentariusCloakBlueprint	/Lotus/Powersuits/Frumentarius/Abilities/FrumentariusCloakAbility	NOT-IN-FOUNDRY	
+Glass Fragment Ability	/Lotus/Types/Recipes/AbilityOverrides/GaraSpectrorageBlueprint	/Lotus/Powersuits/Glass/Abilities/GlassFragmentAbility	NOT-IN-FOUNDRY	
+Garuda Siphon Ability	/Lotus/Types/Recipes/AbilityOverrides/GarudaBloodAltarBlueprint	/Lotus/Powersuits/Garuda/Abilities/GarudaSiphonAbility	NOT-IN-FOUNDRY	
+Runner Transfer Ability	/Lotus/Types/Recipes/AbilityOverrides/GaussThermalSunderBlueprint	/Lotus/Powersuits/Runner/Abilities/RunnerTransferAbility	NOT-IN-FOUNDRY	
+Geode Shards Ability	/Lotus/Types/Recipes/AbilityOverrides/GeodeShardsBlueprint	/Lotus/Powersuits/Geode/Abilities/GeodeShardsAbility	NOT-IN-FOUNDRY	
+Devourer Consume Ability	/Lotus/Types/Recipes/AbilityOverrides/GrendelNourishBlueprint	/Lotus/Powersuits/Devourer/Abilities/DevourerConsumeAbility	NOT-IN-FOUNDRY	
+Gyre Sphere Ability	/Lotus/Types/Recipes/AbilityOverrides/GyreSphereBlueprint	/Lotus/Powersuits/Gyre/Abilities/GyreSphereAbility	NOT-IN-FOUNDRY	
+Priest Condemn Ability	/Lotus/Types/Recipes/AbilityOverrides/HarrowCondemnBlueprint	/Lotus/Powersuits/Priest/Abilities/PriestCondemnAbility	NOT-IN-FOUNDRY	
+Helminth Efficiency Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthAmmoEfficiencyBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthEfficiencyAbility	NOT-IN-FOUNDRY	
+Helminth Companion Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthCompanionBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthCompanionAbility	NOT-IN-FOUNDRY	
+Helminth Energy Share Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthEnergyShareBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthEnergyShareAbility	NOT-IN-FOUNDRY	
+Helminth Hack Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthHackBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthHackAbility	NOT-IN-FOUNDRY	
+Helminth Max Status Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthMaxStatusBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthMaxStatusAbility	NOT-IN-FOUNDRY	
+Helminth Proc Block Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthProcBlockBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthProcBlockAbility	NOT-IN-FOUNDRY	
+Helminth Shield Armor Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthShieldArmorBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthShieldArmorAbility	NOT-IN-FOUNDRY	
+Helminth Shields Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthShieldsBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthShieldsAbility	NOT-IN-FOUNDRY	
+Helminth Speed Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthSpeedBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthSpeedAbility	NOT-IN-FOUNDRY	
+Helminth Status Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthStatusBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthStatusAbility	NOT-IN-FOUNDRY	
+Helminth Strength Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthStrengthBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthStrengthAbility	NOT-IN-FOUNDRY	
+Helminth Stun Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthStunBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthStunAbility	NOT-IN-FOUNDRY	
+Helminth Treasure Ability	/Lotus/Types/Recipes/AbilityOverrides/HelminthTreasureBlueprint	/Lotus/Powersuits/PowersuitAbilities/HelminthTreasureAbility	NOT-IN-FOUNDRY	
+Iron Frame Strip Ability	/Lotus/Types/Recipes/AbilityOverrides/HildrynPillageBlueprint	/Lotus/Powersuits/IronFrame/Abilities/IronFrameStripAbility	NOT-IN-FOUNDRY	
+Hoplite Bash Ability	/Lotus/Types/Recipes/AbilityOverrides/HopliteBashBlueprint	/Lotus/Powersuits/Hoplite/Abilities/HopliteBashAbility	NOT-IN-FOUNDRY	
+Cannon Barrage Ability	/Lotus/Types/Recipes/AbilityOverrides/HydroidTempestBarrageBlueprint	/Lotus/Powersuits/Pirate/Abilities/CannonBarrageAbility	NOT-IN-FOUNDRY	
+Sandman Blast Ability	/Lotus/Types/Recipes/AbilityOverrides/InarosDesiccationBlueprint	/Lotus/Powersuits/Sandman/Abilities/SandmanBlastAbility	NOT-IN-FOUNDRY	
+Ink Clone Ability	/Lotus/Types/Recipes/AbilityOverrides/InkCloneBlueprint	/Lotus/Powersuits/Inkblot/Abilities/InkCloneAbility	NOT-IN-FOUNDRY	
+Ranger Quiver Ability	/Lotus/Types/Recipes/AbilityOverrides/IvaraQuiverBlueprint	/Lotus/Powersuits/Ranger/Abilities/RangerQuiverAbility	NOT-IN-FOUNDRY	
+Khora Twirl Ability	/Lotus/Types/Recipes/AbilityOverrides/KhoraEnsnareBlueprint	/Lotus/Powersuits/Khora/Abilities/KhoraTwirlAbility	NOT-IN-FOUNDRY	
+Koumei Block Ability	/Lotus/Types/Recipes/AbilityOverrides/KoumeiBlockBlueprint	/Lotus/Powersuits/Koumei/Abilities/KoumeiBlockAbility	NOT-IN-FOUNDRY	
+Banish Ability	/Lotus/Types/Recipes/AbilityOverrides/LimboBanishBlueprint	/Lotus/Powersuits/Magician/Abilities/BanishAbility	NOT-IN-FOUNDRY	
+Decoy Ability	/Lotus/Types/Recipes/AbilityOverrides/LokiDecoyBlueprint	/Lotus/Powersuits/Loki/Abilities/DecoyAbility	NOT-IN-FOUNDRY	
+Pull Ability	/Lotus/Types/Recipes/AbilityOverrides/MagPullBlueprint	/Lotus/Powersuits/Mag/Abilities/PullAbility	NOT-IN-FOUNDRY	
+Russian Roulette Ability	/Lotus/Types/Recipes/AbilityOverrides/MesaShootingGalleryBlueprint	/Lotus/Powersuits/Cowgirl/Abilities/RussianRouletteAbility	NOT-IN-FOUNDRY	
+Light Ability	/Lotus/Types/Recipes/AbilityOverrides/MirageEclipseBlueprint	/Lotus/Powersuits/Harlequin/Abilities/LightAbility	NOT-IN-FOUNDRY	
+Terror Totem Ability	/Lotus/Types/Recipes/AbilityOverrides/NekrosTerrifyBlueprint	/Lotus/Powersuits/Necro/Abilities/TerrorTotemAbility	NOT-IN-FOUNDRY	
+Nezha Trail Ability	/Lotus/Types/Recipes/AbilityOverrides/NezhaFireWalkerBlueprint	/Lotus/Powersuits/Nezha/Abilities/NezhaTrailAbility	NOT-IN-FOUNDRY	
+Infest Tendrils Ability	/Lotus/Types/Recipes/AbilityOverrides/NidusLarvaBlueprint	/Lotus/Powersuits/Infestation/Abilities/InfestTendrilsAbility	NOT-IN-FOUNDRY	
+Nokko Power Shroom Ability	/Lotus/Types/Recipes/AbilityOverrides/NokkoPowerShroomBlueprint	/Lotus/Powersuits/Nokko/Abilities/NokkoPowerShroomAbility	NOT-IN-FOUNDRY	
+Null Star Ability	/Lotus/Types/Recipes/AbilityOverrides/NovaNullStarBlueprint	/Lotus/Powersuits/AntiMatter/Abilities/NullStarAbility	NOT-IN-FOUNDRY	
+Mind Control Ability	/Lotus/Types/Recipes/AbilityOverrides/NyxMindControlBlueprint	/Lotus/Powersuits/Jade/Abilities/MindControlAbility	NOT-IN-FOUNDRY	
+Smite Ability	/Lotus/Types/Recipes/AbilityOverrides/OberonSmiteBlueprint	/Lotus/Powersuits/Paladin/Abilities/SmiteAbility	NOT-IN-FOUNDRY	
+Bard Charm Ability	/Lotus/Types/Recipes/AbilityOverrides/OctaviaResonatorBlueprint	/Lotus/Powersuits/Bard/Abilities/BardCharmAbility	NOT-IN-FOUNDRY	
+Oraxia Entangle Ability	/Lotus/Types/Recipes/AbilityOverrides/OraxiaEntangleBlueprint	/Lotus/Powersuits/Oraxia/Abilities/OraxiaEntangleAbility	NOT-IN-FOUNDRY	
+Orion Buff Ability	/Lotus/Types/Recipes/AbilityOverrides/OrionBuffBlueprint	/Lotus/Powersuits/SiriusOrion/Abilities/OrionBuffAbility	NOT-IN-FOUNDRY	
+Pagemaster Death Ability	/Lotus/Types/Recipes/AbilityOverrides/PagemasterDeathBlueprint	/Lotus/Powersuits/Pagemaster/Abilities/PagemasterDeathAbility	NOT-IN-FOUNDRY	
+Pax Teleport Ability	/Lotus/Types/Recipes/AbilityOverrides/PaxTeleportBlueprint	/Lotus/Powersuits/PaxDuviricus/Abilities/PaxTeleportAbility	NOT-IN-FOUNDRY	
+Odalisk Dispensary Ability	/Lotus/Types/Recipes/AbilityOverrides/ProteaDispenserBlueprint	/Lotus/Powersuits/Odalisk/Abilities/OdaliskDispensaryAbility	NOT-IN-FOUNDRY	
+Revenant Affliction Ability	/Lotus/Types/Recipes/AbilityOverrides/RevenantReaveBlueprint	/Lotus/Powersuits/Revenant/Abilities/RevenantAfflictionAbility	NOT-IN-FOUNDRY	
+Rhino Roar Ability	/Lotus/Types/Recipes/AbilityOverrides/RhinoRoarBlueprint	/Lotus/Powersuits/Rhino/Abilities/RhinoRoarAbility	NOT-IN-FOUNDRY	
+Shed Ability	/Lotus/Types/Recipes/AbilityOverrides/SarynMoltBlueprint	/Lotus/Powersuits/Saryn/Abilities/ShedAbility	NOT-IN-FOUNDRY	
+Sentient Stomp Ability	/Lotus/Types/Recipes/AbilityOverrides/SentientStompBlueprint	/Lotus/Powersuits/Sentient/Abilities/SentientStompAbility	NOT-IN-FOUNDRY	
+Sirius Buff Ability	/Lotus/Types/Recipes/AbilityOverrides/SiriusBuffBlueprint	/Lotus/Powersuits/SiriusOrion/Abilities/SiriusBuffAbility	NOT-IN-FOUNDRY	
+Temple Shred Ability	/Lotus/Types/Recipes/AbilityOverrides/TempleShredBlueprint	/Lotus/Powersuits/Temple/Abilities/TempleShredAbility	NOT-IN-FOUNDRY	
+Fairy Dust Ability	/Lotus/Types/Recipes/AbilityOverrides/TitaniaSpellbindBlueprint	/Lotus/Powersuits/Fairy/Abilities/FairyDustAbility	NOT-IN-FOUNDRY	
+Well Of Life Ability	/Lotus/Types/Recipes/AbilityOverrides/TrinityWellOflifeBlueprint	/Lotus/Powersuits/Trinity/Abilities/WellOfLifeAbility	NOT-IN-FOUNDRY	
+Berserker Scream Ability	/Lotus/Types/Recipes/AbilityOverrides/ValkyrWarcryBlueprint	/Lotus/Powersuits/Berserker/Abilities/BerserkerScreamAbility	NOT-IN-FOUNDRY	
+Zap Trap Ability	/Lotus/Types/Recipes/AbilityOverrides/VaubanTeslaNervosBlueprint	/Lotus/Powersuits/Trapper/Abilities/ZapTrapAbility	NOT-IN-FOUNDRY	
+Shock Ability	/Lotus/Types/Recipes/AbilityOverrides/VoltShockBlueprint	/Lotus/Powersuits/Volt/Abilities/ShockAbility	NOT-IN-FOUNDRY	
+Werewolf Leap Ability	/Lotus/Types/Recipes/AbilityOverrides/WerewolfLeapBlueprint	/Lotus/Powersuits/Werewolf/Abilities/WerewolfLeapAbility	NOT-IN-FOUNDRY	
+Wisp Harness Ability	/Lotus/Types/Recipes/AbilityOverrides/WispBreachSurgeBlueprint	/Lotus/Powersuits/Wisp/Abilities/WispHarnessAbility	NOT-IN-FOUNDRY	
+Wraith Gloom Ability	/Lotus/Types/Recipes/AbilityOverrides/WraithGloomBlueprint	/Lotus/Powersuits/Wraith/Abilities/WraithGloomAbility	NOT-IN-FOUNDRY	
+Monkey Death New Ability	/Lotus/Types/Recipes/AbilityOverrides/WukongDefyBlueprint	/Lotus/Powersuits/MonkeyKing/Abilities/MonkeyDeathNewAbility	NOT-IN-FOUNDRY	
+Broken Rot Ability	/Lotus/Types/Recipes/AbilityOverrides/XakuVoidRotBlueprint	/Lotus/Powersuits/BrokenFrame/Abilities/BrokenRotAbility	NOT-IN-FOUNDRY	
+Yareli Disks Ability	/Lotus/Types/Recipes/AbilityOverrides/YareliDisksBlueprint	/Lotus/Powersuits/Yareli/Abilities/YareliDisksAbility	NOT-IN-FOUNDRY	
+Tengu Burst Ability	/Lotus/Types/Recipes/AbilityOverrides/ZephyrAirburstBlueprint	/Lotus/Powersuits/Tengu/Abilities/TenguBurstAbility	NOT-IN-FOUNDRY	
+Ack & Brunt Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AckAndBruntIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/AckAndBruntIncarnonUnlocker	NOT-IN-FOUNDRY	
+Angstrum Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AngstrumIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/AngstrumIncarnonUnlocker	NOT-IN-FOUNDRY	
+Anku Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AnkuIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/AnkuIncarnonUnlocker	NOT-IN-FOUNDRY	
+Atomos Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AtomosIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/AtomosIncarnonUnlocker	NOT-IN-FOUNDRY	
+Ballistica Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BallisticaIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/BallisticaIncarnonUnlocker	NOT-IN-FOUNDRY	
+Bo Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BoIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/BoIncarnonUnlocker	NOT-IN-FOUNDRY	
+Boar Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BoarIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/BoarIncarnonUnlocker	NOT-IN-FOUNDRY	
+Boltor Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BoltorIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/BoltorIncarnonUnlocker	NOT-IN-FOUNDRY	
+Braton Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BratonIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/BratonIncarnonUnlocker	NOT-IN-FOUNDRY	
+Bronco Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BroncoIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/BroncoIncarnonUnlocker	NOT-IN-FOUNDRY	
+Burston Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BurstonIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/BurstonIncarnonUnlocker	NOT-IN-FOUNDRY	
+Ceramic Dagger Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/CeramicDaggerIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/CeramicDaggerIncarnonUnlocker	NOT-IN-FOUNDRY	
+Cestra Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/CestraIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/CestraIncarnonUnlocker	NOT-IN-FOUNDRY	
+Dera Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DeraIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/DeraIncarnonUnlocker	NOT-IN-FOUNDRY	
+Despair Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DespairIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/DespairIncarnonUnlocker	NOT-IN-FOUNDRY	
+Destreza Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DestrezaIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/DestrezaIncarnonUnlocker	NOT-IN-FOUNDRY	
+Dread Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DreadIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/DreadIncarnonUnlocker	NOT-IN-FOUNDRY	
+Dual Ichor Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DualIchorIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/DualIchorIncarnonUnlocker	NOT-IN-FOUNDRY	
+Dual Toxocyst Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DualToxocystIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/DualToxocystIncarnonUnlocker	NOT-IN-FOUNDRY	
+Furax Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/FuraxIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/FuraxIncarnonUnlocker	NOT-IN-FOUNDRY	
+Furis Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/FurisIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/FurisIncarnonUnlocker	NOT-IN-FOUNDRY	
+Gammacor Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/GammacorIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/GammacorIncarnonUnlocker	NOT-IN-FOUNDRY	
+Gorgon Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/GorgonIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/GorgonIncarnonUnlocker	NOT-IN-FOUNDRY	
+Hate Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/HateIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/HateIncarnonUnlocker	NOT-IN-FOUNDRY	
+Kunai Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/KunaiIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/KunaiIncarnonUnlocker	NOT-IN-FOUNDRY	
+Lato Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/LatoIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/LatoIncarnonUnlocker	NOT-IN-FOUNDRY	
+Latron Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/LatronIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/LatronIncarnonUnlocker	NOT-IN-FOUNDRY	
+Lex Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/LexIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/LexIncarnonUnlocker	NOT-IN-FOUNDRY	
+Magistar Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/MagistarIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/MagistarIncarnonUnlocker	NOT-IN-FOUNDRY	
+Miter Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/MiterIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/MiterIncarnonUnlocker	NOT-IN-FOUNDRY	
+Nami Solo Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/NamiSoloIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/NamiSoloIncarnonUnlocker	NOT-IN-FOUNDRY	
+Obex Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ObexIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/ObexIncarnonUnlocker	NOT-IN-FOUNDRY	
+Okina Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/OkinaIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/OkinaIncarnonUnlocker	NOT-IN-FOUNDRY	
+Paris Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ParisIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/ParisIncarnonUnlocker	NOT-IN-FOUNDRY	
+Sibear Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SibearIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/SibearIncarnonUnlocker	NOT-IN-FOUNDRY	
+Sicarus Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SicarusIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/SicarusIncarnonUnlocker	NOT-IN-FOUNDRY	
+Skana Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SkanaIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/SkanaIncarnonUnlocker	NOT-IN-FOUNDRY	
+Soma Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SomaIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/SomaIncarnonUnlocker	NOT-IN-FOUNDRY	
+Strun Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/StrunIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/StrunIncarnonUnlocker	NOT-IN-FOUNDRY	
+Stug Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/StugIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/StugIncarnonUnlocker	NOT-IN-FOUNDRY	
+Sybaris Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SybarisIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/SybarisIncarnonUnlocker	NOT-IN-FOUNDRY	
+Torid Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ToridIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/ToridIncarnonUnlocker	NOT-IN-FOUNDRY	
+Vasto Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/VastoIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/VastoIncarnonUnlocker	NOT-IN-FOUNDRY	
+Vectis Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/VectisIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/VectisIncarnonUnlocker	NOT-IN-FOUNDRY	
+Zylok Incarnon Genesis	/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ZylokIncarnonBlueprint	/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/ZylokIncarnonUnlocker	NOT-IN-FOUNDRY	
+Imprinted Trait Print	/Lotus/Types/Game/KubrowPet/DistillPrintRecipe	/Lotus/Types/Game/KubrowPet/ImprintedTraitPrint	NOT-IN-FOUNDRY	
+Mutagen Mass	/Lotus/Types/Items/Research/BioComponentBlueprint	/Lotus/Types/Items/Research/BioComponent	Miscellaneous	
+Corpus Void Key	/Lotus/Types/Items/Research/CaptureKeyBlueprint	/Lotus/Types/Keys/CorpusCaptureKey	Miscellaneous	
+Detonite Injector	/Lotus/Types/Items/Research/ChemComponentBlueprint	/Lotus/Types/Items/Research/ChemComponent	Miscellaneous	
+Fieldron	/Lotus/Types/Items/Research/EnergyComponentBlueprint	/Lotus/Types/Items/Research/EnergyComponent	Miscellaneous	
+Landing Craft Foundry Segment	/Lotus/Types/Items/ShipFeatureItems/FoundryVesselUpgradeFeatureBlueprint	/Lotus/Types/Items/ShipFeatureItems/FoundryVesselUpgradeFeatureItem	Miscellaneous	
+Nutrio Incubator Upgrade Segment	/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryUpgradeFeatureBlueprint	/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryUpgradeFeatureItem	Miscellaneous	
+HELMINTH ARCHON SHARD SEGMENT	/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardBlueprint	/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardFeatureItem	Miscellaneous	
+HELMINTH COALESCENT SEGMENT	/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardUpgradeFeatureBlueprint	/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardUpgradeFeatureItem	Miscellaneous	
+HELMINTH SEGMENT	/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryBlueprint	/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryItem	Miscellaneous	
+HELMINTH INVIGORATION SEGMENT	/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryUpgradeBlueprint	/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryUpgradeFeatureItem	Miscellaneous	
+Personal Quarters Segment	/Lotus/Types/Items/ShipFeatureItems/PersonalQuartersFeatureBlueprint	/Lotus/Types/Items/ShipFeatureItems/PersonalQuartersFeatureItem	Miscellaneous	
+PROPULSION SYSTEMS	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItemBlueprint	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItem	NOT-IN-FOUNDRY	
+ENGINE COWLING	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItemBlueprint	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItem	NOT-IN-FOUNDRY	
+FUSELAGE	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItem	NOT-IN-FOUNDRY	
+PORT NACELLE	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItemBlueprint	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItem	NOT-IN-FOUNDRY	
+STARBOARD NACELLE	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItemBlueprint	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItem	NOT-IN-FOUNDRY	
+TAIL SECTION	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint	/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItem	NOT-IN-FOUNDRY	
+Clan Key	/Lotus/Types/Keys/DojoKeyBlueprint	/Lotus/Types/Keys/DojoKey	Miscellaneous	
+Tethra Shield Cipher	/Lotus/Types/Keys/NightmareRetrievalKeyBlueprint	/Lotus/Types/Keys/NightmareKeyShipyardsRetrieval	Miscellaneous	
+Patient Zero	/Lotus/Types/Keys/PatientZeroKeyBlueprint	/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladVQuestKeyChain	Miscellaneous	yes
+Gravimag	/Lotus/Types/Recipes/ArchwingRecipes/HeavyWeaponCatalystBlueprint	/Lotus/Types/Items/MiscItems/HeavyWeaponCatalyst	Miscellaneous	
+Grustrag Bolt Release	/Lotus/Types/Recipes/Components/BrandRemovalBlueprint	/Lotus/Types/Recipes/Components/BrandRemovalFakeItem	Miscellaneous	yes
+Charger Specter	/Lotus/Types/Recipes/Components/ChargerBallBlueprint	/Lotus/Types/Restoratives/Consumable/ChargerBall	Gear	
+Clem Clone	/Lotus/Types/Recipes/Components/ClemBallBlueprint	/Lotus/Types/Restoratives/Consumable/ClemBall	Gear	
+Control Module	/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint	/Lotus/Types/Items/MiscItems/ControlModule	Miscellaneous	
+Corrupted Bombard Specter	/Lotus/Types/Recipes/Components/CorruptedBombardBallBlueprint	/Lotus/Types/Restoratives/Consumable/CorruptedBombardBall	Gear	
+Corrupted Lancer Specter	/Lotus/Types/Recipes/Components/CorruptedLancerBallBlueprint	/Lotus/Types/Restoratives/Consumable/CorruptedLancerBall	Gear	
+TEST FORMA	/Lotus/Types/Recipes/Components/FormaOmegaBlueprint	/Lotus/Types/Items/MiscItems/FormaOmega	NOT-IN-FOUNDRY	
+Gallium	/Lotus/Types/Recipes/Components/GalliumResourceBlueprint	/Lotus/Types/Items/MiscItems/Gallium	Miscellaneous	
+Potent Pherliac Pods	/Lotus/Types/Recipes/Components/InfestedIrradiatedBaitBallBlueprint	/Lotus/Types/Restoratives/Consumable/InfestedIrradiatedBaitBall	Miscellaneous	yes
+Morphics	/Lotus/Types/Recipes/Components/MorphicsResourceBlueprint	/Lotus/Types/Items/MiscItems/Morphic	Miscellaneous	
+Neural Sensors	/Lotus/Types/Recipes/Components/NeuralSensorResourceBlueprint	/Lotus/Types/Items/MiscItems/NeuralSensor	Miscellaneous	
+Neurodes	/Lotus/Types/Recipes/Components/NeurodeResourceBlueprint	/Lotus/Types/Items/MiscItems/Neurode	Miscellaneous	
+Orokin Catalyst	/Lotus/Types/Recipes/Components/OrokinCatalystBlueprint	/Lotus/Types/Items/MiscItems/OrokinCatalyst	Miscellaneous	
+Orokin Cell	/Lotus/Types/Recipes/Components/OrokinCellResourceBlueprint	/Lotus/Types/Items/MiscItems/OrokinCell	Miscellaneous	
+Orokin Reactor	/Lotus/Types/Recipes/Components/OrokinReactorBlueprint	/Lotus/Types/Items/MiscItems/OrokinReactor	Miscellaneous	
+Relay Strut Component	/Lotus/Types/Recipes/Components/RelayThermicStrutBlueprint	/Lotus/Types/Items/RelayRebuild/PhaseOneClanItem	Miscellaneous	
+Roller Specter	/Lotus/Types/Recipes/Components/RollerBallBlueprint	/Lotus/Types/Restoratives/Consumable/RollerBall	Gear	
+Shield Osprey Specter	/Lotus/Types/Recipes/Components/ShieldDroneBallBlueprint	/Lotus/Types/Restoratives/Consumable/ShieldDroneBall	Gear	
+Stalker Specter	/Lotus/Types/Recipes/Components/StalkerBallBlueprint	/Lotus/Types/Restoratives/Consumable/StalkerBall	Gear	
+Echoes Of Umbra	/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint	/Lotus/Types/Items/MiscItems/UmbraEchoes	Miscellaneous	yes
+Exilus Warframe Adapter	/Lotus/Types/Recipes/Components/UtilityUnlockerBlueprint	/Lotus/Types/Items/MiscItems/UtilityUnlocker	Miscellaneous	
+Ascaris Negator	/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint	/Lotus/Types/Recipes/Components/VorBoltRemoverFakeItem	Miscellaneous	yes
+Exilus Weapon Adapter	/Lotus/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint	/Lotus/Types/Items/MiscItems/WeaponUtilityUnlocker	Miscellaneous	
+Voidrig Engine	/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartEngineBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/NecromechPartEngineItem	Arch	
+Voidrig Weapon Pod	/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartWeaponPodBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/NecromechPartWeaponPodItem	Arch	
+Cortege Barrel	/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechArchGunBarrelBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanotechArchGunBarrelItem	Arch	
+Cortege Receiver	/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechArchGunReceiverBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanotechArchGunReceiverItem	Arch	
+Cortege Stock	/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechArchGunStockBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanotechArchGunStockItem	Arch	
+Bonewidow Engine	/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechPartEngineBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanomechPartEngineItem	Arch	
+Bonewidow Weapon Pod	/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechPartWeaponPodBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanomechPartWeaponPodItem	Arch	
+Titan Extractor Prime	/Lotus/Types/Recipes/Drones/AdvancedResourceDroneBlueprint	/Lotus/Types/Ship/AdvancedResourceDrone	Miscellaneous	
+Distilling Extractor Prime	/Lotus/Types/Recipes/Drones/AdvancedUcResourceDroneBlueprint	/Lotus/Types/Ship/AdvancedUcResourceDrone	Miscellaneous	
+Titan Extractor	/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint	/Lotus/Types/Ship/BasicResourceDrone	Miscellaneous	
+Nosam Cutter	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBlueprint	/Lotus/Types/Restoratives/Consumable/MiningLaser	Gear	
+Hunhow's Trinket	/Lotus/Types/Recipes/HunhowTrinketBlueprint	/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/HunhowTrinketMiscItem	Miscellaneous	yes
+Scimitar Fuselage	/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyFuselageComponent	Landing Craft	
+Xiphos Avionics	/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeAvionicsComponent	Landing Craft	
+Xiphos Engines	/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeEnginesComponent	Landing Craft	
+Xiphos Fuselage	/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeFuselageComponent	Landing Craft	
+Mantis Fuselage	/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysExoskeletonComponent	Landing Craft	
+Nightwave Avionics	/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsComponent	Landing Craft	
+Nightwave	/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint	/Lotus/Types/Items/Ships/NoraShip	Landing Craft	
+Nightwave Engines	/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesComponent	Landing Craft	
+Nightwave Fuselage	/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageComponent	Landing Craft	
+Parallax Avionics	/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipAvionicsComponent	Landing Craft	
+Parallax Engines	/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipEnginesComponent	Landing Craft	
+Railjack Cephalon	/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint	/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem	NOT-IN-FOUNDRY	
+Pax Charge	/Lotus/Types/Recipes/SolarisRecipes/Arcanes/BulletToBatteryBlueprint	/Lotus/Upgrades/CosmeticEnhancers/Utility/BulletToBattery	NOT-IN-FOUNDRY	
+Pax Bolt	/Lotus/Types/Recipes/SolarisRecipes/Arcanes/EnergyEfficiencyOnHeadshotBlueprint	/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyEfficiencyOnHeadshot	NOT-IN-FOUNDRY	
+Pax Soar	/Lotus/Types/Recipes/SolarisRecipes/Arcanes/EyeInTheSkyBlueprint	/Lotus/Upgrades/CosmeticEnhancers/Offensive/EyeInTheSky	NOT-IN-FOUNDRY	
+SCORCHED BEACON	/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconAComponent	Miscellaneous	yes
+CHROMA SIGNAL	/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBComponent	Miscellaneous	yes
+CHROMA MARK	/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint	/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCComponent	Miscellaneous	yes
+Cinta Grip	/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowGripBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowGrip	Primary	
+Cinta Lower Limb	/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowLowerLimbBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowLowerLimb	Primary	
+Cinta String	/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowStringBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowString	Primary	
+Cinta Upper Limb	/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowUpperLimbBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowUpperLimb	Primary	
+Nunchasa Grip	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowGripBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowGrip	Primary	
+Nunchasa Lower Limb	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowLowerLimbBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowLowerLimb	Primary	
+Nunchasa String	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowStringBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowString	Primary	
+Nunchasa Upper Limb	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowUpperLimbBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowUpperLimb	Primary	
+Aksondol Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsBarrel	Secondary	
+Aksondol Link	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsLinkBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsLink	Secondary	
+Aksondol Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsReceiver	Secondary	
+Hespar Handle	/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriHeavyScytheHandleBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriHeavyScytheHandle	Melee	
+Aeolak Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriRifleBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriRifleBarrel	Primary	
+Aeolak Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriRifleReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriRifleReceiver	Primary	
+Enkaus Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/EnkausBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/EnkausBarrel	Primary	
+Ghoulsaw Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawBlade	Melee	
+Ghoulsaw Engine	/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawEngineBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawEngine	Melee	
+Ghoulsaw Grip	/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawHandleBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/GrnGhoulSawHandle	Melee	
+Higasa Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/GunbrellaBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/GunbrellaBarrel	Primary	
+Higasa Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/GunbrellaReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/GunbrellaReceiver	Primary	
+Keratinos Blades	/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponBlade	Melee	
+Keratinos Gauntlet	/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponGloveBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponGlove	Melee	
+Zymos Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponBarrel	Secondary	
+Zymos Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/InfUziWeaponReceiver	Secondary	
+EFV-5 Jupiter Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooAKPlayerWeaponBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooAKPlayerWeaponBarrel	Primary	
+EFV-5 Jupiter Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooAKPlayerWeaponReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooAKPlayerWeaponReceiver	Primary	
+EFV-5 Jupiter Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooAKPlayerWeaponStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooAKPlayerWeaponStock	Primary	
+EFV-8 Mars Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooPistolPlayerWeaponBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooPistolPlayerWeaponBarrel	Secondary	
+EFV-8 Mars Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooPistolPlayerWeaponReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooPistolPlayerWeaponReceiver	Secondary	
+EFV-8 Mars Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooPistolPlayerWeaponStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooPistolPlayerWeaponStock	Secondary	
+Dual Viciss Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooSicklesPlayerWeaponBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooSicklesPlayerWeaponBlade	Melee	
+Dual Viciss Hilt	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooSicklesPlayerWeaponHiltBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasGooSicklesPlayerWeaponHilt	Melee	
+Vesper 77 Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolBarrel	Secondary	
+Vesper 77 Handle	/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolStock	Secondary	
+Purgator 1 Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/LasrianNoxPlayerWeaponBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasrianNoxPlayerWeaponBarrel	Primary	
+Purgator 1 Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/LasrianNoxPlayerWeaponReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasrianNoxPlayerWeaponReceiver	Primary	
+Purgator 1 Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/LasrianNoxPlayerWeaponStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasrianNoxPlayerWeaponStock	Primary	
+Sagek Prime Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeBarrel	Secondary	
+Pride Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/SiriusScytheBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/SiriusScytheBlade	Melee	
+Pride Handle	/Lotus/Types/Recipes/Weapons/WeaponParts/SiriusScytheHandleBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/SiriusScytheHandle	Melee	
+Sepulcrum Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolBarrel	Secondary	
+Trumna Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleBarrel	Primary	
+Reconifex Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleBarrel	Primary	
+Reconifex Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleStock	Primary	
+Dorrclave Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/TnDagathBladeWhipBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/TnDagathBladeWhipBlade	Melee	
+Dorrclave Hilt	/Lotus/Types/Recipes/Weapons/WeaponParts/TnDagathBladeWhipHiltBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/TnDagathBladeWhipHilt	Melee	
+Kompressa Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolBarrel	Secondary	
+Kompressa Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolReceiver	Secondary	
+Vasca Curative	/Lotus/Types/Restoratives/Consumable/CatbrowVampireDisinfectBlueprint	/Lotus/Types/Restoratives/CatbrowVampireDisinfect	Gear	
+Air Support Charges	/Lotus/Types/StoreItems/Consumables/LisetAirSupportBlueprint	/Lotus/Types/Restoratives/LisetAirSupport	Gear	
+Humble Void Offering	/Lotus/Types/StoreItems/Consumables/Restoratives/CreditChipSmallBlueprint	/Lotus/Types/Restoratives/Consumable/CreditChipSmall	Gear	
+Squad Ammo Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint	/Lotus/Types/Restoratives/TeamAmmoTotem	Gear	
+Squad Energy Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint	/Lotus/Types/Restoratives/TeamEnergyTotem	Gear	
+Squad Health Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint	/Lotus/Types/Restoratives/TeamHealTotem	Gear	
+Squad Shield Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint	/Lotus/Types/Restoratives/TeamShieldTotem	Gear	
+Antiserum Injector	/Lotus/Types/StoreItems/Consumables/Restoratives/InfestedSyringeBlueprint	/Lotus/Types/Restoratives/Consumable/InfestedSyringe	Gear	
+Health Restore (Large)	/Lotus/Types/StoreItems/Consumables/Restoratives/SelfHealBlueprint	/Lotus/Types/Restoratives/SelfHealLarge	Gear	
+Squad Energy Restore (Large)	/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamEnergyTenPackBlueprint	/Lotus/Types/Restoratives/SyndicateTeamEnergyTotem	Gear	
+Squad Shield Restore (Large)	/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamShieldTenPackBlueprint	/Lotus/Types/Restoratives/SyndicateTeamShieldTotem	Gear	
+Squad Ammo Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint	/Lotus/Types/Restoratives/TeamAmmoTotem	Gear	
+Squad Energy Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint	/Lotus/Types/Restoratives/TeamEnergyTotem	Gear	
+Squad Health Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint	/Lotus/Types/Restoratives/TeamHealTotem	Gear	
+Squad Shield Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint	/Lotus/Types/Restoratives/TeamShieldTotem	Gear	
+Squad Ammo Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint	/Lotus/Types/Restoratives/TeamAmmoTotem	Gear	
+Squad Health Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint	/Lotus/Types/Restoratives/TeamHealTotem	Gear	
+Squad Shield Restore (Small)	/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint	/Lotus/Types/Restoratives/TeamShieldTotem	Gear	
+HoverboardSuit	/Lotus/Types/Vehicles/Hoverboard/LotusGildHoverboardBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardSuit	NOT-IN-FOUNDRY	
+Squad Health Restore (Medium)	/Lotus/Weapons/ClanTech/Bio/ClanTeamHealBlueprint	/Lotus/Types/Restoratives/ClanTeamHealTotem	Gear	
+Squad Health Restore (Medium)	/Lotus/Weapons/ClanTech/Bio/ClanTenTeamHealBlueprint	/Lotus/Types/Restoratives/ClanTeamHealTotem	Gear	
+Squad Health Restore (Large)	/Lotus/Weapons/ClanTech/Bio/LargeHundredTeamHealBlueprint	/Lotus/Types/Restoratives/SyndicateTeamHealTotem	Gear	
+Squad Ammo Restore (Medium)	/Lotus/Weapons/ClanTech/Chemical/ClanTeamAmmoBlueprint	/Lotus/Types/Restoratives/ClanTeamAmmoTotem	Gear	
+Squad Ammo Restore (Medium)	/Lotus/Weapons/ClanTech/Chemical/ClanTenTeamAmmoBlueprint	/Lotus/Types/Restoratives/ClanTeamAmmoTotem	Gear	
+Squad Ammo Restore (Large)	/Lotus/Weapons/ClanTech/Chemical/LargeHundredTeamAmmoBlueprint	/Lotus/Types/Restoratives/SyndicateTeamAmmoTotem	Gear	
+Squad Energy Restore (Medium)	/Lotus/Weapons/ClanTech/Energy/ClanTeamEnergyBlueprint	/Lotus/Types/Restoratives/ClanTeamEnergyTotem	Gear	
+Squad Shield Restore (Medium)	/Lotus/Weapons/ClanTech/Energy/ClanTeamShieldBlueprint	/Lotus/Types/Restoratives/ClanTeamShieldTotem	Gear	
+Squad Energy Restore (Medium)	/Lotus/Weapons/ClanTech/Energy/ClanTenTeamEnergyBlueprint	/Lotus/Types/Restoratives/ClanTeamEnergyTotem	Gear	
+Squad Shield Restore (Medium)	/Lotus/Weapons/ClanTech/Energy/ClanTenTeamShieldBlueprint	/Lotus/Types/Restoratives/ClanTeamShieldTotem	Gear	
+Lotus Modular Weapon	/Lotus/Weapons/Ostron/Melee/LotusGildWeaponBlueprint	/Lotus/Weapons/Ostron/Melee/LotusModularWeapon	NOT-IN-FOUNDRY	
+Operator Amp Weapon	/Lotus/Weapons/Sentients/OperatorAmplifiers/OperatorGildAmpBlueprint	/Lotus/Weapons/Sentients/OperatorAmplifiers/OperatorAmpWeapon	NOT-IN-FOUNDRY	
+Operator Amp Weapon	/Lotus/Weapons/Sentients/OperatorAmplifiers/OperatorGildAmpFortunaBlueprint	/Lotus/Weapons/Sentients/OperatorAmplifiers/OperatorAmpWeapon	NOT-IN-FOUNDRY	
+Lotus Modular Weapon	/Lotus/Weapons/SolarisUnited/LotusGildInfestedKitgunBlueprint	/Lotus/Weapons/Ostron/Melee/LotusModularWeapon	NOT-IN-FOUNDRY	
+Lotus Modular Weapon	/Lotus/Weapons/SolarisUnited/LotusGildKitgunBlueprint	/Lotus/Weapons/Ostron/Melee/LotusModularWeapon	NOT-IN-FOUNDRY	
+Sahasa Kubrow	/Lotus/Types/Game/KubrowPet/KubrowQuestPetRecipe	/Lotus/Types/Game/KubrowPet/AdventurerKubrowPetPowerSuit	NOT-IN-FOUNDRY	
+Jahu Gargoyle	/Lotus/Types/Gameplay/EntratiLab/Quest/GargoyleRecipeItem	/Lotus/Types/Gameplay/EntratiLab/Quest/GargoyleMiscItem	Miscellaneous	yes
+Mandachord	/Lotus/Types/Keys/BardQuest/BardQuestSequencerBlueprint	/Lotus/Types/Keys/BardQuest/BardQuestSequencerItem	Miscellaneous	yes
+The Silver Grove	/Lotus/Types/Keys/FairyQuestKeyBlueprint	/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain	Miscellaneous	yes
+The Jordas Precept	/Lotus/Types/Keys/GolemQuestKeyBlueprint	/Lotus/Types/Keys/GolemQuest/GolemQuestKeyChainItem	Miscellaneous	yes
+Mutalist Alad V Assassinate	/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladKeyBlueprint	/Lotus/Types/Keys/InfestedAladVQuest/AssassinateInfestedAladVKey	Miscellaneous	yes
+Limbo Chassis Theorem	/Lotus/Types/Keys/LimboQuest/LimboChassisKeyBlueprint	/Lotus/Types/Keys/LimboQuest/LimboChassisTheorem	Miscellaneous	yes
+Limbo Neuroptics Theorem	/Lotus/Types/Keys/LimboQuest/LimboHelmetKeyBlueprint	/Lotus/Types/Keys/LimboQuest/LimboHelmetTheorem	Miscellaneous	yes
+Limbo Systems Theorem	/Lotus/Types/Keys/LimboQuest/LimboSystemsKeyBlueprint	/Lotus/Types/Keys/LimboQuest/LimboSystemsTheorem	Miscellaneous	yes
+The Limbo Theorem	/Lotus/Types/Keys/LimboQuestKeyBlueprint	/Lotus/Types/Keys/LimboQuest/LimboQuestKeyChain	Miscellaneous	yes
+Hidden Messages	/Lotus/Types/Keys/MirageQuestKeyBlueprint	/Lotus/Types/Keys/MirageQuest/MirageQuestKeyChain	Miscellaneous	yes
+Sands of Inaros	/Lotus/Types/Keys/MummyQuestKeyBlueprint	/Lotus/Types/Keys/MummyQuest/MummyQuestKeyChain	Miscellaneous	yes
+Thornbak	/Lotus/Types/Recipes/Weapons/TnModQuestRifleWeaponBlueprint	/Lotus/Weapons/Tenno/LongGuns/TnModQuestRifle/TnModQuestRifleWeapon	Primary	
+Sunrise Apothic	/Lotus/Types/StoreItems/Consumables/Restoratives/TitaniaQuest/SpecterSummonFeyarchOberonBlueprint	/Lotus/Types/Restoratives/TitaniaQuest/SpecterSummonFeyarchOberon	Gear	
+Nightfall Apothic	/Lotus/Types/StoreItems/Consumables/Restoratives/TitaniaQuest/SpecterSummonKnaveLokiBlueprint	/Lotus/Types/Restoratives/TitaniaQuest/SpecterSummonKnaveLoki	Gear	
+Twilight Apothic	/Lotus/Types/StoreItems/Consumables/Restoratives/TitaniaQuest/SpecterSummonOrphidSarynBlueprint	/Lotus/Types/Restoratives/TitaniaQuest/SpecterSummonOrphidSaryn	Gear	
+Aucrux Capacitors	/Lotus/Types/Recipes/RailjackResourceRecipes/AucruxBlueprint	/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem	Miscellaneous	
+Bracoid	/Lotus/Types/Recipes/RailjackResourceRecipes/BracoidBlueprint	/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem	Miscellaneous	
+Carbides	/Lotus/Types/Recipes/RailjackResourceRecipes/CarbidesBlueprint	/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem	Miscellaneous	
+Copernics	/Lotus/Types/Recipes/RailjackResourceRecipes/CopernicsBlueprint	/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem	Miscellaneous	
+Cubic Diodes	/Lotus/Types/Recipes/RailjackResourceRecipes/CubicsBlueprint	/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem	Miscellaneous	
+Fresnels	/Lotus/Types/Recipes/RailjackResourceRecipes/FresnelsBlueprint	/Lotus/Types/Items/RailjackMiscItems/FresnelsRailjackItem	Miscellaneous	
+Gallos Rods	/Lotus/Types/Recipes/RailjackResourceRecipes/GallosBlueprint	/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem	Miscellaneous	
+Isos	/Lotus/Types/Recipes/RailjackResourceRecipes/IsosBlueprint	/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem	Miscellaneous	
+Kesslers	/Lotus/Types/Recipes/RailjackResourceRecipes/KesslersBlueprint	/Lotus/Types/Items/RailjackMiscItems/KesslersRailjackItem	Miscellaneous	
+Komms	/Lotus/Types/Recipes/RailjackResourceRecipes/KommsBlueprint	/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem	Miscellaneous	
+Pustrels	/Lotus/Types/Recipes/RailjackResourceRecipes/PustrelsBlueprint	/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem	Miscellaneous	
+Trachons	/Lotus/Types/Recipes/RailjackResourceRecipes/TrachonsBlueprint	/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem	Miscellaneous	
+Aquapulmo Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridRareABlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyHybridRareA	Miscellaneous	
+Ostimyr Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridUncommonABlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyHybridUncommonA	Miscellaneous	
+Vitreospina Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridUncommonBBlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyHybridUncommonB	Miscellaneous	
+Cryptosuctus Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonABlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedCommonA	Miscellaneous	
+Barbisteo Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonBBlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedCommonB	Miscellaneous	
+Kymaeros Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonCBlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedCommonC	Miscellaneous	
+Amniophysi Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonDBlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedCommonD	Miscellaneous	
+LOBOTRISCID TROPHY	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonEBlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedCommonE	Miscellaneous	
+FLAGELLOCANTH TROPHY	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedRareABlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedRareA	Miscellaneous	
+Glutinox Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedUncommonABlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyInfestedUncommonA	Miscellaneous	
+Myxostomata Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinLegendaryABlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyOrokinLegendaryA	Miscellaneous	
+Duroid Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinRareABlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyOrokinRareA	Miscellaneous	
+Chondricord Trophy	/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyOrokinUncommonABlueprint	/Lotus/Types/Items/ShipDecos/Deimos/FishTrophyOrokinUncommonA	Miscellaneous	
+Charc Eel Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/BothCommonFishATrophy	Miscellaneous	
+Goopolla Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishBTrophyBlueprint	/Lotus/Types/Items/ShipDecos/BothCommonFishBTrophy	Miscellaneous	
+Boot Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothRareBootTrophyBlueprint	/Lotus/Types/Items/ShipDecos/BothRareBootTrophy	Miscellaneous	
+Murkray Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothRareFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/BothRareFishATrophy	Miscellaneous	
+Sharrac Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothUncommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/BothUncommonFishATrophy	Miscellaneous	
+Karkina Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothUncommonFishBTrophyBlueprint	/Lotus/Types/Items/ShipDecos/BothUncommonFishBTrophy	Miscellaneous	
+Mawfish Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/DayCommonFishATrophy	Miscellaneous	
+Khut-Khut Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishBTrophyBlueprint	/Lotus/Types/Items/ShipDecos/DayCommonFishBTrophy	Miscellaneous	
+Yogwun Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayCommonFishCTrophyBlueprint	/Lotus/Types/Items/ShipDecos/DayCommonFishCTrophy	Miscellaneous	
+Tralok Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayUncommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/DayUncommonFishATrophy	Miscellaneous	
+Mortus Lungfish Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/DayUncommonFishBTrophyBlueprint	/Lotus/Types/Items/ShipDecos/DayUncommonFishBTrophy	Miscellaneous	
+Glappid Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightLegendaryFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/NightLegendaryFishATrophy	Miscellaneous	
+Norg Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightRareFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/NightRareFishATrophy	Miscellaneous	
+Cuthol Trophy	/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/NightRareFishBTrophyBlueprint	/Lotus/Types/Items/ShipDecos/NightRareFishBTrophy	Miscellaneous	
+Mirewinder Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusBothUncommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/CorpusBothUncommonFishATrophy	Miscellaneous	
+Sapcaddy Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusCoolCommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/CorpusCoolCommonFishATrophy	Miscellaneous	
+Eye-Eye Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusCoolUncommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/CorpusCoolUncommonFishATrophy	Miscellaneous	
+Echowinder Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmCommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/CorpusWarmCommonFishATrophy	Miscellaneous	
+Brickie Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmCommonFishBTrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/CorpusWarmCommonFishBTrophy	Miscellaneous	
+Kriller Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CorpusWarmUncommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/CorpusWarmUncommonFishATrophy	Miscellaneous	
+Boot Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CrewmanBootTrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/CrewmanBootTrophy	Miscellaneous	
+Synathid Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinBothLegendaryFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/OrokinBothLegendaryFishATrophy	Miscellaneous	
+Charamote Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinBothRareFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/OrokinBothRareFishATrophy	Miscellaneous	
+Tromyzon Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/OrokinCoolRareFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/OrokinCoolRareFishATrophy	Miscellaneous	
+Scrubber Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisBothCommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/SolarisBothCommonFishATrophy	Miscellaneous	
+Tink Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisCoolCommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/SolarisCoolCommonFishATrophy	Miscellaneous	
+Recaster Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisCoolUncommonFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/SolarisCoolUncommonFishATrophy	Miscellaneous	
+Longwinder Trophy	/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/SolarisWarmRareFishATrophyBlueprint	/Lotus/Types/Items/ShipDecos/Venus/SolarisWarmRareFishATrophy	Miscellaneous	
+Vitus Illumina	/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint	/Lotus/Types/Items/ShipDecos/EliteAlertShipDeco	Miscellaneous	
+Deep Roots Cave Art	/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlABlueprint	/Lotus/Types/Items/ShipDecos/NokkoMushroomScrawlPosterA	Miscellaneous	
+Fairy Ring Cave Art	/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlBBlueprint	/Lotus/Types/Items/ShipDecos/NokkoMushroomScrawlPosterB	Miscellaneous	
+Undermind Whispers Cave Art	/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlCBlueprint	/Lotus/Types/Items/ShipDecos/NokkoMushroomScrawlPosterC	Miscellaneous	
+The Prince Cave Art	/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlDBlueprint	/Lotus/Types/Items/ShipDecos/NokkoMushroomScrawlPosterD	Miscellaneous	
+Root Maze Cave Art	/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlEBlueprint	/Lotus/Types/Items/ShipDecos/NokkoMushroomScrawlPosterE	Miscellaneous	
+Lookout Cave Art	/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlFBlueprint	/Lotus/Types/Items/ShipDecos/NokkoMushroomScrawlPosterF	Miscellaneous	
+Adventure Walk Cave Art	/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlGBlueprint	/Lotus/Types/Items/ShipDecos/NokkoMushroomScrawlPosterG	Miscellaneous	
+Daedalus Chest Plate	/Lotus/Types/Recipes/ArmourAttachments/DaedelusChestPlateBlueprint	/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SetThreeChestArmor	Appearance	
+Daedalus Spurs	/Lotus/Types/Recipes/ArmourAttachments/DaedelusLeftLegBlueprint	/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SetThreeLegArmor	Appearance	
+Daedalus Shoulder Plates	/Lotus/Types/Recipes/ArmourAttachments/DaedelusLeftShoulderBlueprint	/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SetThreeArmArmor	Appearance	
+Edo Chest Plate	/Lotus/Types/Recipes/ArmourAttachments/EdoChestPlateBlueprint	/Lotus/Upgrades/Skins/Armor/SetTwoSamurai/SetTwoChestArmor	Appearance	
+Edo Shin Plates	/Lotus/Types/Recipes/ArmourAttachments/EdoLeftLegBlueprint	/Lotus/Upgrades/Skins/Armor/SetTwoSamurai/SetTwoLegArmor	Appearance	
+Edo Shoulder Plates	/Lotus/Types/Recipes/ArmourAttachments/EdoLeftShoulderBlueprint	/Lotus/Upgrades/Skins/Armor/SetTwoSamurai/SetTwoArmArmor	Appearance	
+Eos Chest Plate	/Lotus/Types/Recipes/ArmourAttachments/EosChestPlateBlueprint	/Lotus/Upgrades/Skins/Armor/SetOneChestArmor	Appearance	
+Eos Spurs	/Lotus/Types/Recipes/ArmourAttachments/EosLeftLegBlueprint	/Lotus/Upgrades/Skins/Armor/SetOneLegArmor	Appearance	
+Eos Shoulder Plates	/Lotus/Types/Recipes/ArmourAttachments/EosLeftShoulderBlueprint	/Lotus/Upgrades/Skins/Armor/SetOneArmArmor	Appearance	
+Loid Sentinel Mask	/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelMaskBlueprint	/Lotus/Upgrades/Skins/Sentinels/Masks/ThanoTechMask	Appearance	
+Loid Sentinel Skin	/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelSkinBlueprint	/Lotus/Upgrades/Skins/Sentinels/Skins/ThanotechSentinelSkin	Appearance	
+Loid Sentinel Tail	/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelTailBlueprint	/Lotus/Upgrades/Skins/Sentinels/Tails/ThanoTechTail	Appearance	
+Saryn Chlora Helmet	/Lotus/Types/Recipes/Helmets/ConversionAspAltHelmetBBlueprint	/Lotus/Upgrades/Skins/Asp/AspAltHelmetBStatless	Appearance	
+Banshee Chorus Helmet	/Lotus/Types/Recipes/Helmets/ConversionDecreeAltHelmetBBlueprint	/Lotus/Upgrades/Skins/Decree/DecreeAltHelmetBStatless	Appearance	
+Ember Backdraft Helmet	/Lotus/Types/Recipes/Helmets/ConversionEmberHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Ember/EmberHelmetAltBStatless	Appearance	
+Ember Phoenix Helmet	/Lotus/Types/Recipes/Helmets/ConversionEmberHelmetAltBlueprint	/Lotus/Upgrades/Skins/Ember/EmberHelmetAltStatless	Appearance	
+Excalibur Pendragon Helmet	/Lotus/Types/Recipes/Helmets/ConversionExcaliburHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Excalibur/ExcaliburHelmetAltBStatless	Appearance	
+Excalibur Avalon Helmet	/Lotus/Types/Recipes/Helmets/ConversionExcaliburHelmetAltBlueprint	/Lotus/Upgrades/Skins/Excalibur/ExcaliburHelmetAltStatless	Appearance	
+Frost Squall Helmet	/Lotus/Types/Recipes/Helmets/ConversionFrostHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Frost/FrostHelmetAltBStatless	Appearance	
+Frost Aurora Helmet	/Lotus/Types/Recipes/Helmets/ConversionFrostHelmetAltBlueprint	/Lotus/Upgrades/Skins/Frost/FrostHelmetAltStatless	Appearance	
+Nyx Vespa Helmet	/Lotus/Types/Recipes/Helmets/ConversionJadeHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Jade/JadeHelmetAltBStatless	Appearance	
+Nyx Menticide Helmet	/Lotus/Types/Recipes/Helmets/ConversionJadeHelmetAltBlueprint	/Lotus/Upgrades/Skins/Jade/JadeHelmetAltStatless	Appearance	
+Loki Swindle Helmet	/Lotus/Types/Recipes/Helmets/ConversionLokiHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Loki/LokiHelmetAltBStatless	Appearance	
+Loki Essence Helmet	/Lotus/Types/Recipes/Helmets/ConversionLokiHelmetAltBlueprint	/Lotus/Upgrades/Skins/Loki/LokiHelmetAltStatless	Appearance	
+Mag Gauss Helmet	/Lotus/Types/Recipes/Helmets/ConversionMagHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Mag/MagHelmetAltBStatless	Appearance	
+Mag Coil Helmet	/Lotus/Types/Recipes/Helmets/ConversionMagHelmetAltBlueprint	/Lotus/Upgrades/Skins/Mag/MagHelmetAltStatless	Appearance	
+Ash Locust Helmet	/Lotus/Types/Recipes/Helmets/ConversionNinjaHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Ninja/NinjaHelmetAltBStatless	Appearance	
+Ash Scorpion Helmet	/Lotus/Types/Recipes/Helmets/ConversionNinjaHelmetAltBlueprint	/Lotus/Upgrades/Skins/Ninja/NinjaHelmetAltStatless	Appearance	
+Rhino Vanguard Helmet	/Lotus/Types/Recipes/Helmets/ConversionRhinoHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Rhino/RhinoHelmetAltBStatless	Appearance	
+Rhino Thrak Helmet	/Lotus/Types/Recipes/Helmets/ConversionRhinoHelmetAltBlueprint	/Lotus/Upgrades/Skins/Rhino/RhinoHelmetAltStatless	Appearance	
+Vauban Gambit Helmet	/Lotus/Types/Recipes/Helmets/ConversionTrapperHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Trapper/TrapperHelmetAltBStatless	Appearance	
+Vauban Esprit Helmet	/Lotus/Types/Recipes/Helmets/ConversionTrapperHelmetAltBlueprint	/Lotus/Upgrades/Skins/Trapper/TrapperHelmetAltStatless	Appearance	
+Trinity Meridian Helmet	/Lotus/Types/Recipes/Helmets/ConversionTrinityHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Trinity/TrinityHelmetAltBStatless	Appearance	
+Trinity Aura Helmet	/Lotus/Types/Recipes/Helmets/ConversionTrinityHelmetAltBlueprint	/Lotus/Upgrades/Skins/Trinity/TrinityHelmetAltStatless	Appearance	
+Volt Pulse Helmet	/Lotus/Types/Recipes/Helmets/ConversionVoltHelmetAltBBlueprint	/Lotus/Upgrades/Skins/Volt/VoltHelmetAltBStatless	Appearance	
+Volt Storm Helmet	/Lotus/Types/Recipes/Helmets/ConversionVoltHelmetAltBlueprint	/Lotus/Upgrades/Skins/Volt/VoltHelmetAltStatless	Appearance	
+Vauban Armistice Helmet	/Lotus/Types/Recipes/Helmets/VaubanHelmetSoldierBlueprint	/Lotus/Upgrades/Skins/Trapper/TrapperHelmetSoldier	Appearance	
+Hawk Bishamo Pauldrons	/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinArmsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Teshin/TeshinArmourArms	Appearance	
+Hawk Bishamo Cuirass	/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinBodyBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Teshin/TeshinArmourBody	Appearance	
+Hawk Bishamo Helmet	/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinHeadBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Teshin/TeshinArmourHead	Appearance	
+Hawk Bishamo Greaves	/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinLegsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Teshin/TeshinArmourLegs	Appearance	
+Arcane Scorpion Helmet	/Lotus/Types/Recipes/OperatorArmour/Hood/OperatorWolfHoodBlueprint	/Lotus/Upgrades/Skins/Ninja/NinjaHelmetAlt	Appearance	
+Wolf Hood	/Lotus/Types/Recipes/OperatorArmour/Hood/RealOperatorWolfHoodBlueprint	/Lotus/Upgrades/Skins/Operator/Hoods/WolfHood	Appearance	
+Haztech Apparel	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourApparatistHipBlueprint	/Lotus/Upgrades/Skins/Operator/Skirts/SkirtJ	Appearance	
+Smelter Apparel	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourGreaseHipBlueprint	/Lotus/Upgrades/Skins/Operator/Skirts/SkirtK	Appearance	
+Zauba Pauldrons	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageArmsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourArms	Appearance	
+Zauba Cuirass	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageBodyBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourBody	Appearance	
+Zauba Mask	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageHeadBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourHead	Appearance	
+Zauba Apparel	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageHipBlueprint	/Lotus/Upgrades/Skins/Operator/Skirts/SkirtG	Appearance	
+Zauba Greaves	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageLegsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourLegs	Appearance	
+Vahd Mask	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerHeadBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Seer/SeerArmourHead	Appearance	
+Vahd Apparel	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerHipBlueprint	/Lotus/Upgrades/Skins/Operator/Skirts/SkirtF	Appearance	
+Haztech Pauldrons	/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistArmsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Apparatist/ApparatistArmourArms	Appearance	
+Haztech Cuirass	/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistBodyBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Apparatist/ApparatistArmourBody	Appearance	
+Haztech Mask	/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistHeadBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Apparatist/ApparatistArmourHead	Appearance	
+Haztech Greaves	/Lotus/Types/Recipes/OperatorArmour/Solaris/ApparatistLegsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Apparatist/ApparatistArmourLegs	Appearance	
+Smelter Pauldrons	/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchArmsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/GreaseWitch/GreaseArmourArms	Appearance	
+Smelter Cuirass	/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchBodyBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/GreaseWitch/GreaseArmourBody	Appearance	
+Smelter Mask	/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchHeadBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/GreaseWitch/GreaseArmourHead	Appearance	
+Smelter Greaves	/Lotus/Types/Recipes/OperatorArmour/Solaris/GreaseWitchLegsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/GreaseWitch/GreaseArmourLegs	Appearance	
+Outrider Pauldrons	/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterArmsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Smelter/SmelterArmourArms	Appearance	
+Outrider Cuirass	/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterBodyBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Smelter/SmelterArmourBody	Appearance	
+Outrider Mask	/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterHeadBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Smelter/SmelterArmourHead	Appearance	
+Outrider Greaves	/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterLegsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Smelter/SmelterArmourLegs	Appearance	
+Vent Pobber Ventkid Pauldrons	/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNArmsBlueprint	/Lotus/Upgrades/Skins/Operator/Sleeves/SleevesN	Appearance	
+Vent Pobber Ventkid Cuirass	/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNBodyBlueprint	/Lotus/Upgrades/Skins/Operator/BodySuits/BodySuitN	Appearance	
+Vent Pobber Ventkid Mask	/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNHeadBlueprint	/Lotus/Upgrades/Skins/Operator/Hoods/HoodN	Appearance	
+Vent Pobber Ventkid Apparel	/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNHipBlueprint	/Lotus/Upgrades/Skins/Operator/Skirts/SkirtN	Appearance	
+Vent Pobber Ventkid Greaves	/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitNLegsBlueprint	/Lotus/Upgrades/Skins/Operator/Leggings/LeggingsN	Appearance	
+Kubrodon Ventkid Pauldrons	/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOArmsBlueprint	/Lotus/Upgrades/Skins/Operator/Sleeves/SleevesO	Appearance	
+Kubrodon Ventkid Cuirass	/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOBodyBlueprint	/Lotus/Upgrades/Skins/Operator/BodySuits/BodySuitO	Appearance	
+Kubrodon Ventkid Mask	/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOHeadBlueprint	/Lotus/Upgrades/Skins/Operator/Hoods/HoodO	Appearance	
+Kubrodon Ventkid Apparel	/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOHipBlueprint	/Lotus/Upgrades/Skins/Operator/Skirts/SkirtO	Appearance	
+Kubrodon Ventkid Greaves	/Lotus/Types/Recipes/OperatorArmour/Solaris/SuitOLegsBlueprint	/Lotus/Upgrades/Skins/Operator/Leggings/LeggingsO	Appearance	
+Vent Rat Pauldrons	/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerArmsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Technomancer/TechnomancerArmourArms	Appearance	
+Vent Rat Cuirass	/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerBodyBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Technomancer/TechnomancerArmourBody	Appearance	
+Vent Rat Mask	/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerHeadBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Technomancer/TechnomancerArmourHead	Appearance	
+Vent Rat Greaves	/Lotus/Types/Recipes/OperatorArmour/Solaris/TechnomancerLegsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Technomancer/TechnomancerArmourLegs	Appearance	
+Asa Syandana	/Lotus/Types/Recipes/Syandanas/AsaSyandanaBlueprint	/Lotus/Upgrades/Skins/Scarves/EnergyScarf	Appearance	
+Jade's Victory Syandana	/Lotus/Types/Recipes/Syandanas/SiriusOrionBothSyandanaBlueprint	/Lotus/Upgrades/Skins/Scarves/SiriusOrionBothSyandana	Appearance	
+Uru Syandana	/Lotus/Types/Recipes/Syandanas/UruSyandanaBlueprint	/Lotus/Upgrades/Skins/Scarves/RazorScarf	Appearance	
+Yomo Syandana	/Lotus/Types/Recipes/Syandanas/YomoSyandanaBlueprint	/Lotus/Upgrades/Skins/Scarves/ArmScarf	Appearance	
+Naberus Ephemera	/Lotus/Types/Recipes/WarframeSkins/AvatarBatBlueprint	/Lotus/Upgrades/Skins/Effects/BatsEphemera	Appearance	
+Bleeding Body Ephemera	/Lotus/Types/Recipes/WarframeSkins/AvatarBloodABlueprint	/Lotus/Upgrades/Skins/Effects/AvatarBloodA	Appearance	
+Ember Immortal Skin	/Lotus/Types/Recipes/WarframeSkins/EmberImmortalBlueprint	/Lotus/Upgrades/Skins/Ember/EmberAlternateSkin	Appearance	
+Excalibur Immortal Skin	/Lotus/Types/Recipes/WarframeSkins/ExcaliburImmortalBlueprint	/Lotus/Upgrades/Skins/Excalibur/ExcaliburAlternateSkin	Appearance	
+Eidolon Ephemera	/Lotus/Types/Recipes/WarframeSkins/FootstepsEidolonBlueprint	/Lotus/Upgrades/Skins/Effects/FootstepsEidolon	Appearance	
+Shocking Step Ephemera	/Lotus/Types/Recipes/WarframeSkins/FootstepsElectricalBlueprint	/Lotus/Upgrades/Skins/Effects/FootstepsElectrical	Appearance	
+Freezing Step Ephemera	/Lotus/Types/Recipes/WarframeSkins/FootstepsIceBlueprint	/Lotus/Upgrades/Skins/Effects/FootstepsIce	Appearance	
+Frost Immortal Skin	/Lotus/Types/Recipes/WarframeSkins/FrostImmortalBlueprint	/Lotus/Upgrades/Skins/Frost/FrostAlternateSkin	Appearance	
+Raptwing Ephemera	/Lotus/Types/Recipes/WarframeSkins/VoidAngelEphemeraABlueprint	/Lotus/Upgrades/Skins/Effects/VoidAngelEphemeraA	Appearance	
+Seraphayre Ephemera	/Lotus/Types/Recipes/WarframeSkins/VoidAngelEphemeraBBlueprint	/Lotus/Upgrades/Skins/Effects/VoidAngelEphemeraB	Appearance	
+Akvasto Forest-Camo Skin	/Lotus/Types/Recipes/WeaponSkins/ForestCamoAkVastoBlueprint	/Lotus/Upgrades/Skins/GrineerForest/GrineerForestDualVastos	Appearance	
+Scindo Forest-Camo Skin	/Lotus/Types/Recipes/WeaponSkins/ForestCamoScindoBlueprint	/Lotus/Upgrades/Skins/GrineerForest/GrineerForestScindo	Appearance	
+Soma Forest-Camo Skin	/Lotus/Types/Recipes/WeaponSkins/ForestCamoSomaBlueprint	/Lotus/Upgrades/Skins/GrineerForest/GrineerForestSoma	Appearance	
+GREEDY MILK	/Lotus/Types/Recipes/WeaponSkins/HoverboardStickerPromoBBlueprint	/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerPromoB	Appearance	
+HANG TENNO	/Lotus/Types/Recipes/WeaponSkins/HoverboardStickerPromoCBlueprint	/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerPromoC	Appearance	
+PUPPETEER	/Lotus/Types/Recipes/WeaponSkins/HoverboardStickerPromoDBlueprint	/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerPromoD	Appearance	
+Detron Shock-Camo Skin	/Lotus/Types/Recipes/WeaponSkins/ShockCamoDetronBlueprint	/Lotus/Upgrades/Skins/Dazzle/DetronDazzleCamo	Appearance	
+Penta Shock-Camo Skin	/Lotus/Types/Recipes/WeaponSkins/ShockCamoPentaBlueprint	/Lotus/Upgrades/Skins/Dazzle/PentaDazzleCamo	Appearance	
+Prova Shock-Camo Skin	/Lotus/Types/Recipes/WeaponSkins/ShockCamoProvaBlueprint	/Lotus/Upgrades/Skins/Dazzle/ProvaDazzleCamo	Appearance	
+Daman Sugatra	/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/DamanSugatraBlueprint	/Lotus/Upgrades/Skins/MeleeDangles/PolearmFriendlyMeleeDangle	Appearance	
+Pazza Sugatra	/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/PazzaSugatraBlueprint	/Lotus/Upgrades/Skins/MeleeDangles/ChainTridentMeleeDangle	Appearance	
+Tantu Sugatra	/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/TantuSugatraBlueprint	/Lotus/Upgrades/Skins/MeleeDangles/CordsMeleeDangle	Appearance	
+Arca Plasmor Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/ArcaPlasmorSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumArcaPlasmorSkin	Appearance	
+Atomos Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/AtomosSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumAtomosSkin	Appearance	
+Burston Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/BurstonSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/Weapons/LongGuns/SolsticeBurston	Appearance	
+Guandao Synoid Skin	/Lotus/Types/Recipes/Weapons/Skins/CephGaundaoSkinBlueprint	/Lotus/Upgrades/Skins/CephWepSkins/CephGaundaoSkin	Appearance	
+Pyrana Synoid Skin	/Lotus/Types/Recipes/Weapons/Skins/CephPyranaSkinBlueprint	/Lotus/Upgrades/Skins/CephWepSkins/CephPyranaSkin	Appearance	
+Rubico Synoid Skin	/Lotus/Types/Recipes/Weapons/Skins/CephRubicoSkinBlueprint	/Lotus/Upgrades/Skins/CephWepSkins/CephRubicoSkin	Appearance	
+Corinth Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/CorinthSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/WinterSolstice/SolsticeCorinthSkin	Appearance	
+Cycron Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/CycronSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumCycronSkin	Appearance	
+Scindo Dagger-Axe Skin	/Lotus/Types/Recipes/Weapons/Skins/DaggerAxeBlueprint	/Lotus/Upgrades/Skins/Axe/DaggerAxe	Appearance	
+Atterax Desert-Camo Skin	/Lotus/Types/Recipes/Weapons/Skins/DesertAtteraxSkinBlueprint	/Lotus/Upgrades/Skins/Camo/DesertAtteraxSkin	Appearance	
+Diriga Desert-Camo Skin	/Lotus/Types/Recipes/Weapons/Skins/DesertDirigaSkinBlueprint	/Lotus/Upgrades/Skins/Camo/DesertDirigaSkin	Appearance	
+Grinlok Desert-Camo Skin	/Lotus/Types/Recipes/Weapons/Skins/DesertGrinlokSkinBlueprint	/Lotus/Upgrades/Skins/Camo/DesertGrinlokSkin	Appearance	
+Hek Desert-Camo Skin	/Lotus/Types/Recipes/Weapons/Skins/DesertHekSkinBlueprint	/Lotus/Upgrades/Skins/Camo/DesertHekSkin	Appearance	
+Karak Desert-Camo Skin	/Lotus/Types/Recipes/Weapons/Skins/DesertKarakSkinBlueprint	/Lotus/Upgrades/Skins/Camo/DesertKarakSkin	Appearance	
+Marelok Desert-Camo Skin	/Lotus/Types/Recipes/Weapons/Skins/DesertMarelokSkinBlueprint	/Lotus/Upgrades/Skins/Camo/DesertMarelokSkin	Appearance	
+Tonkor Desert-Camo Skin	/Lotus/Types/Recipes/Weapons/Skins/DesertTonkorSkinBlueprint	/Lotus/Upgrades/Skins/Camo/DesertTonkorSkin	Appearance	
+Dual Zoren Dagger-Axe Skin	/Lotus/Types/Recipes/Weapons/Skins/DualDaggerAxeBlueprint	/Lotus/Upgrades/Skins/DualAxe/DaggerAxe	Appearance	
+Dual Keres Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/DualKeresSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumDualKeresSkin	Appearance	
+Fulmin Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/FulminSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumFulminSkin	Appearance	
+Galatine Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/GalatineSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/WinterSolstice/SolsticeGalatineSkin	Appearance	
+Gram Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/GramSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/Promo/Seasonal/TennobaumGramSkin	Appearance	
+Scindo Manticore Skin	/Lotus/Types/Recipes/Weapons/Skins/GrnAxeBlueprint	/Lotus/Upgrades/Skins/HeavyAxe/GrnAxe	Appearance	
+Fragor Brokk Skin	/Lotus/Types/Recipes/Weapons/Skins/GrnHammerBlueprint	/Lotus/Upgrades/Skins/Hammer/GrnHammer	Appearance	
+Guandao Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/GuandaoSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/WinterSolstice/SolsticeGaundaoSkin	Appearance	
+Ignis Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/IgnisSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/WinterSolstice/SolsticeIgnisSkin	Appearance	
+Lenz Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/LenzSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/WinterSolstice/SolsticeLenzSkin	Appearance	
+Scindo Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/ScindoSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/Axe/SolsticeScindo	Appearance	
+Exergis Shock-Camo Skin	/Lotus/Types/Recipes/Weapons/Skins/ShockExergisSkinBlueprint	/Lotus/Upgrades/Skins/Dazzle/ShockExergisSkin	Appearance	
+Falcor Shock-Camo Skin	/Lotus/Types/Recipes/Weapons/Skins/ShockFalcorSkinBlueprint	/Lotus/Upgrades/Skins/Dazzle/ShockFalcorSkin	Appearance	
+Plinx Shock-Camo Skin	/Lotus/Types/Recipes/Weapons/Skins/ShockPlinxSkinBlueprint	/Lotus/Upgrades/Skins/Dazzle/ShockPlinxSkin	Appearance	
+Tatsu Solstice Skin	/Lotus/Types/Recipes/Weapons/Skins/TatsuSolsticeSkinBlueprint	/Lotus/Upgrades/Skins/WinterSolstice/SolsticeTatsuSkin	Appearance	
+Kavat Incubator Upgrade Segment	/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryCatbrowUpgradeFeatureBlueprint	/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryCatbrowUpgradeFeatureItem	Miscellaneous	
+Ayatan Amber Star	/Lotus/Types/Recipes/Components/AmberStarBlueprint	/Lotus/Types/Items/FusionTreasures/OroFusexOrnamentB	Miscellaneous	
+Omni Forma	/Lotus/Types/Recipes/Components/FormaAuraBlueprint	/Lotus/Types/Items/MiscItems/FormaAura	Miscellaneous	
+Forma	/Lotus/Types/Recipes/Components/FormaBlueprint	/Lotus/Types/Items/MiscItems/Forma	Miscellaneous	
+Stance Forma	/Lotus/Types/Recipes/Components/FormaStanceBlueprint	/Lotus/Types/Items/MiscItems/FormaStance	Miscellaneous	
+Umbra Forma	/Lotus/Types/Recipes/Components/UmbraFormaBlueprint	/Lotus/Types/Items/MiscItems/FormaUmbra	Miscellaneous	
+Morgha Barrel	/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechGrenadeLauncherBarrelBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanotechGrenadeLauncherBarrelItem	Arch	
+Morgha Receiver	/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechGrenadeLauncherReceiverBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanotechGrenadeLauncherReceiverItem	Arch	
+Morgha Stock	/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechGrenadeLauncherStockBlueprint	/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanotechGrenadeLauncherStockItem	Arch	
+Faceted Tiametrite	/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonGemACutBlueprint	/Lotus/Types/Items/Gems/Deimos/DeimosCommonGemACutItem	Miscellaneous	
+Purged Dagonic	/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonGemBCutBlueprint	/Lotus/Types/Items/Gems/Deimos/DeimosCommonGemBCutItem	Miscellaneous	
+Adramal Alloy	/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonOreAAlloyBlueprint	/Lotus/Types/Items/Gems/Deimos/DeimosCommonOreAAlloyItem	Miscellaneous	
+Tempered Bapholite	/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosCommonOreBAlloyBlueprint	/Lotus/Types/Items/Gems/Deimos/DeimosCommonOreBAlloyItem	Miscellaneous	
+Trapezium Xenorhast	/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosEidolonGemACutBlueprint	/Lotus/Types/Items/Gems/Deimos/DeimosEidolonGemACutItem	Miscellaneous	
+Cabochon Embolos	/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosEidolonGemBCutBlueprint	/Lotus/Types/Items/Gems/Deimos/DeimosEidolonGemBCutItem	Miscellaneous	
+Stellated Necrathene	/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosRareGemACutBlueprint	/Lotus/Types/Items/Gems/Deimos/DeimosRareGemACutItem	Miscellaneous	
+Thaumic Distillate	/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosRareOreAAlloyBlueprint	/Lotus/Types/Items/Gems/Deimos/DeimosRareOreAAlloyItem	Miscellaneous	
+Purified Heciphron	/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosUncommonGemACutBlueprint	/Lotus/Types/Items/Gems/Deimos/DeimosUncommonGemACutItem	Miscellaneous	
+Devolved Namalon	/Lotus/Types/Recipes/DeimosRecipes/Prospecting/DeimosUncommonOreAAlloyBlueprint	/Lotus/Types/Items/Gems/Deimos/DeimosUncommonOreAAlloyItem	Miscellaneous	
+Distilling Extractor	/Lotus/Types/Recipes/Drones/BasicUcResourceDroneBlueprint	/Lotus/Types/Ship/BasicUcResourceDrone	Miscellaneous	
+Infested Catalyst	/Lotus/Types/Recipes/EidolonRecipes/InfestedEventClanIngredientBlueprint	/Lotus/Types/Items/Eidolon/InfestedEventClanIngredient	Gear	
+Eidolon Phylaxis	/Lotus/Types/Recipes/EidolonRecipes/InfestedEventIngredientBlueprint	/Lotus/Types/Items/Eidolon/InfestedEventIngredient	Gear	
+Tear Azurite	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonGemACutABlueprint	/Lotus/Types/Items/Gems/Eidolon/CommonGemACutAItem	Miscellaneous	
+Esher Devar	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonGemBCutABlueprint	/Lotus/Types/Items/Gems/Eidolon/CommonGemBCutAItem	Miscellaneous	
+Pyrotic Alloy	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonOreAAlloyABlueprint	/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem	Miscellaneous	
+Coprite Alloy	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/CommonOreBAlloyABlueprint	/Lotus/Types/Items/Gems/Eidolon/CommonOreBAlloyBItem	Miscellaneous	
+Radian Sentirum	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/EidolonGemACutABlueprint	/Lotus/Types/Items/Gems/Eidolon/EidolonGemACutAItem	Miscellaneous	
+Heart Nyth	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/EidolonGemBCutABlueprint	/Lotus/Types/Items/Gems/Eidolon/EidolonGemBCutAItem	Miscellaneous	
+Star Crimzian	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/RareGemACutABlueprint	/Lotus/Types/Items/Gems/Eidolon/RareGemACutAItem	Miscellaneous	
+Auroxium Alloy	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/RareOreAAlloyABlueprint	/Lotus/Types/Items/Gems/Eidolon/RareOreAAlloyAItem	Miscellaneous	
+Marquise Veridos	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/UncommonGemACutABlueprint	/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem	Miscellaneous	
+Fersteel Alloy	/Lotus/Types/Recipes/EidolonRecipes/Prospecting/UncommonOreAAlloyABlueprint	/Lotus/Types/Items/Gems/Eidolon/UncommonOreAAlloyAItem	Miscellaneous	
+Exceptional Sentient Core	/Lotus/Types/Recipes/EidolonRecipes/SentientCoreConversionABlueprint	/Lotus/Types/Gameplay/Eidolon/Resources/QuillsUncommonDogTag	Miscellaneous	
+Genetic Code Template	/Lotus/Types/Recipes/Kubrow/BlankTraitPrintBlueprint	/Lotus/Types/Game/KubrowPet/BlankTraitPrint	Miscellaneous	
+Incubator Power Core	/Lotus/Types/Recipes/Kubrow/EggHatcherBlueprint	/Lotus/Types/Game/KubrowPet/EggHatcher	Miscellaneous	
+Eidolon Lens	/Lotus/Types/Recipes/Lens/GenericLensOstronBlueprint	/Lotus/Types/Items/MiscItems/FocusLensOstron	Miscellaneous	
+Smooth Phasmin	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonGemACutBlueprint	/Lotus/Types/Items/Gems/Solaris/SolarisCommonGemACutItem	Miscellaneous	
+Heart Noctrul	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonGemBCutBlueprint	/Lotus/Types/Items/Gems/Solaris/SolarisCommonGemBCutItem	Miscellaneous	
+Travocyte Alloy	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonOreAAlloyBlueprint	/Lotus/Types/Items/Gems/Solaris/SolarisCommonOreAAlloyItem	Miscellaneous	
+Axidrol Alloy	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonOreBAlloyBlueprint	/Lotus/Types/Items/Gems/Solaris/SolarisCommonOreBAlloyItem	Miscellaneous	
+Radiant Zodian	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisEidolonGemACutBlueprint	/Lotus/Types/Items/Gems/Solaris/SolarisEidolonGemACutItem	Miscellaneous	
+Marquise Thyst	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisEidolonGemBCutBlueprint	/Lotus/Types/Items/Gems/Solaris/SolarisEidolonGemBCutItem	Miscellaneous	
+Star Amarast	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisRareGemACutBlueprint	/Lotus/Types/Items/Gems/Solaris/SolarisRareGemACutItem	Miscellaneous	
+Hespazym Alloy	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisRareOreAAlloyBlueprint	/Lotus/Types/Items/Gems/Solaris/SolarisRareOreAAlloyItem	Miscellaneous	
+Goblite Tears	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisUncommonGemACutBlueprint	/Lotus/Types/Items/Gems/Solaris/SolarisUncommonGemACutItem	Miscellaneous	
+Venerdo Alloy	/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisUncommonOreAAlloyBlueprint	/Lotus/Types/Items/Gems/Solaris/SolarisUncommonOreAAlloyItem	Miscellaneous	
+Equinox Night Aspect	/Lotus/Types/Recipes/WarframeRecipes/AnimaBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AnimaComponent	Warframe	
+Equinox Day Aspect	/Lotus/Types/Recipes/WarframeRecipes/AnimusBlueprint	/Lotus/Types/Recipes/WarframeRecipes/AnimusComponent	Warframe	
+Riot-848 Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolBarrel	Secondary	
+Riot-848 Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolReceiver	Secondary	
+Riot-848 Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/1999EntHybridPistolStock	Secondary	
+Ambassador Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/AmbassadorBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/CrpArSniperBarrel	Primary	
+Ambassador Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/AmbassadorReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/CrpArSniperReceiver	Primary	
+Ambassador Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/AmbassadorStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/CrpArSniperStock	Primary	
+Hespar Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriHeavyScytheBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriHeavyScytheBlade	Melee	
+Aeolak Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriRifleStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/DuviriRifleStock	Primary	
+Enkaus Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/EnkausReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/EnkausReceiver	Primary	
+Enkaus Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/EnkausStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/EnkausStock	Primary	
+Ruvox Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBlade	Melee	
+Ruvox Glove	/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGloveBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonGlove	Melee	
+Galariak Prime Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/GalariakPrimeBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/GalariakPrimeBlade	Melee	
+Galariak Prime Handle	/Lotus/Types/Recipes/Weapons/WeaponParts/GalariakPrimeHandleBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/GalariakPrimeHandle	Melee	
+Higasa Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/GunbrellaStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/GunbrellaStock	Primary	
+Vesper 77 Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/LasSilencedPistolReceiver	Secondary	
+Amanata Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/NaginataBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/NaginataBlade	Melee	
+Amanata Handle	/Lotus/Types/Recipes/Weapons/WeaponParts/NaginataHandleBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/NaginataHandle	Melee	
+Arbucep Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunBarrelItem	Arch	
+Arbucep Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunReceiverItem	Arch	
+Arbucep Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/NokkoArchGunStockItem	Arch	
+Wrath Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/OrionScytheBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/OrionScytheBlade	Melee	
+Wrath Handle	/Lotus/Types/Recipes/Weapons/WeaponParts/OrionScytheHandleBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/OrionScytheHandle	Melee	
+Sagek Prime Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeReceiver	Secondary	
+Scyotid Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/ScyotidBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/ScyotidBarrel	Secondary	
+Scyotid Gauntlet	/Lotus/Types/Recipes/Weapons/WeaponParts/ScyotidGauntletBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/ScyotidGauntlet	Secondary	
+Spinnerex Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/SpinnerexBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/SpinnerexBlade	Melee	
+Spinnerex Handle	/Lotus/Types/Recipes/Weapons/WeaponParts/SpinnerexHandleBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/SpinnerexHandle	Melee	
+Spinnerex String	/Lotus/Types/Recipes/Weapons/WeaponParts/SpinnerexStringBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/SpinnerexString	Melee	
+Sepulcrum Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechPistolReceiver	Secondary	
+Trumna Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleReceiver	Primary	
+Trumna Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/ThanotechRifleStock	Primary	
+Reconifex Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/TnBeltFedRifleReceiver	Primary	
+Dorrclave Hook	/Lotus/Types/Recipes/Weapons/WeaponParts/TnDagathBladeWhipHookBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/TnDagathBladeWhipHook	Melee	
+Dorrclave String	/Lotus/Types/Recipes/Weapons/WeaponParts/TnDagathBladeWhipStringBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/TnDagathBladeWhipString	Melee	
+Vinquibus Barrel	/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusBarrelBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusBarrel	Primary	
+Vinquibus Blade	/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusBladeBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusBlade	Primary	
+Vinquibus Receiver	/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusReceiverBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusReceiver	Primary	
+Vinquibus Stock	/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusStockBlueprint	/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusStock	Primary	
+Synthula	/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/EventiumBlueprint	/Lotus/Types/Items/MiscItems/Eventium	Miscellaneous	
+Operator Training Amp Weapon	/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint	/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon	Modular	
+Kavasa Prime Kubrow Collar	/Lotus/Types/Recipes/Kubrow/Collars/PrimeKubrowCollarABlueprint	/Lotus/Upgrades/Skins/Kubrows/Collars/PrimeKubrowCollarA	Appearance	
+Ceno Pauldrons	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkArmsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Monk/MonkArmourArms	Appearance	
+Ceno Cuirass	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkBodyBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Monk/MonkArmourBody	Appearance	
+Ceno Helmet	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkHeadBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Monk/MonkArmourHead	Appearance	
+Ceno Apparel	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkHipBlueprint	/Lotus/Upgrades/Skins/Operator/Skirts/SkirtE	Appearance	
+Ceno Greaves	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMonkLegsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Monk/MonkArmourLegs	Appearance	
+Vahd Pauldrons	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerArmsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Seer/SeerArmourArms	Appearance	
+Vahd Cuirass	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerBodyBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Seer/SeerArmourBody	Appearance	
+Vahd Greaves	/Lotus/Types/Recipes/OperatorArmour/OperatorArmourSeerLegsBlueprint	/Lotus/Upgrades/Skins/Operator/Armour/Seer/SeerArmourLegs	Appearance	
+Smoking Body Ephemera	/Lotus/Types/Recipes/WarframeSkins/AvatarSmokeABlueprint	/Lotus/Upgrades/Skins/Effects/AvatarSmokeA	Appearance	
+Blazing Step Ephemera	/Lotus/Types/Recipes/WarframeSkins/FootstepsHeatBlueprint	/Lotus/Upgrades/Skins/Effects/FootstepsHeat	Appearance	
+Seeding Step Ephemera	/Lotus/Types/Recipes/WarframeSkins/FootstepsPetalsBlueprint	/Lotus/Upgrades/Skins/Effects/FootstepsPetals	Appearance	
+Ancient Protector Specter	/Lotus/Types/Recipes/Components/AncientHealerBallBlueprint	/Lotus/Types/Restoratives/Consumable/AncientHealerBall	Gear	
+Vapor Specter	/Lotus/Types/Recipes/Components/BronzeSpectreBlueprint	/Lotus/Types/Restoratives/Consumable/BronzeSpectre	Gear	
+Force Specter	/Lotus/Types/Recipes/Components/GoldSpectreBlueprint	/Lotus/Types/Restoratives/Consumable/GoldSpectre	Gear	
+Pherliac Pods	/Lotus/Types/Recipes/Components/InfestedBaitBallBlueprint	/Lotus/Types/Restoratives/Consumable/InfestedBaitBall	Gear	
+Moa Specter	/Lotus/Types/Recipes/Components/MoaBallBlueprint	/Lotus/Types/Restoratives/Consumable/MoaBall	Gear	
+Cosmic Specter	/Lotus/Types/Recipes/Components/PlatinumSpectreBlueprint	/Lotus/Types/Restoratives/Consumable/PlatinumSpectre	Gear	
+Phase Specter	/Lotus/Types/Recipes/Components/SilverSpectreBlueprint	/Lotus/Types/Restoratives/Consumable/SilverSpectre	Gear	
+Surge Eximus Specter	/Lotus/Types/Recipes/Components/SurgeEximusBallBlueprint	/Lotus/Types/Restoratives/Consumable/SurgeEximusBall	Gear	
+Fosfor Blau	/Lotus/Types/Recipes/SynthicatorRecipes/FlareBlueBlueprint	/Lotus/Types/Restoratives/Consumable/Synthetics/FlareBlue	Gear	
+Fosfor Rahd	/Lotus/Types/Recipes/SynthicatorRecipes/FlareRedBlueprint	/Lotus/Types/Restoratives/Consumable/Synthetics/FlareRed	Gear	
+Cipher	/Lotus/Types/StoreItems/Consumables/CipherBlueprint	/Lotus/Types/Restoratives/Cipher	Gear	
+Extinguished Dragon Key	/Lotus/Types/StoreItems/Consumables/Restoratives/DamageDebuffKeyBlueprint	/Lotus/Types/Restoratives/Upgraded/DamageDebuffKey	Gear	
+Fomorian Disruptor	/Lotus/Types/StoreItems/Consumables/Restoratives/FomorianNegatorBlueprint	/Lotus/Types/Restoratives/Consumable/FomorianNegator	Gear	
+Bleeding Dragon Key	/Lotus/Types/StoreItems/Consumables/Restoratives/HealthDebuffKeyBlueprint	/Lotus/Types/Restoratives/Upgraded/HealthDebuffKey	Gear	
+Loc-Pin	/Lotus/Types/StoreItems/Consumables/Restoratives/MapMarkerBlueprint	/Lotus/Types/Restoratives/Consumable/MapMarker	Gear	
+Calcifin Stim	/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/ArmorBuffSpeedDebuffBlueprint	/Lotus/Types/Restoratives/Consumable/NpcBuffs/ArmorBuffSpeedDebuff	Gear	
+Razorback Cipher	/Lotus/Types/StoreItems/Consumables/Restoratives/RazorbackCipherBlueprint	/Lotus/Types/Restoratives/Consumable/RazorbackCipher	Gear	
+Decaying Dragon Key	/Lotus/Types/StoreItems/Consumables/Restoratives/ShieldDebuffKeyBlueprint	/Lotus/Types/Restoratives/Upgraded/ShieldDebuffKey	Gear	
+Hobbled Dragon Key	/Lotus/Types/StoreItems/Consumables/Restoratives/SpeedDebuffKeyBlueprint	/Lotus/Types/Restoratives/Upgraded/SpeedDebuffKey	Gear	
+Beryl Antitoxin	/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/DayCommonAntitoxinBlueprint	/Lotus/Types/Restoratives/Consumable/Toxins/DayCommonAntitoxin	Gear	
+Citrine Antitoxin	/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/DayUnCommonAntitoxinBlueprint	/Lotus/Types/Restoratives/Consumable/Toxins/DayUnCommonAntitoxin	Gear	
+Amethyst Antitoxin	/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/NightCommonAntitoxinBlueprint	/Lotus/Types/Restoratives/Consumable/Toxins/NightCommonAntitoxin	Gear	
+Topaz Antitoxin	/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/NightUnCommonAntitoxinBlueprint	/Lotus/Types/Restoratives/Consumable/Toxins/NightUnCommonAntitoxin	Gear	
+Lapis Antitoxin	/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/RareAntitoxinBlueprint	/Lotus/Types/Restoratives/Consumable/Toxins/RareAntitoxin	Gear	
+Vermillion Antitoxin	/Lotus/Types/StoreItems/Consumables/Restoratives/Toxins/SoloRareAntitoxinBlueprint	/Lotus/Types/Restoratives/Consumable/Toxins/SoloRareAntitoxin	Gear	
+Scimitar Avionics	/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsComponent	Landing Craft	
+Scimitar	/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyBlueprint	/Lotus/Types/Items/Ships/BlueSkyShip	Landing Craft	
+Scimitar Engines	/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyEnginesComponent	Landing Craft	
+Xiphos	/Lotus/Types/Recipes/LandingCraftRecipes/Gyroscope/GyroscopeBlueprint	/Lotus/Types/Items/Ships/GyroscopeShip	Landing Craft	
+Mantis	/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysBlueprint	/Lotus/Types/Items/Ships/InsectShip	Landing Craft	
+Mantis Engines	/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysPowerCoreComponent	Landing Craft	
+Mantis Avionics	/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/Mantys/MantysStarChartComponent	Landing Craft	
+Parallax	/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipBlueprint	/Lotus/Types/Items/Ships/ZarimanShip	Landing Craft	
+Parallax Fuselage	/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageBlueprint	/Lotus/Types/Recipes/LandingCraftRecipes/ZarimanShip/ZarimanShipFuselageComponent	Landing Craft	
+Nepheri	/Lotus/Types/Recipes/Weapons/NewWar/ArchonDualDaggersBlueprint	/Lotus/Weapons/Archon/Melee/DualDaggers/ArchonDualDaggersPlayerWep	Melee	
+Korumm	/Lotus/Types/Recipes/Weapons/NewWar/ArchonTridentBlueprint	/Lotus/Weapons/Archon/Melee/Trident/ArchonTridentPlayerWep	Melee	
+Verdilac	/Lotus/Types/Recipes/Weapons/NewWar/ArchonWhipBlueprint	/Lotus/Weapons/Archon/Melee/Whip/ArchonWhipPlayerWep	Melee	
+K-Drive Corpus ADeck	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusADeckBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusADeck	Modular	
+K-Drive Corpus AEngine	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAEngineBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAEngine	Modular	
+K-Drive Corpus AFront	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAFrontBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAFront	Modular	
+K-Drive Corpus AJet	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAJetBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAJet	Modular	
+K-Drive Corpus BDeck	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBDeckBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBDeck	Modular	
+K-Drive Corpus BEngine	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBEngineBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBEngine	Modular	
+K-Drive Corpus BFront	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBFrontBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBFront	Modular	
+K-Drive Corpus BJet	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBJetBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBJet	Modular	
+K-Drive Corpus CDeck	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCDeckBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCDeck	Modular	
+K-Drive Corpus CEngine	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCEngineBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCEngine	Modular	
+K-Drive Corpus CFront	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCFrontBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCFront	Modular	
+K-Drive Corpus CJet	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCJetBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCJet	Modular	
+K-Drive Infested BDeck	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBDeckBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBDeck	Modular	
+K-Drive Infested BEngine	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBEngineBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBEngine	Modular	
+K-Drive Infested BFront	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBFrontBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBFront	Modular	
+K-Drive Infested BJet	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBJetBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBJet	Modular	
+K-Drive Solaris ADeck	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisADeckBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisADeck	Modular	
+K-Drive Solaris AEngine	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAEngineBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAEngine	Modular	
+K-Drive Solaris AFront	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAFrontBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAFront	Modular	
+K-Drive Solaris AJet	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAJetBlueprint	/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAJet	Modular	

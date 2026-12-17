@@ -46,7 +46,7 @@ export class ErrorBoundary extends Component {
     const t = (key) => translateOrEnglish(this.context?.t, key);
     if (this.state.error) {
       return (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm">
+        <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/90 backdrop-blur-xs">
           <div className="bg-kronos-bg border border-red-500/30 rounded-2xl p-8 max-w-lg w-full mx-4 shadow-2xl">
             <h2 className="text-lg font-black uppercase tracking-tight text-red-400 mb-2">{t('error_boundary.title')}</h2>
             <p className="text-xs text-kronos-dim mb-4">
@@ -77,7 +77,7 @@ export class ErrorBoundary extends Component {
 export function CriticalLoadErrorScreen({ message }) {
   const { t } = useUi();
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm">
+    <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/90 backdrop-blur-xs">
       <div className="bg-kronos-bg border border-red-500/30 rounded-2xl p-8 max-w-lg w-full mx-4 shadow-2xl">
         <h2 className="text-lg font-black uppercase tracking-tight text-red-400 mb-2">{translateOrEnglish(t, 'error_boundary.load_failed_title')}</h2>
         <p className="text-xs text-kronos-dim mb-4">

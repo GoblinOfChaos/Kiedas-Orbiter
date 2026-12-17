@@ -1,3 +1,5 @@
+import { usePanelClosingRule } from '../lib/panelClosingRule';
+import { useSectionWidth } from '../lib/useSectionWidth';
 /**
  * Inventory.jsx
  *
@@ -23,19 +25,43 @@ import { getSetting } from '../lib/settings';
 import { ensureWfmItems, lookupWfmItem } from '../lib/wfmCache';
 import { formatNumber } from '../lib/formatNumber';
 import { IS_PREVIEW } from '../lib/buildProfile';
-import PreviewInventoryLayout from '../components/PreviewInventoryLayout';
+import { useSidePanelRoom } from '../lib/useSidePanelRoom';
+import { scrollRowIntoView } from '../lib/scrollRowIntoView';
+import PreviewInventoryLayout, { PreviewInventoryStats } from '../components/PreviewInventoryLayout';
 import { categoryDisplayLabel } from '../lib/categoryLabels';
 import { sortByChanceDesc, sortSourcesByChanceInRotations } from '../lib/chanceSort';
 import { instrumentScroll, event as logEvent } from '../lib/logging/logger';
 import PrimeSetCard from '../components/PrimeSetCard';
-import { getGridColumnCount, getMeasuredRowStride, getScrollKeyTarget, getScrollTopForFirstItem, getVirtualScrollMaximum, getVirtualScrollModel, settleScrollJump } from '../lib/inventoryScroll.js';
+import { getGridColumnCount, getScrollKeyTarget, getAnchoredScrollTop, getVirtualRowAtOffset, getVirtualRowWindow, measureInventoryRows, getVirtualScrollMaximum, getVirtualScrollModel, settleScrollJump, shouldRestoreInventoryAnchor } from '../lib/inventoryScroll.js';
 import { sourceLabel } from '../lib/sourceLabel.js';
 import { buildRelicRarityIndex, buildRelicTooltipRows } from '../lib/relicSources.js';
 import { ACQUISITION_MODEL_TOOLTIP_RELICS, buildTooltipRelicRows } from '../lib/acquisitionModel/tooltipRelicRows.js';
 import { compareText, compareTextBase } from '../lib/textCompare';
+import { filterRailjackItems } from '../lib/railjack.js';
+import { buildInventoryAllTab } from '../lib/inventoryAllTab.js';
+import { itemMatchesSearch } from '../lib/inventorySearch.js';
+import updaterUnsorted from '../../src-tauri/data/assets/data/updater-unsorted.json';
+
+// Written by the data updater (scripts/updater/build-bundle.mjs --unsorted-out).
+const UNSORTED_NEW_ITEMS = (updaterUnsorted?.groups ?? []).flatMap((group) => group.items.map((item) => ({
+  unique_name: item.uniqueName,
+  name: item.name || item.uniqueName.split('/').pop(),
+  category: group.folder.split('/').pop(),
+})));
 
 
 
+
+// TASK-115: one shared table mapping inventory tab ids to category icon file names (no .png) under
+// <iconsPath>/Categories/. The sidebar and the header Tabs strip both use it, so every category has its own picture.
+// peely_pix is a fallback name only; it shows the official store StickerPack picture. LandingCraft, Consumables and Parts
+// are the official DE store pictures GenericLandingCraftFuselage, GenericGear and GenericWarframeChassis, resized to 128 px.
+const CATEGORY_ICONS = { all: 'All', warframes: 'Warframe', weapons: 'Primary', companions: 'Beasts', companion_weapons: 'Sentinels', archweapons: 'Archgun', vehicles: 'Vehicles', amps: 'Amps', arcanes: 'Arcanes', peely_pix: 'Mods', consumables: 'Consumables', landing_craft: 'LandingCraft', railjack: 'Railjack', resources: 'Resources', prime_parts: 'PrimeParts', parts: 'Parts', ayatan: 'Ayatan' };
+
+// minimum list width beside the open item panel; exact origin of the numbers not found
+const PRIME_SETS_WIDE_MIN_LIST_WIDTH = 700;
+const PRIME_SETS_NARROW_MIN_LIST_WIDTH = 360;
+const AYATAN_WIDE_MIN_LIST_WIDTH = 480;
 
 const COL_GAP = 16;
 const WINDOW_OVERSCAN_ROWS = 3;
@@ -139,10 +165,13 @@ export default function Inventory() {
   { id: 'peely_pix', label: t('ui.inventory.tab_peely_pix') },
   { id: 'consumables', label: t('ui.inventory.tab_consumables') },
   { id: 'landing_craft', label: t('ui.inventory.tab_landing_craft') },
+  { id: 'railjack', label: t('ui.inventory.tab_railjack') === 'ui.inventory.tab_railjack' ? 'Railjack' : t('ui.inventory.tab_railjack') },
   { id: 'resources', label: t('ui.inventory.tab_resources') },
   { id: 'prime_parts', label: t('ui.inventory.tab_prime_parts') },
   ...(IS_PREVIEW ? [{ id: 'parts', label: t('ui.inventory.tab_parts') || 'Parts' }] : []),
-  { id: 'ayatan', label: t('ui.inventory.tab_ayatan') }];
+  { id: 'ayatan', label: t('ui.inventory.tab_ayatan') },
+  // Official items the data updater could not place on any screen yet.
+  ...(IS_PREVIEW && UNSORTED_NEW_ITEMS.length ? [{ id: 'unsorted_new', label: t('ui.inventory.tab_unsorted_new') === 'ui.inventory.tab_unsorted_new' ? 'Unsorted new items' : t('ui.inventory.tab_unsorted_new') }] : [])];
 
 
   const FILTER_CONFIG = {
@@ -158,6 +187,7 @@ export default function Inventory() {
     peely_pix: ['owned'],
     consumables: ['owned'],
     landing_craft: ['owned'],
+    railjack: ['owned'],
     mods: ['owned'],
     prime_parts: ['owned', 'mastered', 'vaulted'],
     parts: ['owned'],
@@ -210,11 +240,13 @@ export default function Inventory() {
     peely_pix: [{ id: 'name', label: t('ui.inventory.sort_name') }, { id: 'quantity', label: t('ui.inventory.sort_count') }],
     consumables: [{ id: 'name', label: t('ui.inventory.sort_name') }, { id: 'quantity', label: t('ui.inventory.sort_count') }],
     landing_craft: [{ id: 'name', label: t('ui.inventory.sort_name') }],
+    railjack: [{ id: 'name', label: t('ui.inventory.sort_name') }, { id: 'quantity', label: t('ui.inventory.sort_count') }],
     mods: [{ id: 'name', label: t('ui.inventory.sort_name') }, { id: 'quantity', label: t('ui.inventory.sort_count') }, { id: 'rank', label: t('ui.inventory.sort_rank') }],
     prime_parts: [{ id: 'name', label: t('ui.inventory.sort_name') }, { id: 'completion', label: t('ui.inventory.sort_completion') }, { id: 'value', label: t('ui.inventory.sort_value') }],
     parts: [{ id: 'name', label: t('ui.inventory.sort_name') }],
     resources: [{ id: 'name', label: t('ui.inventory.sort_name') }, { id: 'quantity', label: t('ui.inventory.sort_count') }],
-    ayatan: [{ id: 'name', label: t('ui.inventory.sort_name') }, { id: 'quantity', label: t('ui.inventory.sort_count') }]
+    ayatan: [{ id: 'name', label: t('ui.inventory.sort_name') }, { id: 'quantity', label: t('ui.inventory.sort_count') }],
+    unsorted_new: [{ id: 'name', label: t('ui.inventory.sort_name') }]
   };
   const { inventoryData, exportData, isInventoryLoading, allPrices, isPriceLoading, priceFetchProgress, dropIndex, recipeResultIndex, exaltedWeaponIndex, marketIndex, alwaysAvailableIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, relicStateIndex, exportVendorIndex, ExportImages, ExportTextIcons, cardImagesPath, exportComponentIndex } = useMonitoring();
   const relicRarityIndex = useMemo(() => buildRelicRarityIndex(exportData), [exportData]);
@@ -226,12 +258,14 @@ export default function Inventory() {
       .catch(() => setAcquisitionOverrides({ components: {}, mods: {} }));
   }, []);
   const { openKey, toggle, close } = useAcquisitionDrawer();
+  usePanelClosingRule({ open: !!openKey, onClose: close, cardSelector: '[data-preview-inventory-card]', enabled: IS_PREVIEW, escape: false });
   const [activeTab, setActiveTab] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
   const [showFilterSortPanel, setShowFilterSortPanel] = useState(false);
   const [currentFilters, setCurrentFilters] = useState({});
   const [resourceFamily, setResourceFamily] = useState('all');
+  const [railjackType, setRailjackType] = useState('all');
   const [sortCriteria, setSortCriteria] = useState('name');
   const [sortDirection, setSortDirection] = useState('asc');
   const pageScrollRef = useRef(null);
@@ -249,10 +283,12 @@ export default function Inventory() {
     scrollTop: 0,
     viewportHeight: typeof window !== 'undefined' ? window.innerHeight : 800,
     columns: 1,
+    width: 0,
   });
   const windowMetricsRef = useRef(windowMetrics);
   windowMetricsRef.current = windowMetrics;
-  const [generalRowStride, setGeneralRowStride] = useState(GENERAL_ROW_STRIDE);
+  const [rowMeasurements, setRowMeasurements] = useState(null);
+  const pendingScrollAnchorRef = useRef(null);
   const [isScrolling, setIsScrolling] = useState(false);
   const scrollingDebounceRef = useRef(null);
   // Preview-only. Applies to the generic item branch only (12 of 15
@@ -262,6 +298,12 @@ export default function Inventory() {
   const [viewMode, setViewMode] = useState('grid');
   const viewModeRef = useRef(viewMode);
   viewModeRef.current = viewMode;
+  // TASK-133: the measured preview content column (right of the category
+  // navigator) - drives the shared item panel's side-by-side room decision.
+  // clientWidth includes this section's own reserve padding, so applying the
+  // reserve never re-triggers the room decision (no measure/reserve loop).
+  const [sectionNode, setSectionNode] = useState(null);
+  const [sectionWidth, setSectionWidth] = useState(0);
   const [framesPath, setFramesPath] = useState('');
   const [uiPath, setUiPath] = useState('');
   const [iconsPath, setIconsPath] = useState('');
@@ -269,10 +311,18 @@ export default function Inventory() {
   useEffect(() => {invoke('get_ui_path').then((p) => setUiPath(p)).catch(() => {});}, []);
   useEffect(() => {invoke('get_icons_path').then((p) => setIconsPath(p)).catch(() => {});}, []);
 
-  useEffect(() => {
+  // Measured width of the section hosting the card list (the preview content
+  // column - it sits to the right of the category navigator, so the
+  // navigator column is excluded, and the floating item panel anchors to the
+  // route viewport's right edge).
+  useSectionWidth(sectionNode, IS_PREVIEW, setSectionWidth, { plainEffect: true });
+
+  useLayoutEffect(() => {
+    pendingScrollAnchorRef.current = null;
+    windowMetricsRef.current = { ...windowMetricsRef.current, scrollTop: 0 };
     pageScrollRef.current?.scrollTo({ top: 0 });
     setWindowMetrics((prev) => (prev.scrollTop === 0 ? prev : { ...prev, scrollTop: 0 }));
-  }, [activeTab, searchQuery, currentFilters, sortCriteria, sortDirection, viewMode, resourceFamily]);
+  }, [activeTab, searchQuery, currentFilters, sortCriteria, sortDirection, viewMode, resourceFamily, railjackType]);
 
   useEffect(() => {
     const container = pageScrollRef.current;
@@ -497,7 +547,7 @@ export default function Inventory() {
       return image ? { ...item, image } : item;
     });
     if (activeTab === 'prime_junk') {
-      return (inventoryData.prime_parts ?? []).filter(p => p.quantity > 0 && p.ducats > 0).map(p => {
+      return (inventoryData.prime_parts ?? []).filter(p => (p.quantity > 0 || p.blueprint_quantity > 0) && p.ducats > 0).map(p => {
         const _value = primePrices?.[p.unique_name] ?? 0;
         const _ratio = p.ducats > 0 ? _value / p.ducats : 0;
         return { ...p, _value, _ratio };
@@ -625,6 +675,7 @@ export default function Inventory() {
     if (activeTab === 'arcanes') return withImageFallback(inventoryData.arcanes_catalog ?? []);
     if (activeTab === 'consumables') return withImageFallback(inventoryData.consumables_catalog ?? []);
     if (activeTab === 'landing_craft') return withImageFallback(inventoryData.landing_craft_catalog ?? []);
+    if (activeTab === 'railjack') return withImageFallback(filterRailjackItems(inventoryData.railjack ?? [], railjackType));
     // Prime Sets is a static grouped-card view, not a browsable inventory
     // list - Prime components need to also be findable here, in the actual
     // parts list, alongside every non-Prime part. Confirmed live 2026-09-28.
@@ -635,24 +686,16 @@ export default function Inventory() {
         ? resources
         : resources.filter((item) => (item.resource_family ?? 'other') === resourceFamily));
     }
-    if (activeTab === 'all') return withImageFallback((inventoryData.all ?? []).filter((i) => i.category !== 'rivens' && i.category !== 'Arcanes'));
+    if (activeTab === 'all') return withImageFallback(buildInventoryAllTab(inventoryData));
+    if (activeTab === 'unsorted_new') return withImageFallback(UNSORTED_NEW_ITEMS);
     return withImageFallback(inventoryData[activeTab] ?? []);
-  }, [inventoryData, activeTab, uiPath, primePrices, resourceFamily]);
+  }, [inventoryData, activeTab, uiPath, primePrices, resourceFamily, railjackType]);
 
   const filteredItems = useMemo(() => {
     let items = tabItems;
     if (searchQuery) {
       const q = searchQuery.toLowerCase().split(/\s+/).filter((w) => w.length > 0);
-      items = items.filter((item) => {
-        const itemName = (item.name ?? '').toLowerCase();
-        const components = (item.components ?? []).map((c) => c.toLowerCase());
-        const parentName = (item.parent_name ?? '').toLowerCase();
-
-        // Match if ALL search words exist somewhere in either the name OR components
-        return q.every((word) =>
-          itemName.includes(word) || parentName.includes(word) || components.some((c) => c.includes(word))
-        );
-      });
+      items = items.filter((item) => itemMatchesSearch(item, q));
     }
     const filterKeys = FILTER_CONFIG[activeTab] ?? [];
     const hasActiveFilter = filterKeys.some((f) => currentFilters[f] !== undefined);
@@ -771,12 +814,12 @@ export default function Inventory() {
     ? LIST_ROW_STRIDE
     : isArcanes
     ? ARCANE_ROW_STRIDE
-    : generalRowStride;
+    : GENERAL_ROW_STRIDE;
+  const hasVariableRows = isGeneralGrid || isPrimeParts || isListView;
 
   // The page scroll area is shared with the header controls, so measure the
   // virtual content's position inside that owner rather than adding a nested
-  // scrolling region. Each branch has known geometry, which makes a native row
-  // window sufficient without a virtualizer dependency.
+  // scrolling region. Content-sized rows are measured separately below.
   useEffect(() => {
     const container = pageScrollRef.current;
     if (!container || !virtualRoot) return;
@@ -807,16 +850,16 @@ export default function Inventory() {
         });
     };
 
-    const applyScrollTop = (columns, normalizedScrollTop = null) => {
+    const applyScrollTop = (columns, normalizedScrollTop = null, width = windowMetricsRef.current.width) => {
       const scrollTop = normalizedScrollTop === null
         ? Math.max(0, container.scrollTop - baseOffset)
         : normalizedScrollTop;
-      const next = { scrollTop, viewportHeight: container.clientHeight, columns: columns ?? windowMetricsRef.current.columns };
+      const next = { scrollTop, viewportHeight: container.clientHeight, columns: columns ?? windowMetricsRef.current.columns, width };
       windowMetricsRef.current = next;
       setWindowMetrics((previous) => {
         return previous.scrollTop === next.scrollTop &&
           previous.viewportHeight === next.viewportHeight &&
-          previous.columns === next.columns
+          previous.columns === next.columns && previous.width === next.width
           ? previous
           : next;
       });
@@ -837,33 +880,21 @@ export default function Inventory() {
       const rootRect = virtualRoot.getBoundingClientRect();
       const containerRect = container.getBoundingClientRect();
       const nextBaseOffset = container.scrollTop - (containerRect.top - rootRect.top);
-      let normalizedScrollTop = Math.max(0, container.scrollTop - nextBaseOffset);
+      const normalizedScrollTop = Math.max(0, container.scrollTop - nextBaseOffset);
       const previous = windowMetricsRef.current;
 
-      if (isGeneralGrid && columns !== previous.columns && previous.columns > 0) {
-        const firstItemIndex = Math.floor(previous.scrollTop / rowStride) * previous.columns;
-        const preservedScrollTop = getScrollTopForFirstItem({
-          firstItemIndex,
-          columns,
-          rowStride,
-        });
-        container.scrollTo({ top: nextBaseOffset + preservedScrollTop, behavior: 'auto' });
-        normalizedScrollTop = Math.max(0, container.scrollTop - nextBaseOffset);
+      if (hasVariableRows && previous.width > 0 &&
+          (columns !== previous.columns || virtualRoot.clientWidth !== previous.width)) {
+        const model = scrollModelRef.current;
+        const row = getVirtualRowAtOffset(model, previous.scrollTop);
+        pendingScrollAnchorRef.current = {
+          firstItemIndex: row * model.columns,
+          offset: previous.scrollTop - model.rowOffsets[row],
+        };
       }
 
       baseOffset = nextBaseOffset;
-      applyScrollTop(columns, normalizedScrollTop);
-
-      if (isGeneralGrid && !jumpInProgressRef.current) {
-        const grid = virtualRoot.querySelector('[data-inventory-general-grid]');
-        if (grid) {
-          const firstRowChildren = Array.from(grid.children).slice(0, columns);
-          const measuredCardHeight = Math.max(...firstRowChildren.map((child) => child.offsetHeight), 0);
-          const rowGap = Number.parseFloat(getComputedStyle(grid).rowGap) || 0;
-          const measuredStride = getMeasuredRowStride(measuredCardHeight, rowGap, GENERAL_ROW_STRIDE);
-          setGeneralRowStride((previousStride) => previousStride === measuredStride ? previousStride : measuredStride);
-        }
-      }
+      applyScrollTop(columns, normalizedScrollTop, virtualRoot.clientWidth);
     };
     let resizeTimer = null;
     const scheduleCalibration = () => {
@@ -922,7 +953,7 @@ export default function Inventory() {
       container.removeEventListener('scroll', onScroll);
       container.style.overflowAnchor = previousOverflowAnchor;
     };
-  }, [virtualRoot, activeTab, viewMode, isPrimeParts, isAyatan, isListView, isArcanes, isGeneralGrid, rowStride]);
+  }, [virtualRoot, activeTab, viewMode, isPrimeParts, isAyatan, isListView, isArcanes, hasVariableRows]);
 
   useEffect(() => {
     const container = pageScrollRef.current;
@@ -932,32 +963,96 @@ export default function Inventory() {
   const isLgCurrent = typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true;
   const isMdCurrent = typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true;
 
-  const currentColumns = isPrimeParts
+  const currentColumns = windowMetrics.width > 0
+    ? windowMetrics.columns
+    : isPrimeParts
     ? (isLgCurrent ? 2 : 1)
     : isAyatan
     ? (isLgCurrent ? 4 : isMdCurrent ? 3 : 2)
     : isListView
     ? 1
-    : windowMetrics.columns > 1
-    ? windowMetrics.columns
     : getGridColumnCount({
       containerWidth: virtualRoot?.clientWidth || (typeof window !== 'undefined' ? window.innerWidth : 1200),
       minCardWidth: GENERAL_CARD_MIN_WIDTH,
       gap: COL_GAP,
     });
 
-  const scrollModel = getVirtualScrollModel({
+  const measurementContextMatches = rowMeasurements?.items === filteredItems &&
+    rowMeasurements?.columns === currentColumns && rowMeasurements?.width === windowMetrics.width &&
+    rowMeasurements?.locale === locale && rowMeasurements?.stride === rowStride;
+  const scrollModel = useMemo(() => getVirtualScrollModel({
     itemCount: filteredItems.length,
     columns: currentColumns,
     rowStride,
+    rowStrides: hasVariableRows ? (measurementContextMatches ? rowMeasurements.strides : new Map()) : null,
     bottomPadding: VIRTUAL_ROOT_BOTTOM_PADDING,
-  });
-  const { rowCount, rootHeight: virtualRootHeight } = scrollModel;
+  }), [filteredItems, currentColumns, rowStride, hasVariableRows, measurementContextMatches, rowMeasurements,
+    windowMetrics.width, locale]);
+  const { rootHeight: virtualRootHeight } = scrollModel;
   virtualRootRef.current = virtualRoot;
   scrollModelRef.current = scrollModel;
-  const firstRow = Math.max(0, Math.floor(windowMetrics.scrollTop / rowStride) - WINDOW_OVERSCAN_ROWS);
-  const lastRow = Math.min(rowCount, Math.ceil((windowMetrics.scrollTop + windowMetrics.viewportHeight) / rowStride) + WINDOW_OVERSCAN_ROWS);
+  const { firstRow, lastRow, top: windowTop } = getVirtualRowWindow(scrollModel, {
+    ...windowMetrics, overscan: WINDOW_OVERSCAN_ROWS,
+  });
   const windowedItems = filteredItems.slice(firstRow * currentColumns, lastRow * currentColumns);
+
+  useLayoutEffect(() => {
+    const anchor = pendingScrollAnchorRef.current;
+    const container = pageScrollRef.current;
+    if (!anchor || !container || !virtualRoot) return;
+    pendingScrollAnchorRef.current = null;
+    if (!shouldRestoreInventoryAnchor(anchor)) return;
+    const rootOffset = container.scrollTop + virtualRoot.getBoundingClientRect().top - container.getBoundingClientRect().top;
+    const top = getAnchoredScrollTop(scrollModel, { ...anchor, viewportHeight: container.clientHeight });
+    container.scrollTo({ top: rootOffset + top, behavior: 'auto' });
+    const scrollTop = Math.max(0, container.scrollTop - rootOffset);
+    windowMetricsRef.current = { ...windowMetricsRef.current, scrollTop };
+    setWindowMetrics((previous) => previous.scrollTop === scrollTop ? previous : { ...previous, scrollTop });
+  }, [scrollModel, virtualRoot]);
+
+  useLayoutEffect(() => {
+    const grid = virtualRoot?.querySelector('[data-inventory-row-grid]');
+    if (!grid || !hasVariableRows || (isGeneralGrid && isScrolling)) return;
+    const measure = () => {
+      if (virtualRoot.clientWidth !== windowMetrics.width) return;
+      const measured = measureInventoryRows(Array.from(grid.children, (child) => child.getBoundingClientRect().height),
+        currentColumns, Number.parseFloat(getComputedStyle(grid).rowGap) || 0);
+      const strides = new Map(measurementContextMatches ? rowMeasurements.strides : []);
+      let changed = !measurementContextMatches;
+      for (const [row, stride] of measured) {
+        const index = firstRow + row;
+        if (strides.get(index) !== stride) {
+          strides.set(index, stride);
+          changed = true;
+        }
+      }
+      if (!changed) return;
+      const metrics = windowMetricsRef.current;
+      const row = getVirtualRowAtOffset(scrollModel, metrics.scrollTop);
+      if (!pendingScrollAnchorRef.current) {
+        pendingScrollAnchorRef.current = {
+          firstItemIndex: row * currentColumns,
+          offset: metrics.scrollTop - scrollModel.rowOffsets[row],
+          atEnd: metrics.scrollTop > 0 && metrics.scrollTop + metrics.viewportHeight >= scrollModel.rootHeight - 2,
+        };
+      }
+      setRowMeasurements({ items: filteredItems, columns: currentColumns, width: windowMetrics.width,
+        locale, stride: rowStride, strides });
+    };
+    measure();
+    let timer = null;
+    const observer = new ResizeObserver(() => {
+      if (timer !== null) return;
+      timer = setTimeout(() => { timer = null; measure(); }, 50);
+    });
+    observer.observe(grid);
+    for (const child of grid.children) observer.observe(child);
+    return () => {
+      observer.disconnect();
+      if (timer !== null) clearTimeout(timer);
+    };
+  }, [virtualRoot, hasVariableRows, isGeneralGrid, isScrolling, filteredItems, currentColumns, windowMetrics.width,
+    locale, rowStride, firstRow, lastRow, scrollModel, measurementContextMatches, rowMeasurements]);
 
   // Diagnostic only (temporary): the browser's Long Tasks API produced zero
   // entries during a real reported stutter, so it appears unsupported in
@@ -990,7 +1085,7 @@ export default function Inventory() {
     // getAcquisitionInfo() call inside it) recompute on every pagination tick
     // while the drawer was open, causing the acquisition drawer to rapidly
     // flicker between its loading/resolved states.
-    const item = filteredItems.find((it) => it.unique_name === openKey);
+    const item = filteredItems.find((it) => (it.setPath || it.unique_name) === openKey);
     if (!item) return null;
     // Relics are grouped under a synthetic display key (e.g. "Meso N17"),
     // not a real DE path - real_unique_name carries the actual path needed
@@ -1005,6 +1100,39 @@ export default function Inventory() {
       info: getAcquisitionInfo(lookupKey, item.name, dropIndex, acquisitionOverrides, recipeResultIndex, marketIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, exportVendorIndex, alwaysAvailableIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, relicStateIndex, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, exaltedWeaponIndex, exportComponentIndex),
     };
   }, [openKey, filteredItems, dropIndex, acquisitionOverrides, recipeResultIndex, marketIndex, alwaysAvailableIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, relicStateIndex, exportVendorIndex, exportComponentIndex, t]);
+
+  // TASK-133: when the section is wide enough to hold the item panel plus a
+  // card column, the panel opens side-by-side (no backdrop): the section
+  // reserves a right gap equal to the panel width so no card, sticky header
+  // or filter control sits under it. Otherwise the panel keeps today's
+  // floating-overlay behaviour (backdrop + focus trap).
+  // Prime Sets and Ayatan lay their cards out in a fixed number of columns, so
+  // beside the panel they need more room than a one-column grid or their cards
+  // are squeezed and clipped; with too little room the panel floats as before.
+  const wideViewport = typeof window !== 'undefined' && window.innerWidth >= 1024;
+  const panelMinListWidth = isPrimeParts ? (wideViewport ? PRIME_SETS_WIDE_MIN_LIST_WIDTH : PRIME_SETS_NARROW_MIN_LIST_WIDTH) : isAyatan ? (wideViewport ? AYATAN_WIDE_MIN_LIST_WIDTH : undefined) : undefined;
+  const { reserve: panelReserve, sideBySide } = useSidePanelRoom({ enabled: IS_PREVIEW, open: !!openItem, sectionWidth, minListWidth: panelMinListWidth });
+
+  // After an item opens (or the reserve re-flows the list), scroll its card
+  // fully into view inside the page scroll area. The list only draws rows
+  // near the screen, so scroll by the card's row, located through the scroll
+  // model's rowOffsets - the same offsets the windowed rendering uses, so
+  // variable-height rows (general grid, prime parts, list view) scroll to
+  // their measured position and fixed-stride tabs use their stride row.
+  const panelItemOpen = !!openItem;
+  const panelItemsRef = useRef(filteredItems);
+  panelItemsRef.current = filteredItems;
+  useLayoutEffect(() => {
+    if (!IS_PREVIEW || !panelItemOpen || !virtualRoot) return;
+    const container = pageScrollRef.current;
+    if (!container) return;
+    const index = panelItemsRef.current.findIndex((it) => (it.setPath || it.unique_name) === openKey);
+    if (index < 0) return;
+    const rowOffsets = scrollModelRef.current?.rowOffsets;
+    if (!rowOffsets || rowOffsets.length < 2) return;
+    scrollRowIntoView({ container, root: virtualRoot, index, columns: currentColumns,
+      rowStride, rowOffsets, drawnRect: container.querySelector('[data-preview-inventory-open]')?.getBoundingClientRect() });
+  }, [IS_PREVIEW, panelItemOpen, openKey, panelReserve, currentColumns, virtualRoot, rowStride, activeTab, viewMode]);
 
   const modBg = useCallback((mf, item) => {
     if (!framesPath) return '';
@@ -1030,11 +1158,10 @@ export default function Inventory() {
   // sharing it, so this stays isolated from the already-verified header code.
   const renderCategoryNavigator = () =>
   <nav
-    className="hidden lg:flex flex-col gap-1 w-48 flex-shrink-0 overflow-y-auto py-1 custom-scrollbar"
+    className="hidden lg:flex flex-col gap-1 w-48 shrink-0 overflow-y-auto py-1 custom-scrollbar"
     aria-label={t('screen.inventory')}>
     {INVENTORY_TABS.map((tab) => {
-      const iconMap = { all: 'All', warframes: 'Warframe', weapons: 'Primary', companions: 'Companion', companion_weapons: 'Sentinels', archweapons: 'Archgun', vehicles: 'Vehicles', amps: 'Amps', arcanes: 'Arcanes', peely_pix: 'Mods', consumables: 'Resources', landing_craft: 'Vehicles', resources: 'Resources', prime_parts: 'PrimeParts', parts: 'Resources', ayatan: 'Ayatan' };
-      const iconName = iconMap[tab.id] || tab.label;
+      const iconName = CATEGORY_ICONS[tab.id] || tab.label;
       const peelyPackPath = '/Lotus/Interface/Icons/StoreIcons/Resources/1999Wf/StickerPack.png';
       const peelyPackHash = ExportImages?.[peelyPackPath]?.contentHash;
       const icon = tab.id === 'peely_pix'
@@ -1046,14 +1173,14 @@ export default function Inventory() {
       return (
         <button
           key={tab.id}
-          onClick={() => { setActiveTab(tab.id); setResourceFamily('all'); setCurrentFilters({}); setSortCriteria('name'); setSortDirection('asc'); }}
+          onClick={() => { setActiveTab(tab.id); setResourceFamily('all'); setRailjackType('all'); setCurrentFilters({}); setSortCriteria('name'); setSortDirection('asc'); }}
           aria-current={isActive ? 'page' : undefined}
           className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[11px] font-bold uppercase tracking-tight text-left transition-all whitespace-nowrap ${
           isActive ?
           'bg-kronos-accent text-kronos-bg' :
           'text-kronos-dim hover:text-white hover:bg-white/5'}`
           }>
-          {icon && <img src={icon} alt="" className="w-4 h-4 object-contain flex-shrink-0" />}
+          {icon && <img src={icon} alt="" className="w-4 h-4 object-contain shrink-0" />}
           <span className="truncate min-w-0 flex-1">{tab.label}</span>
         </button>
       );
@@ -1062,8 +1189,23 @@ export default function Inventory() {
 
   const renderHeaderPanel = () =>
   <div className="flex flex-col gap-4">
+      {activeTab === 'railjack' &&
+      <div className="flex flex-wrap items-center gap-1 p-1 bg-black/20 rounded-xl border border-white/5" role="group" aria-label="Railjack item type">
+        {[
+          { id: 'all', label: t('ui.inventory.tab_all') },
+          { id: 'weapons', label: t('ui.inventory.tab_weapons') },
+          { id: 'ship_upgrades', label: 'Ship upgrades' },
+        ].map((option) => <button
+          key={option.id}
+          type="button"
+          aria-pressed={railjackType === option.id}
+          onClick={() => setRailjackType(option.id)}
+          className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase whitespace-nowrap transition-all ${railjackType === option.id ? 'bg-kronos-accent text-kronos-bg' : 'text-kronos-dim hover:text-white hover:bg-white/5'}`}>
+          {option.label}
+        </button>)}
+      </div>}
       {activeTab === 'resources' &&
-      <div className="flex items-center gap-2 overflow-x-auto p-1 bg-black/20 rounded-xl border border-white/5" role="group" aria-label={t('ui.inventory.resource_family_label')}>
+      <div className="flex items-center gap-2 overflow-x-auto overflow-y-hidden p-1 bg-black/20 rounded-xl border border-white/5" role="group" aria-label={t('ui.inventory.resource_family_label')}>
         {[...new Set((inventoryData?.resources ?? []).map((item) => item.resource_family ?? 'other'))]
           .sort(compareText)
           .map((family) => {
@@ -1267,7 +1409,7 @@ export default function Inventory() {
                 'bg-kronos-accent text-kronos-bg shadow-[0_0_10px_rgba(var(--kronos-accent-rgb),0.3)]' :
                 'text-kronos-dim hover:text-white hover:bg-white/5'}`
                 }>
-                <span className={`w-3 h-3 rounded-sm border flex items-center justify-center flex-shrink-0 ${state === 'yes' ? 'bg-kronos-bg border-kronos-bg' : 'border-current'}`}>
+                <span className={`w-3 h-3 rounded-xs border flex items-center justify-center shrink-0 ${state === 'yes' ? 'bg-kronos-bg border-kronos-bg' : 'border-current'}`}>
                   {state === 'yes' && <Check size={9} strokeWidth={3.5} className="text-kronos-accent" />}
                 </span>
                 {f.replace(/_/g, ' ')}
@@ -1330,8 +1472,7 @@ export default function Inventory() {
       {(() => {
         const categoryTabs = (
           <Tabs tabs={INVENTORY_TABS.map((t) => {
-          const iconMap = { all: 'All', warframes: 'Warframe', weapons: 'Primary', companions: 'Companion', companion_weapons: 'Sentinels', archweapons: 'Archgun', vehicles: 'Vehicles', amps: 'Amps', arcanes: 'Arcanes', peely_pix: 'Mods', consumables: 'Resources', landing_craft: 'Vehicles', resources: 'Resources', prime_parts: 'PrimeParts', parts: 'Resources', ayatan: 'Ayatan' };
-          const iconName = iconMap[t.id] || t.label;
+          const iconName = CATEGORY_ICONS[t.id] || t.label;
           const peelyPackPath = '/Lotus/Interface/Icons/StoreIcons/Resources/1999Wf/StickerPack.png';
           const peelyPackHash = ExportImages?.[peelyPackPath]?.contentHash;
           const icon = t.id === 'peely_pix'
@@ -1340,7 +1481,7 @@ export default function Inventory() {
               : `asset-cache://browse.wf${peelyPackPath}`
             : iconsPath ? convertFileSrc(`${iconsPath}/Categories/${iconName}.png`) : null;
           return { ...t, icon };
-        })} activeTab={activeTab} onChange={(id) => {setActiveTab(id);setResourceFamily('all');setCurrentFilters({});setSortCriteria('name');setSortDirection('asc');}} />
+        })} activeTab={activeTab} onChange={(id) => {setActiveTab(id);setResourceFamily('all');setRailjackType('all');setCurrentFilters({});setSortCriteria('name');setSortDirection('asc');}} />
         );
         // Preview-only: explicit overflow-x plus a visible thin scrollbar (the
         // default browser scrollbar for a plain overflow-x-auto row was
@@ -1397,16 +1538,18 @@ export default function Inventory() {
                   <span className="text-[10px] font-black uppercase text-kronos-accent">{t('ui.inventory.fetching_prices')}</span>
                 </div>
           }
-              <div ref={setVirtualRootRef} data-inventory-list-root className="relative pb-4 flex-shrink-0" style={{ height: `${virtualRootHeight}px` }}>
+              <div ref={setVirtualRootRef} data-inventory-list-root className="relative pb-4 shrink-0" style={{ height: `${virtualRootHeight}px` }}>
                 <div
+                  data-inventory-row-grid
                   className="absolute inset-x-0 grid grid-cols-1 lg:grid-cols-2 gap-4"
-                  style={{ top: `${firstRow * rowStride}px` }}
+                  style={{ top: `${windowTop}px` }}
                 >
-                  {windowedItems.map((set) => {
+                  {windowedItems.map((set, idx) => {
               return <PrimeSetCard
-                key={set.setPath || set.unique_name || set.name}
+                key={`${set.setPath || set.unique_name || set.name}_${firstRow * currentColumns + idx}`}
                 set={set}
                 primePrices={primePrices}
+                isOpen={IS_PREVIEW && (set.setPath || set.unique_name) === openKey}
                 isPriceLoading={isPriceLoading}
                 dropIndex={dropIndex}
                 exportData={exportData}
@@ -1420,16 +1563,16 @@ export default function Inventory() {
               </div>
             </> :
         activeTab === 'ayatan' ?
-        <div ref={setVirtualRootRef} data-inventory-list-root className="relative pb-4 flex-shrink-0" style={{ height: `${virtualRootHeight}px` }}>
+        <div ref={setVirtualRootRef} data-inventory-list-root className="relative pb-4 shrink-0" style={{ height: `${virtualRootHeight}px` }}>
           <div
             className="absolute inset-x-0 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
-            style={{ top: `${firstRow * rowStride}px` }}
+            style={{ top: `${windowTop}px` }}
           >
               {windowedItems.map((item, idx) => {
             if (item.isStars) {
               const starImg = (name) => uiPath ? convertFileSrc(`${uiPath}/${name}.png`) : '';
               return (
-                <div key="stars" className="group relative rounded-xl border border-white/5 overflow-hidden bg-gradient-to-br from-yellow-500/5 to-cyan-500/5 h-32 cursor-default">
+                <div key="stars" className="group relative rounded-xl border border-white/5 overflow-hidden bg-linear-to-br from-yellow-500/5 to-cyan-500/5 h-32 cursor-default">
                       <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-5 transition-opacity duration-200 group-hover:opacity-0">
                         <div className="flex gap-6 items-center">
                           <div className="flex flex-col items-center gap-1">
@@ -1454,13 +1597,13 @@ export default function Inventory() {
 
             }
             return (
-              <div key={`${item.unique_name}_${firstRow * currentColumns + idx}`} onClick={() => toggle(item.unique_name)} className={`relative rounded-xl border overflow-hidden bg-kronos-panel/20 flex items-stretch h-32 cursor-pointer ${item.quantity > 0 ? 'border-white/5' : 'border-white/5 border-dashed opacity-60'}`}>
+              <div key={`${item.unique_name}_${firstRow * currentColumns + idx}`} onClick={() => toggle(item.unique_name)} className={`relative rounded-xl border overflow-hidden bg-kronos-panel/20 flex items-stretch h-32 cursor-pointer scroll-my-4 ${item.quantity > 0 ? 'border-white/5' : 'border-white/5 border-dashed opacity-60'}${IS_PREVIEW && item.unique_name === openKey ? ' outline-2 outline-kronos-accent outline-offset-4' : ''}`} data-preview-inventory-card data-preview-inventory-open={IS_PREVIEW && item.unique_name === openKey ? '' : undefined}>
                     {item.isOptimal &&
                 <div className="absolute top-2 right-2 z-10 px-2 py-0.5 bg-yellow-500 text-black text-[9px] font-black uppercase tracking-wider rounded shadow-lg">{t('ui.inventory.optimal')}
 
                 </div>
                 }
-                    <div className="w-24 flex-shrink-0 flex items-center justify-center p-3">
+                    <div className="w-24 shrink-0 flex items-center justify-center p-3">
                       {item.image ?
                   <ItemImage src={item.image} alt="" className="max-w-full max-h-full object-contain" placeholderClassName="w-12 h-12 rounded-lg" resolveFallbackSrc={resolveImgFallback} /> :
 
@@ -1490,19 +1633,31 @@ export default function Inventory() {
             </div>
         </div> :
 
-        <div ref={setVirtualRootRef} data-inventory-list-root className="relative pb-4 flex-shrink-0" style={{ height: `${virtualRootHeight}px` }}>
+        <div ref={setVirtualRootRef} data-inventory-list-root className="relative pb-4 shrink-0" style={{ height: `${virtualRootHeight}px` }}>
           <div
+            data-inventory-row-grid
             data-inventory-general-grid={isGeneralGrid ? '' : undefined}
             className={isListView ? 'absolute inset-x-0 flex flex-col gap-1.5' : 'absolute inset-x-0 grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4'}
-            style={{ top: `${firstRow * rowStride}px` }}
+            style={{
+              top: `${windowTop}px`,
+              gridTemplateRows: isGeneralGrid && isScrolling
+                ? Array.from({ length: lastRow - firstRow }, (_, index) => {
+                  const row = firstRow + index;
+                  return `${Math.max(0, scrollModel.rowOffsets[row + 1] - scrollModel.rowOffsets[row] - COL_GAP)}px`;
+                }).join(' ')
+                : undefined,
+            }}
           >
               {windowedItems.map((item, idx) => {
             const isUnowned = !item.owned;
+            const isOpen = IS_PREVIEW && item.unique_name === openKey;
             const isPrimePart = item.category === 'prime_parts';
-            const isModOrResource = ['mods', 'resources', 'components', 'parts', 'Arcanes', 'arcanes', 'peely_pix', 'consumables', 'landing_craft'].includes(item.category);
+            const isModOrResource = ['mods', 'resources', 'components', 'parts', 'railjack', 'Arcanes', 'arcanes', 'peely_pix', 'consumables', 'landing_craft'].includes(item.category);
             if (activeTab === 'arcanes') {
+              const arcanePrice = (item.rank != null ? allPrices?.[`${item.unique_name}::r${item.rank}`] : undefined) ?? allPrices?.[item.unique_name] ?? 0;
+              const arcaneRankLabel = (item.rank != null ? allPrices?.[`${item.unique_name}::r${item.rank}::label`] : undefined) ?? allPrices?.[`${item.unique_name}::label`] ?? null;
               return (
-                <div key={`${item.unique_name}_${firstRow * currentColumns + idx}`} className={`relative cursor-pointer flex justify-center rounded-xl ${isUnowned ? 'grayscale opacity-60' : ''}`} onClick={() => toggle(item.unique_name)}>
+                <div key={`${item.unique_name}_${firstRow * currentColumns + idx}`} className={`relative cursor-pointer flex justify-center rounded-xl scroll-my-4 ${isUnowned ? 'grayscale opacity-60' : ''}${isOpen ? ' outline-2 outline-kronos-accent outline-offset-4' : ''}`} data-preview-inventory-card data-preview-inventory-open={isOpen ? '' : undefined} onClick={() => toggle(item.unique_name)}>
                   <ModCard
                     mod={item}
                     framesPath={framesPath}
@@ -1510,6 +1665,8 @@ export default function Inventory() {
                     cardImagesPath={cardImagesPath}
                     width={200}
                     exportTextIcons={ExportTextIcons}
+                    platValue={arcanePrice}
+                    platRankLabel={arcaneRankLabel}
                     pricesLoading={false} />
                 </div>
               );
@@ -1519,15 +1676,15 @@ export default function Inventory() {
             // comparison (name, rank/mastery/quantity status in one row).
             if (IS_PREVIEW && viewMode === 'list') {
               return (
-                <Card key={`${item.unique_name}_${firstRow * currentColumns + idx}`} glow={!isUnowned} onClick={() => toggle(item.unique_name)} className={`relative p-0 overflow-hidden flex items-center gap-3 px-3 py-2 cursor-pointer transition-all ${isUnowned ? 'bg-kronos-panel/10 border-2 border-dashed border-kronos-accent' : 'border-kronos-panel/40'}`}>
-                  <div className="w-9 h-9 flex-shrink-0 flex items-center justify-center bg-kronos-panel/30 rounded">
+                <Card key={`${item.unique_name}_${firstRow * currentColumns + idx}`} glow={!isUnowned} onClick={() => toggle(item.unique_name)} className={`relative p-0 overflow-hidden flex items-center gap-3 px-3 py-2 cursor-pointer transition-all scroll-my-4 ${isUnowned ? 'bg-kronos-panel/10 border-2 border-dashed border-kronos-accent' : 'border-kronos-panel/40'}${isOpen ? ' outline-2 outline-kronos-accent outline-offset-4' : ''}`} data-preview-inventory-card data-preview-inventory-open={isOpen ? '' : undefined}>
+                  <div className="w-9 h-9 shrink-0 flex items-center justify-center bg-kronos-panel/30 rounded">
                     <ItemImage src={item.image} alt="" className={`max-w-full max-h-full object-contain ${isUnowned ? 'grayscale opacity-40' : ''}`} placeholderClassName="w-6 h-6" loading="lazy" resolveFallbackSrc={resolveImgFallback} />
                   </div>
-                  <span className="text-[9px] font-black text-kronos-accent uppercase tracking-widest w-24 flex-shrink-0 truncate">
+                  <span className="text-[9px] font-black text-kronos-accent uppercase tracking-widest w-24 shrink-0 truncate">
                     {item.category === 'mods' ? item.rarity || t('inventory.category_mod') : item.weapon_type || item.vehicle_type || (isPrimePart ? t('inventory.category_prime_part') : categoryDisplayLabel(item.category, t))}
                   </span>
                   <h4 title={item.name} className="font-bold text-xs uppercase text-kronos-text truncate flex-1 min-w-0">{item.name}</h4>
-                  <div className="flex items-center gap-3 flex-shrink-0">
+                  <div className="flex items-center gap-3 shrink-0">
                     {!isUnowned && item.rank !== undefined && item.max_rank !== undefined && item.max_rank > 0 &&
                       <span className={`text-[10px] font-black uppercase ${item.rank === item.max_rank ? 'text-blue-400' : 'text-kronos-dim'}`}>R{item.rank}/{item.max_rank}</span>
                     }
@@ -1545,10 +1702,10 @@ export default function Inventory() {
               );
             }
             return (
-              <Card key={`${item.unique_name}_${firstRow * currentColumns + idx}`} glow={!isUnowned} onClick={() => toggle(item.unique_name)} className={`relative p-0 overflow-hidden flex min-h-40 group transition-all duration-300 cursor-pointer ${isUnowned ? 'bg-kronos-panel/10 border-2 border-dashed border-kronos-accent' : 'border-kronos-panel/40'}`}>
+              <Card key={`${item.unique_name}_${firstRow * currentColumns + idx}`} glow={!isUnowned} onClick={() => toggle(item.unique_name)} className={`relative p-0 overflow-hidden flex min-h-40 group transition-all duration-300 cursor-pointer scroll-my-4 ${isUnowned ? 'bg-kronos-panel/10 border-2 border-dashed border-kronos-accent' : 'border-kronos-panel/40'}${isOpen ? ' outline-2 outline-kronos-accent outline-offset-4' : ''}`} data-preview-inventory-card data-preview-inventory-open={isOpen ? '' : undefined}>
                 {isScrolling ?
                   <>
-                    <div className="w-32 flex-shrink-0 relative overflow-hidden border-r border-white/5 flex items-center justify-center bg-kronos-panel/30 p-3">
+                    <div className="w-32 shrink-0 relative overflow-hidden border-r border-white/5 flex items-center justify-center bg-kronos-panel/30 p-3">
                       <ItemImage src={item.image} alt="" className={`max-w-full max-h-full object-contain ${isUnowned ? 'grayscale opacity-40' : ''}`} placeholderClassName="w-16 h-16" loading="lazy" resolveFallbackSrc={resolveImgFallback} />
                     </div>
                     <div className="flex-1 px-4 py-3 flex items-center min-w-0 overflow-hidden">
@@ -1560,7 +1717,7 @@ export default function Inventory() {
                   <>
 
                     {/* Image column */}
-                    <div className={`w-32 flex-shrink-0 relative overflow-hidden border-r border-white/5 flex items-center justify-center ${isModFrame(item) ? '' : 'bg-kronos-panel/30 p-3'}`}>
+                    <div className={`w-32 shrink-0 relative overflow-hidden border-r border-white/5 flex items-center justify-center ${isModFrame(item) ? '' : 'bg-kronos-panel/30 p-3'}`}>
                       {isModFrame(item) ?
                   <>
                           <div className="absolute inset-0" style={{ backgroundImage: `url(${modBg(item.modFrame, item)})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
@@ -1582,7 +1739,7 @@ export default function Inventory() {
                           <ItemImage src={item.image} alt="" className={`max-w-full max-h-full object-contain relative z-10 transition-all duration-500 group-hover:scale-110 ${isUnowned ? 'grayscale opacity-40' : ''}`} placeholderClassName="w-16 h-16 relative z-10" loading="lazy" resolveFallbackSrc={resolveImgFallback} />
 
                           {!isUnowned && item.formas > 0 &&
-                    <div className="absolute top-1 left-1 z-20 flex items-center gap-2 bg-black/50 text-yellow-400 px-1.5 py-0.5 rounded shadow-lg border border-white/10 backdrop-blur-sm">
+                    <div className="absolute top-1 left-1 z-20 flex items-center gap-2 bg-black/50 text-yellow-400 px-1.5 py-0.5 rounded shadow-lg border border-white/10 backdrop-blur-xs">
                               <span className="text-[13px] font-black leading-none">{item.formas}</span>
                               <img src={iconsPath ? convertFileSrc(`${iconsPath}/Forma.png`) : ''} className="w-5 h-5 object-contain" alt="" />
                             </div>
@@ -1599,15 +1756,8 @@ export default function Inventory() {
                         <span className="text-[9px] font-black text-kronos-accent uppercase tracking-widest block whitespace-normal leading-none mb-1">
                           {item.category === 'mods' ? item.rarity || t('inventory.category_mod') : item.weapon_type || item.vehicle_type || (isPrimePart ? t('inventory.category_prime_part') : categoryDisplayLabel(item.category, t))}
                         </span>
-                        {/* line-clamp-1 (not -2) is load-bearing here, not
-                            cosmetic: this general-grid branch is virtualized
-                            with a single fixed GENERAL_ROW_STRIDE assuming
-                            every card renders the same height. A 1-vs-2-line
-                            title/description made real row height vary,
-                            which drifted out of sync with that fixed stride
-                            the further down the (2000+ item) list you
-                            scrolled - visible as scroll input getting
-                            dropped, then jumping to resync. */}
+                        {/* Keep compact titles; row measurements also account
+                            for cards with wrapped parts and status details. */}
                         <h4 title={item.name} className={`font-bold text-sm uppercase ${item.category === 'parts' ? 'line-clamp-2' : 'line-clamp-1'} text-kronos-text leading-tight mt-0.5`}>
                           {item.name}
                         </h4>
@@ -1629,8 +1779,8 @@ export default function Inventory() {
                     }
                         {item.exaltedWeapons && item.exaltedWeapons.length > 0 &&
                     <div className="flex flex-wrap gap-x-2 gap-y-1 mt-1">
-                            {item.exaltedWeapons.map((w) =>
-                      <span key={w.unique_name} className="text-[11px] font-bold text-kronos-accent uppercase tracking-tight leading-none bg-kronos-accent/10 px-1.5 py-0.5 rounded border border-kronos-accent/20">{w.name}</span>
+                            {item.exaltedWeapons.map((w, wi) =>
+                      <span key={`${w.unique_name}_${wi}`} className="text-[11px] font-bold text-kronos-accent uppercase tracking-tight leading-none bg-kronos-accent/10 px-1.5 py-0.5 rounded border border-kronos-accent/20">{w.name}</span>
                       )}
                           </div>
                     }
@@ -1650,14 +1800,14 @@ export default function Inventory() {
                             mastery wording when owned; an unowned one still says "Unowned". */}
                         {!isModOrResource && !(neverAwardsMastery(item) && item.owned) && (
                     item.mastered ?
-                    <span className="text-[10px] font-black uppercase text-blue-400 flex items-center gap-1 min-w-0 max-w-full"><Gem size={10} className="fill-current/20 flex-shrink-0" /><span className="truncate min-w-0 flex-1">{t('ui.comp.mastered')}</span></span> :
-                    <span className={`text-[10px] font-black uppercase flex items-center gap-1 min-w-0 max-w-full ${isUnowned ? 'text-kronos-dim/30' : 'text-kronos-dim'}`}><Gem size={10} className="flex-shrink-0" /><span className="truncate min-w-0 flex-1">{item.owned ? 'Unmastered' : 'Unowned'}</span></span>)
+                    <span className="text-[10px] font-black uppercase text-blue-400 flex items-center gap-1 min-w-0 max-w-full"><Gem size={10} className="fill-current/20 shrink-0" /><span className="truncate min-w-0 flex-1">{t('ui.comp.mastered')}</span></span> :
+                    <span className={`text-[10px] font-black uppercase flex items-center gap-1 min-w-0 max-w-full ${isUnowned ? 'text-kronos-dim/30' : 'text-kronos-dim'}`}><Gem size={10} className="shrink-0" /><span className="truncate min-w-0 flex-1">{item.owned ? 'Unmastered' : 'Unowned'}</span></span>)
                     }
 
                         {/* Subsumed (warframes) */}
                         {item.subsumed &&
                     <span className="text-[10px] font-black uppercase text-purple-400 flex items-center gap-1 min-w-0 max-w-full">
-                            <span className="text-xs flex-shrink-0">⚗</span><span className="truncate min-w-0 flex-1">{t('ui.comp.subsumed')}</span>
+                            <span className="text-xs shrink-0">⚗</span><span className="truncate min-w-0 flex-1">{t('ui.comp.subsumed')}</span>
                     </span>
                     }
 
@@ -1670,7 +1820,7 @@ export default function Inventory() {
 
                         {activeTab === 'prime_junk' && item._ratio !== undefined && (
                           <div className="flex items-center gap-3 text-[10px] font-black uppercase ml-auto">
-                            <span className="text-blue-400">{item._value}p</span>
+                            <span className="text-blue-400" title="24-hour median">{item._value}p</span>
                             <span className="text-orange-400">{item.ducats}d</span>
                             <span className={item._ratio < 0.15 ? "text-green-400" : "text-red-400"}>{item._ratio.toFixed(2)} p/d</span>
                             {item.quantity > 0 && (
@@ -1688,7 +1838,7 @@ export default function Inventory() {
 
                         {activeTab === 'prime_parts' && item._value !== undefined && (
                           <div className="flex items-center gap-3 text-[10px] font-black uppercase ml-auto">
-                            <span className="text-blue-400">{item._value}p</span>
+                            <span className="text-blue-400" title="24-hour median">{item._value}p</span>
                             {item.quantity > 0 && (
                               <button
                                 onClick={(e) => handleSellOnWfm(e, item)}
@@ -1717,7 +1867,7 @@ export default function Inventory() {
                       }>
                       
                             <span className="text-[10px] font-black uppercase text-orange-400 flex items-center gap-1 cursor-help min-w-0 max-w-full">
-                              <Zap size={10} className="fill-current flex-shrink-0" /><span className="truncate min-w-0 flex-1">{t('ui.inventory.filter_incarnon')}</span>
+                              <Zap size={10} className="fill-current shrink-0" /><span className="truncate min-w-0 flex-1">{t('ui.inventory.filter_incarnon')}</span>
                       </span>
                           </Tooltip>
                     }
@@ -1739,7 +1889,7 @@ export default function Inventory() {
                       }>
                       
                             <span className="text-[10px] font-black uppercase text-yellow-500 flex items-center gap-1 cursor-help min-w-0 max-w-full">
-                              <Zap size={10} className="fill-current flex-shrink-0" /><span className="truncate min-w-0 flex-1">{t('ui.inventory.crafting_ingredient')}</span>
+                              <Zap size={10} className="fill-current shrink-0" /><span className="truncate min-w-0 flex-1">{t('ui.inventory.crafting_ingredient')}</span>
                       </span>
                           </Tooltip>
                     }
@@ -1828,7 +1978,7 @@ export default function Inventory() {
                           }>
                           
                               <span className="text-[10px] font-black uppercase text-kronos-dim flex items-center gap-1 cursor-help hover:text-kronos-accent transition-colors min-w-0 max-w-full">
-                                <Layers size={10} className="flex-shrink-0" /><span className="truncate min-w-0 flex-1">{t('ui.inventory.sources')}</span>
+                                <Layers size={10} className="shrink-0" /><span className="truncate min-w-0 flex-1">{t('ui.inventory.sources')}</span>
                           </span>
                             </Tooltip>);
 
@@ -1850,7 +2000,8 @@ export default function Inventory() {
     titleKey: 'screen.inventory',
     subtitle: t('ui.inventory.displaying_items', { shown: filteredItems.length, total: tabItems.length }),
     extra: IS_PREVIEW ? null : headerStats,
-    headerPanel: IS_PREVIEW ? <PreviewInventoryLayout stats={headerStats} controls={headerPanel} /> : headerPanel,
+    headerPanel: IS_PREVIEW ? <PreviewInventoryLayout stats={headerStats} statsPinned controls={headerPanel} /> : headerPanel,
+    pinnedStrip: IS_PREVIEW && headerStats ? <PreviewInventoryStats stats={headerStats} /> : undefined,
     contentRef: pageScrollRef
   };
 
@@ -1866,7 +2017,15 @@ export default function Inventory() {
       // exactly as before.
       <div className="flex gap-4 flex-1 min-h-0 h-full">
         {renderCategoryNavigator()}
-        <div className="flex-1 min-w-0 min-h-0 flex flex-col">
+        <div
+          ref={setSectionNode}
+          className="flex-1 min-w-0 min-h-0 flex flex-col"
+          // The measured section (see setSectionNode): this column hosts the
+          // whole list including the sticky header and filter controls, none
+          // of which may sit under the floating item panel. clientWidth
+          // includes this padding, so the width measure stays stable while
+          // the reserve is applied.
+          style={panelReserve ? { paddingRight: `${panelReserve}px` } : undefined}>
           <PageLayout {...pageLayoutProps}>{mainContent}</PageLayout>
         </div>
       </div>
@@ -1874,7 +2033,7 @@ export default function Inventory() {
       <PageLayout {...pageLayoutProps}>{mainContent}</PageLayout>
     )}
     {openItem && (IS_PREVIEW
-      ? <PreviewAcquisitionDrawer item={openItem} onClose={close} />
+      ? <PreviewAcquisitionDrawer item={openItem} onClose={close} sideBySide={sideBySide} />
       : <AcquisitionDrawer item={openItem} onClose={close} />)}
     </>);
 
@@ -1888,12 +2047,12 @@ export function renderFormaTooltipContent(account, iconsPath, t, locale) {
     <div className="p-3 bg-kronos-bg border border-white/10 rounded-lg shadow-2xl min-w-[180px] glass-panel">
       <div className="space-y-3">
         <div className="flex justify-between items-center gap-3">
-          <span className="flex items-center gap-2 text-[15px] text-kronos-dim uppercase font-bold whitespace-nowrap">{iconSrc('Forma') && <img src={iconSrc('Forma')} className="w-8 h-8 object-contain flex-shrink-0" alt="" />}{t('ui.inventory.forma_standard')}</span>
+          <span className="flex items-center gap-2 text-[15px] text-kronos-dim uppercase font-bold whitespace-nowrap">{iconSrc('Forma') && <img src={iconSrc('Forma')} className="w-8 h-8 object-contain shrink-0" alt="" />}{t('ui.inventory.forma_standard')}</span>
           <span className="text-[15px] font-bold text-kronos-text tabular-nums">{formatNumber(forma, locale)}</span>
         </div>
-        {aura_forma > 0 && <div className="flex justify-between items-center gap-3"><span className="flex items-center gap-2 text-[15px] text-blue-300 uppercase font-bold whitespace-nowrap">{iconSrc('FormaUmbra') && <img src={iconSrc('FormaUmbra')} className="w-8 h-8 object-contain flex-shrink-0" alt="" />}{t('ui.inventory.forma_aura')}</span><span className="text-[15px] font-bold text-kronos-text tabular-nums">{formatNumber(aura_forma, locale)}</span></div>}
-        {stance_forma > 0 && <div className="flex justify-between items-center gap-3"><span className="flex items-center gap-2 text-[15px] text-green-300 uppercase font-bold whitespace-nowrap">{iconSrc('FormaStance') && <img src={iconSrc('FormaStance')} className="w-8 h-8 object-contain flex-shrink-0" alt="" />}{t('ui.inventory.forma_stance')}</span><span className="text-[15px] font-bold text-kronos-text tabular-nums">{formatNumber(stance_forma, locale)}</span></div>}
-        {umbra_forma > 0 && <div className="flex justify-between items-center gap-3"><span className="flex items-center gap-2 text-[15px] text-purple-400 uppercase font-bold whitespace-nowrap">{iconSrc('OmegaForma') && <img src={iconSrc('OmegaForma')} className="w-8 h-8 object-contain flex-shrink-0" alt="" />}{t('ui.inventory.forma_umbra')}</span><span className="text-[15px] font-bold text-kronos-text tabular-nums">{formatNumber(umbra_forma, locale)}</span></div>}
+        {aura_forma > 0 && <div className="flex justify-between items-center gap-3"><span className="flex items-center gap-2 text-[15px] text-blue-300 uppercase font-bold whitespace-nowrap">{iconSrc('FormaUmbra') && <img src={iconSrc('FormaUmbra')} className="w-8 h-8 object-contain shrink-0" alt="" />}{t('ui.inventory.forma_aura')}</span><span className="text-[15px] font-bold text-kronos-text tabular-nums">{formatNumber(aura_forma, locale)}</span></div>}
+        {stance_forma > 0 && <div className="flex justify-between items-center gap-3"><span className="flex items-center gap-2 text-[15px] text-green-300 uppercase font-bold whitespace-nowrap">{iconSrc('FormaStance') && <img src={iconSrc('FormaStance')} className="w-8 h-8 object-contain shrink-0" alt="" />}{t('ui.inventory.forma_stance')}</span><span className="text-[15px] font-bold text-kronos-text tabular-nums">{formatNumber(stance_forma, locale)}</span></div>}
+        {umbra_forma > 0 && <div className="flex justify-between items-center gap-3"><span className="flex items-center gap-2 text-[15px] text-purple-400 uppercase font-bold whitespace-nowrap">{iconSrc('OmegaForma') && <img src={iconSrc('OmegaForma')} className="w-8 h-8 object-contain shrink-0" alt="" />}{t('ui.inventory.forma_umbra')}</span><span className="text-[15px] font-bold text-kronos-text tabular-nums">{formatNumber(umbra_forma, locale)}</span></div>}
       </div>
     </div>
   );
@@ -1901,12 +2060,12 @@ export function renderFormaTooltipContent(account, iconsPath, t, locale) {
 
 export function renderHeaderStats(inventoryData, iconsPath, t, locale) {
   if (!inventoryData?.account) return null;
-  const { credits, platinum, forma, aura_forma, stance_forma, umbra_forma, orokin_reactor, orokin_catalyst, endo, ducats, aya, aya_image, void_traces, void_traces_max, steel_essence, steel_essence_image, riven_slivers, riven_slivers_image } = inventoryData.account;
+  const { credits, platinum, forma, aura_forma, stance_forma, umbra_forma, orokin_reactor, orokin_catalyst, endo, ducats, aya, aya_image, void_traces, void_traces_max, steel_essence, steel_essence_image, vitus_essence, vitus_essence_image, vitus_essence_name, riven_slivers, riven_slivers_image } = inventoryData.account;
   const iconSrc = (name) => iconsPath ? convertFileSrc(`${iconsPath}/${String(name).replace(/^\/+/, '')}.png`) : null;
   const StatWidget = ({ icon, label, value, accent = 'text-kronos-dim' }) =>
-  <div className="flex items-stretch gap-1.5 min-w-[50px] relative group flex-shrink-0">
-      {icon && <img src={icon} className="w-[30px] object-contain flex-shrink-0 self-stretch" alt="" />}
-      <div className="flex flex-col justify-between py-[1px] min-w-0">
+  <div className="flex items-stretch gap-1.5 min-w-[50px] relative group shrink-0">
+      {icon && <img src={icon} className="w-[30px] object-contain shrink-0 self-stretch" alt="" />}
+      <div className="flex flex-col justify-between py-px min-w-0">
         <span className={`text-[10px] ${accent} uppercase font-black tracking-widest leading-tight`}>{label}</span>
         <span className="text-sm font-bold text-kronos-text leading-tight">{value}</span>
       </div>
@@ -1917,8 +2076,8 @@ export function renderHeaderStats(inventoryData, iconsPath, t, locale) {
       <StatWidget icon={iconSrc('Credits')} label={t('ui.dashboard.credits')} value={formatNumber(credits, locale)} />
       <StatWidget icon={iconSrc('Platinum')} label={t('ui.dashboard.platinum')} value={formatNumber(platinum, locale)} accent="text-kronos-accent" />
       <StatWidget icon={iconSrc('EndoIconRenderLarge')} label={t('ui.inventory.stat_endo')} value={formatNumber(endo, locale)} accent="text-orange-400" />
-      <div className="h-8 w-px bg-white/10 flex-shrink-0" />
-      <div className="flex-shrink-0">
+      <div className="h-8 w-px bg-white/10 shrink-0" />
+      <div className="shrink-0">
       <Tooltip position="bottom" content={renderFormaTooltipContent(inventoryData.account, iconsPath, t, locale)}>
         <StatWidget icon={iconSrc('Forma')} label={t('ui.inventory.forma')} value={formatNumber(forma + aura_forma + stance_forma + umbra_forma, locale)} accent="text-kronos-accent" />
       </Tooltip>
@@ -1926,17 +2085,14 @@ export function renderHeaderStats(inventoryData, iconsPath, t, locale) {
       
       <StatWidget icon={iconSrc('Reactor')} label={t('ui.inventory.stat_reactors')} value={formatNumber(orokin_reactor, locale)} accent="text-yellow-500" />
       <StatWidget icon={iconSrc('Catalyst')} label={t('ui.inventory.stat_catalysts')} value={formatNumber(orokin_catalyst, locale)} accent="text-blue-400" />
-      <div className="h-8 w-px bg-white/10 flex-shrink-0" />
-      {/* Ducats/Aya/Steel Essence/Riven Slivers/Void Traces - GitHub issue
-          #109 ("header currency tracker missing..."). Regal Aya and Vitus
-          Essence are deliberately NOT included - neither item path exists
-          anywhere in this build's own bundled export data (verified
-          directly, not assumed absent), likely the same export-plus
-          staleness already tracked as DATA-001 in #109. */}
+      <div className="h-8 w-px bg-white/10 shrink-0" />
+      {/* Regal Aya remains omitted until its currency identity can be
+          verified from official data. Vitus Essence uses DE's Elitium. */}
       <StatWidget icon={iconSrc('Ducats')} label={t('ui.dashboard.ducats')} value={formatNumber(ducats, locale)} accent="text-cyan-300" />
       <StatWidget icon={aya_image} label={t('ui.inventory.stat_aya')} value={formatNumber(aya, locale)} accent="text-amber-300" />
       <StatWidget icon={iconSrc('VoidTraces')} label={t('ui.inventory.stat_void_traces')} value={`${formatNumber(void_traces, locale)} / ${formatNumber(void_traces_max, locale)}`} accent="text-purple-300" />
       <StatWidget icon={steel_essence_image} label={t('ui.inventory.stat_steel_essence')} value={formatNumber(steel_essence, locale)} accent="text-slate-300" />
+      <StatWidget icon={vitus_essence_image} label={vitus_essence_name} value={formatNumber(vitus_essence, locale)} accent="text-slate-300" />
       <StatWidget icon={riven_slivers_image} label={t('ui.inventory.stat_riven_slivers')} value={formatNumber(riven_slivers, locale)} accent="text-rose-300" />
     </div>);
 

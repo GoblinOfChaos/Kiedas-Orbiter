@@ -19,7 +19,7 @@ existing Decorations screen/data layer) before this can be merged.
 """
 import json
 
-decorations = json.load(open("wiki_module_json/Module_Decorations_data.json"))
+decorations = json.load(open("wiki_xml_export/module-json/Module_Decorations_data.json"))
 
 resolved = {}
 no_data = {}

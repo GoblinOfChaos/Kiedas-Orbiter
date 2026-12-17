@@ -15,8 +15,8 @@ export const DE_LOCALE_KEYING = Object.freeze({
   ExportSentinels: ['ExportSentinels'],
   ExportKeys: ['ExportKeys'],
   ExportDrones: ['ExportDrones'],
-  ExportFusionBundles: ['ExportBundles'],
-  ExportSortieRewards: ['ExportRewards'],
+  ExportFusionBundles: ['ExportBundles', 'ExportFusionBundles'],
+  ExportSortieRewards: ['ExportRewards', 'ExportSortieRewards', 'ExportOther'],
 })
 
 const TEXT_FIELDS = ['name', 'description', 'passiveDescription']
@@ -24,9 +24,9 @@ const TEXT_FIELDS = ['name', 'description', 'passiveDescription']
 function recordsOf(table, category) {
   if (Array.isArray(table)) return table
   if (!table || typeof table !== 'object') return []
-  if (Array.isArray(table[category])) return table[category]
-  const nested = Object.values(table).find(Array.isArray)
-  if (nested) return nested
+  if (Array.isArray(table[category]) && category !== 'ExportSortieRewards') return table[category]
+  const nested = Object.values(table).filter(Array.isArray)
+  if (nested.length) return nested.flat()
   return Object.entries(table).map(([uniqueName, entry]) => {
     if (entry && typeof entry === 'object') {
       return entry.uniqueName ? entry : { uniqueName, ...entry }

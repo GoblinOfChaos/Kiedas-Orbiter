@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useEffect, useRef, useCallback } f
 import { Update, check } from '@tauri-apps/plugin-updater'
 import { invoke } from '../lib/logging/tauri'
 import { getCurrentWindow } from '@tauri-apps/api/window'
-import { getSetting } from '../lib/settings'
+import { getSetting, loadSettings } from '../lib/settings'
 import { IS_PREVIEW } from '../lib/buildProfile'
 
 const UpdateContext = createContext()
@@ -93,10 +93,12 @@ export function UpdateProvider({ children }) {
   useEffect(() => {
     if (checkedRef.current) return
     checkedRef.current = true
-    const autoCheck = getSetting('update_on_startup', true)
-    if (autoCheck) {
-      checkForUpdates()
-    }
+    loadSettings().then(() => {
+      const autoCheck = getSetting('update_on_startup', true)
+      if (autoCheck) {
+        checkForUpdates()
+      }
+    })
   }, [checkForUpdates])
 
   return (

@@ -59,3 +59,19 @@ test('missing DE fields do not erase mirror values', () => {
   assert.equal(merged[key].totalDamage, 10)
   assert.equal(merged[key].icon, '/x')
 })
+
+test('keeps the ExportRailjackWeapons section in the merged weapon file', () => {
+  const railjackKey = '/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierB'
+  const de = {
+    ExportWeapons: [{ uniqueName: key, name: 'Test', totalDamage: 20 }],
+    ExportRailjackWeapons: [{ uniqueName: railjackKey, name: 'Zetki Talyn MK II', productCategory: 'CrewShipWeapons', totalDamage: 239 }],
+  }
+  const { merged, report } = mergeWeapons({}, de)
+  assert.equal(merged[railjackKey].name, 'Zetki Talyn MK II')
+  assert.equal(merged[railjackKey].productCategory, 'CrewShipWeapons')
+  assert.equal(merged[railjackKey].totalDamage, 239)
+  assert.equal(merged[key].totalDamage, 20)
+  assert.equal(report.counts.merged, 2)
+  assert.equal(report.counts.de, 2)
+  assert.equal(report.counts.added, 2)
+})

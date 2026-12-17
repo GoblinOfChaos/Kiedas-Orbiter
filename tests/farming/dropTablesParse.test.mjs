@@ -7,6 +7,7 @@ import {
   realDropRows,
   DropTablesFormatError,
   KNOWN_SECTIONS,
+  sectionKind,
 } from '../../src/lib/deDropTables/parse.js';
 
 const html = readFileSync(new URL('../../src/lib/deDropTables/fixtures/mini.html', import.meta.url), 'utf8');
@@ -25,9 +26,42 @@ test('parses by-source rows with source chance', () => {
   assert.equal(row.sourceChance, 0.5);
 });
 
-test('unknown section id throws a typed error', () => {
-  const bad = html.replace('id="missionRewards"', 'id="missionRewards2"');
-  assert.throws(() => parseDropTablesHtml(bad), (error) => error instanceof DropTablesFormatError && /missionRewards2/.test(error.message));
+// A new bounty table copied in layout from the official page (Tau Fornax, 2026-12).
+const tau = '<h3 id="tauRewards">Tau Fornax Bounty Rewards:</h3><table>'
+  + '<tr><th colspan="3">Level  55 - 60 Tau Fornax Docks Bounty</th></tr>'
+  + '<tr><th colspan="3">Rotation A</th></tr>'
+  + '<tr><td class="pad-cell"></td><th colspan="2">Final stage</th></tr>'
+  + '<tr><td></td><td>Brysko Systems Blueprint</td><td>Uncommon (13.16%)</td></tr>'
+  + '<tr class="blank-row"><td class="blank-row" colspan="3"></td></tr></table>';
+const withSection = (extra) => html.replace('<h3 id="relicRewards"', extra + '<h3 id="relicRewards"');
+
+test('sectionKind knows the documented ids and reads new ids by their name', () => {
+  assert.equal(sectionKind('missionRewards'), 'place');
+  assert.equal(sectionKind('hexRewards'), 'bounty');
+  assert.equal(sectionKind('tauRewards'), 'bounty');
+  assert.equal(sectionKind('weaponByAvatar'), 'source');
+  assert.equal(sectionKind('gearByDrop'), 'item');
+  assert.equal(sectionKind('oddThing'), null);
+});
+
+test('a new bounty table is read with its level, rotation and stage', () => {
+  const parsed = parseDropTablesHtml(withSection(tau));
+  assert.deepEqual(parsed.sections.tauRewards, [{ place: 'Level 55 - 60 Tau Fornax Docks Bounty', rotation: 'Rotation A', stage: 'Final stage', item: 'Brysko Systems Blueprint', rarity: 'Uncommon', chance: 0.1316 }]);
+  assert.deepEqual(parsed.newSections, ['tauRewards']);
+  assert.deepEqual(parsed.unreadSections, []);
+});
+
+test('an unknown section is skipped and named, never fatal', () => {
+  const parsed = parseDropTablesHtml(withSection('<h3 id="oddThing">Odd:</h3><table><tr><td>x</td></tr></table>'));
+  assert.deepEqual(parsed.unreadSections.map((u) => u.section), ['oddThing']);
+  assert.ok(parsed.sections.missionRewards.length > 0);
+});
+
+test('a new section with a row it cannot read is skipped and named', () => {
+  const parsed = parseDropTablesHtml(withSection(tau.replace('Uncommon (13.16%)', 'Uncommon')));
+  assert.equal(parsed.sections.tauRewards, undefined);
+  assert.equal(parsed.unreadSections[0].section, 'tauRewards');
+  assert.match(parsed.unreadSections[0].reason, /rarity/i);
 });
 
 test('unrecognised row shape throws, never skipped', () => {

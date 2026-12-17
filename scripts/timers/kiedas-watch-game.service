@@ -1,0 +1,9 @@
+[Unit]
+Description=Kiedas Orbiter: check the game's published data for new, missing or shrunken items
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/jedwards/kiedas-orbiter/.preview-work/stage4-command-center
+ExecStart=/usr/bin/nice -n 19 /home/jedwards/.nvm/versions/node/v26.13.0/bin/node scripts/watch-run.mjs game
+TimeoutStartSec=600
+MemoryMax=2G

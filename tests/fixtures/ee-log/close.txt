@@ -1,0 +1,1 @@
+288.962 Script [Info]: ProjectionRewardChoice.lua: Relic reward screen shut down

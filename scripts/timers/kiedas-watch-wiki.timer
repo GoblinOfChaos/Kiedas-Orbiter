@@ -1,0 +1,10 @@
+[Unit]
+Description=Kiedas Orbiter: saved wiki update, daily 10:00 Pacific (Wednesday moved to 18:00 Pacific, after the game update)
+
+[Timer]
+OnCalendar=Mon,Tue,Thu,Fri,Sat,Sun *-*-* 10:00:00
+OnCalendar=Wed *-*-* 18:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

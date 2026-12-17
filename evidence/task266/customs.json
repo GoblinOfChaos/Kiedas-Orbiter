@@ -1,0 +1,1364 @@
+{
+ "ExportCustoms": [
+  {
+   "uniqueName": "/Lotus/Characters/Tenno/Accessory/Scarves/GrnBannerScarf/GrnBannerScarfItem",
+   "name": "Vanquished Banner",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Add insult to injury by mocking the Grineer with their own banner.",
+   "wikiPage": true,
+   "wikiIntro": "is a Syandana cosmetic for Warframes. ==Acquisition== Purchaseable from the Market for , or as a bundled item from Echoes Syandana Pack for . ==Variant== * * * * __NOTOC_"
+  },
+  {
+   "uniqueName": "/Lotus/Characters/Tenno/Accessory/Scarves/PrimeScarfD/Cloth/PrimeScarfDItem",
+   "name": "Cycuta Prime Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "An ancient Syandana worn during Tenno purification meditation.",
+   "wikiPage": true,
+   "wikiIntro": "is a Syandana cosmetic for Warframes. ==Acquisition== Acquired by purchasing the Saryn Prime Access, or from Prime Resurgence for 2 when it is in rotation. __NOTOC__"
+  },
+  {
+   "uniqueName": "/Lotus/Characters/Tenno/Accessory/Scarves/U17IntermScarf/IridosUdyatSkin/UdyatPrimeGamingSyandana",
+   "name": "Udyat Iridos Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A unique chrome twist on this flowing ribbon syandana. ",
+   "wikiPage": true,
+   "wikiIntro": "is a Syandana cosmetic for Warframes. ==Acquisition== Purchase from Varzia for 10 . ==Variant== * * __NOTOC__"
+  },
+  {
+   "uniqueName": "/Lotus/Characters/Tenno/Accessory/Scarves/U17IntermScarf/U17IntermScarfItem",
+   "name": "Udyat Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A flowing ribbon of silken fabric, crowned with a star.",
+   "wikiPage": true,
+   "wikiIntro": "is a Syandana cosmetic for Warframes. ==Acquisition== Purchaseable from the Market for , or as a bundled item from Echoes Syandana Pack for . ==Variant== * * __NOTOC__"
+  },
+  {
+   "uniqueName": "/Lotus/Characters/Tenno/Accessory/Scarves/U17TnoCape/LotusCapeItem",
+   "name": "Nelumbo Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Worn to honor The Lotus.",
+   "wikiPage": true,
+   "wikiIntro": "is a Syandana cosmetic for Warframes. ==Acquisition== Purchaseable from the Market for , or as a bundled item from Echoes Syandana Pack for . __NOTOC__"
+  },
+  {
+   "uniqueName": "/Lotus/Characters/Tenno/Accessory/Scarves/U17TnoCape/U17TnoCapeItem",
+   "name": "Izvara Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "The exclusive garment of Tenno chosen to protect the Orokin Council of Executors.",
+   "wikiPage": true,
+   "wikiIntro": "is a Syandana cosmetic for Warframes. ==Acquisition== Purchaseable from the Market for , or as a bundled item from Echoes Syandana Pack for . ==Variant== * * * __NOTOC__"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/BodyTypes/CatbrowPetKittenBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/BodyTypes/CatbrowPetKittenVampireBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/BodyTypes/CatbrowPetRegularFemaleBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/BodyTypes/CatbrowPetRegularMaleBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/BodyTypes/CatbrowPetVampireFemaleBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/BodyTypes/CatbrowPetVampireMaleBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/BodyTypes/InfestedCatbrowPetKittenBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/BodyTypes/InfestedCatbrowPetRegularFemaleBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/BodyTypes/InfestedCatbrowPetRegularMaleBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/Patterns/CatbrowPetPatternA",
+   "name": "Hyacinth Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "An intricate fur pattern for your Kavat.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/Patterns/CatbrowPetPatternB",
+   "name": "Strix Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "An intricate fur pattern for your Kavat.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/Patterns/CatbrowPetPatternC",
+   "name": "Nesyr Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "An intricate fur pattern for your Kavat.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/Patterns/CatbrowPetPatternD",
+   "name": "Krest Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "An intricate fur pattern for your Kavat.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/Patterns/CatbrowPetPatternHyekka",
+   "name": "Hyekka Furless Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A degenerated furless pattern for your Kavat.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/Patterns/CatbrowPetPatternVampire",
+   "name": "Vasca Kavat Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A distinctive fur pattern for a Vasca kavat.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/Patterns/DuviriCatbrowPattern",
+   "name": "Kexat Skin",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Bring ‘The Tales of Duviri' back to the Origin System with this Kexat skin for your Kavat.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/Patterns/EntratiCatbrowPattern",
+   "name": "Kalymos Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Give your Kavat the look of Albrecht Entrati’s loyal companion, Kalymos.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/Patterns/FeralCatbrowPattern",
+   "name": "Moonless Kavat Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A kavat pattern ideal for the nighttime hunt.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/BodyTypes/ChargerKubrowPetCubBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/BodyTypes/InfestedKubrowPetCubBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/BodyTypes/InfestedKubrowPetFemaleBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/BodyTypes/InfestedKubrowPetMaleBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/BodyTypes/KubrowPetCubBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/BodyTypes/KubrowPetHeavyBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/BodyTypes/KubrowPetRegularFemaleBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/BodyTypes/KubrowPetRegularMaleBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/BodyTypes/KubrowPetThinBodyCustomization",
+   "name": "Helmet Or Syandana",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/DrahkKubrowPattern",
+   "name": "Drahk Kubrow Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "This mastiff can take it, and dish it out.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/FeralKubrowPattern",
+   "name": "Underbrush Kubrow Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "First silence, then the snapping of a twig, then death.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/HelminthPetPatternClassic",
+   "name": "Helminth Degenerate Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A degenerated strain of the Helminth Charger.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternA",
+   "name": "Striped Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A striped fur pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternB",
+   "name": "Patchy Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A patchy fur pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternC",
+   "name": "Hound Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A bold fur pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternCephalon",
+   "name": "Neura Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Eye-catching and asymmetrical Kubrow fur-patterning straight from the Weave.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternD",
+   "name": "Domino Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A fur pattern with distinctive marking around the face.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternDiamond",
+   "name": "Atrox Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A diamond fur pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternDuviriWolf",
+   "name": "Fabled Kubrow Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A fur pattern commissioned by Euleria Entrati to manifest a creature from the storybook, Tales of Duviri.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternE",
+   "name": "Merle Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A spotted fur pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternF",
+   "name": "Lotus Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A fur pattern with distinctive marking around the face.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternG",
+   "name": "Mottled Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A fur pattern with scattered spots.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternH",
+   "name": "Brindle Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A fur pattern with striped markings.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternHelminthDeluxe",
+   "name": "Helminth Charger Metus Skin",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Nidus Phryke’s loyal beast. This skin can be applied to any Kubrow.",
+   "wikiPage": true,
+   "wikiIntro": "{{Skinbox | image = HelminthChargerMetusSkin.png | Usage = Kubrows | Introduced = July 26th, 2018 | Acquisition = Nidus Phryke Collection | Price = }} The is a Deluxe Ski"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternI",
+   "name": "Tigrol Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A striped fur pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternLiquid",
+   "name": "Arklut Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A flowing fur pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternPrimeA",
+   "name": "Kavasa Prime Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Revives the markings of a rare and noble Orokin breed.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternPrimeTraderA",
+   "name": "Nexus Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A unique fur pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternXmasA",
+   "name": "Nart-Deer Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A festive pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternXmasB",
+   "name": "Nistlebrush Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A festive pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/KubrowPetPatternXmasC",
+   "name": "Crimson Nose Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "A festive pattern for your Kubrow.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/Patterns/WukongPrimeKubrowPattern",
+   "name": "Tang Prime Kubrow Fur Pattern",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "The product of untold generations of selective breeding, coupled with multifold iterations of Orokin bioengineering, created this: the Tang ",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/LotusArchwingCustomization",
+   "name": "LotusArchwingCustomization",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/LotusCompanionCustomization",
+   "name": "LotusCompanionCustomization",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/LotusEmptyCompanionCustomization",
+   "name": "LotusEmptyCompanionCustomization",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/LotusOperatorCustomization",
+   "name": "LotusOperatorCustomization",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/LotusSpecterCustomization",
+   "name": "LotusSpecterCustomization",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/LotusWarframeCustomization",
+   "name": "LotusWarframeCustomization",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/LotusWeaponCustomization",
+   "name": "LotusWeaponCustomization",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/MoaPets/BryskoHoundSkin",
+   "name": "Laika Hound Skin",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "Grant any Hound the look of Brysko’s loyal companion with this skin.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Frost/FrostPrimeBodyCoat",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Frost/FrostPrimeLegsCoat",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Kahl/KahlBody",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Beards/Beard001Cap",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Facial hair for Drifter.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Beards/BeardA",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Facial hair for Drifter.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Beards/BeardB",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Facial hair for Drifter.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Beards/BeardC",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Facial hair for Drifter.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Beards/BeardD",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Facial hair for Drifter.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Beards/BeardE",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Facial hair for Drifter.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Beards/BeardN",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Facial hair for Drifter.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Bodies/FemaleBody",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Bodies/MaleBody",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadA",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadB",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadC",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadD",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadE",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadF",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadG",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadH",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadI",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadJ",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadK",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadL",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultFemaleHeadM",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadA",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadB",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadC",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadD",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadE",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadF",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadG",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadH",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadI",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadJ",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadK",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadL",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/AdultMaleHeadM",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadA",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadB",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadC",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadD",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadE",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadF",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadG",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadH",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadI",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadJ",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadK",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadL",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/FemaleHeadM",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadA",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadB",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadC",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadD",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadE",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadF",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadG",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadH",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadI",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadJ",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadK",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadL",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Operator/Heads/MaleHeadM",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Item to be infused",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Priest/HarrowGeminiHelmetForHat",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Weapons/UnrealTournament/DrakgoonFlakCannonSkinPrimaryProjectileSkin",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Weapons/UnrealTournament/OgrisRocketLauncherSkinPrimaryProjectileSkin",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Weapons/UnrealTournament/StahltaShockRifleSkinPrimaryProjectileSkin",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Upgrades/Skins/Weapons/UnrealTournament/StahltaShockRifleSkinSecondaryProjectileSkin",
+   "name": "",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Tenno/Melee/AxeML/StavikaDualSwordSkin",
+   "name": "Dual Swords Stavika Skin",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "One of the very first dual swords designed exclusively for Tenno use, thought to be commissioned by the House of Stavika.",
+   "wikiPage": true,
+   "wikiIntro": "{{Skinbox | image = DualSwordsStavikaSkin.png | Usage = Dual Swords | Type = Weapon Skin | Introduced = March 16, 2022 | Acquisition = Nightwave: Nora's Mix Volume 1 (Ran"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Tenno/Melee/Swords/TnRevenantDeluxe2HKatana/TnRevenantDeluxe2HKatanaSkin",
+   "name": "Orison Two-Handed Nikana Skin",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Take up a sacred duty and defend the treasures of the Void with this weapon skin.",
+   "wikiPage": true,
+   "wikiIntro": "{{Skinbox | image = OrisonTwo-HandedNikanaSkin.png | Usage = Two-Handed Nikana | Introduced = | Acquisition = Revenant Mephisto Collection | Price = }} The is a Deluxe Sk"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Tenno/Melee/Swords/TnShinaiSword/TnShinaiSwordSkin",
+   "name": "Tannukai Longsword Skin",
+   "productCategory": "WeaponSkins",
+   "parentName": "",
+   "rarity": "",
+   "description": "Give any longsword the appearance of a masterwork training weapon. A surface of lacquered wood and gold leaf may conceal a hard-biting edge.",
+   "wikiPage": true,
+   "wikiIntro": "{{Skinbox | name = Tannukai Longsword Skin | image = TannukaiLongswordSkin.png | Usage = Sword | Introduced = | Acquisition = Baro Ki'Teer | Retired = }} The Tannukai Lon"
+  }
+ ]
+}

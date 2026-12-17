@@ -133,6 +133,7 @@ export default function SettingsScreen() {
     exportData, inventoryData, dropIndex, recipeResultIndex, exaltedWeaponIndex, marketIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, exportVendorIndex, alwaysAvailableIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, relicStateIndex, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, exportComponentIndex } = useMonitoring();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [linkError, setLinkError] = useState(null);
   const [scannerStatus, setScannerStatus] = useState('idle'); // 'idle' | 'waiting' | 'active'
   const [localeLoading, setLocaleLoading] = useState(false);
   const { t } = useUi();
@@ -223,9 +224,15 @@ export default function SettingsScreen() {
     }
   };
 
-  const handleDownloadUpdate = (url) => {
-    if (url) {
-      invoke('open_url', { url });
+  const handleDownloadUpdate = async (url) => {
+    if (!url) return;
+    setLinkError(null);
+    try {
+      await invoke('open_url', { url });
+    } catch (err) {
+      const message = typeof err === 'string' ? err : err?.message || String(err);
+      console.error('Failed to open update download link:', err);
+      setLinkError(message);
     }
   };
 
@@ -584,15 +591,16 @@ export default function SettingsScreen() {
   const handleTestNotification = (position, delay = 0) => {
     setTimeout(() => {
       // Every real notification path (MonitoringContext.jsx) pairs
-      // play_notification_sound with show_notification - this test button
-      // only ever called the latter, so it always showed the toast with no
-      // sound, unlike what it's meant to be previewing.
+      // play_notification_sound with a silent show_notification so the
+      // sound is played exactly once (the Rust side would otherwise play
+      // it a second time).
       const sound = getSetting('notif_sound', 'notification1.wav');
       invoke('play_notification_sound', { sound }).catch(console.error);
       invoke('show_notification', {
         title: 'Foundry Complete',
         message: 'Harrow Chassis has finished crafting and is ready to claim.',
-        position
+        position,
+        silent: true
       }).catch(console.error);
     }, delay);
   };
@@ -611,9 +619,10 @@ export default function SettingsScreen() {
     'Vasto Prime Receiver'];
 
     try {
+      await invoke('show_test_overlay_window', { label: 'overlay-relic' });
       await invoke('relay_event', {
         event: 'scanner-relic-phase-start',
-        payload: { squad_size: 4 }
+        payload: { squad_size: 4, test_overlay: true }
       });
       // The overlay discards overlay-update-ocr events until its `data` state
       // is non-null (see RelicRewardOverlay.jsx), which only overlay-update-relics
@@ -638,6 +647,35 @@ export default function SettingsScreen() {
     } catch (err) {
       console.error(err);
     }
+  };
+
+  const relicChoiceTestTimerRef = useRef(null);
+  const handleTestRelicChoice = async () => {
+    // Made-up display rows (not game facts): one row per era, same shape the real relic picker builds.
+    const by_era = [
+      { era: 'Lith', ducat: { name: 'Lith S9', value: 24.5 }, plat: { name: 'Lith B6', value: 12 }, missing: { name: 'Lith S9', count: 2 } },
+      { era: 'Meso', ducat: { name: 'Meso N16', value: 31 }, plat: { name: 'Meso V9', value: 16.5 }, missing: { name: 'Meso N16', count: 1 } },
+      { era: 'Neo', ducat: { name: 'Neo T7', value: 28 }, plat: { name: 'Neo S14', value: 14 }, missing: null },
+      { era: 'Axi', ducat: { name: 'Axi G12', value: 36.5 }, plat: { name: 'Axi P6', value: 21 }, missing: { name: 'Axi G12', count: 3 } }
+    ];
+    try {
+      clearTimeout(relicChoiceTestTimerRef.current);
+      await invoke('show_test_overlay_window', { label: 'overlay-relic-picker' });
+      await invoke('relay_event', { event: 'relic-picker-data', payload: { by_era } });
+      // The real pop-up closes when the game sends relic-picker-closed; the sample closes itself after 8 seconds.
+      relicChoiceTestTimerRef.current = setTimeout(() => {
+        invoke('relay_event', { event: 'relic-picker-closed', payload: {} }).catch(console.error);
+      }, 8000);
+    } catch (err) { console.error(err); }
+  };
+
+  const handleTestRiven = async (cards) => {
+    try {
+      await invoke('hide_overlay_window', { label: 'overlay-riven-new' });
+      await invoke('show_test_overlay_window', { label: 'overlay-riven-current' });
+      if (cards === 2) await invoke('show_test_overlay_window', { label: 'overlay-riven-new' });
+      await invoke('relay_event', { event: 'riven-test-card', payload: { cards } });
+    } catch (err) { console.error(err); }
   };
 
   return <>
@@ -705,7 +743,7 @@ export default function SettingsScreen() {
                   {/* Accessibility Badge */}
                   {th.badge && (
                     <span
-                      className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-wider leading-none shadow-sm"
+                      className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-wider leading-none shadow-xs"
                       style={{
                         backgroundColor: 'var(--color-accent)',
                         color: 'var(--color-bg)',
@@ -751,7 +789,7 @@ export default function SettingsScreen() {
               <h2 className="text-lg font-semibold uppercase tracking-tight">{t('settings.cursor')}</h2>
             </div>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4" data-preview-settings-row={IS_PREVIEW ? 'cursor' : undefined}>
             {['system', 'default', 'retro'].map((cs) =>
             <button
               key={cs}
@@ -865,6 +903,9 @@ export default function SettingsScreen() {
 
 
               </button>
+              <button onClick={handleTestRelicChoice} className="py-2 px-3 rounded-lg border text-xs font-black uppercase tracking-wider transition-all bg-kronos-panel/20 border-white/5 text-kronos-dim hover:border-white/20">{t('settings.test_relic_picker_overlay')}</button>
+              <button onClick={() => handleTestRiven(1)} className="py-2 px-3 rounded-lg border text-xs font-black uppercase tracking-wider transition-all bg-kronos-panel/20 border-white/5 text-kronos-dim hover:border-white/20">{t('settings.test_riven_overlay_1')}</button>
+              <button onClick={() => handleTestRiven(2)} className="py-2 px-3 rounded-lg border text-xs font-black uppercase tracking-wider transition-all bg-kronos-panel/20 border-white/5 text-kronos-dim hover:border-white/20">{t('settings.test_riven_overlay_2')}</button>
             </div>
           </div>
 
@@ -876,7 +917,7 @@ export default function SettingsScreen() {
               <div className="p-3 bg-kronos-panel/20 rounded-lg border border-white/5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <div className={`w-2 h-2 rounded-full flex-shrink-0 transition-all duration-500 ${monitorResult === 'success' ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.7)]' :
+                    <div className={`w-2 h-2 rounded-full shrink-0 transition-all duration-500 ${monitorResult === 'success' ? 'bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.7)]' :
                     monitorResult === 'cached' ? 'bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.7)]' :
                     monitorResult === 'error' ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.7)]' :
                     'bg-zinc-600'}`
@@ -923,7 +964,7 @@ export default function SettingsScreen() {
               <div className="p-3 bg-kronos-panel/20 rounded-lg border border-white/5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className={`w-2 h-2 rounded-full flex-shrink-0 transition-colors duration-700 ${scannerStatus === 'active' ? 'bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.9)]' :
+                    <div className={`w-2 h-2 rounded-full shrink-0 transition-colors duration-700 ${scannerStatus === 'active' ? 'bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.9)]' :
                     scannerStatus === 'waiting' ? 'bg-yellow-400 shadow-[0_0_5px_rgba(250,204,21,0.7)] animate-pulse' :
                     scannerStatus === 'stale_offset' ? 'bg-red-500 shadow-[0_0_6px_rgba(239,68,68,0.8)]' :
                     'bg-zinc-700'}`
@@ -949,14 +990,14 @@ export default function SettingsScreen() {
           <div className="mb-4 pt-4 border-t border-white/5">
             <p className="text-sm font-black uppercase tracking-widest text-kronos-dim mb-3">{t('settings.game_assets')}</p>
             <div className="p-3 bg-kronos-panel/20 rounded-lg border border-white/5">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
                 <div className="flex-1 flex gap-2" data-preview-settings-row={IS_PREVIEW ? 'cache-path' : undefined}>
                   <input
                     type="text"
                     value={warframeCachePath}
                     readOnly
                     placeholder={t('settings.cache_folder_placeholder')}
-                    className="flex-1 glass-panel rounded-lg px-4 py-2 text-xs font-mono focus:outline-none focus:glow-border" />
+                    className="flex-1 min-w-0 glass-panel rounded-lg px-4 py-2 text-xs font-mono focus:outline-hidden focus:glow-border" />
                   
                   <Button variant="secondary" onClick={handleBrowseCache} className="px-3">
                     <FolderOpen size={16} className="mr-2" />{t('ui.setup.browse')}
@@ -964,7 +1005,7 @@ export default function SettingsScreen() {
                   </Button>
                 </div>
               </div>
-              <div className="mt-3 flex flex-col sm:flex-row gap-4 text-[10px] text-zinc-500 uppercase leading-relaxed font-bold">
+              <div className="mt-3 flex flex-col sm:flex-row gap-4 text-[10px] text-zinc-500 uppercase leading-relaxed font-bold" data-preview-settings-row={IS_PREVIEW ? 'common-paths' : undefined}>
                 <div>
                   <p className="text-zinc-400 mb-1 tracking-widest">{t('settings.common_windows_path')}</p>
                   <p className="font-mono text-kronos-accent/70">steamapps\common\Warframe\Cache.Windows</p>
@@ -981,10 +1022,10 @@ export default function SettingsScreen() {
               <p className="text-[10px] text-kronos-dim leading-relaxed mb-3">
                 {t('settings.ee_log_path_hint')}
               </p>
-              <div className="flex gap-2">
+              <div className="flex gap-2" data-preview-settings-row={IS_PREVIEW ? 'cache-path' : undefined}>
                 <input
                   type="text"
-                  className="flex-1 h-10 bg-black/40 border border-white/10 rounded-lg px-3 text-sm font-mono text-kronos-dim focus:outline-none focus:border-kronos-accent/50 transition-colors"
+                  className="flex-1 min-w-0 h-10 bg-black/40 border border-white/10 rounded-lg px-3 text-sm font-mono text-kronos-dim focus:outline-hidden focus:border-kronos-accent/50 transition-colors"
                   placeholder="e.g. /home/user/.steam/steam/steamapps/compatdata/230410/pfx/drive_c/users/steamuser/AppData/Local/Warframe/EE.log"
                   value={eeLogPath}
                   onChange={(e) => handleEeLogPathChange(e.target.value)}
@@ -1044,7 +1085,7 @@ export default function SettingsScreen() {
                       setSetting('fissure_ui_scale', clamped);
                       invoke('set_fissure_ui_scale', { scale: clamped }).catch(console.error);
                     }}
-                    className="w-full rounded-lg pl-3 pr-8 py-2 text-right text-xs font-mono font-bold focus:outline-none focus:border-white/20 bg-black/20 border border-white/10 text-white" />
+                    className="w-full rounded-lg pl-3 pr-8 py-2 text-right text-xs font-mono font-bold focus:outline-hidden focus:border-white/20 bg-black/20 border border-white/10 text-white" />
                   
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-black text-kronos-dim font-mono pointer-events-none">%</span>
                 </div>
@@ -1081,7 +1122,7 @@ export default function SettingsScreen() {
                       const val = e.target.value;
                       handleSetTargetMonitor(parseInt(val));
                     }}
-                    className={`w-48 kronos-select text-xs font-mono font-bold bg-black/20 border-white/10 text-white rounded-lg px-2 py-1.5 focus:outline-none ${autoMonitor ? 'opacity-40' : ''}`}>
+                    className={`w-48 kronos-select text-xs font-mono font-bold bg-black/20 border-white/10 text-white rounded-lg px-2 py-1.5 focus:outline-hidden ${autoMonitor ? 'opacity-40' : ''}`}>
                     
                     {availableMonitors.map((mon) =>
                     <option key={mon.index} value={mon.index}>
@@ -1110,7 +1151,7 @@ export default function SettingsScreen() {
 
         {/* Game Locale */}
         <Card glow className="p-5" id={IS_PREVIEW ? 'preview-settings-language' : undefined} data-preview-settings-section={IS_PREVIEW ? 'language' : undefined}>
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center gap-3 mb-6" data-preview-settings-row={IS_PREVIEW ? 'language' : undefined}>
             <div>
               <h2 className="text-xl font-black uppercase tracking-tight">{t('game_language')}</h2>
               <p className="text-[10px] text-kronos-dim uppercase font-bold tracking-widest mt-0.5">
@@ -1125,11 +1166,22 @@ export default function SettingsScreen() {
                 // A rejected check_exports must still reload: without this the
                 // full-screen loading overlay never clears and the app is stuck
                 // until it's force-quit. Matches SetupScreen's handleLocaleChange.
+                let checkTimeout;
                 try {
                   await setSetting('gameLocale', locale);
-                  await invoke('check_exports', { locale, force: true });
+                  await Promise.race([
+                    invoke('check_exports', { locale, force: true }),
+                    new Promise((resolve) => {
+                      checkTimeout = setTimeout(() => {
+                        console.error('Language data check timed out after 120 s; reloading anyway');
+                        resolve();
+                      }, 120000);
+                    }),
+                  ]);
                 } catch (err) {
                   console.error('Failed to switch game language:', err);
+                } finally {
+                  clearTimeout(checkTimeout);
                 }
                 await safeReload();
               }} />
@@ -1139,7 +1191,7 @@ export default function SettingsScreen() {
 
                 {/* Feature Guide & Support */}
         <Card glow className="p-5" id={IS_PREVIEW ? 'preview-settings-help' : undefined} data-preview-settings-section={IS_PREVIEW ? 'help' : undefined}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4" data-preview-settings-row={IS_PREVIEW ? 'help' : undefined}>
             <div className="flex items-center gap-3">
               <Compass className="text-kronos-accent" size={28} />
               <div>
@@ -1152,28 +1204,28 @@ export default function SettingsScreen() {
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setShowGuideModal(true)}
-                className="py-2.5 px-4 rounded-xl border border-kronos-accent/30 bg-kronos-accent/15 text-kronos-accent text-xs font-black uppercase tracking-wider hover:bg-kronos-accent/25 transition-all flex items-center justify-center gap-2 flex-shrink-0"
+                className="py-2.5 px-4 rounded-xl border border-kronos-accent/30 bg-kronos-accent/15 text-kronos-accent text-xs font-black uppercase tracking-wider hover:bg-kronos-accent/25 transition-all flex items-center justify-center gap-2 shrink-0"
               >
                 <BookOpen size={16} />
                 {t('settings.feature_guide_button')}
               </button>
               <button
                 onClick={() => setShowBugModal(true)}
-                className="py-2.5 px-4 rounded-xl border border-red-500/30 bg-red-500/15 text-red-400 text-xs font-black uppercase tracking-wider hover:bg-red-500/25 transition-all flex items-center justify-center gap-2 flex-shrink-0"
+                className="py-2.5 px-4 rounded-xl border border-red-500/30 bg-red-500/15 text-red-400 text-xs font-black uppercase tracking-wider hover:bg-red-500/25 transition-all flex items-center justify-center gap-2 shrink-0"
               >
                 <Bug size={16} />
                 {t('settings.report_issue_button')}
               </button>
               <button
                 onClick={handleReloadUi}
-                className="py-2.5 px-4 rounded-xl border border-kronos-accent/30 bg-kronos-accent/15 text-kronos-accent text-xs font-black uppercase tracking-wider hover:bg-kronos-accent/25 transition-all flex items-center justify-center gap-2 flex-shrink-0"
+                className="py-2.5 px-4 rounded-xl border border-kronos-accent/30 bg-kronos-accent/15 text-kronos-accent text-xs font-black uppercase tracking-wider hover:bg-kronos-accent/25 transition-all flex items-center justify-center gap-2 shrink-0"
               >
                 <RefreshCw size={16} />
                 {t('settings.reload_ui_button')}
               </button>
               <button
                 onClick={handleExportAcquisitionCoverageReport}
-                className="py-2.5 px-4 rounded-xl border border-kronos-accent/30 bg-kronos-accent/15 text-kronos-accent text-xs font-black uppercase tracking-wider hover:bg-kronos-accent/25 transition-all flex items-center justify-center gap-2 flex-shrink-0"
+                className="py-2.5 px-4 rounded-xl border border-kronos-accent/30 bg-kronos-accent/15 text-kronos-accent text-xs font-black uppercase tracking-wider hover:bg-kronos-accent/25 transition-all flex items-center justify-center gap-2 shrink-0"
               >
                 <FileSearch size={16} />
                 {t('settings.acquisition_coverage_button')}
@@ -1331,12 +1383,12 @@ export default function SettingsScreen() {
             <div className="p-3 rounded-xl bg-kronos-accent/10 border border-kronos-accent/20">
               <FolderOpen className="text-kronos-accent" size={24} />
             </div>
-            <div className="flex-1 flex items-start justify-between">
-              <div>
+            <div className="flex-1 min-w-0 flex items-start justify-between gap-3" data-preview-settings-row={IS_PREVIEW ? 'safe-mode' : undefined}>
+              <div className="min-w-0">
                 <h2 className="text-xl font-black uppercase tracking-tight">{t('settings.safe_mode_tracking')}</h2>
                 <p className="text-xs text-kronos-dim mt-1">{t('settings.safe_mode_tracking_desc')}</p>
               </div>
-              <Toggle checked={useEELog} onChange={handleUseEELogChange} />
+              <div className="shrink-0"><Toggle checked={useEELog} onChange={handleUseEELogChange} /></div>
             </div>
           </div>
 
@@ -1348,8 +1400,8 @@ export default function SettingsScreen() {
             <div className="p-3 rounded-xl bg-kronos-accent/10 border border-kronos-accent/20">
               <RefreshCw className="text-kronos-accent" size={24} />
             </div>
-            <div className="flex-1">
-              <h2 className="text-xl font-black uppercase tracking-tight">Warframe.Market</h2>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-xl font-black uppercase tracking-tight wrap-break-word">Warframe.Market</h2>
               <p className="text-xs text-kronos-dim mt-1">{t('settings.wfm_card_desc')}</p>
             </div>
           </div>
@@ -1362,7 +1414,7 @@ export default function SettingsScreen() {
               </p>
               <input
                 type="password"
-                className="w-full h-10 bg-black/40 border border-white/10 rounded-lg px-3 text-sm font-mono text-kronos-dim focus:outline-none focus:border-kronos-accent/50 transition-colors"
+                className="w-full h-10 bg-black/40 border border-white/10 rounded-lg px-3 text-sm font-mono text-kronos-dim focus:outline-hidden focus:border-kronos-accent/50 transition-colors"
                 placeholder="JWT eyJhbGciOiJIUzI1NiIs..."
                 value={wfmToken}
                 onChange={(e) => handleWfmTokenChange(e.target.value)}
@@ -1382,7 +1434,7 @@ export default function SettingsScreen() {
               </div>
 
               <div className="bg-kronos-panel/30 rounded-xl p-4 border border-white/5 space-y-3">
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center justify-between mb-2" data-preview-settings-row={IS_PREVIEW ? 'updates' : undefined}>
                   <p className="text-[10px] font-black uppercase tracking-widest text-kronos-dim">{t('settings.version')}
                     {version}
                   </p>
@@ -1433,6 +1485,12 @@ export default function SettingsScreen() {
 
                   </button>
                   }
+                  </div>
+                }
+                {linkError &&
+                <div role="alert" className="p-2.5 rounded-lg bg-red-950/80 border border-red-500/30 text-red-300 text-xs flex items-center justify-between gap-2">
+                    <span>{linkError}</span>
+                    <button type="button" onClick={() => setLinkError(null)} className="text-red-300 hover:text-white px-1 cursor-pointer">×</button>
                   </div>
                 }
 
@@ -1508,7 +1566,7 @@ export default function SettingsScreen() {
 
       {/* Locale change loading overlay */}
       {localeLoading &&
-    <div className="fixed inset-0 z-[9999] bg-black/80 flex items-center justify-center">
+    <div className="fixed inset-0 z-9999 bg-black/80 flex items-center justify-center">
           <div className="text-center">
             <div className="w-8 h-8 border-2 border-kronos-accent border-t-transparent rounded-full animate-spin mx-auto mb-4" />
             <p className="text-sm font-bold text-white uppercase tracking-widest">{t('changing_language')}</p>

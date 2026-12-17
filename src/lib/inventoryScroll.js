@@ -49,11 +49,18 @@ export function getGridColumnCount({ containerWidth, minCardWidth, gap = 0 }) {
   return Math.max(1, Math.floor((width + columnGap) / (minimum + columnGap)));
 }
 
-export function getVirtualScrollModel({ itemCount, columns, rowStride, bottomPadding = 0 }) {
+export function getVirtualScrollModel({ itemCount, columns, rowStride, rowStrides = null, bottomPadding = 0 }) {
   const items = Math.max(0, Math.floor(finiteNumber(itemCount)));
   const columnCount = Math.max(1, Math.floor(finiteNumber(columns, 1)));
   const rowCount = Math.ceil(items / columnCount);
-  const rootHeight = getVirtualRootHeight({ rowCount, rowStride, bottomPadding });
+  const rowOffsets = [0];
+  for (let row = 0; row < rowCount; row += 1) {
+    const measured = rowStrides?.get(row);
+    rowOffsets.push(rowOffsets[row] + Math.max(1, finiteNumber(measured, finiteNumber(rowStride))));
+  }
+  const rootHeight = rowStrides
+    ? rowOffsets[rowCount] + (rowCount ? Math.max(0, finiteNumber(bottomPadding)) : 0)
+    : getVirtualRootHeight({ rowCount, rowStride, bottomPadding });
   return {
     itemCount: items,
     columns: columnCount,
@@ -61,7 +68,49 @@ export function getVirtualScrollModel({ itemCount, columns, rowStride, bottomPad
     rowStride: Math.max(0, finiteNumber(rowStride)),
     bottomPadding: Math.max(0, finiteNumber(bottomPadding)),
     rootHeight,
+    rowOffsets,
   };
+}
+
+export function getVirtualRowAtOffset({ rowOffsets }, scrollTop) {
+  let low = 0;
+  let high = Math.max(0, rowOffsets.length - 2);
+  const top = Math.max(0, finiteNumber(scrollTop));
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if (rowOffsets[middle] <= top) low = middle;
+    else high = middle - 1;
+  }
+  return low;
+}
+
+export function getVirtualRowWindow(model, { scrollTop, viewportHeight, overscan = 0 }) {
+  const firstRow = Math.max(0, getVirtualRowAtOffset(model, scrollTop) - overscan);
+  const lastRow = Math.min(model.rowCount,
+    getVirtualRowAtOffset(model, finiteNumber(scrollTop) + Math.max(0, finiteNumber(viewportHeight))) + 1 + overscan);
+  return { firstRow, lastRow, top: model.rowOffsets[firstRow] };
+}
+
+export function shouldRestoreInventoryAnchor({ firstItemIndex, offset = 0, atEnd = false }) {
+  return atEnd || firstItemIndex > 0 || offset > 0;
+}
+
+export function getAnchoredScrollTop(model, { firstItemIndex, offset = 0, atEnd = false, viewportHeight }) {
+  if (atEnd) return Math.max(0, model.rootHeight - Math.max(0, finiteNumber(viewportHeight)));
+  const row = Math.min(Math.max(0, model.rowCount - 1), Math.floor(Math.max(0, firstItemIndex) / model.columns));
+  const rowTop = getScrollTopForFirstItem({ ...model, firstItemIndex });
+  const maximumOffset = Math.max(0, (model.rowOffsets[row + 1] ?? rowTop) - rowTop - 1);
+  return rowTop + Math.min(maximumOffset, Math.max(0, finiteNumber(offset)));
+}
+
+export function measureInventoryRows(heights, columns, gap) {
+  const strides = new Map();
+  heights.forEach((height, index) => {
+    if (height <= 0) return;
+    const row = Math.floor(index / columns);
+    strides.set(row, Math.max(strides.get(row) ?? 0, height + gap));
+  });
+  return strides;
 }
 
 export function settleScrollJump({ container, getTarget, requestAnimationFrame, maxPasses = 6 }) {
@@ -118,10 +167,11 @@ export function getMeasuredRowStride(measuredCardHeight, rowGap, fallback) {
   return cardHeight + Math.max(0, finiteNumber(rowGap, 0));
 }
 
-export function getScrollTopForFirstItem({ firstItemIndex, columns, rowStride }) {
+export function getScrollTopForFirstItem({ firstItemIndex, columns, rowStride, rowOffsets }) {
   const itemIndex = Math.max(0, Math.floor(finiteNumber(firstItemIndex)));
   const columnCount = Math.max(1, Math.floor(finiteNumber(columns, 1)));
-  return Math.floor(itemIndex / columnCount) * Math.max(0, finiteNumber(rowStride));
+  const row = Math.floor(itemIndex / columnCount);
+  return rowOffsets?.[Math.min(row, rowOffsets.length - 1)] ?? row * Math.max(0, finiteNumber(rowStride));
 }
 
 export function getVirtualRootHeight({ rowCount, rowStride, bottomPadding = 0 }) {

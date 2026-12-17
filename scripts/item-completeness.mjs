@@ -6,6 +6,15 @@ const { parseInventory, isExcludedInventoryResourceEntry, resourceFamilyForParen
 const { getRelicCatalog, parseRelicName } = await import('../src/lib/relicParser.js')
 const { resolveAnyImage, resolveNode } = await import('../src/lib/warframeUtils.js')
 const { buildDropIndex } = await import('../src/lib/dropsParser.js')
+const { baseAppearanceSet } = await import('../src/lib/cosmeticType.js')
+
+const NOT_APPLICABLE = 'not applicable'
+const checksPass = (checks) => Object.values(checks).every(value => value === true || value === NOT_APPLICABLE)
+const hiddenItemsCache = new WeakMap()
+function hiddenItems(harness) {
+  if (!hiddenItemsCache.has(harness)) hiddenItemsCache.set(harness, new Set([...baseAppearanceSet(harness.exportsBundle)].map(canonicalPath)))
+  return hiddenItemsCache.get(harness)
+}
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const canaryFile = path.join(REPO, 'scripts/item-completeness.canaries.json')
@@ -182,8 +191,17 @@ function categoryFor(harness, uniqueName) {
   return 'unknown'
 }
 
+const catalogCache = new WeakMap()
 function findCatalogItem(parsed, uniqueName) {
-  return Object.values(parsed).flatMap((value) => Array.isArray(value) ? value : []).find((item) => canonicalPath(item?.unique_name) === canonicalPath(uniqueName))
+  if (!catalogCache.has(parsed)) {
+    const entries = new Map()
+    for (const value of Object.values(parsed)) for (const item of Array.isArray(value) ? value : []) {
+      const key = canonicalPath(item?.unique_name)
+      if (!entries.has(key)) entries.set(key, item)
+    }
+    catalogCache.set(parsed, entries)
+  }
+  return catalogCache.get(parsed).get(canonicalPath(uniqueName))
 }
 
 function itemName(harness, uniqueName, entry) {
@@ -223,7 +241,7 @@ function dropIndexFor(harness) {
   return index
 }
 
-async function buildAcquisition(harness, item, name, recipeResultIndex = null, dropIndex = null) {
+export async function buildAcquisition(harness, item, name, recipeResultIndex = null, dropIndex = null) {
   try {
     const { getAcquisitionInfo } = await import('../src/lib/acquisitionInfo.js')
     if (!recipeResultIndex) {
@@ -257,8 +275,11 @@ async function buildAcquisition(harness, item, name, recipeResultIndex = null, d
     const labelled = sources.every((source) => source && typeof source.source === 'string' && source.source.trim() && LABEL_FIELDS.some((key) => typeof source[key] === 'string' && source[key].trim()))
     const chances = sources.map((source) => Number(source.chance)).filter(Number.isFinite)
     const sorted = chances.every((chance, index) => index === 0 || chances[index - 1] >= chance)
-    const valid = labelled && sorted
-    return { pass: valid, ran: true, honestEmpty: !result || sources.length === 0, result, cannot: valid ? null : 'drawer returned an unlabelled or unsorted acquisition source' }
+    const honestEmpty = sources.length === 0 || sources.every(source => source?.type === 'unresearched' && !source.text?.trim())
+    const valid = !honestEmpty && labelled && sorted
+    return { pass: valid, ran: true, honestEmpty, result,
+      reason: honestEmpty ? 'no way-to-get line' : null,
+      cannot: honestEmpty || valid ? null : 'drawer returned an unlabelled or unsorted acquisition source' }
   } catch (error) {
     return { pass: false, ran: false, honestEmpty: false, cannot: `getAcquisitionInfo unavailable: ${error.message}` }
   }
@@ -279,7 +300,7 @@ export function discoverSubjects(harness, previousIndex = []) {
       subjects.set(uniqueName, { uniqueName, name: itemName(harness, uniqueName, entry), category })
     }
   }
-  return [...subjects.values()]
+  return [...subjects.values()].filter(subject => !hiddenItems(harness).has(canonicalPath(subject.uniqueName)))
 }
 
 function cacheRecords(value, category) {
@@ -336,35 +357,41 @@ export function discoverNewDeSubjects({ dataDir, cacheDir }) {
 }
 
 export async function checkMatrixItem({ harness, subject, parsed = null, syntheticOwned = true }) {
-  const inventory = parsed || parseInventory({}, harness.exportsBundle, harness.dict, 'en', null)
   const category = subject.category || categoryFor(harness, subject.uniqueName)
+  if (hiddenItems(harness).has(canonicalPath(subject.uniqueName))) return {
+    name: subject.name, uniqueName: subject.uniqueName, category, status: 'SKIP', pass: null,
+    reason: 'hidden by the app hide-list reader', checks: {}, screens: {},
+    acquisition: { pass: NOT_APPLICABLE, honestEmpty: false, cannot: null },
+    ownedState: { pass: NOT_APPLICABLE, cannot: null }, cannot: [], blockingCannot: null,
+  }
+  const inventory = parsed || parseInventory({}, harness.exportsBundle, harness.dict, 'en', null)
   const rule = CATEGORY_RULES[category] || CATEGORY_RULES.resources
-  if (category === 'regions' || category === 'keys') {
-    const resolved = category === 'regions'
-      ? checkRegionCanary({ exportsBundle: harness.exportsBundle, dict: harness.dict, uniqueName: subject.uniqueName })
-      : checkKeyCanary({ exportsBundle: harness.exportsBundle, dict: harness.dict, uniqueName: subject.uniqueName })
+  if (category === 'regions') {
+    const resolved = checkRegionCanary({ exportsBundle: harness.exportsBundle, dict: harness.dict, uniqueName: subject.uniqueName })
     const checks = {
       U1_catalog: resolved.present,
       U2_name: !!resolved.name && !resolved.name.startsWith('/') && resolved.name !== 'Unknown Node',
-      U3_image: true,
+      // Nodes are named locations, not collectible item cards.
+      U3_image: NOT_APPLICABLE,
       U4_uniqueName: !!subject.uniqueName,
-      U5_acquisition: true,
-      U6_description: true,
-      recipe: true,
+      U5_acquisition: NOT_APPLICABLE,
+      U6_description: NOT_APPLICABLE,
+      recipe: NOT_APPLICABLE,
+      region: resolved.pass,
     }
-    const screens = Object.fromEntries(rule.screens.map((screen) => [screen, Object.values(checks).every(Boolean)]))
+    const screens = Object.fromEntries(rule.screens.map((screen) => [screen, checksPass(checks)]))
     return {
       name: resolved.name || subject.name,
       uniqueName: subject.uniqueName,
       category,
       screens,
       checks,
-      acquisition: { pass: true, cannot: null, sources: [] },
-      ownedState: { pass: true, cannot: null },
+      acquisition: { pass: NOT_APPLICABLE, honestEmpty: false, cannot: null, reason: 'not applicable: a location is not acquired' },
+      ownedState: { pass: NOT_APPLICABLE, cannot: null },
       cannot: [],
       blockingCannot: null,
-      status: Object.values(checks).every(Boolean) ? 'PASS' : 'FAIL',
-      pass: Object.values(checks).every(Boolean),
+      status: checksPass(checks) ? 'PASS' : 'FAIL',
+      pass: checksPass(checks),
     }
   }
   const catalogItem = category === 'relics'
@@ -382,15 +409,17 @@ export async function checkMatrixItem({ harness, subject, parsed = null, synthet
       const key = era && relicCategory ? `${era} ${relicCategory}` : null
       return getRelicCatalog(harness.exportsBundle).find((item) => item.key === key)
     })()
-    : findCatalogItem(inventory, subject.uniqueName)
+    : category === 'recipes'
+      ? (inventory.craftable || []).find(item => canonicalPath(item.uniqueName) === canonicalPath(subject.uniqueName))
+      : findCatalogItem(inventory, subject.uniqueName)
   const entry = tableEntryMap(harness, rule.tables).get(canonicalPath(subject.uniqueName))
-  const name = cleanName(catalogItem?.name || itemName(harness, subject.uniqueName, entry) || subject.name)
+  const name = cleanName(catalogItem?.name || catalogItem?.bpName || itemName(harness, subject.uniqueName, entry) || subject.name)
   const image = !!(catalogItem?.image || resolveAnyImage({ ...entry, unique_name: subject.uniqueName }, harness.EI, harness.nameToImage, harness.uniqueNameToName))
-  const recipe = recipeByResultType(harness).get(canonicalPath(subject.uniqueName))
+  const recipe = category === 'recipes' ? entry : recipeByResultType(harness).get(canonicalPath(subject.uniqueName))
   const components = recipe?.ingredients || []
   const acquisition = await buildAcquisition(harness, catalogItem || { unique_name: subject.uniqueName }, name, buildRecipeIndex(harness), dropIndexFor(harness))
   const checks = {
-    U1_catalog: !!catalogItem || category === 'recipes' || (category === 'cosmetics' && !!entry && !!(entry.name || entry.displayName) && !!(entry.icon || entry.texture)),
+    U1_catalog: !!catalogItem || (category === 'cosmetics' && !!entry && !!(entry.name || entry.displayName) && !!(entry.icon || entry.texture)),
     U2_name: !!name && !name.startsWith('/') && !/^MT_/i.test(name),
     U3_image: image,
     U4_uniqueName: !!subject.uniqueName,
@@ -404,9 +433,9 @@ export async function checkMatrixItem({ harness, subject, parsed = null, synthet
     // references in that file) - its cards show name/image/acquisition only,
     // so a missing description is never a real rendering gap for this
     // category either.
-    U6_description: !!(catalogItem?.description || entry?.description || category === 'recipes' || category === 'cosmetics' ||
+    U6_description: ['recipes', 'cosmetics'].includes(category) ? NOT_APPLICABLE : !!(catalogItem?.description || entry?.description ||
       (['mods', 'arcanes'].includes(category) && Array.isArray(catalogItem?.levelStats ?? entry?.levelStats) && (catalogItem?.levelStats ?? entry?.levelStats).length > 0)),
-    recipe: !recipe || (components.length > 0 && components.every((component) => !!component.ItemType)),
+    recipe: !recipe ? (category === 'recipes' ? false : NOT_APPLICABLE) : (components.length > 0 && components.every((component) => !!component.ItemType)),
   }
   const cannot = [
     'U4 display-name collision requires the rendered override/prex/Somachord stores',
@@ -422,7 +451,7 @@ export async function checkMatrixItem({ harness, subject, parsed = null, synthet
   }
   const primeScreens = /\bPrime$/i.test(name) ? { 'Prime Parts': primePartsVisible(inventory.primeSets, name.replace(/\s+Prime$/i, '')) || 'MISSING', 'Relic Planner': !!recipe, 'Prime Resurgence': !!recipe } : {}
   const screens = Object.fromEntries([...rule.screens, ...Object.keys(primeScreens)].map((screen) => [screen, screen === 'Prime Parts' ? primeScreens[screen] !== false : checks.U1_catalog && checks.U2_name && checks.U3_image && (screen !== 'Foundry' || checks.recipe)]))
-  const pass = Object.values(checks).every(Boolean) && (ownedState.pass || ownedState.cannot)
+  const pass = checksPass(checks) && (ownedState.pass || ownedState.cannot)
   return { name, uniqueName: subject.uniqueName, category, screens, checks, acquisition, ownedState, cannot, blockingCannot: acquisition.cannot, status: acquisition.cannot ? 'CANNOT' : pass ? 'PASS' : 'FAIL', pass: !!pass && !acquisition.cannot }
 }
 

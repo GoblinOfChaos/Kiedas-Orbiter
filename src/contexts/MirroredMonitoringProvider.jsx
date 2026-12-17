@@ -4,16 +4,19 @@ import { parseInventory } from '../lib/inventoryParser'
 import { loadLocale } from '../lib/i18n'
 import { buildDropIndex } from '../lib/dropsParser'
 import { buildAllAcquisitionIndexes } from '../lib/acquisitionInfo'
-import { parseWorldstate, buildArchimedeaMap } from '../lib/worldstateParser'
+import { buildArchimedeaMap } from '../lib/worldstateParser'
+import { loadSupplementFiles } from '../lib/supplementFiles'
+import { parseWorldstateWithProgress } from '../lib/worldstateWithProgress'
+import { fetchOfficialWorldstate } from '../lib/worldstateFetch'
 import { getAllRelicRewards } from '../lib/relicParser'
 import { listen } from '@tauri-apps/api/event'
 import { MonitoringContext } from './MonitoringContext'
 import { getPricesBatch } from '../lib/marketEngine'
 import { loadWarframeItemsMaps } from '../lib/wfcdLoader'
 import { buildImageMaps, buildRuntimeExportBundle } from '../lib/exportBundle'
+import { loadRailjackWeapons } from '../lib/railjack.js'
+import { computeMasteryProgress } from '../lib/masteryProgress'
 
-const OFFICIAL_API = 'https://api.warframe.com/cdn/worldState.php'
-const ORACLE_API = 'https://api.warframe.com/cdn/worldState.php'
 
 function toMap(data, key) {
   if (!data) return {}
@@ -107,15 +110,6 @@ export default function MirroredMonitoringProvider({ children }) {
     localStorage.setItem('autoStartMonitoring', String(v))
   }, [])
 
-  const PATCH_FILES = [
-    ['ExportUpgrades_fixed.json', 'ExportUpgradesFixed'],
-    ['ExportAvionics_fixed.json', 'ExportAvionicsFixed'],
-    ['mod-icon-map.json', 'ModIconMap'],
-    ['card-overlay-map.json', 'CardOverlayMap'],
-    ['peely-pix-map.json', 'PeelyPixMap'],
-    ['peely-pix-names.json', 'PeelyPixNames'],
-  ]
-
   useEffect(() => {
     if (loadedRef.current) return
     loadedRef.current = true
@@ -134,54 +128,20 @@ export default function MirroredMonitoringProvider({ children }) {
 
     invoke('sidebar_load_data')
       .then(async result => {
-        const exports = result.exports ? { ...result.exports } : null
+        let exports = result.exports ? { ...result.exports } : null
 
         if (exports) {
+          exports = await loadRailjackWeapons(exports, (relative) => invoke('read_file_bytes', { relative }))
           try {
             const manifestBytes = await invoke('read_file_bytes', { relative: 'data/export/de/ExportManifest.json' })
             if (manifestBytes) exports.ExportManifest = JSON.parse(new TextDecoder().decode(new Uint8Array(manifestBytes)))
           } catch { /* the DE manifest is optional; mirror images remain usable */ }
         }
 
-        // Apply patched export files (same as main MonitoringContext)
-        if (exports) {
-          for (const [fname, key] of PATCH_FILES) {
-            try {
-              const bytes = await invoke('read_file_bytes', { relative: `data/assets/data/${fname}` })
-              if (bytes) exports[key] = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes)))
-            } catch { /* patch file not found, skip */ }
-          }
-          try {
-            const acquisitionBytes = await invoke('read_file_bytes', { relative: 'data/assets/data/warframe-items-acquisition.json' })
-            exports.AcquisitionItems = JSON.parse(new TextDecoder().decode(new Uint8Array(acquisitionBytes)))
-          } catch { /* acquisition catalog is optional */ }
-          try {
-            const wikiSigilBytes = await invoke('read_file_bytes', { relative: 'data/assets/data/wiki-sigils-acquisition.json' })
-            exports.WikiSigilAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(wikiSigilBytes)))
-          } catch { /* wiki Sigil data is optional */ }
-          try {
-            const glyphBytes = await invoke('read_file_bytes', { relative: 'data/assets/data/browse-wf-glyphs.json' })
-            exports.BrowseWfGlyphs = JSON.parse(new TextDecoder().decode(new Uint8Array(glyphBytes)))
-          } catch { /* supplemental Glyph data is optional */ }
-          for (const [file, key] of [['wiki-vendors-acquisition.json', 'WikiVendorAcquisition'], ['wiki-tennogen-acquisition.json', 'WikiTennoGenAcquisition'], ['wiki-baro-acquisition.json', 'WikiBaroAcquisition'], ['wiki-blueprints-acquisition.json', 'WikiBlueprintAcquisition'], ['wiki-research-acquisition.json', 'WikiResearchAcquisition']]) {
-            try {
-              const bytes = await invoke('read_file_bytes', { relative: `data/assets/data/${file}` })
-              exports[key] = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes)))
-            } catch { /* optional Wiki module */ }
-          }
-          const resourceBytes = await invoke('read_file_bytes', { relative: 'data/assets/data/wiki-resources-acquisition.json' }).catch(() => null)
-          if (resourceBytes) exports.WikiResourceAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(resourceBytes)))
-          const pageAcquisitionBytes = await invoke('read_file_bytes', { relative: 'data/assets/data/wiki-page-acquisition.json' }).catch(() => null)
-          if (pageAcquisitionBytes) exports.WikiPageAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(pageAcquisitionBytes)))
-          const statusBytes = await invoke('read_file_bytes', { relative: 'data/assets/data/wiki-acquisition-status.json' }).catch(() => null)
-          if (statusBytes) exports.WikiAcquisitionStatus = JSON.parse(new TextDecoder().decode(new Uint8Array(statusBytes)))
-        }
-
         let cosmeticAdditions = null
-        try {
-          const bytes = await invoke('read_file_bytes', { relative: 'data/assets/data/cosmetic-catalog-additions.json' })
-          cosmeticAdditions = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes)))
-        } catch { /* optional cosmetic supplement */ }
+        if (exports) {
+          cosmeticAdditions = await loadSupplementFiles(exports, (relative) => invoke('read_file_bytes', { relative }))
+        }
         const initialExports = buildRuntimeExportBundle({ exports, cosmeticAdditions, locale: localeRef.current })
         setExportData(initialExports)
         exportDataRef.current = initialExports
@@ -264,15 +224,17 @@ export default function MirroredMonitoringProvider({ children }) {
     const seen = new Set()
 
     for (const m of (inventoryData.mods ?? [])) {
-      if (!seen.has(m.unique_name)) {
-        items.push({ uniqueName: m.unique_name, name: m.name, maxRank: m.max_rank ?? null })
-        seen.add(m.unique_name)
+      const key = `${m.unique_name}::r${m.rank ?? ''}`
+      if (!seen.has(key)) {
+        items.push({ uniqueName: m.unique_name, name: m.name, maxRank: m.max_rank ?? null, rank: m.rank ?? null })
+        seen.add(key)
       }
     }
     for (const a of (inventoryData.arcanes ?? [])) {
-      if (!seen.has(a.unique_name)) {
-        items.push({ uniqueName: a.unique_name, name: a.name })
-        seen.add(a.unique_name)
+      const key = `${a.unique_name}::r${a.rank ?? ''}`
+      if (!seen.has(key)) {
+        items.push({ uniqueName: a.unique_name, name: a.name, rank: a.rank ?? null })
+        seen.add(key)
       }
     }
     for (const set of Object.values(inventoryData.primeSets ?? {})) {
@@ -431,38 +393,8 @@ export default function MirroredMonitoringProvider({ children }) {
   const ExportImages = useMemo(() => exportData?.ExportImages ?? {}, [exportData])
   const ExportTextIcons = useMemo(() => exportData?.ExportTextIcons ?? {}, [exportData])
 
-  const masteryProgress = useMemo(() => {
-    if (!inventoryData) return 0
-    const currentRank = inventoryData.account?.mastery_rank
-    if (currentRank == null) return 0
-    const getXPForRank = (r) => r <= 0 ? 0 : r <= 30 ? r * r * 2500 : 2250000 + (r - 30) * 147500
-    const getXPNeededFor = (r) => r <= 30 ? (2 * r - 1) * 2500 : 147500
-    const itemCats = ['warframes', 'primary', 'secondary', 'melee', 'kitgunChambers', 'zawStrikes', 'amps',
-      'sentinels', 'companion_weapons', 'moaHeads', 'houndHeads', 'beasts',
-      'archwings', 'archweapons', 'necramechs', 'plexus', 'kdrives']
-    // See MonitoringContext.jsx's masteryProgress for why this dedup exists -
-    // duplicate real items (e.g. Grimoire family) could otherwise desync
-    // this progress value from Mastery.jsx's own deduped total.
-    const modularCats = new Set(['kitgunChambers', 'zawStrikes', 'amps', 'moaHeads', 'houndHeads', 'beasts', 'kdrives'])
-    const dedupedXP = (cat) => {
-      const items = inventoryData[cat] ?? []
-      const best = new Map()
-      for (const item of items) {
-        const key = modularCats.has(cat) ? item.unique_name : (item.name || '').trim().toLowerCase()
-        const prev = best.get(key)
-        if (!prev || (item.mastery_xp || 0) > (prev.mastery_xp || 0)) best.set(key, item)
-      }
-      return [...best.values()].reduce((s, i) => s + (i.mastery_xp || 0), 0)
-    }
-    const itemXP = itemCats.reduce((sum, cat) => sum + dedupedXP(cat), 0)
-    const intrinsicXP = (inventoryData.intrinsics ?? []).reduce((s, i) => s + (i.mastery_xp || 0), 0)
-    const sc = inventoryData.starchart ?? {}
-    const totalXP = itemXP + intrinsicXP + (sc.origin_xp ?? 0) + (sc.steel_path_xp ?? 0)
-    const xpAtCurrent = getXPForRank(currentRank)
-    const xpNeeded = getXPNeededFor(currentRank + 1)
-    const xpIntoRank = Math.max(0, totalXP - xpAtCurrent)
-    return xpNeeded > 0 ? Math.min(100, (xpIntoRank / xpNeeded) * 100) : 100
-  }, [inventoryData])
+  // Mastery progress (0-100): one shared calculation, see src/lib/masteryProgress.js
+  const masteryProgress = useMemo(() => computeMasteryProgress(inventoryData), [inventoryData])
 
   const { EI, nameToImage, uniqueNameToName } = useMemo(() => buildImageMaps(exportData || {}), [exportData])
 
@@ -470,20 +402,13 @@ export default function MirroredMonitoringProvider({ children }) {
   const fetchWorldstate = useCallback(async (locale) => {
     if (!locale) locale = 'en'
     try {
-      const wsStr = await invoke('fetch_url', { url: OFFICIAL_API }).catch(() => null) || await invoke('fetch_url', { url: ORACLE_API }).catch(() => null)
-      const ws = wsStr ? JSON.parse(wsStr) : null
+      const ws = await fetchOfficialWorldstate(invoke)
       if (ws && dict) {
-        const challengeProgress = new Map()
-        if (Array.isArray(rawInventoryRef.current?.ChallengeProgress)) {
-          rawInventoryRef.current.ChallengeProgress.forEach((cp) => {
-            if (cp.Name && typeof cp.Progress === 'number') challengeProgress.set(cp.Name, cp.Progress)
-          })
-        }
-        const parsed = parseWorldstate(ws, {
+        const parsed = parseWorldstateWithProgress(ws, rawInventoryRef.current, {
           dict, suppDict, ERg, EC, EI, nameToImage, uniqueNameToName,
           ES, ENWRawRewards, ExportImages, ExportUpgrades: exportData?.ExportUpgrades,
           ExportRecipes: exportData?.ExportRecipes, ExportKeys: exportData?.ExportKeys,
-          archimedeaMap, descendiaDesc, challengeProgress,
+          archimedeaMap, descendiaDesc,
           locale,
         })
         setWorldState(parsed)
@@ -599,15 +524,17 @@ export default function MirroredMonitoringProvider({ children }) {
     const items = []
     const seen = new Set()
     for (const m of (inventoryData.mods ?? [])) {
-      if (!seen.has(m.unique_name)) {
-        items.push({ uniqueName: m.unique_name, name: m.name, maxRank: m.max_rank ?? null })
-        seen.add(m.unique_name)
+      const key = `${m.unique_name}::r${m.rank ?? ''}`
+      if (!seen.has(key)) {
+        items.push({ uniqueName: m.unique_name, name: m.name, maxRank: m.max_rank ?? null, rank: m.rank ?? null })
+        seen.add(key)
       }
     }
     for (const a of (inventoryData.arcanes ?? [])) {
-      if (!seen.has(a.unique_name)) {
-        items.push({ uniqueName: a.unique_name, name: a.name })
-        seen.add(a.unique_name)
+      const key = `${a.unique_name}::r${a.rank ?? ''}`
+      if (!seen.has(key)) {
+        items.push({ uniqueName: a.unique_name, name: a.name, rank: a.rank ?? null })
+        seen.add(key)
       }
     }
     for (const set of Object.values(inventoryData.primeSets ?? {})) {

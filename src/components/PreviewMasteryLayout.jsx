@@ -68,6 +68,7 @@ export default function PreviewMasteryLayout({ enabled, children }) {
           }
           [data-preview-mastery-rank-state="progress"] > div:first-child > div:first-child {
             gap: 1rem;
+            flex-wrap: wrap;
           }
           [data-preview-mastery-rank-state="progress"] h2 {
             font-size: 1.75rem;

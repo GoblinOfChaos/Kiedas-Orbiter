@@ -17,14 +17,28 @@
 // ::-webkit-scrollbar and is unaffected by that setting.
 import { useUi } from '../contexts/UiContext'
 
-export default function PreviewInventoryLayout({ stats, controls }) {
+// The currency/resource row on its own. Inventory hands it to PageLayout as
+// `pinnedStrip` so it stays on screen when the Filters panel is closed.
+export function PreviewInventoryStats({ stats }) {
+  const { t } = useUi()
+  if (!stats) return null
+  return (
+    <div className="overflow-x-auto overflow-y-hidden custom-scrollbar inventory-currency-scrollbar" aria-label={t('preview.landmark.account_resources')}>
+      {stats}
+    </div>
+  );
+}
+
+// `statsPinned` means the currency row is drawn elsewhere (pinned above the
+// Filters panel), so only the controls are drawn here.
+export default function PreviewInventoryLayout({ stats, controls, statsPinned = false }) {
   const { t } = useUi()
 
   return (
     <section aria-label={t('preview.landmark.inventory_controls')} className="min-w-0">
-      {stats && (
-        <div className="mb-3 overflow-x-auto overflow-y-hidden custom-scrollbar" aria-label={t('preview.landmark.account_resources')}>
-          {stats}
+      {stats && !statsPinned && (
+        <div className="mb-3">
+          <PreviewInventoryStats stats={stats} />
         </div>
       )}
       <div className="min-w-0">{controls}</div>

@@ -3,14 +3,26 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   getGridColumnCount,
+  getAnchoredScrollTop,
   getMeasuredRowStride,
   getScrollKeyTarget,
   getScrollTopForFirstItem,
   getVirtualRootHeight,
   getVirtualScrollModel,
   getVirtualScrollMaximum,
+  getVirtualRowAtOffset,
+  getVirtualRowWindow,
+  measureInventoryRows,
   settleScrollJump,
+  shouldRestoreInventoryAnchor,
 } from '../../src/lib/inventoryScroll.js'
+
+test('inventory keeps the page at the top without losing a real saved place', () => {
+  assert.equal(shouldRestoreInventoryAnchor({ firstItemIndex: 0, offset: 0 }), false)
+  assert.equal(shouldRestoreInventoryAnchor({ firstItemIndex: 0, offset: 1 }), true)
+  assert.equal(shouldRestoreInventoryAnchor({ firstItemIndex: 4, offset: 0 }), true)
+  assert.equal(shouldRestoreInventoryAnchor({ firstItemIndex: 0, offset: 0, atEnd: true }), true)
+})
 
 test('inventory keyboard targets handle paging, Home, End, Space, and unknown keys', () => {
   const dimensions = { scrollTop: 400, clientHeight: 300, scrollHeight: 1000 }
@@ -82,7 +94,7 @@ test('inventory virtual model uses the same root height for DOM and End across r
 
 test('inventory virtual roots cannot be compressed by the surrounding column flex layouts', () => {
   const source = fs.readFileSync(new URL('../../src/screens/Inventory.jsx', import.meta.url), 'utf8')
-  const roots = source.match(/className="relative pb-4 flex-shrink-0"/g) ?? []
+  const roots = source.match(/className="relative pb-4 shrink-0"/g) ?? []
   assert.equal(roots.length, 3)
 })
 
@@ -151,4 +163,78 @@ test('inventory jump stops at six passes when layout never stabilizes', async ()
 
   assert.equal(result.passes, 6)
   assert.equal(result.scrollTop, result.scrollHeight - container.clientHeight)
+})
+
+test('mixed inventory row heights determine the final row and End position', () => {
+  const model = getVirtualScrollModel({
+    itemCount: 7, columns: 2, rowStride: 184,
+    rowStrides: new Map([[0, 216], [1, 336], [2, 176], [3, 256]]),
+    bottomPadding: 16,
+  })
+  assert.deepEqual(model.rowOffsets, [0, 216, 552, 728, 984])
+  assert.equal(model.rootHeight, 1000)
+  assert.equal(getVirtualScrollMaximum({ ...model, clientHeight: 300 }), 700)
+  assert.equal(getScrollTopForFirstItem({ firstItemIndex: 6, ...model }), 728)
+})
+
+test('unmeasured inventory rows keep estimates while measured rows keep their own heights', () => {
+  const model = getVirtualScrollModel({
+    itemCount: 9, columns: 2, rowStride: 184,
+    rowStrides: new Map([[1, 300], [3, 220]]),
+  })
+  assert.deepEqual(model.rowOffsets, [0, 184, 484, 668, 888, 1072])
+})
+
+test('each inventory row uses its tallest card, including a partial final row', () => {
+  assert.deepEqual([...measureInventoryRows([160, 200, 320, 180, 160, 160, 240], 2, 16)],
+    [[0, 216], [1, 336], [2, 176], [3, 256]])
+})
+
+test('mixed-height scrolling finds every row at its actual position and includes the last item', () => {
+  const model = getVirtualScrollModel({ itemCount: 7, columns: 2, rowStride: 184,
+    rowStrides: measureInventoryRows([160, 200, 320, 180, 160, 160, 240], 2, 16), bottomPadding: 16 })
+  for (let row = 0; row < model.rowCount; row += 1) {
+    assert.equal(getVirtualRowAtOffset(model, model.rowOffsets[row]), row)
+    assert.equal(getVirtualRowAtOffset(model, model.rowOffsets[row + 1] - 1), row)
+  }
+  const window = getVirtualRowWindow(model, { scrollTop: 700, viewportHeight: 300, overscan: 0 })
+  assert.deepEqual(window, { firstRow: 2, lastRow: 4, top: 552 })
+  assert.ok(6 >= window.firstRow * model.columns && 6 < window.lastRow * model.columns)
+  assert.deepEqual(getVirtualRowWindow(model, { scrollTop: 10000, viewportHeight: 300, overscan: 3 }),
+    { firstRow: 0, lastRow: 4, top: 0 })
+})
+
+test('resize remeasures rows and keeps the same item reachable through the final row', () => {
+  const heights = [160, 200, 320, 180, 160, 160, 240]
+  for (const columns of [1, 2, 3]) {
+    const resized = getVirtualScrollModel({ itemCount: heights.length, columns, rowStride: 184,
+      rowStrides: measureInventoryRows(heights, columns, 16), bottomPadding: 16 })
+    const top = getScrollTopForFirstItem({ ...resized, firstItemIndex: 4 })
+    const window = getVirtualRowWindow(resized, { scrollTop: top, viewportHeight: 300 })
+    assert.ok(4 >= window.firstRow * columns && 4 < window.lastRow * columns)
+    const end = getVirtualScrollMaximum({ ...resized, clientHeight: 300 })
+    const lastWindow = getVirtualRowWindow(resized, { scrollTop: end, viewportHeight: 300 })
+    assert.equal(lastWindow.lastRow, resized.rowCount)
+    assert.ok(resized.rowOffsets.at(-2) >= lastWindow.top)
+  }
+  const wrapped = getVirtualScrollModel({ itemCount: 7, columns: 2, rowStride: 184,
+    rowStrides: measureInventoryRows([200, 280, 400, 280, 200, 240, 320], 2, 16) })
+  assert.equal(getScrollTopForFirstItem({ ...wrapped, firstItemIndex: 4 }), 712)
+})
+
+test('empty inventory has no visible rows', () => {
+  const model = getVirtualScrollModel({ itemCount: 0, columns: 2, rowStride: 184, rowStrides: new Map() })
+  assert.equal(model.rootHeight, 0)
+  assert.deepEqual(getVirtualRowWindow(model, { scrollTop: 0, viewportHeight: 300 }),
+    { firstRow: 0, lastRow: 0, top: 0 })
+})
+
+test('remeasuring rows preserves the item and its position, or the bottom of the list', () => {
+  const model = getVirtualScrollModel({ itemCount: 7, columns: 2, rowStride: 184,
+    rowStrides: new Map([[0, 216], [1, 336], [2, 176], [3, 256]]), bottomPadding: 16 })
+  assert.equal(getAnchoredScrollTop(model, { firstItemIndex: 4, offset: 30 }), 582)
+  assert.equal(getAnchoredScrollTop(model, { firstItemIndex: 4, offset: 300 }), 727)
+  assert.equal(getVirtualRowAtOffset(model,
+    getAnchoredScrollTop(model, { firstItemIndex: 4, offset: 300 })), 2)
+  assert.equal(getAnchoredScrollTop(model, { atEnd: true, viewportHeight: 300 }), 700)
 })

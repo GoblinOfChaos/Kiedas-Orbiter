@@ -97,3 +97,34 @@ test('a one-word OCR fragment remains unmatched', () => {
     null
   );
 });
+
+test('real relic rewards match OCR variants and duplicate reward slots', { skip: !haveRealData }, async () => {
+  const { exportsBundle } = await loadRealHarness({ locale: 'en' });
+  const candidates = getAllRelicRewards(exportsBundle);
+  const yareliName = 'Yareli Prime Chassis Blueprint';
+  const akbroncoName = 'Akbronco Prime Blueprint';
+
+  for (const name of [yareliName, akbroncoName]) {
+    assert.ok(candidates.some((item) => item.name === name), `real relic rewards must contain the exact name: ${name}`);
+  }
+
+  const variants = [
+    ['Yareli-Prime Chassis Blueprint', yareliName],
+    ['Yareli Prime Chassis Blueprint', yareliName],
+    ['AkbrOnco Prime Blueprint', akbroncoName],
+    ['Akbronco Prime Blueprint', akbroncoName],
+  ];
+
+  for (const [ocrText, expectedName] of variants) {
+    const match = fuzzyMatchReward(ocrText, candidates);
+    assert.ok(match, `OCR phrase should match a real relic reward: ${ocrText}`);
+    assert.equal(match.name, expectedName, `wrong reward for OCR phrase: ${ocrText}`);
+  }
+
+  const rewardScreen = [variants[0], variants[0], variants[2], variants[2]];
+  for (const [index, [ocrText, expectedName]] of rewardScreen.entries()) {
+    const match = fuzzyMatchReward(ocrText, candidates);
+    assert.ok(match, `reward slot ${index + 1} should match independently`);
+    assert.equal(match.name, expectedName, `wrong reward in slot ${index + 1}`);
+  }
+});

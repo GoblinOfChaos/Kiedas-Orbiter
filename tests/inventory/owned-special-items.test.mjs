@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
-import { loadRealHarness } from '../../scripts/lib/real-data-harness.mjs'
+import { loadRailjackHarness as loadRealHarness } from '../helpers/railjack-harness.mjs'
 import { cloneWithoutInventoryKeys } from '../helpers/real-data-fixtures.mjs'
 
 const inventoryFile = path.join(
@@ -42,7 +42,7 @@ test('real inventory lists the named Railjack catalog and aggregates ownership',
   assert.ok(expected.size > 0, 'DE Railjack catalog has no named entries')
 
   const parsed = parseInventory(inventory, exportsBundle, dict, 'en', null)
-  const railjack = parsed.parts.filter((item) => item.unique_name?.startsWith(RAILJACK_PREFIX))
+  const railjack = parsed.railjack.filter((item) => item.unique_name?.startsWith(RAILJACK_PREFIX))
   assert.equal(railjack.length, expected.size)
   assert.deepEqual(new Set(railjack.map((item) => item.unique_name)), new Set(expected.keys()))
 
@@ -56,9 +56,9 @@ test('real inventory lists the named Railjack catalog and aggregates ownership',
     assert.match(item.image, /^asset-cache:\/\/content\.warframe\.com\/PublicExport/)
   }
 
-  const parsedUniqueNames = new Set(parsed.all.map((item) => item.unique_name))
+  const parsedByUniqueName = new Map(parsed.all.map((item) => [item.unique_name, item]))
   for (const entry of inventory.CrewShipRawSalvage ?? []) {
-    if (!entry.ItemType.startsWith(RAILJACK_PREFIX)) assert.equal(parsedUniqueNames.has(entry.ItemType), false, `omitted Railjack weapon leaked into Inventory: ${entry.ItemType}`)
+    if (entry.ItemType.startsWith('/Lotus/Weapons/CrewShip/')) assert.equal(parsedByUniqueName.get(entry.ItemType)?.owned, true, `missing owned Railjack weapon: ${entry.ItemType}`)
   }
 })
 
@@ -95,7 +95,7 @@ test('P23 leaves every unrelated real-inventory category count unchanged', { ski
     assert.equal(parsed[category]?.length, baselineEntries.length, `${category} changed unexpectedly`)
   }
   assert.deepEqual(
-    new Set(parsed.parts.map((item) => item.unique_name).filter((uniqueName) => expectedRailjack.has(uniqueName))),
+    new Set(parsed.railjack.map((item) => item.unique_name).filter((uniqueName) => expectedRailjack.has(uniqueName))),
     new Set(expectedRailjack.keys()),
   )
   const parsedMelee = new Map(parsed.melee.map((item) => [item.unique_name, item]))

@@ -1,222 +1,513 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss' source(none);
 
-/* Warframe Theme System - Based on official game themes */
-:root {
-  --color-bg: #04060b;
-  --color-bg-rgb: 4, 6, 11;
-  --color-bg-tw: 4 6 11;
-  --color-panel: #0c101a;
-  --color-panel-rgb: 12, 16, 26;
-  --color-panel-tw: 12 16 26;
-  --color-accent: #5590ab;
-  --color-accent-rgb: 85, 144, 171;
-  --color-accent-tw: 85 144 171;
-  --color-accent-secondary: #b99354;
-  --color-text: #ffffff;
-  --color-text-rgb: 255, 255, 255;
-  --color-text-tw: 255 255 255;
-  --color-text-dim: #9ca3af;
-  --color-text-dim-rgb: 156, 163, 175;
-  --color-text-dim-tw: 156 163 175;
-  --glow-color: rgba(85, 144, 171, 0.5);
+/* Only read the same files Tailwind 3 read: the main page and the app's code files. */
+@source '../index.html';
+@source './**/*.{js,jsx,ts,tsx}';
+
+@theme {
+  --color-kronos-bg: rgb(var(--color-bg-tw));
+  --color-kronos-panel: rgb(var(--color-panel-tw));
+  --color-kronos-accent: rgb(var(--color-accent-tw));
+  --color-kronos-text: rgb(var(--color-text-tw));
+  --color-kronos-dim: rgb(var(--color-text-dim-tw));
+
+  --font-sans: Outfit, system-ui, sans-serif;
+  --font-mono: JetBrains Mono, monospace;
+
+  --shadow-hologram: 0 0 15px var(--glow-color);
 }
 
-[data-theme='vitruvian'] {
-  --color-bg: #04060b;
-  --color-bg-rgb: 4, 6, 11;
-  --color-bg-tw: 4 6 11;
-  --color-panel: #0c101a;
-  --color-panel-rgb: 12, 16, 26;
-  --color-panel-tw: 12 16 26;
-  --color-accent: #5590ab;
-  --color-accent-rgb: 85, 144, 171;
-  --color-accent-tw: 85 144 171;
-  --color-accent-secondary: #b99354;
-  --glow-color: rgba(85, 144, 171, 0.5);
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
 }
 
-[data-theme='baruuk'] {
-  --color-bg: #1d1b18;
-  --color-bg-rgb: 29, 27, 24;
-  --color-bg-tw: 29 27 24;
-  --color-panel: #2b2822;
-  --color-panel-rgb: 43, 40, 34;
-  --color-panel-tw: 43 40 34;
-  --color-accent: #c09e62;
-  --color-accent-rgb: 192, 158, 98;
-  --color-accent-tw: 192 158 98;
-  --color-accent-secondary: #8b6b4b;
-  --glow-color: rgba(192, 158, 98, 0.5);
+/* Tailwind 4 changed two defaults; these two rules keep the look the app had before. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
 }
 
-[data-theme='conquera'] {
-  --color-bg: #1a0822;
-  --color-bg-rgb: 26, 8, 34;
-  --color-bg-tw: 26 8 34;
-  --color-panel: #421954;
-  --color-panel-rgb: 66, 25, 84;
-  --color-panel-tw: 66 25 84;
-  --color-accent: #ff85e0;
-  --color-accent-rgb: 255, 133, 224;
-  --color-accent-tw: 255 133 224;
-  --color-accent-secondary: #b95c9e;
-  --glow-color: rgba(255, 133, 224, 0.5);
+/* These four sit in the components layer (before utilities), as they did in Tailwind 3, so classes like
+   border-dashed and border-2 on the same element still win over the card border. */
+@layer components {
+  .glass-panel {
+    /* Modern Glass Panel */
+    background-color: var(--color-panel);
+    border: 1px solid;
+    border-color: rgba(0, 0, 0, 0.3);
+  }
+
+  .page-header {
+    /* Page Header - Consistent across all pages */
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .page-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+  }
+
+  .page-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-text-dim);
+  }
 }
 
-[data-theme='corpus'] {
-  --color-bg: #020e1a;
-  --color-bg-rgb: 2, 14, 26;
-  --color-bg-tw: 2 14 26;
-  --color-panel: #0e2e52;
-  --color-panel-rgb: 14, 46, 82;
-  --color-panel-tw: 14 46 82;
-  --color-accent: #29b6f6;
-  --color-accent-rgb: 41, 182, 246;
-  --color-accent-tw: 41 182 246;
-  --color-accent-secondary: #0d7ea3;
-  --glow-color: rgba(41, 182, 246, 0.5);
+@utility glow-border {
+  /* Glowing Border Effect */
+  box-shadow: 0 0 12px var(--glow-color);
 }
 
-[data-theme='darklotus'] {
-  --color-bg: #13032d;
-  --color-bg-rgb: 19, 3, 45;
-  --color-bg-tw: 19 3 45;
-  --color-panel: #2d0e58;
-  --color-panel-rgb: 45, 14, 88;
-  --color-panel-tw: 45 14 88;
-  --color-accent: #a066ff;
-  --color-accent-rgb: 160, 102, 255;
-  --color-accent-tw: 160 102 255;
-  --color-accent-secondary: #6b3bb3;
-  --glow-color: rgba(160, 102, 255, 0.5);
+@utility glow-hover {
+  /* Glow on Hover */
+  transition: box-shadow 300ms ease;
+  position: relative;
+
+  &:hover {
+    box-shadow: 0 0 20px var(--glow-color);
+  }
 }
 
-[data-theme='deadlock'] {
-  --color-bg: #060a13;
-  --color-bg-rgb: 6, 10, 19;
-  --color-bg-tw: 6 10 19;
-  --color-panel: #162138;
-  --color-panel-rgb: 22, 33, 56;
-  --color-panel-tw: 22 33 56;
-  --color-accent: #b99354;
-  --color-accent-rgb: 185, 147, 84;
-  --color-accent-tw: 185 147 84;
-  --color-accent-secondary: #8a6b3c;
-  --glow-color: rgba(185, 147, 84, 0.5);
+@utility custom-scrollbar {
+  overscroll-behavior: contain;
+  touch-action: pan-x;
+
+  &::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(var(--color-accent-rgb), 0.35);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--color-accent-rgb), 0.7);
+  }
+
+  /* Thicker scrollbar for screen content in the main view (not sidebar nav, not overlays) */
+  html:not(.is-overlay) main &::-webkit-scrollbar {
+    width: 12px;
+  }
 }
 
-[data-theme='equinox'] {
-  --color-bg: #06070a;
-  --color-bg-rgb: 6, 7, 10;
-  --color-bg-tw: 6 7 10;
-  --color-panel: #1e2129;
-  --color-panel-rgb: 30, 33, 41;
-  --color-panel-tw: 30 33 41;
-  --color-accent: #ffffff;
-  --color-accent-rgb: 255, 255, 255;
-  --color-accent-tw: 255 255 255;
-  --color-accent-secondary: #b0bec5;
-  --glow-color: rgba(255, 255, 255, 0.5);
+@utility inventory-currency-scrollbar {
+  /* Give the currency row one visible track, with no native button pieces.
+     Keep this local so other horizontal and vertical bars are unaffected. */
+  &::-webkit-scrollbar:horizontal {
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track:horizontal {
+    background: var(--color-panel);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-track-piece:horizontal {
+    background: transparent;
+    border: 0;
+  }
+
+  &::-webkit-scrollbar-button:horizontal {
+    display: none;
+    width: 0;
+  }
+
+  &::-webkit-scrollbar-thumb:horizontal {
+    background: rgba(var(--color-accent-rgb), 0.35);
+    border-radius: 10px;
+    min-width: 32px;
+  }
+
+  &::-webkit-scrollbar-thumb:horizontal:hover {
+    background: rgba(var(--color-accent-rgb), 0.7);
+  }
 }
 
-[data-theme='fortuna'] {
-  --color-bg: #0c021a;
-  --color-bg-rgb: 12, 2, 26;
-  --color-bg-tw: 12 2 26;
-  --color-panel: #240a3f;
-  --color-panel-rgb: 36, 10, 63;
-  --color-panel-tw: 36 10 63;
-  --color-accent: #37d7ff;
-  --color-accent-rgb: 55, 215, 255;
-  --color-accent-tw: 55 215 255;
-  --color-accent-secondary: #1f94b3;
-  --glow-color: rgba(55, 215, 255, 0.5);
+@utility nav-scrollbar {
+  /* Sidebar nav scrollbar - same theme as .custom-scrollbar */
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(var(--color-accent-rgb), 0.35);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--color-accent-rgb), 0.7);
+  }
 }
 
-[data-theme='grineer'] {
-  --color-bg: #0a0b04;
-  --color-bg-rgb: 10, 11, 4;
-  --color-bg-tw: 10 11 4;
-  --color-panel: #262612;
-  --color-panel-rgb: 38, 38, 18;
-  --color-panel-tw: 38 38 18;
-  --color-accent: #e1ad3a;
-  --color-accent-rgb: 225, 173, 58;
-  --color-accent-tw: 225 173 58;
-  --color-accent-secondary: #a87c2b;
-  --glow-color: rgba(225, 173, 58, 0.5);
+@utility animate-shimmer {
+  /* No Firefox scrollbar-width/-color fallback here on purpose - this app
+     only ever runs in WebKitGTK (Tauri on Linux), and WebKitGTK draws
+     elements styled with those standard properties as a native overlay bar
+     above everything once GTK_OVERLAY_SCROLLING=0 (see
+     src-tauri/src/main.rs), ignoring the ::-webkit-scrollbar rules above. */
+  animation: shimmer 2s linear infinite;
 }
 
-[data-theme='legacy'] {
-  --color-bg: #0d1a1d;
-  --color-bg-rgb: 13, 26, 29;
-  --color-bg-tw: 13 26 29;
-  --color-panel: #1a3034;
-  --color-panel-rgb: 26, 48, 52;
-  --color-panel-tw: 26 48 52;
-  --color-accent: #78a9a9;
-  --color-accent-rgb: 120, 169, 169;
-  --color-accent-tw: 120 169 169;
-  --color-accent-secondary: #4f7a7a;
-  --glow-color: rgba(120, 169, 169, 0.5);
+@utility notif-enter {
+  /* ── Notification overlay animations ────────────────────────────────── */
+  animation: notif-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-[data-theme='lunar'] {
-  --color-bg: #110202;
-  --color-bg-rgb: 17, 2, 2;
-  --color-bg-tw: 17 2 2;
-  --color-panel: #360a0a;
-  --color-panel-rgb: 54, 10, 10;
-  --color-panel-tw: 54 10 10;
-  --color-accent: #e53232;
-  --color-accent-rgb: 229, 50, 50;
-  --color-accent-tw: 229 50 50;
-  --color-accent-secondary: #b32020;
-  --glow-color: rgba(229, 50, 50, 0.5);
+@utility notif-exit {
+  animation: notif-exit 0.25s ease-in both;
 }
 
-[data-theme='pom2'] {
-  --color-bg: #020b08;
-  --color-bg-rgb: 2, 11, 8;
-  --color-bg-tw: 2 11 8;
-  --color-panel: #0e2e21;
-  --color-panel-rgb: 14, 46, 33;
-  --color-panel-tw: 14 46 33;
-  --color-accent: #4ade80;
-  --color-accent-rgb: 74, 222, 128;
-  --color-accent-tw: 74 222 128;
-  --color-accent-secondary: #2f9e4e;
-  --glow-color: rgba(74, 222, 128, 0.5);
+@utility notif-relic-enter {
+  animation: notif-relic-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-[data-theme='stalker'] {
-  --color-bg: #0a0000;
-  --color-bg-rgb: 10, 0, 0;
-  --color-bg-tw: 10 0 0;
-  --color-panel: #280000;
-  --color-panel-rgb: 40, 0, 0;
-  --color-panel-tw: 40 0 0;
-  --color-accent: #ff0000;
-  --color-accent-rgb: 255, 0, 0;
-  --color-accent-tw: 255 0 0;
-  --color-accent-secondary: #b30000;
-  --glow-color: rgba(255, 0, 0, 0.5);
+@utility notif-slide-top {
+  /* ── Legacy fallback aliases ───────────────────────────────────────── */
+  animation: notif-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-[data-theme='harrier'] {
-  --color-bg: #0a111a;
-  --color-bg-rgb: 10, 17, 26;
-  --color-bg-tw: 10 17 26;
-  --color-panel: #18283a;
-  --color-panel-rgb: 24, 40, 58;
-  --color-panel-tw: 24 40 58;
-  --color-accent: #f26d1d;
-  --color-accent-rgb: 242, 109, 29;
-  --color-accent-tw: 242 109 29;
-  --color-accent-secondary: #b95216;
-  --glow-color: rgba(242, 109, 29, 0.5);
+@utility notif-slide-in-right {
+  animation: notif-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility notif-slide-right {
+  animation: notif-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility notif-slide-in-left {
+  animation: notif-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility notif-slide-left {
+  animation: notif-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility notif-slide-bottom {
+  animation: notif-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility kronos-select {
+  /* ── Custom Select Dropdowns ───────────────────────────────────────── */
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--color-panel) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  padding: 10px 36px 10px 14px !important;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: var(--color-text) !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  min-height: 42px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.35) !important;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-accent) !important;
+    box-shadow:
+      0 0 0 2px rgba(85, 144, 171, 0.25),
+      inset 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  /* Native dropdown options - use CSS variables for theme support */
+  & option {
+    background-color: var(--color-panel) !important;
+    color: var(--color-text) !important;
+    padding: 12px 14px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+  }
+
+  /* Dropdown arrow - use white to match theme */
+  &::-webkit-select-arrow {
+    display: none;
+  }
+
+  /* Popup/dropdown container styling - only works in some browsers */
+  &::-webkit-select-dropdown {
+    background-color: var(--color-panel) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  }
+}
+
+@utility foundry-card {
+  /* ── Foundry grid resize cost (window-stutter fix) ───────────────────── */
+  /* The Foundry grid renders every matching item card at once (hundreds on
+     the All tab; no row windowing like Inventory/Mods/Cosmetics use), so a
+     live window resize used to relayout and repaint all of them per frame.
+     Card geometry is fixed (32px title row + 112px image row + 2px border =
+     146px), so the engine can skip layout and paint for cards scrolled out
+     of view while the grid still reserves their exact space: the 225px
+     width matches the minmax(225px,1fr) track minimum, and the `auto`
+     keyword makes contain-intrinsic-size remember each card's real rendered
+     size after its first paint, so the estimates only apply to cards never
+     seen yet. Rendered output is unchanged at any width; engines without
+     support for these properties simply ignore the rule. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 225px 146px;
+}
+
+@layer utilities {
+  /* Warframe Theme System - Based on official game themes */
+  :root {
+    --color-bg: #04060b;
+    --color-bg-rgb: 4, 6, 11;
+    --color-bg-tw: 4 6 11;
+    --color-panel: #0c101a;
+    --color-panel-rgb: 12, 16, 26;
+    --color-panel-tw: 12 16 26;
+    --color-accent: #5590ab;
+    --color-accent-rgb: 85, 144, 171;
+    --color-accent-tw: 85 144 171;
+    --color-accent-secondary: #b99354;
+    --color-text: #ffffff;
+    --color-text-rgb: 255, 255, 255;
+    --color-text-tw: 255 255 255;
+    --color-text-dim: #9ca3af;
+    --color-text-dim-rgb: 156, 163, 175;
+    --color-text-dim-tw: 156 163 175;
+    --glow-color: rgba(85, 144, 171, 0.5);
+  }
+
+  [data-theme='vitruvian'] {
+    --color-bg: #04060b;
+    --color-bg-rgb: 4, 6, 11;
+    --color-bg-tw: 4 6 11;
+    --color-panel: #0c101a;
+    --color-panel-rgb: 12, 16, 26;
+    --color-panel-tw: 12 16 26;
+    --color-accent: #5590ab;
+    --color-accent-rgb: 85, 144, 171;
+    --color-accent-tw: 85 144 171;
+    --color-accent-secondary: #b99354;
+    --glow-color: rgba(85, 144, 171, 0.5);
+  }
+
+  [data-theme='baruuk'] {
+    --color-bg: #1d1b18;
+    --color-bg-rgb: 29, 27, 24;
+    --color-bg-tw: 29 27 24;
+    --color-panel: #2b2822;
+    --color-panel-rgb: 43, 40, 34;
+    --color-panel-tw: 43 40 34;
+    --color-accent: #c09e62;
+    --color-accent-rgb: 192, 158, 98;
+    --color-accent-tw: 192 158 98;
+    --color-accent-secondary: #8b6b4b;
+    --glow-color: rgba(192, 158, 98, 0.5);
+  }
+
+  [data-theme='conquera'] {
+    --color-bg: #1a0822;
+    --color-bg-rgb: 26, 8, 34;
+    --color-bg-tw: 26 8 34;
+    --color-panel: #421954;
+    --color-panel-rgb: 66, 25, 84;
+    --color-panel-tw: 66 25 84;
+    --color-accent: #ff85e0;
+    --color-accent-rgb: 255, 133, 224;
+    --color-accent-tw: 255 133 224;
+    --color-accent-secondary: #b95c9e;
+    --glow-color: rgba(255, 133, 224, 0.5);
+  }
+
+  [data-theme='corpus'] {
+    --color-bg: #020e1a;
+    --color-bg-rgb: 2, 14, 26;
+    --color-bg-tw: 2 14 26;
+    --color-panel: #0e2e52;
+    --color-panel-rgb: 14, 46, 82;
+    --color-panel-tw: 14 46 82;
+    --color-accent: #29b6f6;
+    --color-accent-rgb: 41, 182, 246;
+    --color-accent-tw: 41 182 246;
+    --color-accent-secondary: #0d7ea3;
+    --glow-color: rgba(41, 182, 246, 0.5);
+  }
+
+  [data-theme='darklotus'] {
+    --color-bg: #13032d;
+    --color-bg-rgb: 19, 3, 45;
+    --color-bg-tw: 19 3 45;
+    --color-panel: #2d0e58;
+    --color-panel-rgb: 45, 14, 88;
+    --color-panel-tw: 45 14 88;
+    --color-accent: #a066ff;
+    --color-accent-rgb: 160, 102, 255;
+    --color-accent-tw: 160 102 255;
+    --color-accent-secondary: #6b3bb3;
+    --glow-color: rgba(160, 102, 255, 0.5);
+  }
+
+  [data-theme='deadlock'] {
+    --color-bg: #060a13;
+    --color-bg-rgb: 6, 10, 19;
+    --color-bg-tw: 6 10 19;
+    --color-panel: #162138;
+    --color-panel-rgb: 22, 33, 56;
+    --color-panel-tw: 22 33 56;
+    --color-accent: #b99354;
+    --color-accent-rgb: 185, 147, 84;
+    --color-accent-tw: 185 147 84;
+    --color-accent-secondary: #8a6b3c;
+    --glow-color: rgba(185, 147, 84, 0.5);
+  }
+
+  [data-theme='equinox'] {
+    --color-bg: #06070a;
+    --color-bg-rgb: 6, 7, 10;
+    --color-bg-tw: 6 7 10;
+    --color-panel: #1e2129;
+    --color-panel-rgb: 30, 33, 41;
+    --color-panel-tw: 30 33 41;
+    --color-accent: #ffffff;
+    --color-accent-rgb: 255, 255, 255;
+    --color-accent-tw: 255 255 255;
+    --color-accent-secondary: #b0bec5;
+    --glow-color: rgba(255, 255, 255, 0.5);
+  }
+
+  [data-theme='fortuna'] {
+    --color-bg: #0c021a;
+    --color-bg-rgb: 12, 2, 26;
+    --color-bg-tw: 12 2 26;
+    --color-panel: #240a3f;
+    --color-panel-rgb: 36, 10, 63;
+    --color-panel-tw: 36 10 63;
+    --color-accent: #37d7ff;
+    --color-accent-rgb: 55, 215, 255;
+    --color-accent-tw: 55 215 255;
+    --color-accent-secondary: #1f94b3;
+    --glow-color: rgba(55, 215, 255, 0.5);
+  }
+
+  [data-theme='grineer'] {
+    --color-bg: #0a0b04;
+    --color-bg-rgb: 10, 11, 4;
+    --color-bg-tw: 10 11 4;
+    --color-panel: #262612;
+    --color-panel-rgb: 38, 38, 18;
+    --color-panel-tw: 38 38 18;
+    --color-accent: #e1ad3a;
+    --color-accent-rgb: 225, 173, 58;
+    --color-accent-tw: 225 173 58;
+    --color-accent-secondary: #a87c2b;
+    --glow-color: rgba(225, 173, 58, 0.5);
+  }
+
+  [data-theme='legacy'] {
+    --color-bg: #0d1a1d;
+    --color-bg-rgb: 13, 26, 29;
+    --color-bg-tw: 13 26 29;
+    --color-panel: #1a3034;
+    --color-panel-rgb: 26, 48, 52;
+    --color-panel-tw: 26 48 52;
+    --color-accent: #78a9a9;
+    --color-accent-rgb: 120, 169, 169;
+    --color-accent-tw: 120 169 169;
+    --color-accent-secondary: #4f7a7a;
+    --glow-color: rgba(120, 169, 169, 0.5);
+  }
+
+  [data-theme='lunar'] {
+    --color-bg: #110202;
+    --color-bg-rgb: 17, 2, 2;
+    --color-bg-tw: 17 2 2;
+    --color-panel: #360a0a;
+    --color-panel-rgb: 54, 10, 10;
+    --color-panel-tw: 54 10 10;
+    --color-accent: #e53232;
+    --color-accent-rgb: 229, 50, 50;
+    --color-accent-tw: 229 50 50;
+    --color-accent-secondary: #b32020;
+    --glow-color: rgba(229, 50, 50, 0.5);
+  }
+
+  [data-theme='pom2'] {
+    --color-bg: #020b08;
+    --color-bg-rgb: 2, 11, 8;
+    --color-bg-tw: 2 11 8;
+    --color-panel: #0e2e21;
+    --color-panel-rgb: 14, 46, 33;
+    --color-panel-tw: 14 46 33;
+    --color-accent: #4ade80;
+    --color-accent-rgb: 74, 222, 128;
+    --color-accent-tw: 74 222 128;
+    --color-accent-secondary: #2f9e4e;
+    --glow-color: rgba(74, 222, 128, 0.5);
+  }
+
+  [data-theme='stalker'] {
+    --color-bg: #0a0000;
+    --color-bg-rgb: 10, 0, 0;
+    --color-bg-tw: 10 0 0;
+    --color-panel: #280000;
+    --color-panel-rgb: 40, 0, 0;
+    --color-panel-tw: 40 0 0;
+    --color-accent: #ff0000;
+    --color-accent-rgb: 255, 0, 0;
+    --color-accent-tw: 255 0 0;
+    --color-accent-secondary: #b30000;
+    --glow-color: rgba(255, 0, 0, 0.5);
+  }
+
+  [data-theme='harrier'] {
+    --color-bg: #0a111a;
+    --color-bg-rgb: 10, 17, 26;
+    --color-bg-tw: 10 17 26;
+    --color-panel: #18283a;
+    --color-panel-rgb: 24, 40, 58;
+    --color-panel-tw: 24 40 58;
+    --color-accent: #f26d1d;
+    --color-accent-rgb: 242, 109, 29;
+    --color-accent-tw: 242 109 29;
+    --color-accent-secondary: #b95216;
+    --glow-color: rgba(242, 109, 29, 0.5);
+  }
 }
 
 @layer base {
@@ -237,103 +528,41 @@
   }
 }
 
-@layer components {
-
-  /* Modern Glass Panel */
-  .glass-panel {
-    background-color: var(--color-panel);
-    border: 1px solid;
-    border-color: rgba(0, 0, 0, 0.3);
-  }
-
-  /* Glowing Border Effect */
-  .glow-border {
-    box-shadow: 0 0 12px var(--glow-color);
-  }
-
-  /* Glow on Hover */
-  .glow-hover {
-    transition: box-shadow 300ms ease;
-    position: relative;
-  }
-
-  .glow-hover:hover {
-    box-shadow: 0 0 20px var(--glow-color);
-  }
-
-  /* Page Header - Consistent across all pages */
-  .page-header {
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .page-title {
-    font-size: 1.875rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: #ffffff;
-  }
-
-  .page-subtitle {
-    font-size: 0.875rem;
-    color: var(--color-text-dim);
-  }
-}
-
 @layer utilities {
-  .custom-scrollbar {
-    overscroll-behavior: contain;
-    touch-action: pan-x;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar {
+  /* Default slim themed scrollbar for all scrolling areas in the main window (not overlays).
+     Wrapped in :where() so specificity stays (0, 0, 1) and .custom-scrollbar,
+     .inventory-currency-scrollbar, and .nav-scrollbar always take precedence. */
+  :where(html:not(.is-overlay))::-webkit-scrollbar,
+  :where(html:not(.is-overlay)) ::-webkit-scrollbar {
     height: 8px;
     width: 8px;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-track {
+  :where(html:not(.is-overlay))::-webkit-scrollbar-track,
+  :where(html:not(.is-overlay)) ::-webkit-scrollbar-track {
     background: transparent;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-thumb {
+  :where(html:not(.is-overlay))::-webkit-scrollbar-thumb,
+  :where(html:not(.is-overlay)) ::-webkit-scrollbar-thumb {
     background: rgba(var(--color-accent-rgb), 0.35);
     border-radius: 10px;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  :where(html:not(.is-overlay))::-webkit-scrollbar-thumb:hover,
+  :where(html:not(.is-overlay)) ::-webkit-scrollbar-thumb:hover {
     background: rgba(var(--color-accent-rgb), 0.7);
   }
 
-  /* Thicker scrollbar for screen content in the main view (not sidebar nav, not overlays) */
-  html:not(.is-overlay) main .custom-scrollbar::-webkit-scrollbar {
+  :where(html:not(.is-overlay))::-webkit-scrollbar-corner,
+  :where(html:not(.is-overlay)) ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  :where(html:not(.is-overlay) main)::-webkit-scrollbar,
+  :where(html:not(.is-overlay) main) ::-webkit-scrollbar {
     width: 12px;
   }
-
-  /* Sidebar nav scrollbar - same theme as .custom-scrollbar */
-  .nav-scrollbar::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  .nav-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .nav-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(var(--color-accent-rgb), 0.35);
-    border-radius: 10px;
-  }
-
-  .nav-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(var(--color-accent-rgb), 0.7);
-  }
-
-  /* No Firefox scrollbar-width/-color fallback here on purpose - this app
-     only ever runs in WebKitGTK (Tauri on Linux), and WebKitGTK draws
-     elements styled with those standard properties as a native overlay bar
-     above everything once GTK_OVERLAY_SCROLLING=0 (see
-     src-tauri/src/main.rs), ignoring the ::-webkit-scrollbar rules above. */
 
   @keyframes shimmer {
     from {
@@ -344,12 +573,6 @@
       background-position: 40px 0;
     }
   }
-
-  .animate-shimmer {
-    animation: shimmer 2s linear infinite;
-  }
-
-  /* ── Notification overlay animations ────────────────────────────────── */
 
   @keyframes notif-enter {
     from {
@@ -385,77 +608,5 @@
       opacity: 1;
       transform: translateY(0);
     }
-  }
-
-  .notif-enter {
-    animation: notif-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .notif-exit {
-    animation: notif-exit 0.25s ease-in both;
-  }
-
-  .notif-relic-enter {
-    animation: notif-relic-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  /* ── Legacy fallback aliases ───────────────────────────────────────── */
-  .notif-slide-top,
-  .notif-slide-in-right,
-  .notif-slide-right,
-  .notif-slide-in-left,
-  .notif-slide-left,
-  .notif-slide-bottom {
-    animation: notif-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  /* ── Custom Select Dropdowns ───────────────────────────────────────── */
-  .kronos-select {
-    appearance: none;
-    -webkit-appearance: none;
-    background-color: var(--color-panel) !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat !important;
-    background-position: right 12px center !important;
-    padding: 10px 36px 10px 14px !important;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
-    color: var(--color-text) !important;
-    border-radius: 8px !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    min-height: 42px;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
-  }
-
-  .kronos-select:hover {
-    border-color: rgba(255, 255, 255, 0.35) !important;
-  }
-
-  .kronos-select:focus {
-    outline: none;
-    border-color: var(--color-accent) !important;
-    box-shadow: 0 0 0 2px rgba(85, 144, 171, 0.25), inset 0 1px 2px rgba(0, 0, 0, 0.2) !important;
-  }
-
-  /* Native dropdown options - use CSS variables for theme support */
-  .kronos-select option {
-    background-color: var(--color-panel) !important;
-    color: var(--color-text) !important;
-    padding: 12px 14px !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
-  }
-
-  /* Dropdown arrow - use white to match theme */
-  .kronos-select::-webkit-select-arrow {
-    display: none;
-  }
-
-  /* Popup/dropdown container styling - only works in some browsers */
-  .kronos-select::-webkit-select-dropdown {
-    background-color: var(--color-panel) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
   }
 }

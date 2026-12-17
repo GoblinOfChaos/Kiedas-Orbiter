@@ -1,0 +1,12 @@
+[package]
+name = "kwin-capture"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+xcap = "=0.4.1"
+# Same major version as the app (src-tauri): the matching port below uses image::RgbImage,
+# image::imageops::crop_imm / resize / DynamicImage::to_rgb8 exactly like src-tauri/src/ocr.rs.
+image = "0.25"
+
+[workspace]

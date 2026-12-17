@@ -55,7 +55,53 @@ export default function PreviewSettingsLayout({ enabled, sections, children }) {
           cursor: not-allowed;
         }
 
+        @container (max-width: 60rem) {
+          .preview-settings-rail {
+            flex-wrap: wrap;
+            overflow-x: visible;
+            position: static;
+          }
+          .preview-settings-rail a {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+          }
+        }
+
         @container (max-width: 44rem) {
+          .preview-settings-shell [data-preview-settings-row="cursor"] {
+            flex-wrap: wrap;
+          }
+          .preview-settings-shell [data-preview-settings-row="cursor"] > div {
+            margin-left: 0;
+          }
+          .preview-settings-shell [data-preview-settings-row="common-paths"],
+          .preview-settings-shell [data-preview-settings-row="language"],
+          .preview-settings-shell [data-preview-settings-row="help"],
+          .preview-settings-shell [data-preview-settings-row="updates"] {
+            flex-direction: column;
+            align-items: stretch;
+          }
+          .preview-settings-shell [data-preview-settings-row="common-paths"] p,
+          .preview-settings-shell [data-preview-settings-section="market"] h2 {
+            overflow-wrap: anywhere;
+          }
+          .preview-settings-shell [data-preview-settings-row="help"] button {
+            max-width: 100%;
+            flex-shrink: 1;
+            overflow-wrap: anywhere;
+          }
+          .preview-settings-shell [data-preview-settings-row="language"] .grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+          .preview-settings-shell [data-preview-settings-row="updates"] {
+            gap: 0.75rem;
+          }
+          .preview-settings-shell [data-preview-settings-row="updates"] [role="switch"] {
+            gap: 0.75rem;
+          }
+          .preview-settings-shell [data-preview-settings-section="market"] input {
+            min-width: 0;
+          }
           .preview-settings-shell [data-preview-settings-grid="themes"] {
             grid-template-columns: repeat(3, minmax(0, 1fr));
           }
@@ -85,6 +131,9 @@ export default function PreviewSettingsLayout({ enabled, sections, children }) {
         }
 
         @container (max-width: 30rem) {
+          .preview-settings-shell [data-preview-settings-row="safe-mode"] {
+            flex-wrap: wrap;
+          }
           .preview-settings-shell [data-preview-settings-grid="themes"],
           .preview-settings-shell [data-preview-settings-grid="notification-tests"] {
             grid-template-columns: repeat(2, minmax(0, 1fr));

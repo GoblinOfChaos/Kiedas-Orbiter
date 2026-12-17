@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "mixed chance formats, stable ties, unknown values, unchanged input",
+    "rotation groups and ingredient rows",
+    "mixed acquisition sources and expanded groups",
+    "actual Relics screen, all catalogue rewards, all four refinements",
+    "reward overlay preserves player positions"
+  ],
+  "catalogueRelics": 795,
+  "rewardLists": 3180,
+  "squadSizes": [
+    1,
+    2,
+    3,
+    4
+  ]
+}

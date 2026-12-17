@@ -3,10 +3,10 @@ from vendor_format import format_cost
 """Resolve Arcanes from scratch using drop reverse index + Baro + Vendors."""
 import json
 
-arcanes = json.load(open("wiki_module_json/Module_Arcane_data.json"))["Arcanes"]
-drop_index = json.load(open("wiki_module_json/drop_reverse_index.json"))
-baro = json.load(open("wiki_module_json/Module_Baro_data.json"))["Items"]
-vendors = json.load(open("wiki_module_json/Module_Vendors_data.json"))["Vendors"]
+arcanes = json.load(open("wiki_xml_export/module-json/Module_Arcane_data.json"))["Arcanes"]
+drop_index = json.load(open("wiki_xml_export/game-data/drop_reverse_index.json"))
+baro = json.load(open("wiki_xml_export/module-json/Module_Baro_data.json"))["Items"]
+vendors = json.load(open("wiki_xml_export/module-json/Module_Vendors_data.json"))["Vendors"]
 
 vendor_item_index = {}
 for vname, v in vendors.items():

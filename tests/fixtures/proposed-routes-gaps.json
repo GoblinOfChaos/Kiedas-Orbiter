@@ -1,0 +1,595 @@
+{
+  "/Lotus/Types/Recipes/Weapons/GrnSpiderSparringBlueprint": {
+    "name": "Korrudo",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Dropped by Tusk Thumper Bull or Tusk Thumper Doma on the Plains of Eidolon.",
+        "place": "Plains of Eidolon",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Korrudo",
+          "url": "https://wiki.warframe.com/w/Korrudo",
+          "quote": "Acquisition |Korrudo's main blueprint can be obtained from defeating a Tusk Thumper Bull or Tusk Thumper Doma in the Plains of Eidolon. Thumper Bulls and Domas generally appear in Tier 4 or higher Bounties or The Steel Path when roaming the plains, and only spawn during the daytime."
+        },
+        "de": "DropsAll.json: blueprintLocations > Korrudo Blueprint > Tusk Thumper Bull / Doma"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Weapons/Grineer/Melee/GrnSparring/GrnSpiderSparring/GrnSpiderSparring": {
+    "name": "Korrudo",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Dropped by Tusk Thumper Bull or Tusk Thumper Doma on the Plains of Eidolon.",
+        "place": "Plains of Eidolon",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Korrudo",
+          "url": "https://wiki.warframe.com/w/Korrudo",
+          "quote": "Acquisition |Korrudo's main blueprint can be obtained from defeating a Tusk Thumper Bull or Tusk Thumper Doma in the Plains of Eidolon. Thumper Bulls and Domas generally appear in Tier 4 or higher Bounties or The Steel Path when roaming the plains, and only spawn during the daytime."
+        },
+        "de": "DropsAll.json: blueprintLocations > Korrudo Blueprint > Tusk Thumper Bull / Doma"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Types/Recipes/Weapons/DuviriRifleBlueprint": {
+    "name": "Aeolak",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Reward from Tier 5 Chrysalith Bounties.",
+        "place": "Chrysalith Bounties",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Aeolak",
+          "url": "https://wiki.warframe.com/w/Aeolak",
+          "quote": "Acquisition |Aeolak's main blueprint can be acquired from Tier 5 Chrysalith Bounties. The barrel blueprint drops from Void Cascade. The receiver and stock blueprints drop from Void Flood. All components can be traded, but not the main blueprint."
+        },
+        "de": "DropsAll.json: zarimanRewards > rewards > C > Level 110 - 115 Zariman Bounty > Aeolak Blueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Weapons/Tenno/LongGuns/TnRifleErsatz/TnRifleErsatzWeapon": {
+    "name": "Aeolak",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Reward from Tier 5 Chrysalith Bounties.",
+        "place": "Chrysalith Bounties",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Aeolak",
+          "url": "https://wiki.warframe.com/w/Aeolak",
+          "quote": "Acquisition |Aeolak's main blueprint can be acquired from Tier 5 Chrysalith Bounties. The barrel blueprint drops from Void Cascade. The receiver and stock blueprints drop from Void Flood. All components can be traded, but not the main blueprint."
+        },
+        "de": "DropsAll.json: zarimanRewards > rewards > C > Level 110 - 115 Zariman Bounty > Aeolak Blueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Types/Recipes/Weapons/GorgonBlueprint": {
+    "name": "Gorgon",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Dropped by Heavy Gunners, Arid Heavy Gunners, and Grineer Wardens.",
+        "place": "Grineer enemies",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Gorgon",
+          "url": "https://wiki.warframe.com/w/Gorgon",
+          "quote": "Acquisition |The Gorgon's blueprint can be dropped by Heavy Gunners, Arid Heavy Gunners, Grineer Wardens, and Gokstad Officers."
+        },
+        "de": "DropsAll.json: blueprintLocations > Gorgon Blueprint > Heavy Gunner / Arid Heavy Gunner / Grineer Warden"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Weapons/Tenno/Rifle/HeavyRifle": {
+    "name": "Gorgon",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Dropped by Heavy Gunners, Arid Heavy Gunners, and Grineer Wardens.",
+        "place": "Grineer enemies",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Gorgon",
+          "url": "https://wiki.warframe.com/w/Gorgon",
+          "quote": "Acquisition |The Gorgon's blueprint can be dropped by Heavy Gunners, Arid Heavy Gunners, Grineer Wardens, and Gokstad Officers."
+        },
+        "de": "DropsAll.json: blueprintLocations > Gorgon Blueprint > Heavy Gunner / Arid Heavy Gunner / Grineer Warden"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Types/Recipes/Weapons/DuviriHeavyScytheBlueprint": {
+    "name": "Hespar",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Reward from Tier 4 Chrysalith Bounties.",
+        "place": "Chrysalith Bounties",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Hespar",
+          "url": "https://wiki.warframe.com/w/Hespar",
+          "quote": "Acquisition |Hespar's main blueprint can be acquired from Tier 4 Chrysalith Bounties. The blade blueprint drops from Void Armageddon. The handle blueprint drops from Void Cascade. All components but the main blueprint can be traded."
+        },
+        "de": "DropsAll.json: zarimanRewards > rewards > C > Level 90 - 95 Zariman Bounty > Hespar Blueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Weapons/Tenno/Melee/HeavyScythe/DuviriScythe/DuviriHeavyScytheWeapon": {
+    "name": "Hespar",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Reward from Tier 4 Chrysalith Bounties.",
+        "place": "Chrysalith Bounties",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Hespar",
+          "url": "https://wiki.warframe.com/w/Hespar",
+          "quote": "Acquisition |Hespar's main blueprint can be acquired from Tier 4 Chrysalith Bounties. The blade blueprint drops from Void Armageddon. The handle blueprint drops from Void Cascade. All components but the main blueprint can be traded."
+        },
+        "de": "DropsAll.json: zarimanRewards > rewards > C > Level 90 - 95 Zariman Bounty > Hespar Blueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Types/Recipes/Weapons/SpinnerexBlueprint": {
+    "name": "Spinnerex",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Reward from Isleweaver.",
+        "place": "Isleweaver",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Spinnerex",
+          "url": "https://wiki.warframe.com/w/Spinnerex",
+          "quote": "{{Acquisition|header=no|Spinnerex's main and component blueprints can be obtained from Isleweaver in Duviri. Access requires completion of The Hex Quest."
+        },
+        "de": "DropsAll.json: transientRewards > Duviri Murmur Invasion Rewards rot A > Spinnerex Blueprint"
+      },
+      {
+        "kind": "vendor",
+        "text": "Purchase from Acrithis or Dominus Thrax.",
+        "place": "Acrithis / Dominus Thrax",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Spinnerex",
+          "url": "https://wiki.warframe.com/w/Spinnerex",
+          "quote": "Alternatively, Spinnerex's blueprints can be purchased from 30x30pxAcrithis or Dominus Thrax in the Dormizone, using Scuttler Husk awarded from Isleweaver. Each component blueprint requires 16 icon Scuttler Husk Resources and the main blueprint requires 48 icon Scuttler Husk Resources, totaling 96 i"
+        },
+        "de": "ExportVendors.json: DuviriMurmurPostEventVendorManifest > SpinnerexBlueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Weapons/Tenno/Melee/Whips/SpiderWhip/SpiderWhipWeapon": {
+    "name": "Spinnerex",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Reward from Isleweaver.",
+        "place": "Isleweaver",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Spinnerex",
+          "url": "https://wiki.warframe.com/w/Spinnerex",
+          "quote": "{{Acquisition|header=no|Spinnerex's main and component blueprints can be obtained from Isleweaver in Duviri. Access requires completion of The Hex Quest."
+        },
+        "de": "DropsAll.json: transientRewards > Duviri Murmur Invasion Rewards rot A > Spinnerex Blueprint"
+      },
+      {
+        "kind": "vendor",
+        "text": "Blueprint: Purchase from Acrithis or Dominus Thrax.",
+        "place": "Acrithis / Dominus Thrax",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Spinnerex",
+          "url": "https://wiki.warframe.com/w/Spinnerex",
+          "quote": "Alternatively, Spinnerex's blueprints can be purchased from 30x30pxAcrithis or Dominus Thrax in the Dormizone, using Scuttler Husk awarded from Isleweaver. Each component blueprint requires 16 icon Scuttler Husk Resources and the main blueprint requires 48 icon Scuttler Husk Resources, totaling 96 i"
+        },
+        "de": "ExportVendors.json: DuviriMurmurPostEventVendorManifest > SpinnerexBlueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Types/Recipes/Weapons/DaxDuviriAsymmetricalLongBowPlayerWeaponBlueprint": {
+    "name": "Cinta",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Obtained by solving Enigma puzzles in Duviri.",
+        "place": "Duviri Enigma puzzles",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Cinta",
+          "url": "https://wiki.warframe.com/w/Cinta",
+          "quote": "Acquisition |Cinta's main and component blueprints are acquired by solving Enigma puzzles in Duviri, having a 30% chance to drop one part from any puzzle completion. All blueprints are tradable."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Weapons/Tenno/Bows/DaxDuviriAsymetricalBow/DaxDuviriAsymmetricalLongBowPlayerWeapon": {
+    "name": "Cinta",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Obtained by solving Enigma puzzles in Duviri.",
+        "place": "Duviri Enigma puzzles",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Cinta",
+          "url": "https://wiki.warframe.com/w/Cinta",
+          "quote": "Acquisition |Cinta's main and component blueprints are acquired by solving Enigma puzzles in Duviri, having a 30% chance to drop one part from any puzzle completion. All blueprints are tradable."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowGripBlueprint": {
+    "name": "Cinta",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Obtained by solving Enigma puzzles in Duviri.",
+        "place": "Duviri Enigma puzzles",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Cinta",
+          "url": "https://wiki.warframe.com/w/Cinta",
+          "quote": "Acquisition |Cinta's main and component blueprints are acquired by solving Enigma puzzles in Duviri, having a 30% chance to drop one part from any puzzle completion. All blueprints are tradable."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowLowerLimbBlueprint": {
+    "name": "Cinta",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Obtained by solving Enigma puzzles in Duviri.",
+        "place": "Duviri Enigma puzzles",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Cinta",
+          "url": "https://wiki.warframe.com/w/Cinta",
+          "quote": "Acquisition |Cinta's main and component blueprints are acquired by solving Enigma puzzles in Duviri, having a 30% chance to drop one part from any puzzle completion. All blueprints are tradable."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowStringBlueprint": {
+    "name": "Cinta",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Obtained by solving Enigma puzzles in Duviri.",
+        "place": "Duviri Enigma puzzles",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Cinta",
+          "url": "https://wiki.warframe.com/w/Cinta",
+          "quote": "Acquisition |Cinta's main and component blueprints are acquired by solving Enigma puzzles in Duviri, having a 30% chance to drop one part from any puzzle completion. All blueprints are tradable."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowUpperLimbBlueprint": {
+    "name": "Cinta",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Obtained by solving Enigma puzzles in Duviri.",
+        "place": "Duviri Enigma puzzles",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Cinta",
+          "url": "https://wiki.warframe.com/w/Cinta",
+          "quote": "Acquisition |Cinta's main and component blueprints are acquired by solving Enigma puzzles in Duviri, having a 30% chance to drop one part from any puzzle completion. All blueprints are tradable."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowGrip": {
+    "name": "Cinta",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Obtained by solving Enigma puzzles in Duviri.",
+        "place": "Duviri Enigma puzzles",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Cinta",
+          "url": "https://wiki.warframe.com/w/Cinta",
+          "quote": "Acquisition |Cinta's main and component blueprints are acquired by solving Enigma puzzles in Duviri, having a 30% chance to drop one part from any puzzle completion. All blueprints are tradable."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowLowerLimb": {
+    "name": "Cinta",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Obtained by solving Enigma puzzles in Duviri.",
+        "place": "Duviri Enigma puzzles",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Cinta",
+          "url": "https://wiki.warframe.com/w/Cinta",
+          "quote": "Acquisition |Cinta's main and component blueprints are acquired by solving Enigma puzzles in Duviri, having a 30% chance to drop one part from any puzzle completion. All blueprints are tradable."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/DaxDuviriAsymmetricalLongBowUpperLimb": {
+    "name": "Cinta",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Obtained by solving Enigma puzzles in Duviri.",
+        "place": "Duviri Enigma puzzles",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Cinta",
+          "url": "https://wiki.warframe.com/w/Cinta",
+          "quote": "Acquisition |Cinta's main and component blueprints are acquired by solving Enigma puzzles in Duviri, having a 30% chance to drop one part from any puzzle completion. All blueprints are tradable."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Weapons/Tenno/Shotgun/FullAutoShotgun": {
+    "name": "Boar",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Dropped by Drekar Troopers.",
+        "place": "Drekar Trooper",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Boar",
+          "url": "https://wiki.warframe.com/w/Boar",
+          "quote": "Acquisition |The Boar's blueprint is dropped by Drekar Troopers."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/OrionScytheBladeBlueprint": {
+    "name": "Wrath Blade",
+    "routes": [
+      {
+        "kind": "vendor",
+        "text": "Purchase from Pontis Tower.",
+        "place": "Pontis Tower",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Wrath",
+          "url": "https://wiki.warframe.com/w/Wrath",
+          "quote": "Alternatively Wrath and the Pride Blade's blueprints can be purchased from Pontis Tower with Crimson Talent and Emerald Talent, awarded from Scoria's Angel and The Kuva Wytch respectively in quantities of 12-16 (18-22 on The Steel Path) from mission completion plus shooting down targets from the Ram"
+        },
+        "de": "ExportVendors.json: HunhowVendorManifest > OrionScytheBladeBlueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/OrionScytheBlade": {
+    "name": "Wrath Blade",
+    "routes": [
+      {
+        "kind": "vendor",
+        "text": "Blueprint: Purchase from Pontis Tower.",
+        "place": "Pontis Tower",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Wrath",
+          "url": "https://wiki.warframe.com/w/Wrath",
+          "quote": "Alternatively Wrath and the Pride Blade's blueprints can be purchased from Pontis Tower with Crimson Talent and Emerald Talent, awarded from Scoria's Angel and The Kuva Wytch respectively in quantities of 12-16 (18-22 on The Steel Path) from mission completion plus shooting down targets from the Ram"
+        },
+        "de": "ExportVendors.json: HunhowVendorManifest > OrionScytheBladeBlueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/NaginataHandleBlueprint": {
+    "name": "Amanata Handle",
+    "routes": [
+      {
+        "kind": "vendor",
+        "text": "Purchase from Koumei's Shrine in Cetus.",
+        "place": "Koumei's Shrine in Cetus",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Amanata",
+          "url": "https://wiki.warframe.com/w/Amanata",
+          "quote": "Alternatively they can be purchased from Koumei's Shrine in Cetus with Fate Pearl, which are dropped by the Infested Oni at the end of Shrine Defense in quantities of 14-18 (20-24 on The Steel Path). Each component blueprint require 45 and the main blueprint requires 135, totaling 270 Fate Pearls fo"
+        },
+        "de": "ExportVendors.json: FiveFatesVendorManifest > NaginataHandleBlueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Types/Recipes/Weapons/WeaponParts/NaginataHandle": {
+    "name": "Amanata Handle",
+    "routes": [
+      {
+        "kind": "vendor",
+        "text": "Blueprint: Purchase from Koumei's Shrine in Cetus.",
+        "place": "Koumei's Shrine in Cetus",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Amanata",
+          "url": "https://wiki.warframe.com/w/Amanata",
+          "quote": "Alternatively they can be purchased from Koumei's Shrine in Cetus with Fate Pearl, which are dropped by the Infested Oni at the end of Shrine Defense in quantities of 14-18 (20-24 on The Steel Path). Each component blueprint require 45 and the main blueprint requires 135, totaling 270 Fate Pearls fo"
+        },
+        "de": "ExportVendors.json: FiveFatesVendorManifest > NaginataHandleBlueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Types/Recipes/Weapons/DaxDuviriPolearmBlueprint": {
+    "name": "Edun",
+    "routes": [
+      {
+        "kind": "vendor",
+        "text": "Purchase additional blueprint copies from Cephalon Simaris.",
+        "place": "Cephalon Simaris",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Edun",
+          "url": "https://wiki.warframe.com/w/Edun",
+          "quote": "Additional Warframe blueprint copies can be purchased from Cephalon Simaris for 100,000."
+        },
+        "de": "ExportSyndicates.json: LibrarySyndicate > favours > /Lotus/Types/Recipes/Weapons/DaxDuviriPolearmBlueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Weapons/Tenno/Melee/Polearms/DaxDuviriPolearm/DaxDuviriPolearmWeapon": {
+    "name": "Edun",
+    "routes": [
+      {
+        "kind": "vendor",
+        "text": "Blueprint: Purchase additional blueprint copies from Cephalon Simaris.",
+        "place": "Cephalon Simaris",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Edun",
+          "url": "https://wiki.warframe.com/w/Edun",
+          "quote": "Additional Warframe blueprint copies can be purchased from Cephalon Simaris for 100,000."
+        },
+        "de": "ExportSyndicates.json: LibrarySyndicate > favours > /Lotus/Types/Recipes/Weapons/DaxDuviriPolearmBlueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Types/Recipes/Weapons/DaxDuviriKatanaBlueprint": {
+    "name": "Syam",
+    "routes": [
+      {
+        "kind": "vendor",
+        "text": "Purchase additional blueprint copies from Cephalon Simaris.",
+        "place": "Cephalon Simaris",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Syam",
+          "url": "https://wiki.warframe.com/w/Syam",
+          "quote": "Additional Warframe blueprint copies can be purchased from Cephalon Simaris for 100,000."
+        },
+        "de": "ExportSyndicates.json: LibrarySyndicate > favours > /Lotus/Types/Recipes/Weapons/DaxDuviriKatanaBlueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriKatana/DaxDuviriKatanaWeapon": {
+    "name": "Syam",
+    "routes": [
+      {
+        "kind": "vendor",
+        "text": "Blueprint: Purchase additional blueprint copies from Cephalon Simaris.",
+        "place": "Cephalon Simaris",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Syam",
+          "url": "https://wiki.warframe.com/w/Syam",
+          "quote": "Additional Warframe blueprint copies can be purchased from Cephalon Simaris for 100,000."
+        },
+        "de": "ExportSyndicates.json: LibrarySyndicate > favours > /Lotus/Types/Recipes/Weapons/DaxDuviriKatanaBlueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Upgrades/Mods/Immortal/AntivirusThreeMod": {
+    "name": "Trojan Tracker",
+    "routes": [
+      {
+        "kind": "crafting",
+        "text": "Obtain by transmuting four Antivirus mods.",
+        "place": "Transmutation",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Trojan Tracker",
+          "url": "https://wiki.warframe.com/w/Trojan_Tracker",
+          "quote": "*Transmuted from 4 other(recommend depleted) Antivirus mods."
+        }
+      },
+      {
+        "kind": "market",
+        "text": "Purchase the Coda Antivirus Mod pack from the Market.",
+        "place": "Market",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Trojan Tracker",
+          "url": "https://wiki.warframe.com/w/Trojan_Tracker",
+          "quote": "**Coda Antivirus Mod (100) - contains 1 copy of each Antivirus mod."
+        }
+      },
+      {
+        "kind": "market",
+        "text": "Purchase the Complete Protection Antivirus Pack from the Market.",
+        "place": "Market",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Trojan Tracker",
+          "url": "https://wiki.warframe.com/w/Trojan_Tracker",
+          "quote": "**Complete Protection Antivirus Pack (130) - contains 1 copy of each Antivirus and Potency mods."
+        }
+      }
+    ],
+    "label": "wiki-only"
+  },
+  "/Lotus/Types/Recipes/Weapons/EnkausBlueprint": {
+    "name": "Enkaus",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Reward from Follie's Hunt.",
+        "place": "Follie's Hunt",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Enkaus",
+          "url": "https://wiki.warframe.com/w/Enkaus",
+          "quote": "{{Acquisition|header=no|Enkaus's main and component blueprints can be obtained from Follie's Hunt. Access requires completion of the Chains of Harrow Quest."
+        },
+        "de": "DropsAll.json: missionRewards > Venus > Vesper Relay > Enkaus Blueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  },
+  "/Lotus/Weapons/Tenno/LongGuns/TnInkRifle/TnInkRifleWeapon": {
+    "name": "Enkaus",
+    "routes": [
+      {
+        "kind": "drop",
+        "text": "Blueprint: Reward from Follie's Hunt.",
+        "place": "Follie's Hunt",
+        "source": {
+          "archive": "wiki_store",
+          "page": "Enkaus",
+          "url": "https://wiki.warframe.com/w/Enkaus",
+          "quote": "{{Acquisition|header=no|Enkaus's main and component blueprints can be obtained from Follie's Hunt. Access requires completion of the Chains of Harrow Quest."
+        },
+        "de": "DropsAll.json: missionRewards > Venus > Vesper Relay > Enkaus Blueprint"
+      }
+    ],
+    "label": "de-confirmed"
+  }
+}

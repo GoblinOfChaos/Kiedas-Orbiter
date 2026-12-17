@@ -6,8 +6,13 @@ const NEEDLE: &[u8] = b"?accountId=";
 const NONCE_PREFIX: &[u8] = b"&nonce=";
 const SESSION_PREFIX: &[u8] = b"&sessionId=";
 const SESSION_SEARCH_RANGE: usize = 200;
+const REPLY_NONCE_PREFIX: &[u8] = b"\"Nonce\":";
+const REPLY_BUILD_TAIL: &[u8] = b",\"BuildLabel\":\"";
+const REPLY_ID_PREFIX: &[u8] = b"\"id\":\"";
+const REPLY_ID_SEARCH_RANGE: usize = 8192;
+const MAX_REPLY_NONCE_DIGITS: usize = 30;
 const CHUNK: u64 = 65536;
-const OVERLAP: usize = 256;
+const OVERLAP: usize = 8192 + 64;
 
 pub(crate) struct MemRegion {
     pub(crate) start: u64,
@@ -20,16 +25,156 @@ pub(crate) struct MemRegion {
 /// periodic fetch - avoids a full region walk on the common path.
 static AUTH_LOCATION: Mutex<Option<MemRegion>> = Mutex::new(None);
 static SCAN_IN_PROGRESS: AtomicBool = AtomicBool::new(false);
+static CACHED_AUTH: Mutex<AuthSlot> = Mutex::new(AuthSlot::new());
+static WATCHER_STARTED: AtomicBool = AtomicBool::new(false);
+
+struct AuthSlot {
+    auth: Option<String>,
+    pid: Option<u32>,
+    /// Bumped whenever the stored value is dropped, so a scan that started
+    /// before the drop cannot put the old value back.
+    generation: u64,
+}
+
+impl AuthSlot {
+    const fn new() -> Self {
+        Self { auth: None, pid: None, generation: 0 }
+    }
+
+    fn store(&mut self, pid: u32, auth: String) {
+        self.pid = Some(pid);
+        self.auth = Some(auth);
+    }
+
+    fn get(&self) -> Option<String> {
+        self.auth.clone()
+    }
+
+    fn clear(&mut self) {
+        self.auth = None;
+        self.generation = self.generation.wrapping_add(1);
+    }
+
+    /// Drops the stored auth string when Warframe exits (`None`) or restarts
+    /// with a new PID. Returns `true` when a process is running.
+    fn sync_pid(&mut self, current_pid: Option<u32>) -> bool {
+        match current_pid {
+            None => {
+                self.clear();
+                self.pid = None;
+                false
+            }
+            Some(pid) => {
+                if self.pid != Some(pid) {
+                    self.clear();
+                    self.pid = Some(pid);
+                }
+                true
+            }
+        }
+    }
+}
+
+pub fn get_cached_auth() -> Option<String> {
+    CACHED_AUTH.lock().ok().and_then(|slot| slot.get())
+}
+
+pub fn clear_cached_auth() {
+    if let Ok(mut slot) = CACHED_AUTH.lock() {
+        slot.clear();
+    }
+}
+
+fn current_generation() -> u64 {
+    CACHED_AUTH.lock().map(|s| s.generation).unwrap_or(0)
+}
+
+/// Stores only if nothing was dropped since `generation` was read.
+fn store_cached_auth_if_current(pid: u32, auth: &str, generation: u64) {
+    if let Ok(mut slot) = CACHED_AUTH.lock() {
+        if slot.generation == generation {
+            slot.store(pid, auth.to_string());
+        }
+    }
+}
+
+fn clear_auth_location() {
+    if let Ok(mut cache) = AUTH_LOCATION.lock() {
+        *cache = None;
+    }
+}
+
+fn scan_cached_region(pid: u32) -> Option<String> {
+    let region = {
+        let cache = AUTH_LOCATION.lock().ok()?;
+        cache.as_ref().map(|r| MemRegion { start: r.start, end: r.end })
+    }?;
+    scan_single_region(pid, &region)
+}
+
+/// Starts a throttled background loop that captures the auth string while
+/// Warframe is running (fast cached-region scan every 5s, full scan at most
+/// once every 60s) and drops it if the game exits.
+pub fn start_auth_watcher() {
+    if WATCHER_STARTED.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    let spawned = std::thread::Builder::new()
+        .name("auth-watcher".to_string())
+        .spawn(|| {
+            const POLL_INTERVAL: std::time::Duration = std::time::Duration::from_secs(5);
+            const FULL_SCAN_INTERVAL: std::time::Duration = std::time::Duration::from_secs(60);
+            let mut last_pid: Option<u32> = None;
+            let mut last_full_scan: Option<std::time::Instant> = None;
+
+            loop {
+                let current_pid = crate::log_scanner::get_warframe_pid();
+                let running = CACHED_AUTH
+                    .lock()
+                    .map(|mut slot| slot.sync_pid(current_pid))
+                    .unwrap_or(false);
+
+                if !running {
+                    if last_pid.is_some() {
+                        clear_auth_location();
+                        last_pid = None;
+                        last_full_scan = None;
+                    }
+                } else if let Some(pid) = current_pid {
+                    if last_pid != Some(pid) {
+                        clear_auth_location();
+                        last_pid = Some(pid);
+                        last_full_scan = None;
+                    }
+
+                    let generation = current_generation();
+                    if let Some(auth) = scan_cached_region(pid) {
+                        store_cached_auth_if_current(pid, &auth, generation);
+                    } else {
+                        let due_for_full = last_full_scan
+                            .map_or(true, |t| t.elapsed() >= FULL_SCAN_INTERVAL);
+                        if due_for_full {
+                            last_full_scan = Some(std::time::Instant::now());
+                            if let Some(auth) = scan_auth(pid) {
+                                store_cached_auth_if_current(pid, &auth, generation);
+                            }
+                        }
+                    }
+                }
+
+                std::thread::sleep(POLL_INTERVAL);
+            }
+        });
+
+    if spawned.is_err() {
+        WATCHER_STARTED.store(false, Ordering::SeqCst);
+    }
+}
 
 pub fn scan_auth(pid: u32) -> Option<String> {
     // Fast path: try the region where auth was found last time.
-    if let Ok(cache) = AUTH_LOCATION.lock() {
-        if let Some(ref region) = *cache {
-            let result = scan_single_region(pid, region);
-            if result.is_some() {
-                return result;
-            }
-        }
+    if let Some(auth) = scan_cached_region(pid) {
+        return Some(auth);
     }
 
     // Reentrancy guard: collapse concurrent full walks into one.
@@ -113,16 +258,24 @@ fn scan_chunk_for_auth(buf: &[u8], search_end: usize) -> Option<String> {
         };
 
         let remaining = &buf[acct_end..search_end];
-        let nonce_pos = match remaining.windows(NONCE_PREFIX.len()).position(|w| w == NONCE_PREFIX) {
+        let url_end = remaining
+            .iter()
+            .position(|&b| b == 0 || b.is_ascii_whitespace() || matches!(b, b'"' | b'\'' | b'<' | b'>'))
+            .unwrap_or(remaining.len());
+        let same_url = &remaining[..url_end];
+        // A value that runs to the end of the address is complete only when a
+        // separator really follows it in the buffer (not just the buffer end).
+        let url_terminated = url_end < remaining.len();
+        let nonce_pos = match same_url.windows(NONCE_PREFIX.len()).position(|w| w == NONCE_PREFIX) {
             Some(p) => p,
             None => continue,
         };
         let nonce_start = acct_end + nonce_pos + NONCE_PREFIX.len();
         let nonce_end = nonce_start
-            + remaining[nonce_pos + NONCE_PREFIX.len()..]
+            + same_url[nonce_pos + NONCE_PREFIX.len()..]
                 .iter()
                 .position(|&b| !b.is_ascii_alphanumeric())
-                .unwrap_or(0);
+                .unwrap_or(if url_terminated { same_url.len() - (nonce_pos + NONCE_PREFIX.len()) } else { 0 });
         let nonce = match std::str::from_utf8(&buf[nonce_start..nonce_end]) {
             Ok(s) => s,
             Err(_) => continue,
@@ -133,7 +286,7 @@ fn scan_chunk_for_auth(buf: &[u8], search_end: usize) -> Option<String> {
 
         let mut auth = format!("?accountId={account_id}&nonce={nonce}");
 
-        let session_search_end = (nonce_end + SESSION_SEARCH_RANGE).min(search_end);
+        let session_search_end = (nonce_end + SESSION_SEARCH_RANGE).min(acct_end + url_end);
         let session_region = &buf[nonce_end..session_search_end];
         if let Some(sess_pos) = session_region.windows(SESSION_PREFIX.len()).position(|w| w == SESSION_PREFIX) {
             let sess_start = nonce_end + sess_pos + SESSION_PREFIX.len();
@@ -141,7 +294,7 @@ fn scan_chunk_for_auth(buf: &[u8], search_end: usize) -> Option<String> {
                 + session_region[sess_pos + SESSION_PREFIX.len()..]
                     .iter()
                     .position(|&b| !b.is_ascii_hexdigit())
-                    .unwrap_or(0);
+                    .unwrap_or(if url_terminated && session_search_end == acct_end + url_end { session_region.len() - (sess_pos + SESSION_PREFIX.len()) } else { 0 });
             if sess_end > sess_start {
                 if let Ok(session_id) = std::str::from_utf8(&buf[sess_start..sess_end]) {
                     if !session_id.is_empty() {
@@ -154,6 +307,96 @@ fn scan_chunk_for_auth(buf: &[u8], search_end: usize) -> Option<String> {
 
         return Some(auth);
     }
+    parse_login_reply(buf, 0, search_end)
+}
+
+fn find_hex_id_24(slice: &[u8]) -> Option<String> {
+    let mut pos = 0;
+    while let Some(rel) = slice[pos..]
+        .windows(REPLY_ID_PREFIX.len())
+        .position(|w| w == REPLY_ID_PREFIX)
+    {
+        let id_start = pos + rel + REPLY_ID_PREFIX.len();
+        let id_end = id_start + 24;
+        if id_end < slice.len()
+            && slice[id_start..id_end].iter().all(|&b| b.is_ascii_hexdigit())
+            && slice[id_end] == b'"'
+        {
+            if let Ok(id_str) = std::str::from_utf8(&slice[id_start..id_end]) {
+                return Some(id_str.to_ascii_lowercase());
+            }
+        }
+        pos = pos + rel + 1;
+    }
+    None
+}
+
+fn parse_login_reply(buf: &[u8], from: usize, search_end: usize) -> Option<String> {
+    let end = search_end.min(buf.len());
+    if from >= end {
+        return None;
+    }
+
+    let mut pos = from;
+    while let Some(rel) = buf[pos..end]
+        .windows(REPLY_NONCE_PREFIX.len())
+        .position(|w| w == REPLY_NONCE_PREFIX)
+    {
+        let nonce_key_start = pos + rel;
+        let digits_start = nonce_key_start + REPLY_NONCE_PREFIX.len();
+
+        let mut digits_end = digits_start;
+        while digits_end < end && buf[digits_end].is_ascii_digit() {
+            digits_end += 1;
+        }
+        let digit_len = digits_end - digits_start;
+        if digit_len == 0 || digit_len > MAX_REPLY_NONCE_DIGITS {
+            pos = digits_start;
+            continue;
+        }
+
+        let after_nonce = digits_end + REPLY_BUILD_TAIL.len();
+        if after_nonce > end || &buf[digits_end..after_nonce] != REPLY_BUILD_TAIL {
+            pos = digits_start;
+            continue;
+        }
+
+        let nonce = match std::str::from_utf8(&buf[digits_start..digits_end]) {
+            Ok(s) => s,
+            Err(_) => {
+                pos = digits_start;
+                continue;
+            }
+        };
+
+        let ahead_limit = (after_nonce + REPLY_ID_SEARCH_RANGE).min(end);
+        let ahead_slice = &buf[after_nonce..ahead_limit];
+        let ahead_no_nul = match ahead_slice.iter().position(|&b| b == 0) {
+            Some(nul_idx) => &ahead_slice[..nul_idx],
+            None => ahead_slice,
+        };
+
+        let account_id = if let Some(id) = find_hex_id_24(ahead_no_nul) {
+            Some(id)
+        } else {
+            let behind_start = nonce_key_start
+                .saturating_sub(REPLY_ID_SEARCH_RANGE)
+                .max(from);
+            let behind_slice = &buf[behind_start..nonce_key_start];
+            let behind_no_nul = match behind_slice.iter().rposition(|&b| b == 0) {
+                Some(nul_idx) => &behind_slice[nul_idx + 1..],
+                None => behind_slice,
+            };
+            find_hex_id_24(behind_no_nul)
+        };
+
+        if let Some(id) = account_id {
+            return Some(format!("?accountId={id}&nonce={nonce}"));
+        }
+
+        pos = digits_start;
+    }
+
     None
 }
 
@@ -515,4 +758,179 @@ pub fn discover_ring_buffer(pid: u32) -> Option<(u64, usize)> {
 pub(crate) fn readable_anonymous_regions(pid: u32) -> Option<Vec<MemRegion>> {
     let _ = pid;
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{AuthSlot, parse_login_reply, scan_chunk_for_auth, CHUNK, OVERLAP};
+
+    #[test]
+    fn auth_slot_store_and_reuse() {
+        let mut slot = AuthSlot::new();
+        let fake_auth = "?accountId=000000000000000000000000&nonce=fakenonce123".to_string();
+        assert_eq!(slot.get(), None);
+
+        slot.store(1001, fake_auth.clone());
+        assert_eq!(slot.get().as_deref(), Some(fake_auth.as_str()));
+        assert_eq!(slot.get().as_deref(), Some(fake_auth.as_str()));
+    }
+
+    #[test]
+    fn auth_slot_drop_on_game_exit() {
+        let mut slot = AuthSlot::new();
+        let fake_auth = "?accountId=000000000000000000000000&nonce=fakenonce456".to_string();
+        slot.store(1001, fake_auth.clone());
+
+        assert!(slot.sync_pid(Some(1001)));
+        assert_eq!(slot.get().as_deref(), Some(fake_auth.as_str()));
+
+        // Process exit drops the stored auth string.
+        assert!(!slot.sync_pid(None));
+        assert_eq!(slot.get(), None);
+
+        // Restarting with a new PID also drops any prior string.
+        slot.store(1001, fake_auth);
+        assert!(slot.sync_pid(Some(2002)));
+        assert_eq!(slot.get(), None);
+    }
+
+    #[test]
+    fn auth_slot_generation_changes_on_drop() {
+        let mut slot = AuthSlot::new();
+        slot.store(1001, "?accountId=000000000000000000000000&nonce=fakenonce000".to_string());
+        let before = slot.generation;
+        slot.clear();
+        assert_ne!(slot.generation, before);
+        assert!(!slot.sync_pid(None));
+        assert_ne!(slot.generation, before.wrapping_add(1));
+    }
+
+    #[test]
+    fn auth_slot_drop_on_failure() {
+        let mut slot = AuthSlot::new();
+        let fake_auth = "?accountId=000000000000000000000000&nonce=fakenonce789".to_string();
+        slot.store(1001, fake_auth);
+        assert!(slot.get().is_some());
+
+        slot.clear();
+        assert_eq!(slot.get(), None);
+    }
+
+    #[test]
+    fn parse_login_reply_id_after_nonce() {
+        let mut buf = Vec::new();
+        buf.extend_from_slice(br#"{"Nonce":123456,"BuildLabel":"2026.12.08.23.26","#);
+        buf.extend_from_slice(&vec![b'x'; 750]);
+        buf.extend_from_slice(br#","id":"000000000000000000000000"}"#);
+
+        let res = parse_login_reply(&buf, 0, buf.len());
+        assert_eq!(
+            res.as_deref(),
+            Some("?accountId=000000000000000000000000&nonce=123456")
+        );
+    }
+
+    #[test]
+    fn parse_login_reply_id_before_nonce() {
+        let mut buf = Vec::new();
+        buf.extend_from_slice(br#"{"id":"000000000000000000000000","#);
+        buf.extend_from_slice(&vec![b'x'; 750]);
+        buf.extend_from_slice(br#","Nonce":123456,"BuildLabel":"2026.12.08.23.26"}"#);
+
+        let res = parse_login_reply(&buf, 0, buf.len());
+        assert_eq!(
+            res.as_deref(),
+            Some("?accountId=000000000000000000000000&nonce=123456")
+        );
+    }
+
+    #[test]
+    fn parse_login_reply_rejects_null_and_missing_build_label() {
+        let null_nonce = br#"{"nonce":null,"id":"000000000000000000000000"}"#;
+        assert_eq!(parse_login_reply(null_nonce, 0, null_nonce.len()), None);
+
+        let no_tail = br#"{"Nonce":123456,"Other":"abc","id":"000000000000000000000000"}"#;
+        assert_eq!(parse_login_reply(no_tail, 0, no_tail.len()), None);
+    }
+
+    #[test]
+    fn parse_login_reply_stops_at_nul_byte() {
+        let mut buf_ahead = Vec::new();
+        buf_ahead.extend_from_slice(br#"{"Nonce":123456,"BuildLabel":"2026.12.08.23.26""#);
+        buf_ahead.push(0);
+        buf_ahead.extend_from_slice(br#","id":"000000000000000000000000"}"#);
+        assert_eq!(parse_login_reply(&buf_ahead, 0, buf_ahead.len()), None);
+
+        let mut buf_behind = Vec::new();
+        buf_behind.extend_from_slice(br#"{"id":"000000000000000000000000""#);
+        buf_behind.push(0);
+        buf_behind.extend_from_slice(br#","Nonce":123456,"BuildLabel":"2026.12.08.23.26"}"#);
+        assert_eq!(parse_login_reply(&buf_behind, 0, buf_behind.len()), None);
+    }
+
+    #[test]
+    fn parse_login_reply_rejects_23_or_25_hex_id() {
+        let id_23 = br#"{"Nonce":123456,"BuildLabel":"2026.12.08.23.26","id":"00000000000000000000000"}"#;
+        assert_eq!(parse_login_reply(id_23, 0, id_23.len()), None);
+
+        let id_25 = br#"{"Nonce":123456,"BuildLabel":"2026.12.08.23.26","id":"0000000000000000000000000"}"#;
+        assert_eq!(parse_login_reply(id_25, 0, id_25.len()), None);
+    }
+
+    #[test]
+    fn parse_login_reply_rejects_nonce_over_30_digits() {
+        let mut buf = Vec::new();
+        buf.extend_from_slice(br#"{"Nonce":"#);
+        buf.extend_from_slice(&vec![b'1'; 31]);
+        buf.extend_from_slice(br#","BuildLabel":"2026.12.08.23.26","id":"000000000000000000000000"}"#);
+        assert_eq!(parse_login_reply(&buf, 0, buf.len()), None);
+    }
+
+    #[test]
+    fn login_reply_crosses_chunk_edge() {
+        // A reply whose id lies past the end of the first read block must still be
+        // found in the second block, because blocks overlap by OVERLAP bytes.
+        let mut data = vec![b' '; CHUNK as usize + 8000];
+        let nonce = b"\"Nonce\":123456,\"BuildLabel\":\"fake\"";
+        let id = b"\"id\":\"000000000000000000000000\"";
+        let start = CHUNK as usize - 3000;
+        data[start..start + nonce.len()].copy_from_slice(nonce);
+        let id_start = start + 7000;
+        data[id_start..id_start + id.len()].copy_from_slice(id);
+        let next = CHUNK as usize - OVERLAP;
+        assert!(scan_chunk_for_auth(&data[..CHUNK as usize], CHUNK as usize).is_none());
+        assert!(scan_chunk_for_auth(&data[next..], data.len() - next).is_some());
+    }
+
+    #[test]
+    fn scan_chunk_falls_back_to_login_reply() {
+        let buf = br#"{"Nonce":123456,"BuildLabel":"2026.12.08.23.26","id":"000000000000000000000000"}"#;
+        let res = scan_chunk_for_auth(buf, buf.len());
+        assert_eq!(
+            res.as_deref(),
+            Some("?accountId=000000000000000000000000&nonce=123456")
+        );
+    }
+
+    #[test]
+    fn scan_chunk_does_not_pair_across_different_urls() {
+        let cross_space = b"https://first.invalid/api?accountId=000000000000000000000000 https://second.invalid/api?foo=1&nonce=999999";
+        assert_eq!(scan_chunk_for_auth(cross_space, cross_space.len()), None);
+
+        let cross_nul = b"https://first.invalid/api?accountId=000000000000000000000000\0https://second.invalid/api?foo=1&nonce=999999";
+        assert_eq!(scan_chunk_for_auth(cross_nul, cross_nul.len()), None);
+
+        // Real memory: the login code is the last item of the address, then a separator.
+        let nonce_last = b"https://first.invalid/api?accountId=000000000000000000000000&nonce=111111\0more";
+        assert_eq!(
+            scan_chunk_for_auth(nonce_last, nonce_last.len()).as_deref(),
+            Some("?accountId=000000000000000000000000&nonce=111111")
+        );
+
+        let same_url = b"https://first.invalid/api?accountId=000000000000000000000000&nonce=111111&sessionId=abcdef0123456789\0";
+        assert_eq!(
+            scan_chunk_for_auth(same_url, same_url.len()).as_deref(),
+            Some("?accountId=000000000000000000000000&nonce=111111&sessionId=abcdef0123456789")
+        );
+    }
 }

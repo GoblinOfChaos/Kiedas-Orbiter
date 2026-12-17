@@ -1,0 +1,8 @@
+{
+  "case": "Capital letters can differ from the official file.",
+  "flawed": "The app deliberately adds Flawed to these mod names.",
+  "blueprint": "The app deliberately omits Blueprint in this context.",
+  "brackets": "The app adds bracketed details such as pet names or fish sizes.",
+  "railjack": "Railjack weapon names from an incomplete lookup are replaced by the official Railjack list in the app; this is not a general name exception.",
+  "riven": "Riven names can include the weapon or Veiled label."
+}

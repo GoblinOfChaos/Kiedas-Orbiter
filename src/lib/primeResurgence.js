@@ -43,12 +43,12 @@ function recipeIndex(exportData) {
 function resolveName(uniqueName, fallback, exportData) {
   const canonical = uniqueName?.replace('/StoreItems/', '/')
   const dict = exportData?.dict || {}
-  const tables = ['ExportWeapons', 'ExportWarframes', 'ExportSentinels', 'ExportCustoms', 'ExportGear', 'ExportUpgrades', 'ExportRecipes']
+  const tables = ['ExportWeapons', 'ExportWarframes', 'ExportSentinels', 'ExportCustoms', 'ExportGear', 'ExportUpgrades', 'ExportRecipes', 'ExportResources']
   for (const tableName of tables) {
     const entry = exportData?.[tableName]?.[canonical] || exportData?.[tableName]?.[uniqueName]
     const key = entry?.name || entry?.displayName
     const value = key && (dict[key] || dict[`/${key}`] || key)
-    if (value && !String(value).startsWith('/')) return String(value).replace(/\s+Blueprint$/i, '').trim()
+    if (value && !String(value).startsWith('/')) return String(value).replace(/<[^>]*>/g, '').replace(/\s+Blueprint$/i, '').trim()
   }
   const leaf = uniqueName?.split('/').pop()?.replace(/Blueprint$/i, '') || ''
   const pathName = leaf.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').trim()
@@ -125,13 +125,21 @@ export function buildPrimeResurgenceModel(trader, exportData, inventoryData) {
     const needMap = new Map()
     if (item.blueprint && item.rewardKeys.has(canonicalPrimePath(item.blueprint))) required.push(item.blueprint)
     for (const ingredient of item.recipe?.ingredients || []) {
-      if (!/Prime/i.test(ingredient.ItemType) || !ingredient.ItemType.includes('/Recipes/')) continue
-      const componentRecipe = recipes.byResult.get(canonicalPrimePath(ingredient.ItemType))
+      if (!/Prime/i.test(ingredient.ItemType)) continue
+      const ingredientKey = canonicalPrimePath(ingredient.ItemType)
+      const componentRecipe = recipes.byResult.get(ingredientKey)
       const componentBlueprint = componentRecipe?.blueprint
+      const isBaseWeapon = !ingredient.ItemType.includes('/Recipes/') && !!componentBlueprint
+      if (!ingredient.ItemType.includes('/Recipes/') && !isBaseWeapon) continue
       const need = ingredient.ItemCount ?? 1
-      needMap.set(canonicalPrimePath(ingredient.ItemType), need)
-      if (componentBlueprint) needMap.set(canonicalPrimePath(componentBlueprint), need)
-      if (item.rewardKeys.has(canonicalPrimePath(ingredient.ItemType))) required.push(ingredient.ItemType)
+      needMap.set(ingredientKey, (needMap.get(ingredientKey) || 0) + need)
+      if (componentBlueprint) {
+        const blueprintKey = canonicalPrimePath(componentBlueprint)
+        needMap.set(blueprintKey, (needMap.get(blueprintKey) || 0) + need)
+      }
+      // Dual weapons consume finished guns. Their offered blueprints identify
+      // availability, but ownership and the row must refer to the actual guns.
+      if (item.rewardKeys.has(ingredientKey) || (isBaseWeapon && item.rewardKeys.has(canonicalPrimePath(componentBlueprint)))) required.push(ingredient.ItemType)
       else if (componentBlueprint && item.rewardKeys.has(canonicalPrimePath(componentBlueprint))) required.push(componentBlueprint)
     }
     const parts = [...new Set(required)].map((uniqueName) => {
@@ -139,9 +147,10 @@ export function buildPrimeResurgenceModel(trader, exportData, inventoryData) {
       // entry.quantity/crafted only exist when the part is owned at all
       // (unowned parts are never pushed into inventoryData.prime_parts),
       // so a missing entry correctly means have=0 rather than "unknown".
-      const have = Math.max(entry?.quantity ?? 0, entry?.crafted ?? 0)
+      const have = Math.max(entry?.quantity ?? 0, entry?.crafted ?? 0, entry?.blueprint_quantity ?? 0)
       const need = needMap.get(canonicalPrimePath(uniqueName)) ?? 1
-      return { uniqueName, name: resolveName(uniqueName, uniqueName, exportData), owned: have >= need, have, need, isBlueprint: /Blueprint$/i.test(uniqueName), relics: modelRelics(uniqueName) }
+      const nameType = recipes.byBlueprint.get(canonicalPrimePath(uniqueName))?.recipe.resultType || uniqueName
+      return { uniqueName, name: resolveName(nameType, uniqueName, exportData), owned: have >= need, have, need, isBlueprint: /Blueprint$/i.test(uniqueName), relics: modelRelics(uniqueName) }
     })
     const parent = owned.get(canonicalPrimePath(item.uniqueName))
     return { type: 'equipment', uniqueName: item.uniqueName, name: item.name, owned: !!parent && (!!parent.owned || !!parent.mastered || (parent.quantity || 0) > 0), mastered: !!parent?.mastered, parts, relics: modelRelics(item.uniqueName) }

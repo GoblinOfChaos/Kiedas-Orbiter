@@ -228,7 +228,6 @@ assets/
     peely-pix-map.json
     mod-icon-map.json
     card-overlay-map.json
-    ExportUpgrades_fixed.json   patched export files
     ExportAvionics_fixed.json
   maps/                         open-world map PNGs
   mastery-icons/                mastery rank icon PNGs (Rank00-Rank51)

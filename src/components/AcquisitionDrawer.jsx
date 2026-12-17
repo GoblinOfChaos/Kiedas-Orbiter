@@ -1,127 +1,16 @@
 import { useMemo, useState, useCallback, useEffect } from 'react';
 import { Info, ExternalLink, Flag } from 'lucide-react';
-import { invoke } from '../lib/logging/tauri';
 import { codexDetailToAcquisition, fetchCodexDetail, isGenericAcquisition } from '../lib/codexSupplement';
-import { sortSourcesByChanceInRotations } from '../lib/chanceSort';
-import { getItemDrops } from '../lib/acquisitionData';
-import { localizeOverrideText } from '../lib/acquisitionTemplates';
 import BugReporterModal from './BugReporterModal';
 import { useUi } from '../contexts/UiContext';
 import { useMonitoring } from '../contexts/MonitoringContext';
 import { useWikiNavigation } from '../contexts/WikiNavigationContext';
 import { event } from '../lib/logging/logger';
-import { buildIngredientSourceRows, buildRelicRarityIndex, getRelicSourceLabel, prepareAcquisitionSources } from '../lib/relicSources';
-import { ACQUISITION_MODEL_INGREDIENT_RELICS, buildIngredientRowsWithModel } from '../lib/acquisitionModel/ingredientRelicRows';
-import { ACQUISITION_MODEL_RELICS, replaceComponentRelicRows, replaceRelicRows } from '../lib/acquisitionModel/relicRows';
-import { sourceLabel } from '../lib/sourceLabel';
+import { buildRelicRarityIndex } from '../lib/relicSources';
+import { assembleAcquisitionDrawer, formatChance, getSourceLabel, splitUnconfirmed } from '../lib/acquisitionDrawerContract';
 import BlueprintAcquisitionBox from './BlueprintAcquisitionBox';
 
-// A flat toFixed(1) rounds real sub-1% drop chances (0.06%, 0.0335%) down to
-// "0.1%" or even "0.0%" - the latter reads as "doesn't drop here", which is
-// wrong. Scale precision with magnitude so small-but-real chances stay visible.
-export function formatChance(chance) {
-  const pct = chance * 100;
-  if (pct <= 0) return '0%';
-  if (pct >= 1) return `${pct.toFixed(1)}%`;
-  if (pct >= 0.1) return `${pct.toFixed(2)}%`;
-  if (pct >= 0.01) return `${pct.toFixed(3)}%`;
-  return `${pct.toPrecision(2)}%`;
-}
-
-function formatDropLocation(location) {
-  if (!location) return null;
-  const endless = String(location).match(/^(?:(.+?)\/)?Endless:\s*Tier\s*(\d+)(?:\s*\(([^)]+)\))?$/i);
-  if (endless) {
-    const region = endless[1] ? `${endless[1]} ` : '';
-    const mode = endless[3] ? ` (${endless[3]})` : '';
-    return `${region}Endless reward — Tier ${endless[2]}${mode}`;
-  }
-  return location;
-}
-
-// Convention for hand-written overrides: a leading "Unconfirmed — " marks
-// text that isn't fully verified (e.g. a price is known but the wiki page
-// doesn't state a vendor/method). Stripped for display and shown as a flag
-// instead, so it reads as a caveat rather than part of the acquisition text.
-const UNCONFIRMED_PREFIX = 'Unconfirmed — ';
-
-export function splitUnconfirmed(text) {
-  if (typeof text === 'string' && text.startsWith(UNCONFIRMED_PREFIX)) {
-    return { text: text.slice(UNCONFIRMED_PREFIX.length), unconfirmed: true };
-  }
-  return { text, unconfirmed: false };
-}
-
-export function getSourceLabel(source, t = (k) => k, i18nData = null) {
-  if (!source) return '';
-  const rotationValue = source.rotation || source.rotationOrTable;
-  const rotation = rotationValue ? ` Rot ${rotationValue}` : '';
-  const textWithPlace = (value) => {
-    if (!value) return source.placeLabel || '';
-    if (!source.placeLabel || value.toLocaleLowerCase().includes(String(source.placeLabel).toLocaleLowerCase())) return value;
-    return `${value} — ${source.placeLabel}`;
-  };
-
-  switch (source.type) {
-    case 'override':
-      // localizeOverrideText is a no-op fallback to the raw English text
-      // whenever there's no matching template or no translation for the
-      // active locale (see GitHub #111 Phase 3) - it never runs upstream of
-      // acquisitionInfo.js's guard-regex chain, only at final display time.
-      return source.text ? textWithPlace(localizeOverrideText(source.text, i18nData)) : sourceLabel(source);
-    case 'non-drop':
-      return textWithPlace(source.text) || sourceLabel(source);
-    case 'wiki':
-      return textWithPlace(source.text) || sourceLabel(source);
-    case 'wiki-status':
-      return textWithPlace(source.text) || sourceLabel(source);
-    case 'verified-route':
-      return textWithPlace(source.text) || sourceLabel(source);
-    case 'blueprint':
-      return `${source.location || t('nav.foundry')}${source.blueprintName ? ` - ${source.blueprintName}` : ''}`;
-    case 'drop':
-      return sourceLabel(source) || [formatDropLocation(source.location), source.dropType && `— ${source.dropType}`].filter(Boolean).join(' ');
-    case 'relic':
-      return getRelicSourceLabel(source, t);
-    case 'relic-group': {
-      const count = t('acquisition_drawer.sources_count', { count: source.relicCount });
-      const tiers = (source.raritySummary || [])
-        .slice(0, 2)
-        .map((rarity) => t(`ui.relic_rarity.${String(rarity).toLowerCase()}`))
-        .filter(Boolean)
-        .join(' / ');
-      return `${t('acquisition_drawer.other_sources')} — ${count}${tiers ? ` (${tiers})` : ''}`;
-    }
-    case 'mission-group':
-    case 'source-group':
-      return `${t('acquisition_drawer.other_sources')} — ${t('acquisition_drawer.sources_count', { count: source.count })}`;
-    case 'mission': {
-      const label = sourceLabel(source);
-      const nodes = Array.isArray(source.nodes) && source.nodes.length ? ` — ${source.nodes.join('; ')}` : '';
-      return `${label}${nodes}`.trim();
-    }
-    case 'enemy':
-      return sourceLabel(source);
-    case 'bounty':
-      return sourceLabel(source);
-    case 'sortie':
-      return sourceLabel(source);
-    case 'transient':
-      return `${source.objectiveName || t('acquisition_drawer.arbitration_reward')}${rotation}`;
-    case 'key':
-      return `${source.keyName || t('acquisition_drawer.key_reward')}${rotation}`;
-    case 'syndicate':
-      return sourceLabel(source);
-    case 'avatar':
-      return sourceLabel(source);
-    case 'unresearched':
-      return t('acquisition_drawer.unresearched_route');
-    default:
-      // Keep the drawer useful if a new drops.wf source type is added before
-      // its specialized display text is implemented.
-      return sourceLabel(source) || source.text || '';
-  }
-}
+export { formatChance, getSourceLabel, splitUnconfirmed, formatCredits, formatDuration } from '../lib/acquisitionDrawerContract';
 
 /**
  * Manages which item's acquisition info is currently shown in the drawer.
@@ -150,18 +39,6 @@ export function useAcquisitionDrawer() {
   return { openKey, toggle, close };
 }
 
-export function formatCredits(value) {
-  return Number.isFinite(Number(value)) ? `${Number(value).toLocaleString()} Credits` : null;
-}
-
-export function formatDuration(seconds) {
-  const totalMinutes = Math.round(Number(seconds) / 60);
-  if (!Number.isFinite(totalMinutes) || totalMinutes <= 0) return null;
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
-  return hours && minutes ? `${hours}h ${minutes}m` : hours ? `${hours}h` : `${minutes}m`;
-}
-
 /**
  * Shared data layer for every acquisition-drawer presentation (Stable's
  * bottom drawer, and Preview's right-side panel/modal). Codex enrichment,
@@ -170,6 +47,9 @@ export function formatDuration(seconds) {
  */
 export function useAcquisitionDrawerData(item) {
   const { openWiki } = useWikiNavigation();
+  const { t } = useUi();
+  const { dropIndex, exportData } = useMonitoring();
+  const rarityIndex = useMemo(() => buildRelicRarityIndex(exportData), [exportData]);
   const displayName = item?.displayName;
   const uniqueName = item?.uniqueName;
   const [codexInfo, setCodexInfo] = useState(null);
@@ -199,10 +79,6 @@ export function useAcquisitionDrawerData(item) {
     return () => { cancelled = true; };
   }, [uniqueName, baseInfo]);
 
-  if (!item) {
-    return { displayName, uniqueName, info: null, wikiLink: null, openWikiLink: () => {}, recipe: null, sources: [], codexLoading };
-  }
-
   // Codex fallback responses contain only the enriched source/recipe data;
   // they do not carry the local resolver's wikiLink. Preserve the local link
   // when Codex replaces the base info so opening a generic drawer can never
@@ -216,28 +92,17 @@ export function useAcquisitionDrawerData(item) {
     if (wikiLink?.url) openWiki(wikiLink.url, { label: displayName, itemKey: uniqueName });
   };
 
-  const recipe = info?.recipe;
-  // Recipe details are rendered in the panel below. Do not repeat the
-  // unhelpful generic Foundry sentence as a source card for every craftable
-  // item; concrete acquisition rows (such as a blueprint bounty) remain.
-  const sources = sortSourcesByChanceInRotations((info?.sources || []).filter((source) => !(
-    recipe && source?.type === 'non-drop' &&
-    /^Built in the Foundry from a blueprint(?: and its components)?/.test(source.text || '')
-  )));
-  const componentSources = sortSourcesByChanceInRotations(sources.filter((source) => source?.part));
-  const ownSources = sources.filter((source) => !source?.part);
-
-  return { displayName, uniqueName, info, wikiLink, openWikiLink, recipe, sources: ownSources, componentSources, codexLoading };
+  return {
+    ...assembleAcquisitionDrawer(item, { info, codexLoading, dropIndex, exportData, rarityIndex, t }),
+    openWikiLink,
+  };
 }
 
 export default function AcquisitionDrawer({ item, onClose }) {
   const { t, i18nData } = useUi();
-  const { dropIndex, exportData } = useMonitoring();
   const [showReportModal, setShowReportModal] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState({});
-  const { displayName, uniqueName, info, wikiLink, openWikiLink, recipe, sources, componentSources, codexLoading } = useAcquisitionDrawerData(item);
-  const relicRarityIndex = useMemo(() => buildRelicRarityIndex(exportData), [exportData]);
-  const ingredientRelicContext = useMemo(() => ({ exportData }), [exportData]);
+  const { header: { displayName, uniqueName }, wikiLink, openWikiLink, recipe, displaySources, displayComponentSources, sourceStatus, blueprint, ingredients, blueprintCost, buildCost, buildDuration } = useAcquisitionDrawerData(item);
 
   if (!item) return null;
 
@@ -246,21 +111,6 @@ export default function AcquisitionDrawer({ item, onClose }) {
   const rootClassName = 'fixed bottom-0 left-0 right-0 z-40 bg-kronos-bg border-t border-white/10 shadow-[0_-8px_24px_rgba(0,0,0,0.4)]';
   const innerClassName = 'max-w-6xl mx-auto px-6 py-4';
   const sourcesGridClassName = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-40 overflow-y-auto';
-  const ownRows = ACQUISITION_MODEL_RELICS
-    ? replaceRelicRows(uniqueName, sources, ingredientRelicContext, { t })
-    : sources;
-  const displaySources = prepareAcquisitionSources(ownRows, {
-    rarityIndex: relicRarityIndex,
-    itemType: recipe?.blueprintUniqueName || uniqueName,
-  });
-  const componentRows = ACQUISITION_MODEL_RELICS
-    ? replaceComponentRelicRows(componentSources, recipe, ingredientRelicContext, { t })
-    : componentSources;
-  const displayComponentSources = prepareAcquisitionSources(componentRows, {
-    rarityIndex: relicRarityIndex,
-    itemType: recipe?.blueprintUniqueName || uniqueName,
-  });
-  const blueprintCost = recipe?.blueprintMarketEligible === false ? null : formatCredits(recipe?.blueprintCost);
 
   return (
     <div className={rootClassName}>
@@ -275,8 +125,8 @@ export default function AcquisitionDrawer({ item, onClose }) {
           </button>
         </div>
 
-        {info?.vaulted === true ?
-          <p className="text-xs text-amber-400/90 italic">{t('acquisition_drawer.vaulted_check_wiki')}</p>
+        {sourceStatus === 'vaulted' ?
+          <p className="text-xs text-amber-400/90 italic">{t('acquisition_drawer.vaulted_no_source')}</p>
         : displaySources.length > 0 ?
           <div className={sourcesGridClassName}>
             {displaySources.map((s, i) => {
@@ -289,8 +139,8 @@ export default function AcquisitionDrawer({ item, onClose }) {
                   </button>
                   {expandedGroups[groupKey] && <div className="mt-2 space-y-2">
                     {s.sources.map((child, childIndex) => <div key={`${groupKey}-${childIndex}`} className="flex items-start justify-between gap-2 px-2 py-1 rounded bg-black/20">
-                      <span className="block text-xs text-kronos-text whitespace-normal break-words">{getSourceLabel(child, t, i18nData)}</span>
-                      {typeof child.chance === 'number' && <span className="text-[12px] font-bold text-kronos-accent flex-shrink-0 ml-2">{formatChance(child.chance)}</span>}
+                      <span className="block text-xs text-kronos-text whitespace-normal wrap-break-word">{getSourceLabel(child, t, i18nData)}</span>
+                      {typeof child.chance === 'number' && <span className="text-[12px] font-bold text-kronos-accent shrink-0 ml-2">{formatChance(child.chance)}</span>}
                     </div>)}
                   </div>}
                 </div>;
@@ -303,22 +153,22 @@ export default function AcquisitionDrawer({ item, onClose }) {
                         {t('acquisition_drawer.unconfirmed_badge')}
                       </span>
                     }
-                    <span className="block text-xs text-kronos-text whitespace-normal break-words">{text}</span>
+                    <span className="block text-xs text-kronos-text whitespace-normal wrap-break-word">{text}</span>
                   </div>
                   {typeof s.chance === 'number' &&
-                    <span className="text-[12px] font-bold text-kronos-accent flex-shrink-0 ml-2">{formatChance(s.chance)}</span>
+                    <span className="text-[12px] font-bold text-kronos-accent shrink-0 ml-2">{formatChance(s.chance)}</span>
                   }
                 </div>
               );
             })}
           </div>
-        : recipe ? null : codexLoading ?
+        : sourceStatus === 'recipe' ? null : sourceStatus === 'loading' ?
           <p className="text-xs text-kronos-dim italic">{t('acquisition_drawer.checking_item_data')}</p>
         : <div className="flex items-center justify-between gap-3">
             <p className="text-xs text-kronos-dim italic">{t('acquisition_drawer.unresearched_route')}</p>
             <button
               onClick={() => setShowReportModal(true)}
-              className="flex-shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded text-[12px] font-bold uppercase tracking-wide text-kronos-accent border border-kronos-accent/30 hover:bg-kronos-accent/10"
+              className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded text-[12px] font-bold uppercase tracking-wide text-kronos-accent border border-kronos-accent/30 hover:bg-kronos-accent/10"
             >
               <Flag size={11} />
               {t('acquisition_drawer.know_where_found')}
@@ -335,9 +185,9 @@ export default function AcquisitionDrawer({ item, onClose }) {
                   <div key={i} className="flex items-start justify-between gap-2 px-3 py-2 rounded bg-black/30 border border-white/5">
                     <div className="min-w-0">
                       {unconfirmed && <span className="inline-block mb-1 px-1.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wide text-amber-400 bg-amber-400/10 border border-amber-400/30">{t('acquisition_drawer.unconfirmed_badge')}</span>}
-                      <span className="block text-xs text-kronos-text whitespace-normal break-words">{text}</span>
+                      <span className="block text-xs text-kronos-text whitespace-normal wrap-break-word">{text}</span>
                     </div>
-                    {typeof s.chance === 'number' && <span className="text-[12px] font-bold text-kronos-accent flex-shrink-0 ml-2">{formatChance(s.chance)}</span>}
+                    {typeof s.chance === 'number' && <span className="text-[12px] font-bold text-kronos-accent shrink-0 ml-2">{formatChance(s.chance)}</span>}
                   </div>
                 );
               })}
@@ -354,43 +204,29 @@ export default function AcquisitionDrawer({ item, onClose }) {
           <div className="mt-3 rounded bg-black/20 border border-white/5 px-3 py-2">
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-kronos-dim">
               {blueprintCost && <span>{t('acquisition_drawer.blueprint_label')} <strong className="text-kronos-text">{blueprintCost}</strong></span>}
-              {formatCredits(recipe.buildCost) && <span>{t('acquisition_drawer.build_label')} <strong className="text-kronos-text">{formatCredits(recipe.buildCost)}</strong></span>}
-              {formatDuration(recipe.buildTime) && <span>{t('acquisition_drawer.time_label')} <strong className="text-kronos-text">{formatDuration(recipe.buildTime)}</strong></span>}
+              {buildCost && <span>{t('acquisition_drawer.build_label')} <strong className="text-kronos-text">{buildCost}</strong></span>}
+              {buildDuration && <span>{t('acquisition_drawer.time_label')} <strong className="text-kronos-text">{buildDuration}</strong></span>}
               {recipe.rushCost > 0 && <span>{t('acquisition_drawer.rush_label')} <strong className="text-kronos-text">{recipe.rushCost} {t('ui.dashboard.platinum')}</strong></span>}
             </div>
             <BlueprintAcquisitionBox
-              displayName={displayName}
-              recipe={recipe}
-              dropIndex={dropIndex}
-              fallbackDrops={getItemDrops(recipe.blueprintUniqueName)}
-              rarityIndex={relicRarityIndex}
+              blueprint={blueprint}
               t={t}
               getSourceLabel={getSourceLabel}
               formatChance={formatChance}
-              originSources={sources}
-              relicModelContext={ingredientRelicContext}
               variant="stable"
             />
-            {recipe.ingredients?.length > 0 &&
+            {ingredients.length > 0 &&
               <div className="mt-2 flex flex-wrap gap-1.5">
-            {recipe.ingredients.map((ingredient, i) => {
-              // Prefer the live drops.wf-based index (matches PreviewAcquisitionDrawer's
-              // pattern, see GitHub #114); fall back to the static warframe-items file
-              // only when the live index has no entry, so its isFakeVendorPurchaseDrop
-              // filtering still covers any items dropIndex doesn't.
-              const existingRows = buildIngredientSourceRows(ingredient, dropIndex, getItemDrops(ingredient.itemType), relicRarityIndex);
-              const drops = ACQUISITION_MODEL_INGREDIENT_RELICS
-                ? buildIngredientRowsWithModel(ingredient, existingRows, ingredientRelicContext, { t })
-                : existingRows;
+            {ingredients.map(({ ingredient, drops }, i) => {
               return (
               <div key={`${ingredient.itemType || ingredient.name}-${i}`} className="rounded bg-white/5 px-2 py-1 text-[12px] text-kronos-text">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="whitespace-normal break-words">{ingredient.count}x {ingredient.name}</span>
+                  <span className="whitespace-normal wrap-break-word">{ingredient.count}x {ingredient.name}</span>
                 </div>
                 {drops?.length > 0 && <div className="mt-1 space-y-0.5 border-t border-white/5 pt-1">
                   <p className="text-[11px] uppercase font-black text-kronos-dim">{t('acquisition_drawer.how_to_obtain')}</p>
                   {drops.map((drop, dropIndex) => <div key={`${drop.location || 'source'}-${dropIndex}`} className="flex items-start justify-between gap-2 text-[11px] text-kronos-dim">
-                    <span className="whitespace-normal break-words">{getSourceLabel(drop, t)}</span>
+                    <span className="whitespace-normal wrap-break-word">{getSourceLabel(drop, t)}</span>
                     {typeof drop.chance === 'number' && <span className="shrink-0 font-black text-kronos-accent">{formatChance(drop.chance)}</span>}
                   </div>)}
                 </div>}

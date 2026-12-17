@@ -147,10 +147,23 @@ function computeCycle(epochSec, aLenSec, bLenSec, aLabel, bLabel) {
   }
 }
 
+/** Start of a Cetus day, from the official bounty timer: the bounty cycle (150 min)
+ *  ends exactly when the night ends, so end - 9000 s is the start of a day.
+ *  Returns null when the world state has no Cetus bounty entry. */
+function cetusDayStartSec(raw) {
+  const s = (raw?.SyndicateMissions || []).find(x => x.Tag === 'CetusSyndicate')
+  const ms = s?.Expiry?.$date?.$numberLong ? parseInt(s.Expiry.$date.$numberLong, 10) : (s?.Expiry ? new Date(s.Expiry).getTime() : NaN)
+  return Number.isFinite(ms) && ms > 0 ? ms / 1000 - 9000 : null
+}
+
 /** Plains of Eidolon / Cetus day-night cycle.
- *  Day = 5998.874 s, Night = 3000 s.  Epoch: 2021-02-05 12:27:54 UTC (wiki). */
-function parseCetusCycle(_raw) {
-  return computeCycle(1612528074, 5998.874, 3000, 'Day', 'Night')
+ *  Day = 6000 s, Night = 3000 s, anchored to the official bounty timer.
+ *  Fallback when that timer is missing: wiki epoch 2021-02-05 12:27:54 UTC, day 5998.874 s. */
+function parseCetusCycle(raw) {
+  const start = cetusDayStartSec(raw)
+  return start != null
+    ? computeCycle(start, 6000, 3000, 'Day', 'Night')
+    : computeCycle(1612528074, 5998.874, 3000, 'Day', 'Night')
 }
 
 /** Orb Vallis warm-cold cycle.
@@ -159,9 +172,12 @@ function parseVallisCycle(_raw) {
   return computeCycle(1610170428, 400, 1200, 'Warm', 'Cold')
 }
 
-/** Cambion Drift Fass/Vome cycle; shares the same epoch and lengths as Cetus. */
-function parseCambionCycle(_raw) {
-  const { state, expiry } = computeCycle(1612528074, 5998.874, 3000, 'Fass', 'Vome')
+/** Cambion Drift Fass/Vome cycle; shares the Cetus clock. */
+function parseCambionCycle(raw) {
+  const start = cetusDayStartSec(raw)
+  const { state, expiry } = start != null
+    ? computeCycle(start, 6000, 3000, 'Fass', 'Vome')
+    : computeCycle(1612528074, 5998.874, 3000, 'Fass', 'Vome')
   return { state, expiry, active: state === 'Fass' }
 }
 

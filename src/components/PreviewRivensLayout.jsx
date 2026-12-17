@@ -1,15 +1,34 @@
+import { useRef, useState, useCallback } from 'react'
+import { useSectionWidth } from '../lib/useSectionWidth'
 import { useUi } from '../contexts/UiContext'
 
-export default function PreviewRivensLayout({ enabled, children }) {
+function getRivensLayout(width) {
+  const tier = Math.floor(width / 100) * 100
+  return { wide: width >= 760, gap: Math.min(50, Math.max(20, tier * 0.04)) }
+}
+
+export default function PreviewRivensLayout({ enabled, children, onSectionWidth, reserveRight = 0 }) {
   const { t } = useUi()
+  const sectionRef = useRef(null)
+  const [layout, setLayout] = useState({ wide: false, gap: 20 })
+  const reportWidth = useCallback((width) => {
+    onSectionWidth?.(width)
+    const next = getRivensLayout(width)
+    setLayout(current => current.wide === next.wide && current.gap === next.gap ? current : next)
+  }, [onSectionWidth])
+  useSectionWidth(sectionRef, enabled, reportWidth)
+
   if (!enabled) return children;
 
   return (
     <section
       data-preview-rivens-layout
+      ref={sectionRef}
+      data-wide={layout.wide ? '' : undefined}
+      data-gap-tier={layout.gap}
       aria-label={t('preview.landmark.rivens')}
       className="preview-rivens-layout h-full min-w-0"
-      style={{ containerType: 'inline-size', containerName: 'preview-rivens' }}
+      style={reserveRight ? { paddingRight: `${reserveRight}px` } : undefined}
     >
       <style>{`
         .preview-rivens-layout,
@@ -57,18 +76,22 @@ export default function PreviewRivensLayout({ enabled, children }) {
           min-width: 0;
           flex-wrap: wrap;
         }
-        [data-preview-rivens-grid] {
-          gap: clamp(1.25rem, 4cqi, 3.125rem);
-        }
-        @container preview-rivens (min-width: 760px) {
-          [data-preview-rivens-primary-controls] {
+        [data-preview-rivens-layout][data-gap-tier="20"] [data-preview-rivens-grid] { gap: 20px; }
+        [data-preview-rivens-layout][data-gap-tier="24"] [data-preview-rivens-grid] { gap: 24px; }
+        [data-preview-rivens-layout][data-gap-tier="28"] [data-preview-rivens-grid] { gap: 28px; }
+        [data-preview-rivens-layout][data-gap-tier="32"] [data-preview-rivens-grid] { gap: 32px; }
+        [data-preview-rivens-layout][data-gap-tier="36"] [data-preview-rivens-grid] { gap: 36px; }
+        [data-preview-rivens-layout][data-gap-tier="40"] [data-preview-rivens-grid] { gap: 40px; }
+        [data-preview-rivens-layout][data-gap-tier="44"] [data-preview-rivens-grid] { gap: 44px; }
+        [data-preview-rivens-layout][data-gap-tier="48"] [data-preview-rivens-grid] { gap: 48px; }
+        [data-preview-rivens-layout][data-gap-tier="50"] [data-preview-rivens-grid] { gap: 50px; }
+        [data-preview-rivens-layout][data-wide] [data-preview-rivens-primary-controls] {
             grid-template-columns: minmax(14rem, 1fr) auto auto;
             align-items: center;
-          }
-          [data-preview-rivens-state],
-          [data-preview-rivens-sort] {
+        }
+        [data-preview-rivens-layout][data-wide] [data-preview-rivens-state],
+        [data-preview-rivens-layout][data-wide] [data-preview-rivens-sort] {
             width: 100%;
-          }
         }
       `}</style>
       {children}

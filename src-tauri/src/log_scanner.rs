@@ -397,6 +397,12 @@ squad_channels: HashSet::new(),
         if s.is_empty() {
             return;
         }
+        // Real reward screens write this line before "Relic rewards initialized"; the 5-second
+        // relic countdown writes it after. Used to decide whether the scan may start without
+        // the "Got rewards" line (see ocr::REWARD_SCREEN_SUBSCRIBED).
+        if s.contains("Subscribing for /Lotus/Interface/ProjectionRewardChoice.swf") {
+            crate::ocr::REWARD_SCREEN_SUBSCRIBED.store(true, Ordering::SeqCst);
+        }
 
         // The game writes this once, when the end-of-match screen appears
         // (checked 2026-10-23: once per mission, and not between the rounds
@@ -503,6 +509,22 @@ squad_channels: HashSet::new(),
 
         // === 4. Reward Screen Trigger ===
         if s.contains("Relic rewards initialized") || s.contains("ProjectionRewardChoice.lua: Got rewards") {
+            // "Got rewards" follows "initialized" by about half a second on a real reward screen and never
+            // follows it when the player enters the mission without a relic. The icon scan takes no pictures
+            // until it has seen this line (see ocr::REWARDS_RECEIVED).
+            if s.contains("Relic rewards initialized") {
+                let real = crate::ocr::REWARD_SCREEN_SUBSCRIBED.load(Ordering::SeqCst);
+                crate::ocr::REWARD_FALLBACK_ALLOWED.store(real, Ordering::SeqCst);
+                if !real {
+                    crate::logger::log_to_disk(app, &format!("[LOG SCANNER] Relic rewards initialized without a reward-screen subscribe first: looks like the relic countdown, will not scan without the Got rewards line (LogTS: {}s)", ts));
+                }
+            }
+            if s.contains("ProjectionRewardChoice.lua: Got rewards") {
+                crate::ocr::REWARDS_RECEIVED.store(true, Ordering::SeqCst);
+                crate::logger::log_to_disk(app, &format!("[LOG SCANNER] Got rewards line seen (LogTS: {}s)", ts));
+            } else {
+                crate::ocr::REWARDS_RECEIVED.store(false, Ordering::SeqCst);
+            }
             if !self.is_fissure {
                 self.is_fissure = true;
                 self.in_mission = true;
@@ -533,6 +555,8 @@ squad_channels: HashSet::new(),
         // === 5. Reward Screen Closure ===
         if s.contains("ProjectionRewardChoice.lua: Relic reward screen shut down") {
             crate::ocr::ICON_SCAN_ACTIVE.store(false, Ordering::SeqCst);
+            crate::ocr::REWARDS_RECEIVED.store(false, Ordering::SeqCst);
+            crate::ocr::REWARD_SCREEN_SUBSCRIBED.store(false, Ordering::SeqCst);
             set_poll_interval(150);
             crate::logger::log_to_disk(app, &format!("[LOG SCANNER] Step 5: REWARD SCREEN CLOSE (LogTS: {}s)", ts));
             // Clear cached relic data so the next round starts fresh

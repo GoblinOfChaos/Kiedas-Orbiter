@@ -1,0 +1,2 @@
+273.549 Script [Info]: ProjectionRewardChoice.lua: Relic rewards initialized
+273.960 Script [Info]: ProjectionRewardChoice.lua: Got rewards

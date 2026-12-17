@@ -22,6 +22,20 @@ const BOUNTY_SECTIONS: &[&str] = &[
     "cetusRewards", "solarisRewards", "deimosRewards", "zarimanRewards", "entratiLabRewards", "hexRewards",
 ];
 
+/// One rule for every drop-page section (same as src/lib/deDropTables/parse.js
+/// sectionKind): the documented ids, then new ids by their name, so a new
+/// region's tables are read without a code change. None = skipped and named.
+fn section_kind(id: &str) -> Option<&'static str> {
+    if BOUNTY_SECTIONS.contains(&id) { return Some("bounty"); }
+    if SECTIONS.contains(&id) {
+        return Some(if id.ends_with("ByAvatar") { "source" } else if id.ends_with("ByDrop") { "item" } else { "place" });
+    }
+    if id.ends_with("Rewards") { return Some("bounty"); }
+    if id.ends_with("ByAvatar") { return Some("source"); }
+    if id.ends_with("ByDrop") { return Some("item"); }
+    None
+}
+
 fn find_ascii_case_insensitive(haystack: &str, needle: &str) -> Option<usize> {
     if needle.is_empty() { return Some(0); }
     haystack.as_bytes().windows(needle.len()).position(|window| {
@@ -84,18 +98,27 @@ fn rows_between(html: &str, start: usize, end: usize) -> Vec<String> {
 fn parse(html: &str) -> Result<Value, String> {
     let mut sections = BTreeMap::<String, Vec<Value>>::new();
     let mut positions = Vec::new();
+    let mut new_sections = Vec::<String>::new();
+    let mut unread_sections = Vec::<String>::new();
     let mut cursor = 0;
     while let Some(relative) = find_ascii_case_insensitive(&html[cursor..], "<h3 id=\"") {
         let start = cursor + relative + 8;
         let Some(end_id) = html[start..].find('"') else { return Err("malformed DE section heading".into()) };
         let id = &html[start..start + end_id];
-        if !SECTIONS.contains(&id) { return Err(format!("unknown DE drop-table section {}", id)); }
+        // A new section is read by its name; one that fits no rule is skipped and named, never fatal.
+        match section_kind(id) {
+            None => unread_sections.push(id.to_owned()),
+            Some(_) if !SECTIONS.contains(&id) => new_sections.push(id.to_owned()),
+            Some(_) => {}
+        }
         positions.push((id.to_owned(), cursor + relative));
         cursor = start + end_id;
     }
     for index in 0..positions.len() {
         let (section, heading) = &positions[index];
         let end = positions.get(index + 1).map(|(_, position)| *position).unwrap_or(html.len());
+        let Some(kind) = section_kind(section) else { continue };
+        let is_bounty = kind == "bounty";
         let mut place: Option<String> = None;
         let mut rotation: Option<String> = None;
         let mut stage: Option<String> = None;
@@ -114,7 +137,7 @@ fn parse(html: &str) -> Result<Value, String> {
                 }
                 continue;
             }
-            if BOUNTY_SECTIONS.contains(&section.as_str()) && parsed.len() == 2 {
+            if is_bounty && parsed.len() == 2 {
                 let header = if parsed[0].0 == "th" && parsed[1].0 == "td" && parsed[1].1.is_empty() {
                     Some(&parsed[0].1)
                 } else if parsed[0].0 == "td" && parsed[0].1.is_empty() && parsed[1].0 == "th" {
@@ -143,12 +166,12 @@ fn parse(html: &str) -> Result<Value, String> {
             let item = parsed[item_index].1.clone();
             let mut row_value = json!({ "item": item, "rarity": rarity, "chance": chance });
             if under_review { row_value["underReview"] = json!(true); }
-            if section.ends_with("ByDrop") { row_value["source"] = json!(place.clone().unwrap_or_default()); }
-            else if section.ends_with("ByAvatar") { row_value["source"] = json!(place.clone().unwrap_or_default()); row_value["sourceChance"] = json!(source_chance); }
+            if kind == "item" { row_value["source"] = json!(place.clone().unwrap_or_default()); }
+            else if kind == "source" { row_value["source"] = json!(place.clone().unwrap_or_default()); row_value["sourceChance"] = json!(source_chance); }
             else {
                 row_value["place"] = json!(place.clone().unwrap_or_default());
                 row_value["rotation"] = json!(rotation);
-                if let Some(stage) = stage.as_ref().filter(|_| BOUNTY_SECTIONS.contains(&section.as_str())) {
+                if let Some(stage) = stage.as_ref().filter(|_| is_bounty) {
                     row_value["stage"] = json!(stage);
                 }
             }
@@ -167,7 +190,7 @@ fn parse(html: &str) -> Result<Value, String> {
         }
     }
     let places = sections.values().flat_map(|items| items.iter().filter_map(|row| row.get("place").or_else(|| row.get("source")).and_then(Value::as_str))).collect::<BTreeSet<_>>().len();
-    Ok(json!({ "sourceUrl": DROP_TABLES_URL, "stats": { "rows": rows, "places": places }, "sections": sections }))
+    Ok(json!({ "sourceUrl": DROP_TABLES_URL, "stats": { "rows": rows, "places": places }, "sections": sections, "newSections": new_sections, "unreadSections": unread_sections }))
 }
 
 #[cfg(test)]
@@ -222,6 +245,33 @@ mod tests {
         let mission = parsed["sections"]["missionRewards"].as_array().unwrap();
         assert!(mission[0].get("stage").is_none());
         assert_eq!(mission[0]["rotation"], json!(null));
+    }
+
+    #[test]
+    fn new_sections_are_read_by_name_and_unknown_ones_are_skipped_and_named() {
+        let mission_padding = "<tr><td>Credit Cache</td><td>Common (100.00%)</td></tr>".repeat(1_000);
+        let html = format!(
+            r#"
+            <h3 id="missionRewards">Mission Rewards:</h3>
+            <table><tr><th colspan="2">Earth/Test (Exterminate)</th></tr>{mission_padding}</table>
+            <h3 id="tauRewards">Tau Fornax Bounty Rewards:</h3>
+            <table>
+              <tr><th colspan="3">Level  55 - 60 Tau Fornax Docks Bounty</th></tr>
+              <tr><td class="pad-cell"></td><th colspan="2">Final stage</th></tr>
+              <tr><td></td><td>Brysko Systems Blueprint</td><td>Uncommon (13.16%)</td></tr>
+            </table>
+            <h3 id="oddThing">Odd:</h3>
+            <table><tr><td>x</td><td>Common (100.00%)</td></tr></table>
+            "#
+        );
+        let parsed = parse(&html).expect("a new section must not stop the refresh");
+        let tau = parsed["sections"]["tauRewards"].as_array().unwrap();
+        assert_eq!(tau[0]["item"], "Brysko Systems Blueprint");
+        assert_eq!(tau[0]["place"], "Level 55 - 60 Tau Fornax Docks Bounty");
+        assert_eq!(tau[0]["stage"], "Final stage");
+        assert_eq!(parsed["newSections"], json!(["tauRewards"]));
+        assert_eq!(parsed["unreadSections"], json!(["oddThing"]));
+        assert!(parsed["sections"].get("oddThing").is_none());
     }
 }
 

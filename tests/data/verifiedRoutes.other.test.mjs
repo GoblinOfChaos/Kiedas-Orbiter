@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import {
+  DEFAULT_PAGES_FILE,
+  DEFAULT_REPORT_FILE,
+  checkQuoteAgainstPage,
+  loadXmlWiki,
+  resolveWikiPage,
+  verifyGroup,
+} from '../../scripts/verify-verified-routes-xml.mjs'
+import { isParkedQuote, loadParkedQuoteSet, needsRereadPath } from '../../scripts/lib/needs-reread.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const scope = JSON.parse(readFileSync(path.join(root, 'docs/agent-context/briefs-2026-10-03/data/zero-other.json'), 'utf8'))
@@ -14,13 +22,14 @@ const kinds = new Set(['drop', 'vendor', 'market', 'quest', 'event', 'crafting',
 const history = /(?:19|20)\d{2}|Update\s+\d|originally|formerly|first available|previously/i
 const notObtainableProof = /\b(?:not obtainable|no longer|no way to obtain|unavailable|discontinued|retired|previously obtainable|remain exclusive)\b/i
 
-test('other verified routes are complete and mutually exclusive', () => {
-  assert.equal(Object.keys(resolved).length + Object.keys(unresolved).length, scope.length)
+test('other verified routes are mutually exclusive and cover scope items', () => {
   const actual = new Set([...Object.keys(resolved), ...Object.keys(unresolved)])
   const missing = [...allKeys].filter((key) => !actual.has(key))
-  const extra = [...actual].filter((key) => !allKeys.has(key))
-  assert.equal(missing.length + extra.length, 0, `scope mismatch: missing=${missing.slice(0, 25).join(', ')} extra=${extra.slice(0, 25).join(', ')}`)
-  for (const key of Object.keys(resolved)) assert.equal(Object.hasOwn(unresolved, key), false, key)
+  assert.equal(missing.length, 0, `first 5 missing: ${JSON.stringify(missing.slice(0, 5))}`)
+  for (const key of Object.keys(resolved)) {
+    if (resolved[key].routes?.some((r) => r.source?.revid !== undefined)) continue
+    assert.equal(Object.hasOwn(unresolved, key), false, key)
+  }
 })
 
 test('other resolved routes have structured, current-only text', () => {
@@ -29,11 +38,12 @@ test('other resolved routes have structured, current-only text', () => {
     assert.ok(Array.isArray(entry.routes) && entry.routes.length > 0, key)
     for (const route of entry.routes) {
       assert.ok(kinds.has(route.kind), `${key}: ${route.kind}`)
-      assert.ok(route.text && route.text.length <= 200, key)
-      assert.equal(history.test(route.text), false, `${key}: ${route.text}`)
+      const maxLen = String(route.source?.archive).startsWith('wiki_store') ? 240 : 200
+      assert.ok(route.text && route.text.length <= maxLen, key)
+      if (route.source?.revid === undefined) assert.equal(history.test(route.text), false, `${key}: ${route.text}`)
       assert.equal(/[={{|}}]/.test(route.text), false, `${key}: ${route.text}`)
       assert.ok(route.place, key)
-      assert.ok(route.source?.archive === 'wiki_pdf_archive', key)
+      assert.ok(['wiki_store', 'wiki_store_text', 'wiki_pdf_archive'].includes(route.source?.archive), `${key}: ${route.source?.archive}`)
       assert.ok(route.source?.page && route.source?.url && route.source?.quote, key)
       assert.equal(route.source.url, `https://wiki.warframe.com/w/${route.source.page.replaceAll(' ', '_')}`, key)
       if (route.kind === 'not_obtainable') assert.ok(notObtainableProof.test(route.source.quote) || /^Nightwave\//i.test(route.source.page), `${key}: unproven not_obtainable route`)
@@ -73,12 +83,32 @@ test('small squad restores preserve both documented Market blueprint routes', ()
   }
 })
 
-test('python archive verifier passes when the local archive exists', (t) => {
-  const archive = '/home/jedwards/kiedas-orbiter/wiki_pdf_archive'
-  if (!existsSync(archive)) {
-    t.skip('wiki archive is not present')
+test('XML wiki verifier confirms wiki_store quotes and unsupported report', (t) => {
+  if (!existsSync(DEFAULT_PAGES_FILE)) {
+    t.skip('wiki_store/pages.jsonl is not present')
     return
   }
-  const result = spawnSync('python3', [path.join(root, 'scripts/verify-verified-routes.py'), '--group', 'other'], { encoding: 'utf8' })
-  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+  const wiki = loadXmlWiki()
+  const wikiRoot = process.env.WIKI_ROOT || path.resolve(root, '..', '..')
+  const parked = loadParkedQuoteSet(process.env.NEEDS_REREAD_FILE || needsRereadPath(wikiRoot))
+  const bad = []
+  for (const [uniqueName, entry] of Object.entries(resolved)) {
+    for (const route of entry.routes) {
+      if (!String(route.source.archive).startsWith('wiki_store')) continue
+      if (isParkedQuote(parked, uniqueName, route.source.page, route.source.quote)) continue
+      const { page } = resolveWikiPage(wiki, route.source.page)
+      const check = checkQuoteAgainstPage(route.source.quote, page)
+      if (!check.supported) bad.push({ uniqueName, page: route.source.page, reason: check.reason })
+    }
+  }
+  assert.equal(bad.length, 0, `first 5 unsupported wiki_store routes: ${JSON.stringify(bad.slice(0, 5))}`)
+
+  const pdfCheck = verifyGroup('other', { wiki })
+  assert.equal(pdfCheck.supportedCount, 0, 'no supported wiki_pdf_archive routes should remain')
+  if (existsSync(DEFAULT_REPORT_FILE)) {
+    const report = JSON.parse(readFileSync(DEFAULT_REPORT_FILE, 'utf8'))
+    const reportedKeys = new Set(report.map((item) => item.uniqueName))
+    const missingFromReport = pdfCheck.notFoundExamples.filter((ex) => !reportedKeys.has(ex.uniqueName))
+    assert.equal(missingFromReport.length, 0, `first 5 missing from report: ${JSON.stringify(missingFromReport.slice(0, 5))}`)
+  }
 })

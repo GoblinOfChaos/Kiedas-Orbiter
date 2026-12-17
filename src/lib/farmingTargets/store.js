@@ -47,11 +47,11 @@ export function createFarmingTargetsStore(io = {}) {
     }
     const version = Number(parsed?.version ?? 1);
     if (version < CURRENT_VERSION && !backedUpVersions.has(version)) {
-      backedUpVersions.add(version);
       try {
         const root = adapter.dataRoot ? await adapter.dataRoot() : '';
         const timestamp = typeof io.now === 'function' ? io.now() : Date.now();
         await adapter.write(`${root ? `${root}/` : ''}${RELATIVE_PATH}.bak-${timestamp}-v${version}`, new TextEncoder().encode(raw));
+        backedUpVersions.add(version);
       } catch {
         return { ...migrateStore(parsed), readOnlyBackup: true, backupError: 'Unable to create migration backup' };
       }

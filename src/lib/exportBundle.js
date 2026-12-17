@@ -134,6 +134,8 @@ export function buildRuntimeExportBundle({ exports, wiMaps = {}, wiSupplement = 
       const gapResult = fillDataGaps(withCosmetics)
       filledExports = gapResult.exportData
       filledExports._gapFilled = true
+      // Items taken from the fan items list are marked on screen (owner's order 2026-12-16).
+      filledExports.FanFilledItems = gapResult.audit.added.map((entry) => entry.uniqueName)
       onGapFillAudit?.(gapResult.audit)
     } catch { /* preserve the unfilled export */ }
   }
@@ -146,6 +148,8 @@ export function buildRuntimeExportBundle({ exports, wiMaps = {}, wiSupplement = 
     try {
       const modResult = fillModGaps(localized.WI_Upgrades, filledExports.WFCD_Mods)
       localized.WI_Upgrades = modResult.map
+      const filledMods = modResult.audit.added.map((entry) => entry.uniqueName)
+      if (filledMods.length) localized.FanFilledItems = [...new Set([...(localized.FanFilledItems || []), ...filledMods])]
       onModGapFillAudit?.(modResult.audit)
     } catch { /* optional live supplement */ }
   }

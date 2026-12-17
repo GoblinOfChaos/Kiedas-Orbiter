@@ -11,7 +11,8 @@
  */
 import { useState, useEffect } from 'react';
 import { useUi } from '../contexts/UiContext'
-import { AlertTriangle, Github } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
+import Github from '../components/GithubIcon';
 import { PageLayout, Card } from '../components/UI';
 import { invoke, convertFileSrc } from '../lib/logging/tauri';
 import { version } from '../../package.json';
@@ -33,9 +34,11 @@ export default function About() {
   const { t } = useUi()
   const { openWiki } = useWikiNavigation();
   const [uiPath, setUiPath] = useState('');
+  const [linkError, setLinkError] = useState(null);
   useEffect(() => {invoke('get_ui_path').then(setUiPath).catch(() => {});}, []);
 
   const handleOpenLink = async (url) => {
+    setLinkError(null);
     if (isWikiUrl(url)) {
       openWiki(url);
       return;
@@ -43,18 +46,26 @@ export default function About() {
     try {
       await invoke('open_url', { url });
     } catch (err) {
+      const message = typeof err === 'string' ? err : err?.message || String(err);
       console.error('Failed to open link with custom open_url command:', err);
+      setLinkError(message);
     }
   };
 
   return (
     <PageLayout titleKey="screen.about">
       <div className="space-y-6">
+        {linkError && (
+          <div role="alert" className="p-3 rounded-lg bg-red-950/80 border border-red-500/30 text-red-300 text-xs flex items-center justify-between gap-2">
+            <span>{linkError}</span>
+            <button type="button" onClick={() => setLinkError(null)} className="text-red-300 hover:text-white px-1 cursor-pointer">×</button>
+          </div>
+        )}
 
         {/* App Info */}
         <Card glow>
           <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0 overflow-hidden">
               {uiPath &&
               <img
                 src={convertFileSrc(`${uiPath}/IconKieda.png`)}
@@ -90,7 +101,7 @@ export default function About() {
           <ul className="space-y-2">
             {CREDITS.map(({ name, descKey, href, links }) =>
             <li key={href ?? name} className="flex items-start gap-2 text-sm">
-                <span className="text-kronos-accent font-bold flex-shrink-0">•</span>
+                <span className="text-kronos-accent font-bold shrink-0">•</span>
                 <span>
                   {links ?
                   <span className="font-bold text-kronos-text">{name}</span> :
@@ -129,7 +140,7 @@ export default function About() {
         {/* Disclaimer */}
         <Card glow className="bg-red-500/10 border-red-500/30">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="text-red-500 flex-shrink-0 mt-1" size={22} />
+            <AlertTriangle className="text-red-500 shrink-0 mt-1" size={22} />
             <div>
               <h3 className="text-base font-semibold text-red-400 mb-2">{t('about.disclaimer')}</h3>
               <p className="text-kronos-text/90 text-sm leading-relaxed mb-2">{t('about.disclaimer_text')}

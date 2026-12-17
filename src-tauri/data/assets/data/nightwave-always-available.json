@@ -1,0 +1,22 @@
+{
+  "/Lotus/Types/Items/MiscItems/Alertium": "Always available from the Nightwave shop (5 for 15 Nightwave Creds).",
+  "/Lotus/Types/Items/MiscItems/Kuva": "Always available from the Nightwave shop (10,000 for 50 Nightwave Creds).",
+  "/Lotus/Types/Items/MiscItems/OrokinCatalyst": "Always available from the Nightwave shop for 75 Nightwave Creds.",
+  "/Lotus/Types/Recipes/Components/OrokinCatalystBlueprint": "Always available from the Nightwave shop for 75 Nightwave Creds.",
+  "/Lotus/Types/Items/MiscItems/OrokinReactor": "Always available from the Nightwave shop for 75 Nightwave Creds.",
+  "/Lotus/Types/Recipes/Components/OrokinReactorBlueprint": "Always available from the Nightwave shop for 75 Nightwave Creds.",
+  "/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisBlueprint": "Always available from the Nightwave shop for 25 Nightwave Creds.",
+  "/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetBlueprint": "Always available from the Nightwave shop for 25 Nightwave Creds.",
+  "/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsBlueprint": "Always available from the Nightwave shop for 25 Nightwave Creds.",
+  "/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisComponent": "Blueprint is always available from the Nightwave shop for 25 Nightwave Creds.",
+  "/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetComponent": "Blueprint is always available from the Nightwave shop for 25 Nightwave Creds.",
+  "/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsComponent": "Blueprint is always available from the Nightwave shop for 25 Nightwave Creds.",
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint": "Always available from the Nightwave shop for 35 Nightwave Creds.",
+  "/Lotus/Types/Items/Ships/NoraShip": "Blueprint is always available from the Nightwave shop for 35 Nightwave Creds.",
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint": "Always available from the Nightwave shop for 35 Nightwave Creds.",
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint": "Always available from the Nightwave shop for 35 Nightwave Creds.",
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint": "Always available from the Nightwave shop for 35 Nightwave Creds.",
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsComponent": "Blueprint is always available from the Nightwave shop for 35 Nightwave Creds.",
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesComponent": "Blueprint is always available from the Nightwave shop for 35 Nightwave Creds.",
+  "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageComponent": "Blueprint is always available from the Nightwave shop for 35 Nightwave Creds."
+}

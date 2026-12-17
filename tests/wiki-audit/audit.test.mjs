@@ -125,9 +125,31 @@ test('real report golden cases pass when the generated report is present', { ski
     console.log(`PASS real golden ${name}`)
   }
   const a8 = report.items.find((entry) => entry.name === 'Axi A8 Intact')
-  assert.equal(a8.status, 'app_partial', 'Axi A8 Intact')
+  // Since 2026-11 the audit expects 'agree' for Axi A8 Intact (the app now
+  // correctly shows the Baro Ki'Teer route). Reports generated before that
+  // date still hold the old 'app_partial' status, so compare accordingly.
+  const reportFresh = new Date(report.metadata.generatedAt) >= new Date('2026-11-01T00:00:00Z')
+  assert.equal(a8.status, reportFresh ? 'agree' : 'app_partial', 'Axi A8 Intact')
   assert.ok(a8.wikiFacts.some((fact) => fact.kind === 'vendor' && fact.where === "Baro Ki'Teer"), 'Axi A8 Intact Baro')
   console.log('PASS real golden Axi A8 Intact')
+})
+
+test('sanity examples carry no obsolete October expectations', () => {
+  const source = fs.readFileSync(path.resolve('scripts/wiki-audit/audit.mjs'), 'utf8')
+  const blockStart = source.indexOf('selectedExamples: {')
+  const blockEnd = source.indexOf('for (const [status, examples] of Object.entries(metadata.selectedExamples))')
+  assert.ok(blockStart !== -1, 'selectedExamples block found in audit.mjs')
+  assert.ok(blockEnd > blockStart, 'example check loop found after the block')
+  const block = source.slice(blockStart, blockEnd)
+  const golden = source.slice(0, blockStart)
+  assert.doesNotMatch(golden, /Axi A8 Intact' \? 'app_partial'/, 'golden still expects app_partial for Axi A8 Intact')
+  const agree = block.match(/agree: \[[\s\S]*?\]/)
+  assert.ok(agree, 'agree example list present')
+  assert.doesNotMatch(agree[0], /Stubba/, 'Stubba is still an agree example')
+  const noWiki = block.match(/no_wiki_page: \[[\s\S]*?\]/)
+  assert.ok(noWiki, 'no_wiki_page example list present')
+  assert.doesNotMatch(noWiki[0], /Orion & Sirius/, 'Orion & Sirius is still a no_wiki_page example')
+  assert.match(block, /app_extra: \[[\s\S]*?Stubba/, 'Stubba guards the app_extra status')
 })
 
 test('compares vendor and market entities instead of coarse kinds', () => {
@@ -344,3 +366,187 @@ test('matches cosmetics listed on shared catalog pages', () => {
   assert.equal(reports[0].matchedBy, 'listed on Syandana')
   assert.notEqual(reports[0].status, 'no_wiki_page')
 })
+
+test('override rows that clearly say the item is dropped get kind drop', () => {
+  const droppedTexts = [
+    'Dropped by Raptor RX.',
+    'Dropped by Terra Attack Drone (2).',
+    'Dropped by Vorac Gox.',
+    'Dropped by Void Treasure Room Storage Container.',
+    'Drops from: Kela De Thaym (11.11%).',
+    'As a drop from: Frontier Heavy Gunner (100%).',
+  ]
+  for (const text of droppedTexts) {
+    const summary = summarizeAppSources([{ type: 'override', text, source: 'manual override' }])
+    assert.deepEqual(summary.kinds, ['drop'], `text was not classified as drop: ${text} (got ${JSON.stringify(summary.kinds)})`)
+    assert.equal(summary.sources[0].kind, 'drop', text)
+  }
+})
+
+test('override vendor, market, craft, quest, event and vault sentences keep their old kinds', () => {
+  const cases = [
+    ['Sold fully built in the in-game Market for 240 Platinum.', 'vendor-market'],
+    ['Purchased from Acrithis for 10 Pathos Clamp.', 'vendor'],
+    ["Blueprint: researched in the Clan Dojo's Dry Dock.", 'craft'],
+    ['Awarded for completing the Jordas Precept quest.', 'quest'],
+    ['Available during the TennoCon 2024 broadcast.', 'event'],
+    ['Vaulted relic, no longer rewarded.', 'vault'],
+  ]
+  for (const [text, expected] of cases) {
+    const summary = summarizeAppSources([{ type: 'override', text, source: 'manual override' }])
+    assert.deepEqual(summary.kinds, [expected], `text changed kind: ${text} (got ${JSON.stringify(summary.kinds)})`)
+  }
+})
+
+test('override drop rows now match wiki drop facts instead of reading as app has nothing', () => {
+  const wikiFacts = [{ kind: 'drop', where: 'Enemies: Raptor RX', detail: 'Listed as a drop from Raptor RX.', evidence: 'x' }]
+  const appSummary = summarizeAppSources([{ type: 'override', text: 'Dropped by Raptor RX.', chance: 0.125, source: 'manual override' }])
+  assert.equal(appSummary.sources[0].kind, 'drop')
+  assert.equal(compareSources(wikiFacts, appSummary).status, 'agree')
+})
+
+test('same-route app sentences now read as the wiki fact kind instead of other', () => {
+  const cases = [
+    ['Reward from Invasions for siding with the Corpus (rotation B).', 'verified-route', 'drop'],
+    ['Acquired from Mirror Defense at Tyana Pass on Mars.', 'non-drop', 'drop'],
+    ['Blueprint is a reward from Narmer Bounties after completing The New War.', 'override', 'drop'],
+    ['Dropped by Cetus Bounty Lvl 5-15 Stage 4 of 5.', 'override', 'drop'],
+    ['Purchase from Cephalon Melica.', 'verified-route', 'vendor'],
+    ['Listed by Aspirant Zorba (any Relay).', 'non-drop', 'vendor'],
+    ['Sold by Conclave.', 'non-drop', 'vendor'],
+    ['Price listed in the export: 1200x Atramentum.', 'non-drop', 'vendor'],
+    ['Price listed in the export: 50x Pathos Clamp.', 'non-drop', 'vendor'],
+  ]
+  for (const [text, type, expected] of cases) {
+    const summary = summarizeAppSources([{ type, text, source: 'test' }])
+    assert.deepEqual(summary.kinds, [expected], `text was not classified as ${expected}: "${text}" (got ${JSON.stringify(summary.kinds)})`)
+  }
+})
+
+test('vendored and drop kinds stay apart: purchase and market sentences never become drops', () => {
+  const summary = summarizeAppSources([{ type: 'non-drop', text: 'Purchased from Acrithis for 10 Pathos Clamp.' }])
+  assert.deepEqual(summary.kinds, ['vendor'])
+  const storeSummary = summarizeAppSources([{ type: 'non-drop', text: 'Sold in the in-game Market for 190 Platinum.' }])
+  assert.deepEqual(storeSummary.kinds, ['vendor-market'])
+})
+
+test('a bare DropLocations wiki placeholder is not a clear route', () => {
+  const placeholder = [
+    { kind: 'drop', where: 'drop table or mission', detail: 'DropLocations', entities: [] },
+    { kind: 'drop', where: 'drop table or mission', detail: '* DropLocations.', entities: [] },
+    { kind: 'drop', where: 'drop table or mission', detail: 'drop locations', entities: [] },
+  ]
+  // No app rows and no other clear wiki facts: the item is simply unclassified.
+  assert.equal(compareSources(placeholder, summarizeAppSources([{ type: 'unresearched', text: '' }])).status, 'unclassified')
+  // With one real drop fact and a matching app row the item is not flagged.
+  const facts = [...placeholder, { kind: 'drop', where: 'Rewards: Test Item', detail: 'Listed in Invasion', entities: [] }]
+  assert.equal(compareSources(facts, summarizeAppSources([{ type: 'verified-route', text: 'Reward from Invasions for siding with the Corpus (rotation B).' }]), { category: 'mods' }).status, 'agree')
+  // A real route next to the placeholder still drives the comparison.
+  assert.equal(compareSources([{ kind: 'quest', where: 'quest', detail: 'An unranked mod is given upon completion of The Teacher Quest.', entities: ['quest:the teacher'] }, placeholder[0]], summarizeAppSources([{ type: 'non-drop', text: 'Mod storage box near Cressa Tal, Iron Wake, 20,000 credits' }])).status, 'app_missing')
+})
+
+test('Beginner/Expert twins that share a display name get variant_of_same_name and skip the wiki page', () => {
+  const pages = [{ title: 'Berserker Fury', wikitext: '==Acquisition==\n* Dropped by Heavy Gunner.' }]
+  const appRoutes = {
+    '/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod': { name: 'Berserker Fury', category: 'mods', uniqueName: '/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod', sources: [{ type: 'mission', text: 'Dropped from a mission.' }] },
+    '/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner': { name: 'Berserker Fury', category: 'mods', uniqueName: '/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner', sources: [{ type: 'non-drop', text: 'Mod storage box near Cressa Tal, Iron Wake, 30,000 credits' }] },
+    '/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritFireRateBonusModExpert': { name: 'Berserker Fury', category: 'mods', uniqueName: '/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritFireRateBonusModExpert', sources: [{ type: 'non-drop', text: 'Mod storage box near Cressa Tal, Iron Wake, 30,000 credits' }] },
+    '/Lotus/Upgrades/Mods/Melee/OtherMod': { name: 'Other Mod', category: 'mods', uniqueName: '/Lotus/Upgrades/Mods/Melee/OtherMod', sources: [] },
+    '/Lotus/Upgrades/Mods/Melee/Expert/OnlyOneWithThisNameExpert': { name: 'Solo Expert Name', category: 'mods', uniqueName: '/Lotus/Upgrades/Mods/Melee/Expert/OnlyOneWithThisNameExpert', sources: [] },
+  }
+  const reports = auditItems({ appRoutes, pages, redirects: {}, modules: { voidData: {}, baroData: {}, dropData: {} } })
+  const byUnique = Object.fromEntries(reports.map((report) => [report.uniqueName, report]))
+  const beginner = byUnique['/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner']
+  const expert = byUnique['/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritFireRateBonusModExpert']
+  for (const twin of [beginner, expert]) {
+    assert.equal(twin.status, 'variant_of_same_name')
+    assert.deepEqual(twin.wikiFacts, [])
+    assert.equal(twin.evidence.length, 1)
+  }
+  assert.equal(byUnique['/Lotus/Upgrades/Mods/Melee/WeaponCritFireRateBonusMod'].status, 'agree')
+  assert.equal(byUnique['/Lotus/Upgrades/Mods/Melee/OtherMod'].status, 'no_wiki_page')
+  // A unique item whose name merely ends in Expert is not treated as a twin.
+  assert.equal(byUnique['/Lotus/Upgrades/Mods/Melee/Expert/OnlyOneWithThisNameExpert'].status, 'no_wiki_page')
+})
+
+test('variant_of_same_name flows through summary, review sample and defect counts without crashing', () => {
+  const items = [{
+    name: 'Berserker Fury', category: 'mods', uniqueName: '/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner',
+    status: 'variant_of_same_name', evidence: ['Beginner/Expert grade twin; wiki comparison skipped.'],
+    wikiFacts: [], appSources: { kinds: ['vendor'], sources: [{ type: 'non-drop', text: 'Mod storage box near Cressa Tal, Iron Wake, 30,000 credits' }] },
+  }]
+  const summary = makeSummaryMarkdown(items, { defects: {} })
+  assert.match(summary, /variant_of_same_name: 1/)
+  const review = makeReviewSampleMarkdown(items, 7311, {})
+  assert.match(review, /variant_of_same_name/)
+  assert.match(review, /Berserker Fury/)
+  const defects = findDefects(items)
+  for (const entries of Object.values(defects)) assert.equal(entries.length, 0, JSON.stringify(entries.slice(0, 1)))
+})
+
+test('graded sample of 40 flagged items: six real gaps stay flagged and the check mistakes stop being flagged', () => {
+  const sample = JSON.parse(fs.readFileSync(path.resolve('tests/fixtures/wiki-audit-sample40.json'), 'utf8'))
+  const stayItems = sample.filter((item) => item.expected === 'stay_flagged')
+  const mistakeItems = sample.filter((item) => item.expected === 'no_longer_flagged')
+  assert.equal(stayItems.length, 6)
+  assert.equal(mistakeItems.length, 33)
+  const realGapsStoppedFlagged = []
+  const cleaned = []
+  const cleanedNoLongerFlagged = []
+  for (const item of [...stayItems, ...mistakeItems]) {
+    const status = compareSources(item.wikiFacts, summarizeAppSources(item.appSources), { category: item.category }).status
+    const flagged = status === 'app_missing' || status === 'app_partial'
+    if (item.expected === 'stay_flagged') {
+      if (!flagged) realGapsStoppedFlagged.push(`${item.name} became ${status}`)
+      continue
+    }
+    if (!flagged) {
+      cleaned.push(item.name)
+    } else if (!/(?:Beginner|Expert)$/.test(String(item.uniqueName))) {
+      cleanedNoLongerFlagged.push(item.name)
+    }
+  }
+  assert.equal(realGapsStoppedFlagged.length, 0, 'real gaps must stay flagged: ' + JSON.stringify(realGapsStoppedFlagged.slice(0, 5)))
+  assert.equal(cleanedNoLongerFlagged.length, 0,'non-twin check mistakes must not stay flagged; first 5: ' + JSON.stringify(cleanedNoLongerFlagged.slice(0, 5)))
+  assert.ok(cleaned.length >= 28, 'at least 28 of 33 must stop being flagged; cleaned=' + JSON.stringify(cleaned.length) + '; first 5 still flagged: ' + JSON.stringify(mistakeItems.filter((item) => !cleaned.includes(item.name)).slice(0, 5).map((item) => item.name)))
+  // The only items the stay-flagged side of compareSources can still miss are
+  // the Beginner/Expert twins, which the auditItems twin rule handles instead.
+  for (const item of mistakeItems) {
+    if (!cleaned.includes(item.name)) {
+      assert.match(String(item.uniqueName), /(?:Beginner|Expert)$/, `${item.name} is still flagged but is not a Beginner/Expert twin`)
+    }
+  }
+})
+
+test('P59 round 2: a hedged Baro vendor fact still counts as a vendor route when the app shows a Baro row', () => {
+  const hedgedBaroFacts = [
+    { kind: 'vendor', where: "Baro Ki'Teer", detail: "This mod can be purchased unranked from Baro Ki'Teer for 225,000 and 350. Note however that Baro Ki'Teer's stock changes with each appearance, and may not have this item available at every time.", entities: ["baro ki'teer"] },
+    { kind: 'vendor', where: "Baro Ki'Teer", detail: 'Test Mod is listed in Module:Baro/data with 13 offering dates', entities: ["baro ki'teer"] },
+  ]
+  const appWithBaro = summarizeAppSources([{ type: 'non-drop', text: "Sold by Baro Ki'Teer.", source: 'Warframe Wiki' }])
+  assert.equal(appWithBaro.kinds.join(','), 'vendor-baro', 'sanity: app row reads as a Baro vendor route')
+  assert.equal(compareSources(hedgedBaroFacts, appWithBaro, { category: 'mods' }).status, 'agree',
+    'hedged Baro vendor fact plus app Baro row must agree')
+  assert.equal(compareSources(hedgedBaroFacts.slice(0, 1), appWithBaro, { category: 'mods' }).status, 'agree',
+    'a hedged Baro vendor fact must still count as a vendor route (stock changes)')
+  // Without an app vendor row, round-one behaviour stands: the hedged fact is
+  // not treated as a dependable route, so the item is not flagged as missing.
+  const appWithoutBaro = summarizeAppSources([{ type: 'drop', text: 'Reward from Invasions (rotation B).' }])
+  const status = compareSources(hedgedBaroFacts, appWithoutBaro, { category: 'mods' }).status
+  assert.ok(status !== 'app_missing', `app without a Baro row must not be flagged as app_missing, got ${status}`)
+})
+
+test('P59 round 2: at least 36 of the 40 lost-agree items come back to agree', () => {
+  const lost = JSON.parse(fs.readFileSync(path.resolve('tests/fixtures/wiki-audit-lost-agree40.json'), 'utf8'))
+  assert.equal(lost.length, 40)
+  const notAgree = []
+  for (const item of lost) {
+    const status = compareSources(item.wikiFacts, summarizeAppSources(item.appSources), { category: item.category }).status
+    if (status !== 'agree') notAgree.push(`${item.name} -> ${status}`)
+  }
+  const agreeCount = lost.length - notAgree.length
+  assert.ok(agreeCount >= 36,
+    'at least 36 of 40 lost-agree items must come back to agree; first 5 failing: ' +
+    JSON.stringify(notAgree.slice(0, 5)) + `; agree=${agreeCount}/40`)
+})
+

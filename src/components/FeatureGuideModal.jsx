@@ -9,10 +9,10 @@ export default function FeatureGuideModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-3xl bg-[var(--color-panel)] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-fadeIn">
+      <div className="relative w-full max-w-3xl bg-(--color-panel) border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/2">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-kronos-accent/20 border border-kronos-accent/30 flex items-center justify-center text-kronos-accent">
               <Compass size={20} />
@@ -31,7 +31,7 @@ export default function FeatureGuideModal({ isOpen, onClose }) {
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-white/10 px-6 bg-white/[0.01]">
+        <div className="flex border-b border-white/10 px-6 bg-white/1">
           <button
             onClick={() => setActiveTab('hotkeys')}
             className={`py-3 px-4 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors flex items-center gap-2 ${
@@ -71,7 +71,7 @@ export default function FeatureGuideModal({ isOpen, onClose }) {
         <div className="p-6 overflow-y-auto custom-scrollbar space-y-4 flex-1">
           {activeTab === 'hotkeys' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-3">
+              <div className="p-4 rounded-xl bg-white/2 border border-white/5 space-y-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
                   <Zap size={16} className="text-kronos-accent" />
                   {t('feature_guide.overlay_heading')}
@@ -114,7 +114,7 @@ export default function FeatureGuideModal({ isOpen, onClose }) {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
+              <div className="p-4 rounded-xl bg-white/2 border border-white/5 space-y-2">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
                   <Eye size={16} className="text-emerald-400" />
                   {t('feature_guide.log_scanner_heading')}
@@ -128,7 +128,7 @@ export default function FeatureGuideModal({ isOpen, onClose }) {
 
           {activeTab === 'screens' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-white/2 border border-white/5 space-y-1.5">
                 <p className="text-xs font-bold text-kronos-accent flex items-center gap-1.5">
                   <Layers size={14} /> {t('feature_guide.screen_relics_title')}
                 </p>
@@ -137,7 +137,7 @@ export default function FeatureGuideModal({ isOpen, onClose }) {
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-white/2 border border-white/5 space-y-1.5">
                 <p className="text-xs font-bold text-kronos-accent flex items-center gap-1.5">
                   <CheckSquare size={14} /> {t('feature_guide.screen_checklist_title')}
                 </p>
@@ -146,7 +146,7 @@ export default function FeatureGuideModal({ isOpen, onClose }) {
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-white/2 border border-white/5 space-y-1.5">
                 <p className="text-xs font-bold text-kronos-accent flex items-center gap-1.5">
                   <Compass size={14} /> {t('feature_guide.screen_collectibles_title')}
                 </p>
@@ -155,7 +155,7 @@ export default function FeatureGuideModal({ isOpen, onClose }) {
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-white/2 border border-white/5 space-y-1.5">
                 <p className="text-xs font-bold text-kronos-accent flex items-center gap-1.5">
                   <Shield size={14} /> {t('feature_guide.screen_foundry_title')}
                 </p>
@@ -168,14 +168,14 @@ export default function FeatureGuideModal({ isOpen, onClose }) {
 
           {activeTab === 'tips' && (
             <div className="space-y-3">
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
+              <div className="p-4 rounded-xl bg-white/2 border border-white/5 space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-kronos-accent">{t('feature_guide.tips_inventory_title')}</h3>
                 <p className="text-xs text-kronos-dim leading-relaxed">
                   {t('feature_guide.tips_inventory_desc')}
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
+              <div className="p-4 rounded-xl bg-white/2 border border-white/5 space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-kronos-accent">{t('feature_guide.tips_market_title')}</h3>
                 <p className="text-xs text-kronos-dim leading-relaxed">
                   {t('feature_guide.tips_market_desc_pre')} <strong>{t('feature_guide.tips_market_desc_owned')}</strong> {t('feature_guide.tips_market_desc_end')}
@@ -186,7 +186,7 @@ export default function FeatureGuideModal({ isOpen, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-6 py-3 border-t border-white/10 bg-white/[0.02]">
+        <div className="flex items-center justify-between px-6 py-3 border-t border-white/10 bg-white/2">
           <span className="text-[11px] text-kronos-dim">Kieda's Orbiter — {t('feature_guide.footer_tagline')}</span>
           <button
             onClick={onClose}

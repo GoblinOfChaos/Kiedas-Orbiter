@@ -26,7 +26,7 @@ test('same-name DE catalog aliases merge, while distinct variants get readable s
   const summary = reconcileInventoryBuckets({ resources })
   assert.equal(resources.length, 3)
   assert.equal(resources.find((item) => item.unique_name.endsWith('Resource'))?.quantity, 3)
-  assert.deepEqual(new Set(resources.filter((item) => item.name.startsWith('Fish')).map((item) => item.name)), new Set(['Fish (Fish)', 'Fish (Fish Large)']))
+  assert.deepEqual(new Set(resources.filter((item) => item.name.startsWith('Fish')).map((item) => item.name)), new Set(['Fish (Small)', 'Fish (Large)']))
   assert.equal(summary.duplicateCatalogRecords, 1)
 })
 

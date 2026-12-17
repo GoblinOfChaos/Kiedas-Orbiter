@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Nidus",
+    "checked": [
+      "Nidus Neuroptics",
+      "Nidus Chassis",
+      "Nidus Systems"
+    ]
+  },
+  {
+    "name": "Nidus Prime",
+    "checked": [
+      "Nidus Prime Neuroptics",
+      "Nidus Prime Chassis",
+      "Nidus Prime Systems"
+    ]
+  }
+]

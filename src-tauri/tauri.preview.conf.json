@@ -160,9 +160,7 @@
       "assetProtocol": {
         "enable": true,
         "scope": [
-          "**",
-          "**/*",
-          "/**"
+          "$RESOURCE/**"
         ]
       },
       "capabilities": [

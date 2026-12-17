@@ -49,6 +49,7 @@ export default function RivenPromptOverlay() {
         <p className="text-[18px] font-black uppercase tracking-[0.35em] text-fuchsia-200">{t('ui.riven_prompt.title')}</p>
         <p className="mt-4 text-[32px] font-black leading-tight text-white">{t('ui.riven_prompt.press')} <span className="inline-block rounded-lg border border-fuchsia-200 bg-fuchsia-300 px-4 py-1 font-mono text-zinc-950 shadow-[0_2px_0_rgba(255,255,255,0.35)]">[{hotkey}]</span> {t('ui.riven_prompt.action')}</p>
         <p className="mt-4 text-[14px] font-semibold uppercase tracking-[0.18em] text-zinc-300">{t('ui.riven_prompt.hint')}</p>
+        <p className="mt-3 text-[14px] font-semibold tracking-[0.08em] text-fuchsia-200">{t('ui.riven_prompt.show_ranked_tip')}</p>
       </div>
     </div>
   )

@@ -1,3 +1,4 @@
+import { usePanelClosingRule } from '../lib/panelClosingRule';
 /**
  * Relics.jsx
  *
@@ -15,7 +16,7 @@
  * - Filter by Era and refinement status.
  * - Displays all four refinement tiers for each relic in a single card.
  */
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect, useCallback, useLayoutEffect, useRef } from 'react';
 import { useUi } from '../contexts/UiContext'
 import { Search, AlertCircle, Zap, TrendingUp, Coins, ArrowUpDown } from 'lucide-react';
 import { PageLayout, Input, Card, Tabs, MonitorState, Select } from '../components/UI';
@@ -30,6 +31,8 @@ import PreviewAcquisitionDrawer from '../preview/acquisition/PreviewAcquisitionD
 import ItemImage from '../components/ItemImage';
 import { IS_PREVIEW } from '../lib/buildProfile';
 import PreviewRelicsLayout from '../components/PreviewRelicsLayout';
+import { useSidePanelRoom } from '../lib/useSidePanelRoom';
+import RelicCardGrid from '../components/RelicCardGrid';
 import { compareTextNumeric } from '../lib/textCompare';
 
 const ERA_ORDER = ['Lith', 'Meso', 'Neo', 'Axi', 'Vanguard', 'Requiem', 'Omnia'];
@@ -45,7 +48,9 @@ export default function Relics() {
       .catch(() => setAcquisitionOverrides({ components: {}, mods: {} }));
   }, []);
   const { openKey, toggle, close } = useAcquisitionDrawer();
+  usePanelClosingRule({ open: !!openKey, onClose: close, cardSelector: '[data-preview-relic-card]', enabled: IS_PREVIEW, escape: false });
   const [searchQuery, setSearchQuery] = useState('');
+  const pageScrollRef = useRef(null);
   const [ownershipFilter, setOwnershipFilter] = useState('all'); // 'all' | 'owned' | 'unowned'
   const [vaultedFilter, setVaultedFilter] = useState('all'); // 'all' | 'vaulted' | 'unvaulted'
   const [activeEra, setActiveEra] = useState('All');
@@ -55,6 +60,13 @@ export default function Relics() {
   const [evRefinementOverride, setEvRefinementOverride] = useState('Intact'); // quality
   const [uiPath, setUiPath] = useState('');
   const [iconsPath, setIconsPath] = useState('');
+  useLayoutEffect(() => {
+    pageScrollRef.current?.scrollTo({ top: 0 });
+  }, [searchQuery, ownershipFilter, vaultedFilter, activeEra, activeQuality, sortMode, sortOrder]);
+  // Measured width of the section hosting the card list (reported by
+  // PreviewRelicsLayout's ResizeObserver) - drives the item panel's room
+  // decision below.
+  const [sectionWidth, setSectionWidth] = useState(0);
 
   useEffect(() => {invoke('get_ui_path').then((p) => setUiPath(p)).catch(() => {});}, []);
   useEffect(() => {invoke('get_icons_path').then((p) => setIconsPath(p)).catch(() => {});}, []);
@@ -243,7 +255,26 @@ export default function Relics() {
     return { uniqueName: item.unique_name, displayName: item.name, image: item.image, category: item.era, owned: item.owned, info };
   }, [openKey, grouped, dropIndex, acquisitionOverrides, recipeResultIndex, marketIndex, alwaysAvailableIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, relicStateIndex, exportVendorIndex, exportComponentIndex]);
 
-  const iconSrc = (name) => iconsPath ? convertFileSrc(`${iconsPath}/${String(name).replace(/^\/+/, '')}.png`) : null;
+  // TASK-131: when the section is wide enough to hold the item panel plus a
+  // card column, the panel opens side-by-side (no backdrop): the list
+  // reserves a right gap equal to the panel width and re-flows so no card
+  // sits under it. Otherwise the panel keeps today's floating-overlay
+  // behaviour (backdrop + focus trap).
+  const { reserve: panelReserve, sideBySide } = useSidePanelRoom({ enabled: IS_PREVIEW, open: !!openItem, sectionWidth });
+
+  // After an item opens (or the reserve re-flows the list), scroll its card
+  // into view inside the page scroll area so it stays fully visible in the
+  // part of the list the open panel does not cover. Look the open card
+  // up in the document - only one element carries the marker.
+  const panelItemOpen = !!openItem;
+  useLayoutEffect(() => {
+    if (!IS_PREVIEW || !panelItemOpen) return;
+    const card = document.querySelector('[data-preview-relic-open]');
+    if (card) card.scrollIntoView({ block: 'nearest' });
+  }, [IS_PREVIEW, panelItemOpen, openKey, panelReserve]);
+
+  // Owner ruling 2026-12-09: Vanguard relics are Axi relics; there is no Vanguard.png, so the Vanguard era uses the Axi picture.
+  const iconSrc = (name) => iconsPath ? convertFileSrc(`${iconsPath}/${String(name === 'Vanguard' ? 'Axi' : name).replace(/^\/+/, '')}.png`) : null;
 
   const eraTabs = ['All', ...ERA_ORDER, 'Other'].
   filter((e) => e === 'All' || relics.some((r) => r.era === e)).
@@ -321,18 +352,18 @@ export default function Relics() {
           horizontal scrollbar appears instead of vertical stacking. */}
       <div className={IS_PREVIEW ? "flex items-center gap-4 overflow-x-auto preview-relics-secondary-controls" : "flex items-center gap-4 overflow-x-auto"} data-preview-relics-secondary-controls={IS_PREVIEW ? '' : undefined}>
         {/* Era Filter */}
-        <div className="flex flex-wrap items-center gap-2 flex-shrink-0" data-preview-relics-rail={IS_PREVIEW ? 'era' : undefined}>
+        <div className="flex flex-wrap items-center gap-2 shrink-0" data-preview-relics-rail={IS_PREVIEW ? 'era' : undefined}>
           <span className="text-[10px] font-black text-kronos-accent uppercase tracking-widest px-1">{t('relics.era')}</span>
           <Tabs tabs={eraTabs} activeTab={activeEra} onChange={setActiveEra} className={IS_PREVIEW ? 'preview-relics-tabs' : ''} />
         </div>
 
         {/* Inventory Quality Filter */}
-        <div className="flex flex-wrap items-center gap-2 flex-shrink-0" data-preview-relics-rail={IS_PREVIEW ? 'quality' : undefined}>
+        <div className="flex flex-wrap items-center gap-2 shrink-0" data-preview-relics-rail={IS_PREVIEW ? 'quality' : undefined}>
           <span className="text-[10px] font-black text-kronos-accent uppercase tracking-widest px-1">{t('relics.owned')}</span>
           <Tabs tabs={qualityTabs} activeTab={activeQuality} onChange={setActiveQuality} className={IS_PREVIEW ? 'preview-relics-tabs' : ''} />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 flex-shrink-0" data-preview-relics-rail={IS_PREVIEW ? 'vault' : undefined}>
+        <div className="flex flex-wrap items-center gap-2 shrink-0" data-preview-relics-rail={IS_PREVIEW ? 'vault' : undefined}>
           <span className="text-[10px] font-black text-kronos-accent uppercase tracking-widest px-1">{t('relics.vault_group_label')}</span>
           <div className="flex flex-wrap bg-black/20 rounded-xl p-1 border border-white/5 gap-1">
             {[
@@ -352,7 +383,7 @@ export default function Relics() {
         </div>
 
         {/* Sort Controls */}
-        <div className="flex flex-wrap items-center gap-2 flex-shrink-0" data-preview-relics-rail={IS_PREVIEW ? 'sort' : undefined}>
+        <div className="flex flex-wrap items-center gap-2 shrink-0" data-preview-relics-rail={IS_PREVIEW ? 'sort' : undefined}>
           <span className="text-[10px] font-black text-kronos-accent uppercase tracking-widest px-1">{t('relics.sort')}</span>
           <div className="flex flex-wrap bg-black/20 rounded-xl p-1 border border-white/5 gap-1">
             {[
@@ -403,10 +434,11 @@ export default function Relics() {
 
 
   return (
-    <PreviewRelicsLayout enabled={IS_PREVIEW}>
+    <PreviewRelicsLayout enabled={IS_PREVIEW} onSectionWidth={IS_PREVIEW ? setSectionWidth : undefined} reserveRight={panelReserve}>
     <>
     <PageLayout
       titleKey="screen.relics"
+      contentRef={pageScrollRef}
       subtitle={t('relics.subtitle', { groups: totalFilteredGroups, items: totalFilteredItems })}
       headerPanel={renderHeaderPanel()}>
 
@@ -452,13 +484,12 @@ export default function Relics() {
             </div>
 
             <div className="space-y-12 pb-12">
-              {Object.entries(grouped).sort(([a], [b]) => ERA_ORDER.indexOf(a) - ERA_ORDER.indexOf(b)).map(([era, eraRelics]) =>
+              {Object.entries(grouped).sort(([a], [b]) => ERA_ORDER.indexOf(a) - ERA_ORDER.indexOf(b)).map(([era, eraRelics], eraIndex) =>
             <div key={era} className="space-y-4">
                   <h3 className="font-black text-sm uppercase tracking-[0.2em] text-kronos-accent border-b border-kronos-accent/20 pb-1 ml-1">
                     {sortMode !== 'name' ? era : t('relics.era_heading', { era })}
                   </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
-                    {eraRelics.map((item, idx) => {
+                  <RelicCardGrid items={eraRelics} eager={eraIndex === 0} renderItem={(item, idx) => {
                   const refinements = item.refinements || {};
                   const activeLevels = ['Intact', 'Exceptional', 'Flawless', 'Radiant'].filter((q) => (refinements[q] || 0) > 0);
 
@@ -472,6 +503,7 @@ export default function Relics() {
                   }
 
                   const { sortedRewards, evPlat, evDucats, evRefinement, relicPlat } = item;
+                  const isOpen = IS_PREVIEW && item.unique_name === openKey;
 
                   return (
                     <Card
@@ -488,10 +520,11 @@ export default function Relics() {
                       tabIndex={IS_PREVIEW ? 0 : undefined}
                       aria-label={IS_PREVIEW ? item.name : undefined}
                       data-preview-relic-card={IS_PREVIEW ? '' : undefined}
-                      className={`flex group p-1 transition-all duration-300 relative overflow-hidden cursor-pointer ${item.owned ? '' : 'grayscale opacity-60'}${IS_PREVIEW ? ' focus-visible:outline focus-visible:outline-2 focus-visible:outline-kronos-accent focus-visible:outline-offset-2' : ''}`}>
+                      data-preview-relic-open={isOpen ? '' : undefined}
+                      className={`flex group p-1 transition-all duration-300 relative overflow-hidden cursor-pointer scroll-my-4 ${item.owned ? '' : 'grayscale opacity-60'}${isOpen ? ' outline-2 outline-kronos-accent outline-offset-4' : ''}${IS_PREVIEW ? ' focus-visible:outline focus-visible:outline-2 focus-visible:outline-kronos-accent focus-visible:outline-offset-2' : ''}`}>
 
                           {/* Left: Metadata Stack*/}
-                          <div className="w-24 flex-shrink-0 flex flex-col items-center text-center mr-4 py-1">
+                          <div className="w-24 shrink-0 flex flex-col items-center text-center mr-4 py-1">
                             <h4 className="font-black text-[11px] uppercase tracking-tight text-kronos-accent mb-1 truncate w-full px-1">
                               {(item.name || '').replace(' Relic', '')}
                             </h4>
@@ -535,7 +568,7 @@ export default function Relics() {
                                       {reward.name}
                                       {isMatch && <span className="text-kronos-accent ml-0.5">]</span>}
                                     </p>
-                                    <div className="flex items-center gap-2 flex-shrink-0">
+                                    <div className="flex items-center gap-2 shrink-0">
                                       {reward.ducats > 0 &&
                                   <span className="flex items-center gap-0.5 text-[9px] font-bold text-blue-400 transition-colors tabular-nums">
                                           {iconSrc('Ducats') && <img src={iconSrc('Ducats')} className="w-3 h-3 object-contain" alt="" />}
@@ -590,8 +623,7 @@ export default function Relics() {
                           </div>
                         </Card>);
 
-                })}
-                  </div>
+                }} />
                 </div>
             )}
             </div>
@@ -600,7 +632,7 @@ export default function Relics() {
       </div>
     </PageLayout>
     {openItem && (IS_PREVIEW
-      ? <PreviewAcquisitionDrawer item={openItem} onClose={close} />
+      ? <PreviewAcquisitionDrawer item={openItem} onClose={close} sideBySide={sideBySide} />
       : <AcquisitionDrawer item={openItem} onClose={close} />)}
     </>
     </PreviewRelicsLayout>);

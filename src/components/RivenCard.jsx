@@ -1,6 +1,7 @@
 import { convertFileSrc } from '@tauri-apps/api/core';
 import { useUi } from '../contexts/UiContext'
 import { useState, useCallback, useRef } from 'react';
+import { STAT_GRADE_COLORS } from '../lib/rivenStatGrade';
 
 const CARD_RATIO = 290 / 409;
 const CANVAS_W = 290;
@@ -30,7 +31,7 @@ function SafeImg({ src, className, style, onError }) {
   return <img src={src} className={className} style={{ ...style, opacity: 0, transition: 'opacity 0.15s' }} alt="" loading="lazy" onLoad={(e) => e.target.style.opacity = 1}  />;
 }
 
-export default function RivenCard({ riven, framesPath, iconsPath, width = 180, estimate, statGrade }) {
+export default function RivenCard({ riven, framesPath, iconsPath, width = 180, estimate, statGrade, statLetters }) {
   const { t } = useUi()
   const cardScale = width / 180;
   const mf = 'Riven';
@@ -39,7 +40,7 @@ export default function RivenCard({ riven, framesPath, iconsPath, width = 180, e
   const [showTooltip, setShowTooltip] = useState(false);
 
   const handleMouseEnter = useCallback(() => {
-    if (!cardRef.current || !estimate) return;
+    if (!cardRef.current || estimate?.price == null) return;
     const rect = cardRef.current.getBoundingClientRect();
     setTooltipPos({
       left: rect.left + rect.width / 2,
@@ -67,23 +68,20 @@ export default function RivenCard({ riven, framesPath, iconsPath, width = 180, e
   const baseDrain = 18;
   const currentDrain = 10 + rank;
 
-  const statsText = riven.stats?.map((s) => {
-    // The three SPECIAL_FACTOR faction-damage curse stats (parsed in
-    // inventoryParser.js) are pre-formatted as "x 0.95"-style multipliers
-    // with no leading "-", unlike every other stat's plain numeric value -
-    // prepending a sign here produced a nonsensical "-x 0.95".
-    if (/^x\s/i.test(s.value)) return `${s.value} ${s.tag}`;
-    const sign = s.positive ? '+' : '-';
-    const pct = s.isPercent ? '%' : '';
-    const val = s.positive ? s.value : s.value.replace(/^-/, '');
-    return `${sign}${val}${pct} ${s.tag}`;
-  }).join('\n') || '';
+  const statLines = riven.stats?.map((s) => {
+    // The parser prints each value exactly as the game does (sign, %, the
+    // x-multiplier style for faction damage, the s for Combo Duration) via
+    // rivenStatText in rivenStatGrade.js - one source of maths for the whole
+    // app (TASK-128). A stat with no wiki range row gets no number at all
+    // ('' value), never a guess.
+    return (s.value ? `${s.value} ${s.tag}` : s.tag);
+  }) || [];
 
   const polarity = riven.polarity || null;
   const weaponImg = riven.image || 'asset-cache://browse.wf/Lotus/Interface/Cards/Images/OmegaModIndistinctUnveiled.png';
 
   return (
-    <div ref={cardRef} className="relative flex-shrink-0 select-none" style={{ width, aspectRatio: String(CARD_RATIO) }} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+    <div ref={cardRef} className="relative shrink-0 select-none" style={{ width, aspectRatio: String(CARD_RATIO) }} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
       {bg && <SafeImg src={bg} className="absolute inset-0 w-full h-full object-contain pointer-events-none" style={{ zIndex: 1 }} />}
 
       {sl && <><SafeImg src={sl} className="absolute inset-0 w-full h-full object-contain pointer-events-none" style={{ zIndex: 3 }} />
@@ -123,13 +121,24 @@ export default function RivenCard({ riven, framesPath, iconsPath, width = 180, e
         <div className="flex-1 overflow-hidden flex items-start justify-center">
           <SafeImg src={weaponImg} className="w-full h-full object-contain" />
         </div>
-        <div className="flex-shrink-0 text-center" style={{ padding: `${4 * cardScale}px ${4 * cardScale}px ${8 * cardScale}px` }}>
+        <div className="shrink-0 text-center" style={{ padding: `${4 * cardScale}px ${4 * cardScale}px ${8 * cardScale}px` }}>
           <p className="font-bold leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" style={{ fontFamily: 'Outfit, sans-serif', color: '#AC83D5', fontSize: `${14 * cardScale}px` }}>
             {riven.name}
           </p>
-          {!riven.veiled && !riven.challenge && statsText &&
+          {!riven.veiled && !riven.challenge && statLines.length > 0 &&
           <p className="leading-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.8)]" style={{ fontFamily: 'Outfit, sans-serif', color: '#AC83D5', fontSize: `${13 * cardScale}px`, whiteSpace: 'pre-line' }}>
-              {statsText}
+              {riven.stats.map((s, i) => {
+                // Per-stat letter (TASK-11): how good THIS roll is for this
+                // stat on this layout, one letter per stats entry (null = not
+                // in the wiki range tables).
+                const letter = statLetters?.[i];
+                return (
+                  <span key={i} style={{ display: 'block' }}>
+                    {statLines[i]}
+                    {letter && <span className={`ml-1 rounded px-0.5 font-black ${STAT_GRADE_COLORS[letter] || ''}`} style={{ fontSize: `${9 * cardScale}px` }}>{letter}</span>}
+                  </span>
+                );
+              })}
             </p>
           }
           {riven.challenge && !riven.veiled &&
@@ -150,7 +159,7 @@ export default function RivenCard({ riven, framesPath, iconsPath, width = 180, e
             const p = i < rank ? 'RankSlotActive' : 'RankSlotEmpty';
             const src = u(framesPath, mf, `${p}.png`);
             const s = Math.max(4, Math.round(7 * cardScale));
-            return src ? <img key={i} src={src} style={{ width: s, height: s }} className="object-contain flex-shrink-0" alt=""  /> : null;
+            return src ? <img key={i} src={src} style={{ width: s, height: s }} className="object-contain shrink-0" alt=""  /> : null;
           })}
           </div>
         </div>
@@ -205,12 +214,20 @@ export default function RivenCard({ riven, framesPath, iconsPath, width = 180, e
 
       {statGrade?.grade && !riven.veiled && !riven.challenge &&
       <div className="absolute top-1 left-1" style={{ zIndex: 10 }}>
-          <span className={`text-[11px] font-black px-1.5 py-0.5 rounded shadow-sm ${statGrade.grade === 'S' ? 'bg-yellow-400 text-black' :
+          <span className={`text-[11px] font-black px-1.5 py-0.5 rounded shadow-xs ${statGrade.grade === 'S' ? 'bg-yellow-400 text-black' :
         statGrade.grade === 'A' ? 'bg-green-500 text-white' :
         statGrade.grade === 'B' ? 'bg-blue-500 text-white' :
         statGrade.grade === 'C' ? 'bg-zinc-500 text-white' :
         'bg-red-500 text-white'}`
         } title={statGrade.label}>{statGrade.grade}</span>
+        </div>
+      }
+
+      {estimate?.unavailable_reason === 'unsupported_stat' && !riven.veiled && !riven.challenge &&
+      <div className="absolute top-1 right-1" style={{ zIndex: 10 }}>
+          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-600 text-zinc-300" title="This Riven has a stat the price estimate does not support.">
+            Price unavailable
+          </span>
         </div>
       }
 
@@ -223,8 +240,8 @@ export default function RivenCard({ riven, framesPath, iconsPath, width = 180, e
         </div>
       }
 
-      {showTooltip && tooltipPos && estimate && !riven.veiled && !riven.challenge &&
-      <div className="fixed pointer-events-none z-[9999]" style={{
+      {showTooltip && tooltipPos && estimate?.price != null && !riven.veiled && !riven.challenge &&
+      <div className="fixed pointer-events-none z-9999" style={{
         left: tooltipPos.left,
         top: tooltipPos.top - 8,
         transform: 'translate(-50%, -100%)'

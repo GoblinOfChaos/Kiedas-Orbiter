@@ -1,4 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { usePanelClosingRule } from '../lib/panelClosingRule'
+import { useSectionWidth } from '../lib/useSectionWidth';
+import { scrollRowIntoView } from '../lib/scrollRowIntoView';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { getGridColumnCount } from '../lib/inventoryScroll.js'
+import { sidePanelRoom, SIDE_PANEL_WIDTH } from '../lib/sidePanelRoom.js'
 import { event as logEvent } from '../lib/logging/logger'
 import { awardsMastery } from '../lib/masteryState'
 import { Check, Hammer, Search, Star } from 'lucide-react'
@@ -10,17 +15,21 @@ import { useUi } from '../contexts/UiContext'
 import { IS_PREVIEW } from '../lib/buildProfile'
 import { categoryDisplayLabel } from '../lib/categoryLabels'
 import FarmingTargetAction from '../components/FarmingTargetAction'
+import BlueprintAcquisitionBox from '../components/BlueprintAcquisitionBox'
+import { assembleAcquisitionDrawer, formatChance, formatCredits, getSourceLabel } from '../lib/acquisitionDrawerContract'
+import { getAcquisitionInfo } from '../lib/acquisitionInfo'
+import { buildRelicRarityIndex } from '../lib/relicSources'
 import '../preview/acquisition/preview-acquisition.css'
 import { compareText } from '../lib/textCompare'
 
 const CATEGORIES = [
   { id: 'all', labelKey: 'foundry.cat_all', keys: null },
-  { id: 'warframes', labelKey: 'foundry.cat_warframe', keys: ['warframes'] },
-  { id: 'primary', labelKey: 'foundry.cat_primary', keys: ['primary'] },
-  { id: 'secondary', labelKey: 'foundry.cat_secondary', keys: ['secondary'] },
-  { id: 'melee', labelKey: 'foundry.cat_melee', keys: ['melee'] },
-  { id: 'modular', labelKey: 'foundry.cat_modular', keys: ['kitguns', 'zaws', 'amps', 'components'] },
-  { id: 'arch', labelKey: 'foundry.cat_arch', keys: ['archwings', 'archweapons', 'necramechs'] },
+  { id: 'warframes', labelKey: 'foundry.cat_warframe', keys: ['warframes', 'foundry_warframe_catalog'] },
+  { id: 'primary', labelKey: 'foundry.cat_primary', keys: ['primary', 'foundry_primary_catalog'] },
+  { id: 'secondary', labelKey: 'foundry.cat_secondary', keys: ['secondary', 'foundry_secondary_catalog'] },
+  { id: 'melee', labelKey: 'foundry.cat_melee', keys: ['melee', 'foundry_melee_catalog'] },
+  { id: 'modular', labelKey: 'foundry.cat_modular', keys: ['kitguns', 'zaws', 'amps', 'components', 'foundry_modular_catalog'] },
+  { id: 'arch', labelKey: 'foundry.cat_arch', keys: ['archwings', 'archweapons', 'necramechs', 'foundry_arch_catalog'] },
   // 'companions' is a compatibility/fallback array - it also contains the
   // raw, un-corrected records for every item that the more specific
   // sentinels/moas/hounds/beasts arrays already cover (custom pet name
@@ -41,13 +50,13 @@ const CATEGORIES = [
   // against ExportRecipes.json), so they're folded into this tab rather than
   // split into their own - DE's client shows Mining as a distinct submenu,
   // but the underlying item pool is identical.
-  { id: 'gear', labelKey: 'foundry.cat_gear', keys: ['consumables_catalog'] },
-  { id: 'landing_craft', labelKey: 'foundry.cat_landing_craft', keys: ['landing_craft_catalog'] },
+  { id: 'gear', labelKey: 'foundry.cat_gear', keys: ['consumables_catalog', 'foundry_gear_catalog'] },
+  { id: 'landing_craft', labelKey: 'foundry.cat_landing_craft', keys: ['landing_craft_catalog', 'foundry_landing_craft_catalog'] },
   // Craftable armor sets/attachments and sentinel masks under /Upgrades/Skins/
   // - the recipe-gating check below (`if (!recipe) continue`) already
   // excludes every default/alwaysAvailable skin that has no build recipe,
   // so appearance_catalog can safely include the full raw export.
-  { id: 'appearance', labelKey: 'foundry.cat_appearance', keys: ['appearance_catalog'] },
+  { id: 'appearance', labelKey: 'foundry.cat_appearance', keys: ['appearance_catalog', 'foundry_appearance_catalog'] },
   // Computed states, not data buckets - filters `items` from every category
   // (keys: null falls back to ALL_KEYS) down to what's actually ready to
   // build right now. Kept separate from the existing "Ready" toggle button
@@ -63,16 +72,32 @@ const CATEGORIES = [
   // to something already mid-build (GitHub issue #109: this was the one
   // real remaining gap in Foundry's category coverage).
   { id: 'in_progress', labelKey: 'foundry.cat_in_progress', keys: [] },
-  // Pulls from `inventoryData.craftable_extra` (recipes the equipment-driven
-  // catalog above excludes: Helminth abilities, quest items, component
-  // blueprints, and every other DE recipe with no equipment/catalog home -
-  // skins, ship decorations, resources, etc). Recipe-first, not item-first,
-  // like `in_progress` - there is no catalog item to match against for most
-  // of these, only the raw recipe record.
-  { id: 'more_recipes', labelKey: 'foundry.cat_more_recipes', keys: [] },
+  // The old "More Recipes" recipe-first tab is gone. Everything that is
+  // really buildable in the Foundry now lives in the normal, clickable
+  // catalog: recipes the equipment buckets leave out are split in
+  // inventoryParser.js between the existing tabs above (Appearance/Gear/
+  // Landing Craft/Primary) and this "Miscellaneous" tab, which keeps the old
+  // group headings (rendered via `miscGroups` below) but uses the same
+  // ItemCard + recipe drawer as every other Foundry item.
+  { id: 'misc', labelKey: 'foundry.cat_misc', keys: ['foundry_misc_catalog'] },
 ]
 
-const ALL_KEYS = ['warframes', 'primary', 'secondary', 'melee', 'kitguns', 'zaws', 'amps', 'components', 'companions', 'companion_weapons', 'sentinels', 'moas', 'hounds', 'beasts', 'robotics', 'archwings', 'archweapons', 'necramechs', 'kdrives', 'consumables_catalog', 'landing_craft_catalog', 'appearance_catalog']
+const ALL_KEYS = ['warframes', 'foundry_warframe_catalog', 'primary', 'secondary', 'foundry_secondary_catalog', 'melee', 'foundry_melee_catalog', 'kitguns', 'zaws', 'amps', 'components', 'foundry_modular_catalog', 'companions', 'companion_weapons', 'sentinels', 'moas', 'hounds', 'beasts', 'robotics', 'archwings', 'archweapons', 'necramechs', 'foundry_arch_catalog', 'kdrives', 'primary', 'foundry_primary_catalog', 'consumables_catalog', 'foundry_gear_catalog', 'landing_craft_catalog', 'foundry_landing_craft_catalog', 'appearance_catalog', 'foundry_appearance_catalog', 'foundry_misc_catalog']
+
+// Virtual-window geometry for the main item grid (same approach Mods.jsx and
+// Cosmetics.jsx use for their big grids). Every card is a fixed 146 px tall
+// (h-8 header + h-[112px] art + the button's 1px top/bottom borders) and the
+// grid gap is 8px (gap-2), so rows advance exactly FOUNDRY_ROW_STRIDE px and
+// the grid only needs to draw the rows near the viewport. Column count comes
+// from getGridColumnCount, the closed form the CSS auto-fill track
+// `minmax(225px, 1fr)` with an 8px column gap resolves to
+// (floor((W + gap) / (225 + gap))), so the rendered geometry at any width -
+// including 1400, 1100 and 900 px - is identical to the plain auto-fill grid.
+const FOUNDRY_CARD_MIN_WIDTH = 225
+const FOUNDRY_COL_GAP = 8
+const FOUNDRY_CARD_HEIGHT = 146
+const FOUNDRY_ROW_STRIDE = FOUNDRY_CARD_HEIGHT + FOUNDRY_COL_GAP
+const WINDOW_OVERSCAN_ROWS = 3
 
 const canonicalPath = (value) => value?.replace('/StoreItems/', '/') || value
 const canonicalName = (value) => String(value || '')
@@ -126,7 +151,36 @@ function hasFoundryOwnership(item, recipe) {
   return !!item?.owned || (recipe?.ownedCount ?? 0) > 0
 }
 
-function ItemCard({ item, recipe, selected, onClick, t }) {
+// Resolves, for ONE drawn card or the one open drawer, the picture the card
+// shows (item image, blueprint image, ingredient images). This used to run
+// inside the items memo for every row of the active tab - for the All tab
+// (which lists every other tab's items, ~2,500 rows) that up-front loop was
+// the reason ~900 catalog rows were hidden from All to keep the screen fast.
+// Only the visible card window and the drawer ever display them, so each
+// component resolves its own images instead, leaving what is displayed
+// identical.
+function resolveFoundryImages(item, recipe, EI, nameToImage, uniqueNameToName) {
+  if (!item) return { image: null, recipe: recipe || null }
+  const image = resolveAnyImage(item, EI, nameToImage, uniqueNameToName) || item.image
+  if (!recipe) return { image, recipe: null }
+  const bpImage = resolveAnyImage({ uniqueName: recipe.uniqueName, name: recipe.bpName }, EI, nameToImage, uniqueNameToName) || image
+  const recipeWithImages = {
+    ...recipe,
+    bpImage,
+    ingredients: (recipe.ingredients || []).map((component) => ({
+      ...component,
+      image: component.image || resolveAnyImage({ uniqueName: component.itemType, name: component.name }, EI, nameToImage, uniqueNameToName),
+    })),
+  }
+  return { image, recipe: recipeWithImages }
+}
+
+function ItemCard({ item, recipe: rawRecipe, selected, onClick, t }) {
+  const { EI, nameToImage, uniqueNameToName } = useMonitoring() || {}
+  const { image, recipe } = useMemo(
+    () => resolveFoundryImages(item, rawRecipe, EI, nameToImage, uniqueNameToName),
+    [item, rawRecipe, EI, nameToImage, uniqueNameToName],
+  )
   const owned = hasFoundryOwnership(item, recipe)
   const ready = isReadyToCraft(recipe)
   const formas = Math.min(item.formas ?? 0, 10)
@@ -137,7 +191,7 @@ function ItemCard({ item, recipe, selected, onClick, t }) {
       name: recipe.bpName || `${item.name} Blueprint`,
       have: recipe.bpCount ?? 0,
       need: 1,
-      image: recipe.bpImage || item.image,
+      image: recipe.bpImage || image,
       isBlueprint: true,
     })
   }
@@ -152,7 +206,7 @@ function ItemCard({ item, recipe, selected, onClick, t }) {
   // as-is - that's the same semantic "owned/good" green used app-wide
   // (Cosmetics.jsx's owned badge/border use identical emerald shades), not
   // a Foundry-specific theme bug.
-  return <button onClick={onClick} className={`relative text-left rounded-xl border overflow-hidden transition-all ${selected ? 'border-kronos-accent ring-1 ring-kronos-accent/50' : owned ? 'border-emerald-500/70' : 'border-white/10'} ${owned ? 'bg-emerald-950/80' : 'bg-black/20'} hover:border-kronos-accent/70`}>
+  return <button onClick={onClick} className={`foundry-card relative text-left rounded-xl border overflow-hidden transition-all ${selected ? 'border-kronos-accent ring-1 ring-kronos-accent/50' : owned ? 'border-emerald-500/70' : 'border-white/10'} ${owned ? 'bg-emerald-950/80' : 'bg-black/20'} hover:border-kronos-accent/70`}>
     <div className="px-2 pt-1.5 flex items-center justify-center gap-1 min-w-0 h-8">
       <Star size={15} className="text-white/80 shrink-0" />
       <p className="text-[15px] font-medium truncate">{item.name}</p>
@@ -160,7 +214,7 @@ function ItemCard({ item, recipe, selected, onClick, t }) {
     </div>
     <div className="relative h-[112px] flex items-center px-2">
       <div className={`relative w-[45%] h-full flex items-end justify-center ${owned ? '' : 'grayscale opacity-70'}`}>
-        <ItemImage src={item.image} className="max-w-full max-h-full object-contain object-bottom" placeholderClassName="w-full h-full bg-white/5 rounded-lg" />
+        <ItemImage src={image} className="max-w-full max-h-full object-contain object-bottom" placeholderClassName="w-full h-full bg-white/5 rounded-lg" />
         <span className={`absolute bottom-1 left-1 text-[8px] font-black rounded-full px-1.5 py-0.5 ${owned ? 'bg-emerald-400 text-black' : 'bg-black/60 text-kronos-dim'}`}>{owned ? t('foundry.owned_badge') : t('foundry.missing_badge')}</span>
         {(recipe?.bpCount ?? 0) > 0 && <span className="absolute top-1 right-1 text-[8px] font-black rounded-full px-1.5 py-0.5 bg-amber-400 text-black" title="Blueprints owned">{recipe.bpCount > 1 ? `${recipe.bpCount} BP` : 'BP'}</span>}
       </div>
@@ -197,24 +251,9 @@ function timeRemainingLabel(finishTime, ready, t) {
   return t('foundry.in_progress_remaining', { time: formatDuration(seconds) })
 }
 
-function ExtraRecipeCard({ recipe, t }) {
-  const ready = recipe.readyToCraft
-  return <div className={`relative text-left rounded-xl border overflow-hidden ${ready ? 'border-emerald-500/70 bg-emerald-950/80' : 'border-white/10 bg-black/20'}`}>
-    <div className="px-2 pt-1.5 flex items-center justify-center gap-1 min-w-0 h-8">
-      <Hammer size={13} className="text-white/80 shrink-0" />
-      <p className="text-[15px] font-medium truncate">{recipe.bpName}</p>
-    </div>
-    <div className="relative h-[112px] flex items-center justify-center px-2">
-      <ItemImage src={recipe.image} className="max-w-full max-h-full object-contain object-bottom" placeholderClassName="w-full h-full bg-white/5 rounded-lg" />
-      <span className={`absolute bottom-1 left-1 text-[8px] font-black rounded-full px-1.5 py-0.5 ${recipe.bpCount > 0 ? 'bg-emerald-400 text-black' : 'bg-black/60 text-kronos-dim'}`}>{recipe.bpCount > 0 ? t('foundry.owned_badge') : t('foundry.missing_badge')}</span>
-      {ready && <span className="absolute bottom-1 right-1 p-1 rounded-full bg-emerald-400/80 text-black" title={t('foundry.ready_to_craft')}><Check size={10} /></span>}
-    </div>
-  </div>
-}
-
 function InProgressCard({ pending, t }) {
   const ready = pending.ready
-  return <div className={`relative text-left rounded-xl border overflow-hidden ${ready ? 'border-emerald-500/70 bg-emerald-950/80' : 'border-white/10 bg-black/20'}`}>
+  return <div className={`foundry-card relative text-left rounded-xl border overflow-hidden ${ready ? 'border-emerald-500/70 bg-emerald-950/80' : 'border-white/10 bg-black/20'}`}>
     <div className="px-2 pt-1.5 flex items-center justify-center gap-1 min-w-0 h-8">
       <Hammer size={13} className="text-white/80 shrink-0" />
       <p className="text-[15px] font-medium truncate">{pending.name}</p>
@@ -238,27 +277,75 @@ function InProgressCard({ pending, t }) {
 // the same reason as AcquisitionDrawer: nested inside the scroll container,
 // its anchor point would scroll away with the page instead of staying
 // pinned to the viewport.
-export function RecipeDrawer({ item, recipe, onClose, t, variant = 'drawer' }) {
+export function RecipeDrawer({ item: rawItem, recipe: rawRecipe, onClose, t, variant = 'drawer', hideBackdrop = false }) {
+  const monitoring = useMonitoring() || {}
+  const {
+    EI, nameToImage, uniqueNameToName, dropIndex, exportData,
+    recipeResultIndex, marketIndex, alwaysAvailableIndex, bundleIndex,
+    syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex,
+    wikiBaroIndex, exportVendorIndex, glyphSupplementIndex, wikiBlueprintIndex,
+    wikiResearchIndex, relicStateIndex, wikiResourceIndex, wikiPageAcquisitionIndex,
+    wikiAcquisitionStatusIndex, exaltedWeaponIndex, exportComponentIndex,
+  } = monitoring
+  const resolved = useMemo(
+    () => resolveFoundryImages(rawItem, rawRecipe, EI, nameToImage, uniqueNameToName),
+    [rawItem, rawRecipe, EI, nameToImage, uniqueNameToName],
+  )
+  const item = resolved.image === rawItem?.image ? rawItem : { ...rawItem, image: resolved.image }
+  const recipe = resolved.recipe
+  const rarityIndex = useMemo(() => (exportData ? buildRelicRarityIndex(exportData) : null), [exportData])
+  const blueprint = useMemo(() => {
+    if (!item?.unique_name || !recipe || !recipeResultIndex) return null
+    const info = getAcquisitionInfo(
+      item.unique_name,
+      item.name,
+      dropIndex || {},
+      exportData?.AcquisitionItems || {},
+      recipeResultIndex,
+      marketIndex,
+      bundleIndex,
+      syndicateIndex,
+      wikiSigilIndex,
+      wikiVendorIndex,
+      wikiTennoGenIndex,
+      wikiBaroIndex,
+      exportVendorIndex,
+      alwaysAvailableIndex,
+      glyphSupplementIndex,
+      wikiBlueprintIndex,
+      wikiResearchIndex,
+      relicStateIndex,
+      wikiResourceIndex,
+      wikiPageAcquisitionIndex,
+      wikiAcquisitionStatusIndex,
+      exaltedWeaponIndex,
+      exportComponentIndex,
+    )
+    return assembleAcquisitionDrawer(
+      { uniqueName: item.unique_name, displayName: item.name, info },
+      { info, dropIndex, exportData, rarityIndex, t },
+    )?.blueprint ?? null
+  }, [
+    item?.unique_name, item?.name, recipe, dropIndex, exportData, recipeResultIndex,
+    marketIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex,
+    wikiTennoGenIndex, wikiBaroIndex, exportVendorIndex, alwaysAvailableIndex,
+    glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, relicStateIndex,
+    wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex,
+    exaltedWeaponIndex, exportComponentIndex, rarityIndex, t,
+  ])
+  const buildCost = recipe?.buildPrice > 0 ? formatCredits(recipe.buildPrice) : null
   const isPanel = variant === 'panel'
   const rootClassName = isPanel
     ? 'absolute inset-y-0 right-0 z-40 w-full lg:max-w-sm bg-kronos-bg border-l border-white/10 shadow-[-8px_0_24px_rgba(0,0,0,0.4)] overflow-y-auto'
     : 'fixed bottom-0 left-0 right-0 z-40 bg-kronos-bg border-t border-white/10 shadow-[0_-8px_24px_rgba(0,0,0,0.4)]'
   const innerClassName = isPanel ? 'px-5 py-5' : 'max-w-6xl mx-auto px-6 py-4 max-h-[52vh] overflow-y-auto'
-  useEffect(() => {
-    if (!item) return undefined
-    const onKeyDown = (event) => {
-      if (event.key !== 'Escape') return
-      event.preventDefault()
-      onClose()
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [item, onClose])
+  const panelRef = useRef(null)
+  usePanelClosingRule({ open: !!item, onClose, cardSelector: '.foundry-card', panel: panelRef })
   if (!item) return null
   return (
     <>
-      <div className="preview-acq-backdrop" onClick={onClose} />
-      <div className={rootClassName} onClick={(event) => event.stopPropagation()}>
+      {!hideBackdrop && <div className="preview-acq-backdrop" onClick={onClose} />}
+      <div ref={panelRef} className={rootClassName} onClick={(event) => event.stopPropagation()}>
       <div className={innerClassName}>
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="flex items-center gap-3 min-w-0">
@@ -273,6 +360,24 @@ export function RecipeDrawer({ item, recipe, onClose, t, variant = 'drawer' }) {
             <div className="rounded-lg bg-black/20 p-2"><p className="text-[9px] text-kronos-dim uppercase">{t('foundry.stat_built')}</p><p className="font-black">{formatCount(recipe.ownedCount)}</p></div>
             <div className="rounded-lg bg-black/20 p-2"><p className="text-[9px] text-kronos-dim uppercase">{t('foundry.stat_time')}</p><p className="font-black">{formatDuration(recipe.buildTime)}</p></div>
           </div>
+          {(buildCost || blueprint) && (
+            <div className="mb-4 space-y-2">
+              {buildCost && (
+                <div className="rounded-lg bg-black/20 px-3 py-2 text-xs text-kronos-dim">
+                  {t('acquisition_drawer.build_label')} <strong className="text-kronos-text">{buildCost}</strong>
+                </div>
+              )}
+              {blueprint && (
+                <BlueprintAcquisitionBox
+                  blueprint={blueprint}
+                  t={t}
+                  getSourceLabel={getSourceLabel}
+                  formatChance={formatChance}
+                  variant={isPanel ? 'preview' : 'stable'}
+                />
+              )}
+            </div>
+          )}
           <div className="flex items-center gap-2 mb-3 text-xs font-black uppercase"><Hammer size={14} className="text-kronos-accent" /> {t('foundry.recipe_requirements')}</div>
           <div className={isPanel ? 'grid grid-cols-1 gap-2' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2'}>
             {recipe.bpCount !== undefined && (
@@ -282,7 +387,7 @@ export function RecipeDrawer({ item, recipe, onClose, t, variant = 'drawer' }) {
                   <span className="absolute -top-1 -left-1 text-[6px] font-black bg-amber-400 text-black px-1 rounded-full">BP</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="text-[11px] whitespace-normal break-words font-medium">{recipe.bpName || `${item.name} Blueprint`}</span>
+                  <span className="text-[11px] whitespace-normal wrap-break-word font-medium">{recipe.bpName || `${item.name} Blueprint`}</span>
                   <span className="text-[9px] text-kronos-dim block uppercase font-mono">{t('foundry.main_blueprint')}</span>
                 </div>
                 <span className={`text-[10px] font-black shrink-0 ${recipe.bpCount >= 1 ? 'text-emerald-400' : 'text-red-400'}`}>{formatCount(recipe.bpCount)}/1</span>
@@ -292,7 +397,7 @@ export function RecipeDrawer({ item, recipe, onClose, t, variant = 'drawer' }) {
               const complete = ingredient.have >= ingredient.need
               return <div key={ingredient.itemType || ingredient.name} className="flex items-center gap-2 rounded-lg bg-black/20 p-2">
                 <ItemImage src={ingredient.image} className="w-8 h-8 object-contain" placeholderClassName="w-8 h-8" />
-                <span className="text-[11px] flex-1 whitespace-normal break-words">{ingredient.name}</span>
+                <span className="text-[11px] flex-1 whitespace-normal wrap-break-word">{ingredient.name}</span>
                 <span className="flex flex-col items-end shrink-0">
                   <span className={`text-[10px] font-black ${complete ? 'text-emerald-400' : 'text-red-400'}`}>{formatCount(ingredient.have)}/{formatCount(ingredient.need)}</span>
                   {ingredient.building > 0 && <span className="text-[9px] font-black text-kronos-accent">{t('foundry.being_built')}</span>}
@@ -337,7 +442,8 @@ export default function Foundry() {
     const category = CATEGORIES.find((c) => c.id === activeCat)
     const list = []
     const seen = new Set()
-    for (const key of category?.keys ?? ALL_KEYS) for (const item of inventoryData[key] || []) {
+    const keys = category?.keys ?? ALL_KEYS
+    for (const key of keys) for (const item of inventoryData[key] || []) {
       if (!item.unique_name || seen.has(item.unique_name) || item.category === 'prime_parts') continue
       seen.add(item.unique_name)
       const recipe = recipeByResult.get(`path:${canonicalPath(item.unique_name)}`)
@@ -357,30 +463,20 @@ export default function Foundry() {
       // is exactly what already resolves that case correctly elsewhere in
       // this file.
       if (!recipe) continue
-      const image = resolveAnyImage(item, EI, nameToImage, uniqueNameToName) || item.image
-      const bpImage = recipe ? (
-        resolveAnyImage({ uniqueName: recipe.uniqueName, name: recipe.bpName }, EI, nameToImage, uniqueNameToName)
-        || image
-      ) : null
-      
-      const recipeWithImages = recipe ? {
-        ...recipe,
-        bpImage,
-        ingredients: (recipe.ingredients || []).map((component) => ({
-          ...component,
-          image: component.image || resolveAnyImage({ uniqueName: component.itemType, name: component.name }, EI, nameToImage, uniqueNameToName),
-        })),
-      } : null
-      const finalItem = { ...item, image, recipe: recipeWithImages }
+      // Images (this item's picture, the blueprint's, every ingredient's) are
+      // resolved lazily in ItemCard/RecipeDrawer via resolveFoundryImages -
+      // resolving them here for all ~2,500 All-tab rows was the reason the
+      // workaround below hid the catalog tabs from All (3.5 s open time).
+      const finalItem = { ...item, recipe }
       if (category?.predicate && !category.predicate(finalItem)) continue
       list.push(finalItem)
     }
     return list
-  }, [inventoryData, activeCat, recipeByResult, EI, nameToImage, uniqueNameToName])
+  }, [inventoryData, activeCat, recipeByResult])
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase()
     return items.filter((item) => (
-      (!q || item.name?.toLowerCase().includes(q)) &&
+      (!q || [item.name, item.recipe?.bpName, ...(item.recipe?.ingredients ?? []).map((c) => c.name)].filter(Boolean).join('\n').toLowerCase().includes(q)) &&
       (ownershipFilter === 'all' || (ownershipFilter === 'owned' ? hasFoundryOwnership(item, item.recipe) : !hasFoundryOwnership(item, item.recipe))) &&
       (!readyOnly || isReadyToCraft(item.recipe)) &&
       // Items with no mastery state of their own (e.g. non-Head Zanuka Hound
@@ -411,19 +507,98 @@ export default function Foundry() {
       .filter((p) => !q || p.name?.toLowerCase().includes(q))
       .sort((a, b) => (a.finishTime || 0) - (b.finishTime || 0))
   }, [inventoryData, search])
-  const moreRecipeGroups = useMemo(() => {
-    const q = search.trim().toLowerCase()
+  // The Miscellaneous tab keeps the old per-group headings, but its items are
+  // normal clickable catalog rows (filteredItems above already carries the
+  // search/ownership/mastery filters), grouped by the `foundryGroup` the
+  // parser stamps on each row.
+  const miscGroups = useMemo(() => {
+    if (activeCat !== 'misc') return []
     const byGroup = new Map()
-    for (const recipe of inventoryData?.craftable_extra || []) {
-      if (q && !recipe.bpName?.toLowerCase().includes(q)) continue
-      const group = recipe.foundryGroup || 'other'
+    for (const item of filteredItems) {
+      const group = item.foundryGroup || 'other'
       if (!byGroup.has(group)) byGroup.set(group, [])
-      byGroup.get(group).push(recipe)
+      byGroup.get(group).push(item)
     }
     return [...byGroup.entries()]
-      .map(([group, recipes]) => [group, recipes.sort((a, b) => compareText(a.bpName, b.bpName))])
+      .map(([group, groupItems]) => [group, groupItems])
       .sort((a, b) => compareText(a[0], b[0]))
-  }, [inventoryData, search])
+  }, [activeCat, filteredItems])
+
+  // Same virtual-window wiring as Mods.jsx/Cosmetics.jsx: the scroll owner is
+  // PageLayout's content area (shared with the sticky header, so position is
+  // measured against it, not a nested scroll region) and the grid root comes
+  // in through a ref callback. Re-measures run through a 50ms-throttled
+  // ResizeObserver (plus passive scroll tracking), so a window drag re-measures
+  // at most twice per 100ms and only the visible rows re-render at each width
+  // step. Until the first real measurement lands (SSR, the mount frame, or a
+  // plain-function render where effects never run - the test harnesses),
+  // the full list is drawn, exactly like the pre-windowing screen.
+  const pageScrollRef = useRef(null)
+  const sectionRef = useRef(null)
+  // TASK-196: a search or filter that shrinks the list must not leave the page scrolled down under the fixed filter block
+  useLayoutEffect(() => {
+    pageScrollRef.current?.scrollTo({ top: 0 })
+  }, [activeCat, search, ownershipFilter, readyOnly, masteryFilter])
+  const [sectionWidth, setSectionWidth] = useState(0)
+  const [panelFitsWindow, setPanelFitsWindow] = useState(false)
+  const [virtualRoot, setVirtualRoot] = useState(null)
+  const [windowMetrics, setWindowMetrics] = useState({ scrollTop: 0, viewportHeight: 0, columns: 1 })
+  const reportSectionWidth = useCallback((width) => {
+    setSectionWidth(width)
+    setPanelFitsWindow(window.innerWidth >= 1024)
+  }, [])
+  useSectionWidth(sectionRef, IS_PREVIEW, reportSectionWidth, { windowResize: true, dependencies: [inventoryData, isInventoryLoading] })
+  const panelReserve = IS_PREVIEW && selected && panelFitsWindow && sidePanelRoom(sectionWidth, SIDE_PANEL_WIDTH) ? SIDE_PANEL_WIDTH : 0
+  useEffect(() => {
+    const container = pageScrollRef.current
+    if (!container || !virtualRoot) return
+    const measure = () => {
+      const rootRect = virtualRoot.getBoundingClientRect()
+      const containerRect = container.getBoundingClientRect()
+      const columns = getGridColumnCount({ containerWidth: virtualRoot.clientWidth, minCardWidth: FOUNDRY_CARD_MIN_WIDTH, gap: FOUNDRY_COL_GAP })
+      const scrollTop = Math.max(0, containerRect.top - rootRect.top)
+      setWindowMetrics((previous) => {
+        const next = { scrollTop, viewportHeight: container.clientHeight, columns }
+        return previous.scrollTop === next.scrollTop && previous.viewportHeight === next.viewportHeight && previous.columns === next.columns ? previous : next
+      })
+    }
+    measure()
+    let resizeTimer = null
+    const scheduleMeasure = () => {
+      if (resizeTimer !== null) return
+      resizeTimer = setTimeout(() => {
+        resizeTimer = null
+        measure()
+      }, 50)
+    }
+    const observer = new ResizeObserver(scheduleMeasure)
+    observer.observe(container)
+    observer.observe(virtualRoot)
+    container.addEventListener('scroll', measure, { passive: true })
+    return () => {
+      observer.disconnect()
+      if (resizeTimer !== null) clearTimeout(resizeTimer)
+      container.removeEventListener('scroll', measure)
+    }
+  }, [virtualRoot])
+  const rowCount = Math.ceil(filteredItems.length / windowMetrics.columns)
+  const firstRow = Math.max(0, Math.floor(windowMetrics.scrollTop / FOUNDRY_ROW_STRIDE) - WINDOW_OVERSCAN_ROWS)
+  const lastRow = Math.min(rowCount, Math.ceil((windowMetrics.scrollTop + windowMetrics.viewportHeight) / FOUNDRY_ROW_STRIDE) + WINDOW_OVERSCAN_ROWS)
+  const windowedItems = windowMetrics.viewportHeight > 0
+    ? filteredItems.slice(firstRow * windowMetrics.columns, lastRow * windowMetrics.columns)
+    : filteredItems
+
+  const panelItemsRef = useRef(filteredItems)
+  panelItemsRef.current = filteredItems
+  useLayoutEffect(() => {
+    const container = pageScrollRef.current
+    if (!panelReserve || !container || !virtualRoot) return
+    const index = panelItemsRef.current.findIndex((item) => item.unique_name === selectedName)
+    if (index < 0) return
+    const columns = getGridColumnCount({ containerWidth: virtualRoot.clientWidth, minCardWidth: FOUNDRY_CARD_MIN_WIDTH, gap: FOUNDRY_COL_GAP })
+    scrollRowIntoView({ container, root: virtualRoot, index, columns, rowStride: FOUNDRY_ROW_STRIDE,
+      rowHeight: FOUNDRY_ROW_STRIDE - FOUNDRY_COL_GAP, margin: 0, alignBottom: true })
+  }, [selectedName, panelReserve, windowMetrics.columns, virtualRoot])
 
   if (isInventoryLoading) return <PageLayout title={t('nav.foundry')}><MonitorState isLoading className="py-20" /></PageLayout>
   if (!inventoryData) return <PageLayout title={t('nav.foundry')}><MonitorState className="py-20" /></PageLayout>
@@ -465,26 +640,39 @@ export default function Foundry() {
   )
 
   return <>
-  <PageLayout title={t('nav.foundry')} subtitle={t('foundry.subtitle_owned', { owned: ownedCount, total: items.length })} headerPanel={renderHeaderPanel()}>
+  <div ref={sectionRef} className="h-full min-w-0" style={panelReserve ? { paddingRight: `${panelReserve}px` } : undefined}>
+  <PageLayout title={t('nav.foundry')} subtitle={t('foundry.subtitle_owned', { owned: ownedCount, total: items.length })} headerPanel={renderHeaderPanel()} contentRef={pageScrollRef}>
     <div className="space-y-4">
       {activeCat === 'in_progress' ? (
         pendingItems.length === 0 ? <Card className="p-8 text-center text-kronos-dim text-sm">{t('foundry.no_match')}</Card> : <div className="grid grid-cols-[repeat(auto-fill,minmax(225px,1fr))] gap-2 content-start">{pendingItems.map((pending) => <InProgressCard key={pending.unique_name} pending={pending} t={t} />)}</div>
-      ) : activeCat === 'more_recipes' ? (
-        moreRecipeGroups.length === 0 ? <Card className="p-8 text-center text-kronos-dim text-sm">{t('foundry.no_match')}</Card> : <div className="space-y-4">
-          {moreRecipeGroups.map(([group, recipes]) => (
+      ) : activeCat === 'misc' ? (
+        miscGroups.length === 0 ? <Card className="p-8 text-center text-kronos-dim text-sm">{t('foundry.no_match')}</Card> : <div className="space-y-4">
+          {miscGroups.map(([group, groupItems]) => (
             <div key={group}>
-              <h3 className="text-[11px] font-black uppercase tracking-wider text-kronos-dim mb-2">{t(`foundry.group_${group}`)} ({recipes.length})</h3>
+              <h3 className="text-[11px] font-black uppercase tracking-wider text-kronos-dim mb-2">{t(`foundry.group_${group}`)} ({groupItems.length})</h3>
               <div className="grid grid-cols-[repeat(auto-fill,minmax(225px,1fr))] gap-2 content-start">
-                {recipes.map((recipe) => <ExtraRecipeCard key={recipe.uniqueName} recipe={recipe} t={t} />)}
+                {groupItems.map((item) => <ItemCard key={item.unique_name} item={item} recipe={item.recipe} selected={item.unique_name === selectedName} onClick={() => setSelectedName(current => IS_PREVIEW && panelReserve && current === item.unique_name ? null : item.unique_name)} t={t} />)}
               </div>
             </div>
           ))}
         </div>
       ) : (
-        filteredItems.length === 0 ? <Card className="p-8 text-center text-kronos-dim text-sm">{t('foundry.no_match')}</Card> : <div className="grid grid-cols-[repeat(auto-fill,minmax(225px,1fr))] gap-2 content-start">{filteredItems.map((item) => <ItemCard key={item.unique_name} item={item} recipe={item.recipe} selected={item.unique_name === selectedName} onClick={() => setSelectedName(item.unique_name)} t={t} />)}</div>
+        filteredItems.length === 0 ? <Card className="p-8 text-center text-kronos-dim text-sm">{t('foundry.no_match')}</Card> : (
+          // Fixed-stride spacer holding the full list height, with only the
+          // visible row window absolutely positioned inside it - the same
+          // structure Mods.jsx/Cosmetics.jsx render. The window grid keeps the
+          // exact previous auto-fill track recipe so column geometry is
+          // unchanged at any width.
+          <div ref={setVirtualRoot} className="relative" style={{ height: `${Math.max(0, rowCount * FOUNDRY_ROW_STRIDE - FOUNDRY_COL_GAP)}px` }}>
+            <div className="absolute inset-x-0 grid grid-cols-[repeat(auto-fill,minmax(225px,1fr))] gap-2 content-start" style={{ top: `${firstRow * FOUNDRY_ROW_STRIDE}px` }}>
+              {windowedItems.map((item) => <ItemCard key={item.unique_name} item={item} recipe={item.recipe} selected={item.unique_name === selectedName} onClick={() => setSelectedName(current => IS_PREVIEW && panelReserve && current === item.unique_name ? null : item.unique_name)} t={t} />)}
+            </div>
+          </div>
+        )
       )}
     </div>
   </PageLayout>
-  {selected && <RecipeDrawer key={selected.unique_name} item={selected} recipe={selected.recipe} onClose={() => setSelectedName(null)} t={t} variant={IS_PREVIEW ? 'panel' : 'drawer'} />}
+  </div>
+  {selected && <RecipeDrawer key={selected.unique_name} item={selected} recipe={selected.recipe} onClose={() => setSelectedName(null)} t={t} variant={IS_PREVIEW ? 'panel' : 'drawer'} hideBackdrop={Boolean(panelReserve)} />}
   </>
 }

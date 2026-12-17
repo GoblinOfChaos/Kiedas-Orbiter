@@ -1,0 +1,5009 @@
+{
+ "old": {
+  "sample": "tests/fixtures/updater/official-2026-10-13",
+  "totals": {
+   "official": 19876,
+   "inApp": 19504,
+   "missing": 326,
+   "hidden": 46
+  },
+  "perCategory": {
+   "ExportCustoms": {
+    "official": 4836,
+    "inApp": 4833,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Upgrades/Skins/Geode/CitrinePrimeHelmet",
+     "/Lotus/Upgrades/Skins/Necramech/EvilBaroNecramechHelmet",
+     "/Lotus/Upgrades/Skins/Operator/Accessories/OperatorNefAnyoMask"
+    ]
+   },
+   "ExportDrones": {
+    "official": 6,
+    "inApp": 0,
+    "missing": [
+     "/Lotus/Types/Ship/AdvancedResourceDrone",
+     "/Lotus/Types/Ship/AdvancedUcResourceDrone",
+     "/Lotus/Types/Ship/BasicResourceDrone",
+     "/Lotus/Types/Ship/BasicUcResourceDrone",
+     "/Lotus/Types/Ship/LandscapeTrapLight",
+     "/Lotus/Types/Ship/VoidTraderResourceDrone"
+    ],
+    "hidden": []
+   },
+   "ExportFlavour": {
+    "official": 2683,
+    "inApp": 2675,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Types/Items/Events/TennoConRelay2022EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2023EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2024EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2025EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2026EarlyAccess",
+     "/Lotus/Types/StoreItems/AvatarImages/AvatarImageLineRyoku",
+     "/Lotus/Types/StoreItems/AvatarImages/AvatarImageLineVena",
+     "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumTeshinGlyph"
+    ]
+   },
+   "ExportFusionBundles": {
+    "official": 51,
+    "inApp": 0,
+    "missing": [
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleMedium",
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertRewardFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierAEndoCommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierAEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierBEndoCommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierBEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierCEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierDEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitRepeatableNormalFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitRepeatableSteelPathFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitSilverNormalFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitSilverSteelPathFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CommonFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/DeepSpaceCommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/DeepSpaceUncommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/EarthCommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/EarthUncommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/MarketTier1CrewShipFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/MarketTier2CrewShipFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/MarketTier3CrewShipFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/SaturnCommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/SaturnUncommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/EliteAlertFusionBundleLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/EliteAlertFusionBundleMedium",
+     "/Lotus/Upgrades/Mods/FusionBundles/EliteAlertFusionBundleSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/EndoJackpotBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/EvergreenLoginRewardFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/JunctionRewardNPFusionBundleA",
+     "/Lotus/Upgrades/Mods/FusionBundles/JunctionRewardNPFusionBundleB",
+     "/Lotus/Upgrades/Mods/FusionBundles/LoginRewardFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MPVDualPackFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MPVSinglePackFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MarketTier1FusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MarketTier2FusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MarketTier3FusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/NightwatchFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/PurgatoryBlackTokenFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/PurgatoryBlueTokenFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/PurgatoryGoldTokenFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierALarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierASmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierBLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierBSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierCLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierCSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierDLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierDSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RareFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/UncommonFusionBundle"
+    ],
+    "hidden": []
+   },
+   "ExportGear": {
+    "official": 180,
+    "inApp": 178,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Types/Restoratives/SelfHealSmall",
+     "/Lotus/Types/Restoratives/SelfShieldHeal"
+    ]
+   },
+   "ExportKeys": {
+    "official": 49,
+    "inApp": 49,
+    "missing": [],
+    "hidden": []
+   },
+   "ExportRecipes": {
+    "official": 1885,
+    "inApp": 1883,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Types/Recipes/Weapons/BratonBlueprint",
+     "/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeBlueprint"
+    ]
+   },
+   "ExportRegions": {
+    "official": 269,
+    "inApp": 0,
+    "missing": [
+     "ClanNode0",
+     "ClanNode1",
+     "ClanNode10",
+     "ClanNode11",
+     "ClanNode12",
+     "ClanNode13",
+     "ClanNode14",
+     "ClanNode15",
+     "ClanNode16",
+     "ClanNode17",
+     "ClanNode18",
+     "ClanNode19",
+     "ClanNode2",
+     "ClanNode20",
+     "ClanNode21",
+     "ClanNode22",
+     "ClanNode23",
+     "ClanNode24",
+     "ClanNode25",
+     "ClanNode3",
+     "ClanNode4",
+     "ClanNode5",
+     "ClanNode6",
+     "ClanNode7",
+     "ClanNode8",
+     "ClanNode9",
+     "SettlementNode1",
+     "SettlementNode10",
+     "SettlementNode11",
+     "SettlementNode12",
+     "SettlementNode14",
+     "SettlementNode15",
+     "SettlementNode2",
+     "SettlementNode20",
+     "SettlementNode3",
+     "SolNode1",
+     "SolNode10",
+     "SolNode100",
+     "SolNode101",
+     "SolNode102",
+     "SolNode103",
+     "SolNode104",
+     "SolNode105",
+     "SolNode106",
+     "SolNode107",
+     "SolNode108",
+     "SolNode109",
+     "SolNode11",
+     "SolNode113",
+     "SolNode114",
+     "SolNode118",
+     "SolNode119",
+     "SolNode12",
+     "SolNode121",
+     "SolNode122",
+     "SolNode123",
+     "SolNode125",
+     "SolNode126",
+     "SolNode127",
+     "SolNode128",
+     "SolNode129",
+     "SolNode130",
+     "SolNode131",
+     "SolNode132",
+     "SolNode135",
+     "SolNode137",
+     "SolNode138",
+     "SolNode139",
+     "SolNode14",
+     "SolNode140",
+     "SolNode141",
+     "SolNode144",
+     "SolNode146",
+     "SolNode147",
+     "SolNode149",
+     "SolNode15",
+     "SolNode153",
+     "SolNode16",
+     "SolNode162",
+     "SolNode164",
+     "SolNode166",
+     "SolNode167",
+     "SolNode17",
+     "SolNode171",
+     "SolNode172",
+     "SolNode173",
+     "SolNode175",
+     "SolNode177",
+     "SolNode18",
+     "SolNode181",
+     "SolNode183",
+     "SolNode184",
+     "SolNode185",
+     "SolNode187",
+     "SolNode188",
+     "SolNode189",
+     "SolNode19",
+     "SolNode190",
+     "SolNode191",
+     "SolNode193",
+     "SolNode195",
+     "SolNode196",
+     "SolNode199",
+     "SolNode2",
+     "SolNode20",
+     "SolNode203",
+     "SolNode204",
+     "SolNode205",
+     "SolNode209",
+     "SolNode21",
+     "SolNode210",
+     "SolNode211",
+     "SolNode212",
+     "SolNode214",
+     "SolNode215",
+     "SolNode216",
+     "SolNode217",
+     "SolNode22",
+     "SolNode220",
+     "SolNode223",
+     "SolNode224",
+     "SolNode225",
+     "SolNode226",
+     "SolNode228",
+     "SolNode229",
+     "SolNode23",
+     "SolNode230",
+     "SolNode231",
+     "SolNode232",
+     "SolNode233",
+     "SolNode235",
+     "SolNode236",
+     "SolNode237",
+     "SolNode238",
+     "SolNode239",
+     "SolNode24",
+     "SolNode25",
+     "SolNode250",
+     "SolNode251",
+     "SolNode252",
+     "SolNode253",
+     "SolNode254",
+     "SolNode255",
+     "SolNode256",
+     "SolNode257",
+     "SolNode26",
+     "SolNode27",
+     "SolNode28",
+     "SolNode30",
+     "SolNode300",
+     "SolNode301",
+     "SolNode302",
+     "SolNode304",
+     "SolNode305",
+     "SolNode306",
+     "SolNode307",
+     "SolNode308",
+     "SolNode309",
+     "SolNode31",
+     "SolNode310",
+     "SolNode32",
+     "SolNode33",
+     "SolNode34",
+     "SolNode36",
+     "SolNode38",
+     "SolNode39",
+     "SolNode4",
+     "SolNode400",
+     "SolNode401",
+     "SolNode402",
+     "SolNode403",
+     "SolNode404",
+     "SolNode405",
+     "SolNode406",
+     "SolNode407",
+     "SolNode408",
+     "SolNode409",
+     "SolNode41",
+     "SolNode410",
+     "SolNode411",
+     "SolNode412",
+     "SolNode42",
+     "SolNode43",
+     "SolNode45",
+     "SolNode450",
+     "SolNode451",
+     "SolNode46",
+     "SolNode48",
+     "SolNode49",
+     "SolNode50",
+     "SolNode51",
+     "SolNode53",
+     "SolNode56",
+     "SolNode57",
+     "SolNode58",
+     "SolNode59",
+     "SolNode6",
+     "SolNode60",
+     "SolNode61",
+     "SolNode62",
+     "SolNode63",
+     "SolNode64",
+     "SolNode65",
+     "SolNode66",
+     "SolNode67",
+     "SolNode68",
+     "SolNode69",
+     "SolNode70",
+     "SolNode706",
+     "SolNode707",
+     "SolNode708",
+     "SolNode709",
+     "SolNode710",
+     "SolNode711",
+     "SolNode712",
+     "SolNode713",
+     "SolNode715",
+     "SolNode716",
+     "SolNode717",
+     "SolNode718",
+     "SolNode719",
+     "SolNode72",
+     "SolNode721",
+     "SolNode73",
+     "SolNode74",
+     "SolNode740",
+     "SolNode741",
+     "SolNode742",
+     "SolNode743",
+     "SolNode744",
+     "SolNode745",
+     "SolNode746",
+     "SolNode747",
+     "SolNode748",
+     "SolNode75",
+     "SolNode76",
+     "SolNode78",
+     "SolNode79",
+     "SolNode81",
+     "SolNode82",
+     "SolNode83",
+     "SolNode84",
+     "SolNode85",
+     "SolNode850",
+     "SolNode851",
+     "SolNode852",
+     "SolNode853",
+     "SolNode854",
+     "SolNode855",
+     "SolNode856",
+     "SolNode857",
+     "SolNode858",
+     "SolNode87",
+     "SolNode88",
+     "SolNode89",
+     "SolNode9",
+     "SolNode902",
+     "SolNode903",
+     "SolNode904",
+     "SolNode905",
+     "SolNode906",
+     "SolNode907",
+     "SolNode908",
+     "SolNode93",
+     "SolNode94",
+     "SolNode96",
+     "SolNode97",
+     "SolNode98",
+     "SolNode99"
+    ],
+    "hidden": []
+   },
+   "ExportRelicArcane": {
+    "official": 3369,
+    "inApp": 3369,
+    "missing": [],
+    "hidden": []
+   },
+   "ExportResources": {
+    "official": 3550,
+    "inApp": 3522,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Types/Gameplay/1999Wf/Quest/LoanerWeaponsItem",
+     "/Lotus/Types/Gameplay/Duviri/Resource/DuviriEndlessItem",
+     "/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomSeed",
+     "/Lotus/Types/Gameplay/JadeShadows/Resources/BioplasmaItem",
+     "/Lotus/Types/Gameplay/Venus/Resources/OrokinSensorItem",
+     "/Lotus/Types/Gameplay/Venus/Resources/VenusMushroomItem",
+     "/Lotus/Types/Items/Fish/Eidolon/HolidayGrineerBootItem",
+     "/Lotus/Types/Items/MiscItems/CustomizationSlotUnlocker",
+     "/Lotus/Types/Items/MiscItems/FormaOmega",
+     "/Lotus/Types/Items/MiscItems/ModSlotUnlocker",
+     "/Lotus/Types/Items/MiscItems/UmbraEchoes",
+     "/Lotus/Types/Items/Plants/MiscItems/IresPlantItem",
+     "/Lotus/Types/Items/Plants/MiscItems/OroFungusAPlantItem",
+     "/Lotus/Types/Items/Plants/MiscItems/OroPorcelainBushAPlantItem",
+     "/Lotus/Types/Items/ShipDecos/1999OnlyneWallPoster",
+     "/Lotus/Types/Items/ShipDecos/AmazingEternals/TAExRocketShipTennoBaumToyDeco",
+     "/Lotus/Types/Items/ShipDecos/GrineerMarineArcticBobbleHead",
+     "/Lotus/Types/Items/ShipDecos/LisetPropGlassTreasureBox",
+     "/Lotus/Types/Items/ShipDecos/LisetPropGrineerCrewship",
+     "/Lotus/Types/Items/ShipDecos/LisetPropSUPosters",
+     "/Lotus/Types/Items/ShipDecos/Props/LisetPropDUVxKitchenBowlA",
+     "/Lotus/Types/Items/ShipDecos/Venus/SUFoodSet",
+     "/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/RopalolystAFItem",
+     "/Lotus/Types/Items/ShipDecos/ZarimanApartment/ZARxPrpFurnitureGroundLockerShortA",
+     "/Lotus/Types/Items/SyndicateDogTags/AutoSharedDogTag",
+     "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/LastChanceItemA",
+     "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/LastChanceItemB",
+     "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/LastChanceItemC"
+    ]
+   },
+   "ExportSentinels": {
+    "official": 34,
+    "inApp": 34,
+    "missing": [],
+    "hidden": []
+   },
+   "ExportSortieRewards": {
+    "official": 46,
+    "inApp": 46,
+    "missing": [],
+    "hidden": []
+   },
+   "ExportUpgrades": {
+    "official": 1809,
+    "inApp": 1808,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Upgrades/Mods/Necromech/NecromechSprintEfficiencyMod"
+    ]
+   },
+   "ExportWarframes": {
+    "official": 127,
+    "inApp": 127,
+    "missing": [],
+    "hidden": []
+   },
+   "ExportWeapons": {
+    "official": 982,
+    "inApp": 980,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Weapons/CrewShip/Countermeasures/DecoyCountermeasure",
+     "/Lotus/Weapons/CrewShip/Countermeasures/SmokeCountermeasure"
+    ]
+   }
+  },
+  "missingByFamily": {
+   "/lotus/types/ship": 6,
+   "/lotus/upgrades/mods": 51,
+   "/clannode0": 1,
+   "/clannode1": 1,
+   "/clannode10": 1,
+   "/clannode11": 1,
+   "/clannode12": 1,
+   "/clannode13": 1,
+   "/clannode14": 1,
+   "/clannode15": 1,
+   "/clannode16": 1,
+   "/clannode17": 1,
+   "/clannode18": 1,
+   "/clannode19": 1,
+   "/clannode2": 1,
+   "/clannode20": 1,
+   "/clannode21": 1,
+   "/clannode22": 1,
+   "/clannode23": 1,
+   "/clannode24": 1,
+   "/clannode25": 1,
+   "/clannode3": 1,
+   "/clannode4": 1,
+   "/clannode5": 1,
+   "/clannode6": 1,
+   "/clannode7": 1,
+   "/clannode8": 1,
+   "/clannode9": 1,
+   "/settlementnode1": 1,
+   "/settlementnode10": 1,
+   "/settlementnode11": 1,
+   "/settlementnode12": 1,
+   "/settlementnode14": 1,
+   "/settlementnode15": 1,
+   "/settlementnode2": 1,
+   "/settlementnode20": 1,
+   "/settlementnode3": 1,
+   "/solnode1": 1,
+   "/solnode10": 1,
+   "/solnode100": 1,
+   "/solnode101": 1,
+   "/solnode102": 1,
+   "/solnode103": 1,
+   "/solnode104": 1,
+   "/solnode105": 1,
+   "/solnode106": 1,
+   "/solnode107": 1,
+   "/solnode108": 1,
+   "/solnode109": 1,
+   "/solnode11": 1,
+   "/solnode113": 1,
+   "/solnode114": 1,
+   "/solnode118": 1,
+   "/solnode119": 1,
+   "/solnode12": 1,
+   "/solnode121": 1,
+   "/solnode122": 1,
+   "/solnode123": 1,
+   "/solnode125": 1,
+   "/solnode126": 1,
+   "/solnode127": 1,
+   "/solnode128": 1,
+   "/solnode129": 1,
+   "/solnode130": 1,
+   "/solnode131": 1,
+   "/solnode132": 1,
+   "/solnode135": 1,
+   "/solnode137": 1,
+   "/solnode138": 1,
+   "/solnode139": 1,
+   "/solnode14": 1,
+   "/solnode140": 1,
+   "/solnode141": 1,
+   "/solnode144": 1,
+   "/solnode146": 1,
+   "/solnode147": 1,
+   "/solnode149": 1,
+   "/solnode15": 1,
+   "/solnode153": 1,
+   "/solnode16": 1,
+   "/solnode162": 1,
+   "/solnode164": 1,
+   "/solnode166": 1,
+   "/solnode167": 1,
+   "/solnode17": 1,
+   "/solnode171": 1,
+   "/solnode172": 1,
+   "/solnode173": 1,
+   "/solnode175": 1,
+   "/solnode177": 1,
+   "/solnode18": 1,
+   "/solnode181": 1,
+   "/solnode183": 1,
+   "/solnode184": 1,
+   "/solnode185": 1,
+   "/solnode187": 1,
+   "/solnode188": 1,
+   "/solnode189": 1,
+   "/solnode19": 1,
+   "/solnode190": 1,
+   "/solnode191": 1,
+   "/solnode193": 1,
+   "/solnode195": 1,
+   "/solnode196": 1,
+   "/solnode199": 1,
+   "/solnode2": 1,
+   "/solnode20": 1,
+   "/solnode203": 1,
+   "/solnode204": 1,
+   "/solnode205": 1,
+   "/solnode209": 1,
+   "/solnode21": 1,
+   "/solnode210": 1,
+   "/solnode211": 1,
+   "/solnode212": 1,
+   "/solnode214": 1,
+   "/solnode215": 1,
+   "/solnode216": 1,
+   "/solnode217": 1,
+   "/solnode22": 1,
+   "/solnode220": 1,
+   "/solnode223": 1,
+   "/solnode224": 1,
+   "/solnode225": 1,
+   "/solnode226": 1,
+   "/solnode228": 1,
+   "/solnode229": 1,
+   "/solnode23": 1,
+   "/solnode230": 1,
+   "/solnode231": 1,
+   "/solnode232": 1,
+   "/solnode233": 1,
+   "/solnode235": 1,
+   "/solnode236": 1,
+   "/solnode237": 1,
+   "/solnode238": 1,
+   "/solnode239": 1,
+   "/solnode24": 1,
+   "/solnode25": 1,
+   "/solnode250": 1,
+   "/solnode251": 1,
+   "/solnode252": 1,
+   "/solnode253": 1,
+   "/solnode254": 1,
+   "/solnode255": 1,
+   "/solnode256": 1,
+   "/solnode257": 1,
+   "/solnode26": 1,
+   "/solnode27": 1,
+   "/solnode28": 1,
+   "/solnode30": 1,
+   "/solnode300": 1,
+   "/solnode301": 1,
+   "/solnode302": 1,
+   "/solnode304": 1,
+   "/solnode305": 1,
+   "/solnode306": 1,
+   "/solnode307": 1,
+   "/solnode308": 1,
+   "/solnode309": 1,
+   "/solnode31": 1,
+   "/solnode310": 1,
+   "/solnode32": 1,
+   "/solnode33": 1,
+   "/solnode34": 1,
+   "/solnode36": 1,
+   "/solnode38": 1,
+   "/solnode39": 1,
+   "/solnode4": 1,
+   "/solnode400": 1,
+   "/solnode401": 1,
+   "/solnode402": 1,
+   "/solnode403": 1,
+   "/solnode404": 1,
+   "/solnode405": 1,
+   "/solnode406": 1,
+   "/solnode407": 1,
+   "/solnode408": 1,
+   "/solnode409": 1,
+   "/solnode41": 1,
+   "/solnode410": 1,
+   "/solnode411": 1,
+   "/solnode412": 1,
+   "/solnode42": 1,
+   "/solnode43": 1,
+   "/solnode45": 1,
+   "/solnode450": 1,
+   "/solnode451": 1,
+   "/solnode46": 1,
+   "/solnode48": 1,
+   "/solnode49": 1,
+   "/solnode50": 1,
+   "/solnode51": 1,
+   "/solnode53": 1,
+   "/solnode56": 1,
+   "/solnode57": 1,
+   "/solnode58": 1,
+   "/solnode59": 1,
+   "/solnode6": 1,
+   "/solnode60": 1,
+   "/solnode61": 1,
+   "/solnode62": 1,
+   "/solnode63": 1,
+   "/solnode64": 1,
+   "/solnode65": 1,
+   "/solnode66": 1,
+   "/solnode67": 1,
+   "/solnode68": 1,
+   "/solnode69": 1,
+   "/solnode70": 1,
+   "/solnode706": 1,
+   "/solnode707": 1,
+   "/solnode708": 1,
+   "/solnode709": 1,
+   "/solnode710": 1,
+   "/solnode711": 1,
+   "/solnode712": 1,
+   "/solnode713": 1,
+   "/solnode715": 1,
+   "/solnode716": 1,
+   "/solnode717": 1,
+   "/solnode718": 1,
+   "/solnode719": 1,
+   "/solnode72": 1,
+   "/solnode721": 1,
+   "/solnode73": 1,
+   "/solnode74": 1,
+   "/solnode740": 1,
+   "/solnode741": 1,
+   "/solnode742": 1,
+   "/solnode743": 1,
+   "/solnode744": 1,
+   "/solnode745": 1,
+   "/solnode746": 1,
+   "/solnode747": 1,
+   "/solnode748": 1,
+   "/solnode75": 1,
+   "/solnode76": 1,
+   "/solnode78": 1,
+   "/solnode79": 1,
+   "/solnode81": 1,
+   "/solnode82": 1,
+   "/solnode83": 1,
+   "/solnode84": 1,
+   "/solnode85": 1,
+   "/solnode850": 1,
+   "/solnode851": 1,
+   "/solnode852": 1,
+   "/solnode853": 1,
+   "/solnode854": 1,
+   "/solnode855": 1,
+   "/solnode856": 1,
+   "/solnode857": 1,
+   "/solnode858": 1,
+   "/solnode87": 1,
+   "/solnode88": 1,
+   "/solnode89": 1,
+   "/solnode9": 1,
+   "/solnode902": 1,
+   "/solnode903": 1,
+   "/solnode904": 1,
+   "/solnode905": 1,
+   "/solnode906": 1,
+   "/solnode907": 1,
+   "/solnode908": 1,
+   "/solnode93": 1,
+   "/solnode94": 1,
+   "/solnode96": 1,
+   "/solnode97": 1,
+   "/solnode98": 1,
+   "/solnode99": 1
+  },
+  "hiddenNotInOfficial": [
+   "/lotus/types/restoratives/consumable/guildglyphconsumablenocharges"
+  ]
+ },
+ "new": {
+  "sample": "tests/fixtures/updater/official-2026-12-16",
+  "totals": {
+   "official": 20473,
+   "inApp": 20087,
+   "missing": 340,
+   "hidden": 46
+  },
+  "perCategory": {
+   "ExportCustoms": {
+    "official": 4920,
+    "inApp": 4917,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Upgrades/Skins/Geode/CitrinePrimeHelmet",
+     "/Lotus/Upgrades/Skins/Necramech/EvilBaroNecramechHelmet",
+     "/Lotus/Upgrades/Skins/Operator/Accessories/OperatorNefAnyoMask"
+    ]
+   },
+   "ExportDrones": {
+    "official": 6,
+    "inApp": 0,
+    "missing": [
+     "/Lotus/Types/Ship/AdvancedResourceDrone",
+     "/Lotus/Types/Ship/AdvancedUcResourceDrone",
+     "/Lotus/Types/Ship/BasicResourceDrone",
+     "/Lotus/Types/Ship/BasicUcResourceDrone",
+     "/Lotus/Types/Ship/LandscapeTrapLight",
+     "/Lotus/Types/Ship/VoidTraderResourceDrone"
+    ],
+    "hidden": []
+   },
+   "ExportFlavour": {
+    "official": 2734,
+    "inApp": 2726,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Types/Items/Events/TennoConRelay2022EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2023EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2024EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2025EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2026EarlyAccess",
+     "/Lotus/Types/StoreItems/AvatarImages/AvatarImageLineRyoku",
+     "/Lotus/Types/StoreItems/AvatarImages/AvatarImageLineVena",
+     "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumTeshinGlyph"
+    ]
+   },
+   "ExportFusionBundles": {
+    "official": 52,
+    "inApp": 0,
+    "missing": [
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleMedium",
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertRewardFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierAEndoCommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierAEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierBEndoCommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierBEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierCEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierDEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitRepeatableNormalFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitRepeatableSteelPathFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitSilverNormalFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitSilverSteelPathFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CommonFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/DeepSpaceCommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/DeepSpaceUncommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/EarthCommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/EarthUncommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/MarketTier1CrewShipFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/MarketTier2CrewShipFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/MarketTier3CrewShipFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/SaturnCommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/SaturnUncommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/EliteAlertFusionBundleLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/EliteAlertFusionBundleMedium",
+     "/Lotus/Upgrades/Mods/FusionBundles/EliteAlertFusionBundleSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/EndoJackpotBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/EvergreenLoginRewardFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/JunctionRewardNPFusionBundleA",
+     "/Lotus/Upgrades/Mods/FusionBundles/JunctionRewardNPFusionBundleB",
+     "/Lotus/Upgrades/Mods/FusionBundles/LoginRewardFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MPVDualPackFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MPVLegendsSplitPackFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MPVSinglePackFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MarketTier1FusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MarketTier2FusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MarketTier3FusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/NightwatchFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/PurgatoryBlackTokenFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/PurgatoryBlueTokenFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/PurgatoryGoldTokenFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierALarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierASmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierBLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierBSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierCLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierCSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierDLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierDSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RareFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/UncommonFusionBundle"
+    ],
+    "hidden": []
+   },
+   "ExportGear": {
+    "official": 180,
+    "inApp": 178,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Types/Restoratives/SelfHealSmall",
+     "/Lotus/Types/Restoratives/SelfShieldHeal"
+    ]
+   },
+   "ExportKeys": {
+    "official": 50,
+    "inApp": 49,
+    "missing": [
+     "/Lotus/Types/Keys/TauFornaxQuest/TauFornaxQuestKeyChain"
+    ],
+    "hidden": []
+   },
+   "ExportManifest": {
+    "official": 20736,
+    "inApp": 20319,
+    "missing": [
+     "/Lotus/Powersuits/Alchemist/Abilities/AlchemistDistillAbility",
+     "/Lotus/Powersuits/Alchemist/Abilities/AlchemistSerpentAbility",
+     "/Lotus/Powersuits/Alchemist/Abilities/AlchemistTransmuteAbility",
+     "/Lotus/Powersuits/Alchemist/Abilities/AlchemistVialAbility",
+     "/Lotus/Powersuits/AntiMatter/Abilities/AntiMatterDrop",
+     "/Lotus/Powersuits/AntiMatter/Abilities/MolecularPrimeAbility",
+     "/Lotus/Powersuits/AntiMatter/Abilities/NullStarAbility",
+     "/Lotus/Powersuits/AntiMatter/Abilities/WormHoleAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/ArtilleryBarrageAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/BigBoyAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/CloakingAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/DistractionDronesAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/EMPPushAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/ExhaustTrailAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/FireShieldAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/FlareCounterMeasureAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/GrappleHookAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/GravitationalInstabilityAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/MissileVolleyAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/SupportAnchorsAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/SupportDronesAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/SupportEnergyAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/SupportWardAbility",
+     "/Lotus/Powersuits/Archwing/ArchwingAbilities/TnTAbility",
+     "/Lotus/Powersuits/Banshee/Abilities/PushAbility",
+     "/Lotus/Powersuits/Banshee/Abilities/SilenceAbility",
+     "/Lotus/Powersuits/Banshee/Abilities/SonarAbility",
+     "/Lotus/Powersuits/Banshee/Abilities/SonicEarthQuakeAbility",
+     "/Lotus/Powersuits/Bard/Abilities/BardAmplifyAbility",
+     "/Lotus/Powersuits/Bard/Abilities/BardCharmAbility",
+     "/Lotus/Powersuits/Bard/Abilities/BardJamAbility",
+     "/Lotus/Powersuits/Bard/Abilities/BardMusicAbility",
+     "/Lotus/Powersuits/Berserker/Abilities/BerserkerScreamAbility",
+     "/Lotus/Powersuits/Berserker/Abilities/GrappleHookAbility",
+     "/Lotus/Powersuits/Berserker/Abilities/LastStandAbility",
+     "/Lotus/Powersuits/Berserker/Abilities/ShieldBashAbility",
+     "/Lotus/Powersuits/Brawler/Abilities/BrawlerBarrierAbility",
+     "/Lotus/Powersuits/Brawler/Abilities/BrawlerGazeAbility",
+     "/Lotus/Powersuits/Brawler/Abilities/BrawlerPunchAbility",
+     "/Lotus/Powersuits/Brawler/Abilities/BrawlerSummonAbility",
+     "/Lotus/Powersuits/BrokenFrame/Abilities/BrokenDestructAbility",
+     "/Lotus/Powersuits/BrokenFrame/Abilities/BrokenEmbraceAbility",
+     "/Lotus/Powersuits/BrokenFrame/Abilities/BrokenGraspAbility",
+     "/Lotus/Powersuits/BrokenFrame/Abilities/BrokenRotAbility",
+     "/Lotus/Powersuits/Brysko/Abilities/BryskoCardsAbility",
+     "/Lotus/Powersuits/Brysko/Abilities/BryskoGritAbility",
+     "/Lotus/Powersuits/Brysko/Abilities/BryskoHoundAbility",
+     "/Lotus/Powersuits/Brysko/Abilities/BryskoRevolverAbility",
+     "/Lotus/Powersuits/Choir/Abilities/ChoirChorusAbility",
+     "/Lotus/Powersuits/Choir/Abilities/ChoirEruptAbility",
+     "/Lotus/Powersuits/Choir/Abilities/ChoirEyesAbility",
+     "/Lotus/Powersuits/Choir/Abilities/ChoirPoolAbility",
+     "/Lotus/Powersuits/ConcreteFrame/Abilities/ConcreteAuraAbility",
+     "/Lotus/Powersuits/ConcreteFrame/Abilities/ConcreteLaserAbility",
+     "/Lotus/Powersuits/ConcreteFrame/Abilities/ConcretePillarAbility",
+     "/Lotus/Powersuits/ConcreteFrame/Abilities/ConcreteWallAbility",
+     "/Lotus/Powersuits/Cowgirl/Abilities/BallisticBatteryAbility",
+     "/Lotus/Powersuits/Cowgirl/Abilities/GunFuAbility",
+     "/Lotus/Powersuits/Cowgirl/Abilities/RicochetArmorAbility",
+     "/Lotus/Powersuits/Cowgirl/Abilities/RussianRouletteAbility",
+     "/Lotus/Powersuits/Dagath/Abilities/DagathApparitionAbility",
+     "/Lotus/Powersuits/Dagath/Abilities/DagathCurseAbility",
+     "/Lotus/Powersuits/Dagath/Abilities/DagathHorseAbility",
+     "/Lotus/Powersuits/Dagath/Abilities/DagathVolleyAbility",
+     "/Lotus/Powersuits/DemonFrame/Abilities/DemonFrameBrimstoneAbility",
+     "/Lotus/Powersuits/DemonFrame/Abilities/DemonFrameCloneAbility",
+     "/Lotus/Powersuits/DemonFrame/Abilities/DemonFrameFireBallAbility",
+     "/Lotus/Powersuits/DemonFrame/Abilities/DemonFrameHealAbility",
+     "/Lotus/Powersuits/Devourer/Abilities/DevourerBowlAbility",
+     "/Lotus/Powersuits/Devourer/Abilities/DevourerConsumeAbility",
+     "/Lotus/Powersuits/Devourer/Abilities/DevourerDevourAbility",
+     "/Lotus/Powersuits/Devourer/Abilities/DevourerRegurgitateAbility",
+     "/Lotus/Powersuits/Dragon/Abilities/DragonBreathAbility",
+     "/Lotus/Powersuits/Dragon/Abilities/DragonLuckAbility",
+     "/Lotus/Powersuits/Dragon/Abilities/DragonPeltAbility",
+     "/Lotus/Powersuits/Dragon/Abilities/DragonScalesAbility",
+     "/Lotus/Powersuits/Duelist/Abilities/DuelistBladeDanceAbility",
+     "/Lotus/Powersuits/Duelist/Abilities/DuelistLeapAbility",
+     "/Lotus/Powersuits/Duelist/Abilities/DuelistRiposteAbility",
+     "/Lotus/Powersuits/Duelist/Abilities/DuelistThrustAbility",
+     "/Lotus/Powersuits/Ember/Abilities/EmberImmolationAbility",
+     "/Lotus/Powersuits/Ember/Abilities/EmberInfernoAbility",
+     "/Lotus/Powersuits/Ember/Abilities/FireBallAbility",
+     "/Lotus/Powersuits/Ember/Abilities/FireBlastAbility",
+     "/Lotus/Powersuits/EntratiMech/Abilities/EntratiMechGrabAbility",
+     "/Lotus/Powersuits/EntratiMech/Abilities/EntratiMechMinefieldAbility",
+     "/Lotus/Powersuits/EntratiMech/Abilities/EntratiMechOilGrenadeAbility",
+     "/Lotus/Powersuits/EntratiMech/Abilities/EntratiMechRepulseAbility",
+     "/Lotus/Powersuits/EntratiMech/Abilities/EntratiMechRiotShieldAbility",
+     "/Lotus/Powersuits/EntratiMech/Abilities/EntratiMechShockingIronAbility",
+     "/Lotus/Powersuits/EntratiMech/Abilities/EntratiMechSwordAbility",
+     "/Lotus/Powersuits/EntratiMech/Abilities/EntratiMechTurretModeAbility",
+     "/Lotus/Powersuits/Excalibur/Abilities/RadialBlindAbility",
+     "/Lotus/Powersuits/Excalibur/Abilities/RadialJavelinAbility",
+     "/Lotus/Powersuits/Excalibur/Abilities/SlashDashNewAbility",
+     "/Lotus/Powersuits/Excalibur/Abilities/SwordOfDoomAbility",
+     "/Lotus/Powersuits/Excalibur/Abilities/UmbraRadialJavelinAbility",
+     "/Lotus/Powersuits/Excalibur/Abilities/UmbraRadialRoarAbility",
+     "/Lotus/Powersuits/Excalibur/Abilities/UmbraSlashDashNewAbility",
+     "/Lotus/Powersuits/Excalibur/Abilities/UmbraSwordOfDoomAbility",
+     "/Lotus/Powersuits/Fairy/Abilities/FairyDustAbility",
+     "/Lotus/Powersuits/Fairy/Abilities/FairyFlightAbility",
+     "/Lotus/Powersuits/Fairy/Abilities/FairyLightAbility",
+     "/Lotus/Powersuits/Fairy/Abilities/FairySoulAbility",
+     "/Lotus/Powersuits/Frost/Abilities/AvalancheAbility",
+     "/Lotus/Powersuits/Frost/Abilities/IceShieldAbility",
+     "/Lotus/Powersuits/Frost/Abilities/IceSpikeAbility",
+     "/Lotus/Powersuits/Frost/Abilities/IcicleAbility",
+     "/Lotus/Powersuits/Frumentarius/Abilities/FrumentariusAmmoAbility",
+     "/Lotus/Powersuits/Frumentarius/Abilities/FrumentariusCloakAbility",
+     "/Lotus/Powersuits/Frumentarius/Abilities/FrumentariusScanAbility",
+     "/Lotus/Powersuits/Frumentarius/Abilities/FrumentariusSniperAbility",
+     "/Lotus/Powersuits/Garuda/Abilities/GarudaBloodAbility",
+     "/Lotus/Powersuits/Garuda/Abilities/GarudaShieldAbility",
+     "/Lotus/Powersuits/Garuda/Abilities/GarudaSiphonAbility",
+     "/Lotus/Powersuits/Garuda/Abilities/GarudaUnstoppableAbility",
+     "/Lotus/Powersuits/Geode/Abilities/GeodeCrystalAbility",
+     "/Lotus/Powersuits/Geode/Abilities/GeodeGrowthsAbility",
+     "/Lotus/Powersuits/Geode/Abilities/GeodeShardsAbility",
+     "/Lotus/Powersuits/Geode/Abilities/GeodeShellAbility",
+     "/Lotus/Powersuits/Glass/Abilities/GlassFragmentAbility",
+     "/Lotus/Powersuits/Glass/Abilities/GlassRingAbility",
+     "/Lotus/Powersuits/Glass/Abilities/GlassShankAbility",
+     "/Lotus/Powersuits/Glass/Abilities/GlassShatterAbility",
+     "/Lotus/Powersuits/Gyre/Abilities/GyreEnergizedAbility",
+     "/Lotus/Powersuits/Gyre/Abilities/GyreOverchargedAbility",
+     "/Lotus/Powersuits/Gyre/Abilities/GyrePulseAbility",
+     "/Lotus/Powersuits/Gyre/Abilities/GyreSphereAbility",
+     "/Lotus/Powersuits/Harlequin/Abilities/HarlequinObjectChangeAbility",
+     "/Lotus/Powersuits/Harlequin/Abilities/IllusionAbility",
+     "/Lotus/Powersuits/Harlequin/Abilities/LightAbility",
+     "/Lotus/Powersuits/Harlequin/Abilities/Prism",
+     "/Lotus/Powersuits/Hoplite/Abilities/HopliteArmyAbility",
+     "/Lotus/Powersuits/Hoplite/Abilities/HopliteBashAbility",
+     "/Lotus/Powersuits/Hoplite/Abilities/HopliteImpaleAbility",
+     "/Lotus/Powersuits/Hoplite/Abilities/HopliteRallyAbility",
+     "/Lotus/Powersuits/Infestation/Abilities/InfestLinkAbility",
+     "/Lotus/Powersuits/Infestation/Abilities/InfestPodsAbility",
+     "/Lotus/Powersuits/Infestation/Abilities/InfestRuptureAbility",
+     "/Lotus/Powersuits/Infestation/Abilities/InfestTendrilsAbility",
+     "/Lotus/Powersuits/Inkblot/Abilities/InkBalloonAbility",
+     "/Lotus/Powersuits/Inkblot/Abilities/InkCloneAbility",
+     "/Lotus/Powersuits/Inkblot/Abilities/InkFieldAbility",
+     "/Lotus/Powersuits/Inkblot/Abilities/InkSketchAbility",
+     "/Lotus/Powersuits/IronFrame/Abilities/IronFrameAuraAbility",
+     "/Lotus/Powersuits/IronFrame/Abilities/IronFrameBlastAbility",
+     "/Lotus/Powersuits/IronFrame/Abilities/IronFrameEruptionAbility",
+     "/Lotus/Powersuits/IronFrame/Abilities/IronFrameStripAbility",
+     "/Lotus/Powersuits/Jade/Abilities/ChaosAbility",
+     "/Lotus/Powersuits/Jade/Abilities/DaggerAbility",
+     "/Lotus/Powersuits/Jade/Abilities/MindControlAbility",
+     "/Lotus/Powersuits/Jade/Abilities/SelfBulletAttractorAbility",
+     "/Lotus/Powersuits/Khora/Abilities/KhoraCageAbility",
+     "/Lotus/Powersuits/Khora/Abilities/KhoraCrackAbility",
+     "/Lotus/Powersuits/Khora/Abilities/KhoraKavatAbility",
+     "/Lotus/Powersuits/Khora/Abilities/KhoraTwirlAbility",
+     "/Lotus/Powersuits/Koumei/Abilities/KoumeiBlockAbility",
+     "/Lotus/Powersuits/Koumei/Abilities/KoumeiFortuneAbility",
+     "/Lotus/Powersuits/Koumei/Abilities/KoumeiPuppetAbility",
+     "/Lotus/Powersuits/Koumei/Abilities/KoumeiStringsAbility",
+     "/Lotus/Powersuits/Loki/Abilities/DecoyAbility",
+     "/Lotus/Powersuits/Loki/Abilities/InvisibilityAbility",
+     "/Lotus/Powersuits/Loki/Abilities/RadialDisarmAbility",
+     "/Lotus/Powersuits/Loki/Abilities/SwitchTeleportAbility",
+     "/Lotus/Powersuits/Mag/Abilities/BulletAttractorAbility",
+     "/Lotus/Powersuits/Mag/Abilities/CrushAbility",
+     "/Lotus/Powersuits/Mag/Abilities/PullAbility",
+     "/Lotus/Powersuits/Mag/Abilities/ShieldRegenAbility",
+     "/Lotus/Powersuits/Magician/Abilities/BanishAbility",
+     "/Lotus/Powersuits/Magician/Abilities/MagicianStasisAbility",
+     "/Lotus/Powersuits/Magician/Abilities/TearInSpaceAbility",
+     "/Lotus/Powersuits/Magician/Abilities/VolatileAbility",
+     "/Lotus/Powersuits/MonkeyKing/Abilities/MonkeyCloudAbility",
+     "/Lotus/Powersuits/MonkeyKing/Abilities/MonkeyDeathNewAbility",
+     "/Lotus/Powersuits/MonkeyKing/Abilities/MonkeyHairAbility",
+     "/Lotus/Powersuits/MonkeyKing/Abilities/MonkeyStaffAbility",
+     "/Lotus/Powersuits/Necro/Abilities/CloneTheDeadAbility",
+     "/Lotus/Powersuits/Necro/Abilities/SearchTheDeadAbility",
+     "/Lotus/Powersuits/Necro/Abilities/SoulPunchAbility",
+     "/Lotus/Powersuits/Necro/Abilities/TerrorTotemAbility",
+     "/Lotus/Powersuits/Nezha/Abilities/NezhaRingAbility",
+     "/Lotus/Powersuits/Nezha/Abilities/NezhaSashAbility",
+     "/Lotus/Powersuits/Nezha/Abilities/NezhaSpearAbility",
+     "/Lotus/Powersuits/Nezha/Abilities/NezhaTrailAbility",
+     "/Lotus/Powersuits/Ninja/Abilities/GlaiveAbility",
+     "/Lotus/Powersuits/Ninja/Abilities/NinjaStormAbility",
+     "/Lotus/Powersuits/Ninja/Abilities/SmokeScreenAbility",
+     "/Lotus/Powersuits/Ninja/Abilities/TeleportToAbility",
+     "/Lotus/Powersuits/Nokko/Abilities/NokkoLaunchAbility",
+     "/Lotus/Powersuits/Nokko/Abilities/NokkoPowerShroomAbility",
+     "/Lotus/Powersuits/Nokko/Abilities/NokkoShrinkAbility",
+     "/Lotus/Powersuits/Nokko/Abilities/NokkoToxicShroomAbility",
+     "/Lotus/Powersuits/Odalisk/Abilities/OdaliskAnchorAbility",
+     "/Lotus/Powersuits/Odalisk/Abilities/OdaliskBFGAbility",
+     "/Lotus/Powersuits/Odalisk/Abilities/OdaliskDispensaryAbility",
+     "/Lotus/Powersuits/Odalisk/Abilities/OdaliskFanAbility",
+     "/Lotus/Powersuits/Oraxia/Abilities/OraxiaClimbAbility",
+     "/Lotus/Powersuits/Oraxia/Abilities/OraxiaEntangleAbility",
+     "/Lotus/Powersuits/Oraxia/Abilities/OraxiaLungeAbility",
+     "/Lotus/Powersuits/Oraxia/Abilities/OraxiaSpidersAbility",
+     "/Lotus/Powersuits/Pacifist/Abilities/PacifistDisarmAbility",
+     "/Lotus/Powersuits/Pacifist/Abilities/PacifistDodgeAbility",
+     "/Lotus/Powersuits/Pacifist/Abilities/PacifistFistAbility",
+     "/Lotus/Powersuits/Pacifist/Abilities/PacifistWaveAbility",
+     "/Lotus/Powersuits/Pagemaster/Abilities/PagemasterBookAbility",
+     "/Lotus/Powersuits/Pagemaster/Abilities/PagemasterDeathAbility",
+     "/Lotus/Powersuits/Pagemaster/Abilities/PagemasterFinalChapterAbility",
+     "/Lotus/Powersuits/Pagemaster/Abilities/PagemasterLifeAbility",
+     "/Lotus/Powersuits/Paladin/Abilities/ReckoningAbility",
+     "/Lotus/Powersuits/Paladin/Abilities/RegenerationAbility",
+     "/Lotus/Powersuits/Paladin/Abilities/SmiteAbility",
+     "/Lotus/Powersuits/Paladin/Abilities/StairwayToHeavenAbility",
+     "/Lotus/Powersuits/PaxDuviricus/Abilities/PaxBladesAbility",
+     "/Lotus/Powersuits/PaxDuviricus/Abilities/PaxFieldAbility",
+     "/Lotus/Powersuits/PaxDuviricus/Abilities/PaxLinkAbility",
+     "/Lotus/Powersuits/PaxDuviricus/Abilities/PaxTeleportAbility",
+     "/Lotus/Powersuits/Pirate/Abilities/CannonBarrageAbility",
+     "/Lotus/Powersuits/Pirate/Abilities/KrakenAbility",
+     "/Lotus/Powersuits/Pirate/Abilities/PirateArmourAbility",
+     "/Lotus/Powersuits/Pirate/Abilities/TidalWaveAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthCompanionAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthEfficiencyAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthEnergyShareAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthHackAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthMaxStatusAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthProcBlockAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthShieldArmorAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthShieldsAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthSpeedAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthStatusAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthStrengthAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthStunAbility",
+     "/Lotus/Powersuits/PowersuitAbilities/HelminthTreasureAbility",
+     "/Lotus/Powersuits/Priest/Abilities/PriestCondemnAbility",
+     "/Lotus/Powersuits/Priest/Abilities/PriestPactAbility",
+     "/Lotus/Powersuits/Priest/Abilities/PriestPenanceAbility",
+     "/Lotus/Powersuits/Priest/Abilities/PriestRavageAbility",
+     "/Lotus/Powersuits/Ranger/Abilities/RangerBowAbility",
+     "/Lotus/Powersuits/Ranger/Abilities/RangerControlAbility",
+     "/Lotus/Powersuits/Ranger/Abilities/RangerQuiverAbility",
+     "/Lotus/Powersuits/Ranger/Abilities/RangerStealAbility",
+     "/Lotus/Powersuits/Revenant/Abilities/RevenantAfflictionAbility",
+     "/Lotus/Powersuits/Revenant/Abilities/RevenantMarkAbility",
+     "/Lotus/Powersuits/Revenant/Abilities/RevenantRebornAbility",
+     "/Lotus/Powersuits/Revenant/Abilities/RevenantSentientAbility",
+     "/Lotus/Powersuits/Rhino/Abilities/IronSkinAbility",
+     "/Lotus/Powersuits/Rhino/Abilities/RhinoChargeAbility",
+     "/Lotus/Powersuits/Rhino/Abilities/RhinoRoarAbility",
+     "/Lotus/Powersuits/Rhino/Abilities/RhinoStompAbility",
+     "/Lotus/Powersuits/Runner/Abilities/RunnerPlatingAbility",
+     "/Lotus/Powersuits/Runner/Abilities/RunnerRedlineAbility",
+     "/Lotus/Powersuits/Runner/Abilities/RunnerRushAbility",
+     "/Lotus/Powersuits/Runner/Abilities/RunnerTransferAbility",
+     "/Lotus/Powersuits/Sandman/Abilities/SandmanArmorAbility",
+     "/Lotus/Powersuits/Sandman/Abilities/SandmanBlastAbility",
+     "/Lotus/Powersuits/Sandman/Abilities/SandmanStormAbility",
+     "/Lotus/Powersuits/Sandman/Abilities/SandmanSwarmAbility",
+     "/Lotus/Powersuits/Saryn/Abilities/ExplosiveDissolveAbility",
+     "/Lotus/Powersuits/Saryn/Abilities/PoisonAbility",
+     "/Lotus/Powersuits/Saryn/Abilities/ShedAbility",
+     "/Lotus/Powersuits/Saryn/Abilities/WeaponPoisonAbility",
+     "/Lotus/Powersuits/Sentient/Abilities/SentientBlastAbility",
+     "/Lotus/Powersuits/Sentient/Abilities/SentientStompAbility",
+     "/Lotus/Powersuits/Sentient/Abilities/SentientSummonAbility",
+     "/Lotus/Powersuits/Sentient/Abilities/SentientWhirlwindAbility",
+     "/Lotus/Powersuits/SiriusOrion/Abilities/OrionBuffAbility",
+     "/Lotus/Powersuits/SiriusOrion/Abilities/OrionScytheAbility",
+     "/Lotus/Powersuits/SiriusOrion/Abilities/OrionVortexAbility",
+     "/Lotus/Powersuits/SiriusOrion/Abilities/SiriusBuffAbility",
+     "/Lotus/Powersuits/SiriusOrion/Abilities/SiriusFieldAbility",
+     "/Lotus/Powersuits/SiriusOrion/Abilities/SiriusOrionUltimateAbility",
+     "/Lotus/Powersuits/SiriusOrion/Abilities/SiriusScytheAbility",
+     "/Lotus/Powersuits/Temple/Abilities/TempleGuitarAbility",
+     "/Lotus/Powersuits/Temple/Abilities/TempleShredAbility",
+     "/Lotus/Powersuits/Temple/Abilities/TempleSoloAbility",
+     "/Lotus/Powersuits/Temple/Abilities/TempleSpeakersAbility",
+     "/Lotus/Powersuits/Tengu/Abilities/TailWindAbility",
+     "/Lotus/Powersuits/Tengu/Abilities/TenguBurstAbility",
+     "/Lotus/Powersuits/Tengu/Abilities/TornadoAbility",
+     "/Lotus/Powersuits/Tengu/Abilities/TurbulenceAbility",
+     "/Lotus/Powersuits/Trapper/Abilities/LevTrapAbility",
+     "/Lotus/Powersuits/Trapper/Abilities/TrapperMultinadeAbility",
+     "/Lotus/Powersuits/Trapper/Abilities/TrapperStrikeAbility",
+     "/Lotus/Powersuits/Trapper/Abilities/ZapTrapAbility",
+     "/Lotus/Powersuits/Trinity/Abilities/BlessingAbility",
+     "/Lotus/Powersuits/Trinity/Abilities/EnergyVampireAbility",
+     "/Lotus/Powersuits/Trinity/Abilities/LinkAbility",
+     "/Lotus/Powersuits/Trinity/Abilities/WellOfLifeAbility",
+     "/Lotus/Powersuits/Volt/Abilities/OverLoadAbility",
+     "/Lotus/Powersuits/Volt/Abilities/ShieldAbility",
+     "/Lotus/Powersuits/Volt/Abilities/ShockAbility",
+     "/Lotus/Powersuits/Volt/Abilities/SpeedAbility",
+     "/Lotus/Powersuits/Werewolf/Abilities/WerewolfBiteAbility",
+     "/Lotus/Powersuits/Werewolf/Abilities/WerewolfHowlAbility",
+     "/Lotus/Powersuits/Werewolf/Abilities/WerewolfLeapAbility",
+     "/Lotus/Powersuits/Werewolf/Abilities/WerewolfShroudAbility",
+     "/Lotus/Powersuits/Wisp/Abilities/WispHarnessAbility",
+     "/Lotus/Powersuits/Wisp/Abilities/WispLightAbility",
+     "/Lotus/Powersuits/Wisp/Abilities/WispReservoirAbility",
+     "/Lotus/Powersuits/Wisp/Abilities/WispSunAbility",
+     "/Lotus/Powersuits/Wraith/Abilities/WraithGloomAbility",
+     "/Lotus/Powersuits/Wraith/Abilities/WraithReapAbility",
+     "/Lotus/Powersuits/Wraith/Abilities/WraithReaperAbility",
+     "/Lotus/Powersuits/Wraith/Abilities/WraithSowAbility",
+     "/Lotus/Powersuits/Yareli/Abilities/YareliBoardAbility",
+     "/Lotus/Powersuits/Yareli/Abilities/YareliBubbleAbility",
+     "/Lotus/Powersuits/Yareli/Abilities/YareliDisksAbility",
+     "/Lotus/Powersuits/Yareli/Abilities/YareliSpoutAbility",
+     "/Lotus/Powersuits/YinYang/Abilities/YinYangAuraAbility",
+     "/Lotus/Powersuits/YinYang/Abilities/YinYangBurstAbility",
+     "/Lotus/Powersuits/YinYang/Abilities/YinYangSwitchAbility",
+     "/Lotus/Powersuits/YinYang/Abilities/YinYangTargetAbility",
+     "/Lotus/Types/Keys/TauFornaxQuest/TauFornaxQuestKeyChain",
+     "/Lotus/Types/Ship/AdvancedResourceDrone",
+     "/Lotus/Types/Ship/AdvancedUcResourceDrone",
+     "/Lotus/Types/Ship/BasicResourceDrone",
+     "/Lotus/Types/Ship/BasicUcResourceDrone",
+     "/Lotus/Types/Ship/LandscapeTrapLight",
+     "/Lotus/Types/Ship/VoidTraderResourceDrone",
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleMedium",
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertFusionBundleSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/AlertRewardFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierAEndoCommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierAEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierBEndoCommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierBEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierCEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CetusTierDEndoUncommon",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitRepeatableNormalFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitRepeatableSteelPathFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitSilverNormalFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CircuitSilverSteelPathFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CommonFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/DeepSpaceCommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/DeepSpaceUncommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/EarthCommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/EarthUncommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/MarketTier1CrewShipFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/MarketTier2CrewShipFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/MarketTier3CrewShipFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/SaturnCommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/CrewShipFusionBundles/SaturnUncommonAvionicsEndo",
+     "/Lotus/Upgrades/Mods/FusionBundles/EliteAlertFusionBundleLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/EliteAlertFusionBundleMedium",
+     "/Lotus/Upgrades/Mods/FusionBundles/EliteAlertFusionBundleSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/EndoJackpotBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/EvergreenLoginRewardFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/JunctionRewardNPFusionBundleA",
+     "/Lotus/Upgrades/Mods/FusionBundles/JunctionRewardNPFusionBundleB",
+     "/Lotus/Upgrades/Mods/FusionBundles/LoginRewardFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MPVDualPackFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MPVLegendsSplitPackFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MPVSinglePackFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MarketTier1FusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MarketTier2FusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/MarketTier3FusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/NightwatchFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/PurgatoryBlackTokenFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/PurgatoryBlueTokenFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/PurgatoryGoldTokenFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierALarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierASmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierBLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierBSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierCLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierCSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierDLarge",
+     "/Lotus/Upgrades/Mods/FusionBundles/RailjackEndoTierDSmall",
+     "/Lotus/Upgrades/Mods/FusionBundles/RareFusionBundle",
+     "/Lotus/Upgrades/Mods/FusionBundles/UncommonFusionBundle"
+    ],
+    "hidden": [
+     "/Lotus/Types/Gameplay/1999Wf/Quest/LoanerWeaponsItem",
+     "/Lotus/Types/Gameplay/Duviri/Resource/DuviriEndlessItem",
+     "/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomSeed",
+     "/Lotus/Types/Gameplay/JadeShadows/Resources/BioplasmaItem",
+     "/Lotus/Types/Gameplay/Venus/Resources/OrokinSensorItem",
+     "/Lotus/Types/Gameplay/Venus/Resources/VenusMushroomItem",
+     "/Lotus/Types/Items/Events/TennoConRelay2022EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2023EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2024EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2025EarlyAccess",
+     "/Lotus/Types/Items/Events/TennoConRelay2026EarlyAccess",
+     "/Lotus/Types/Items/Fish/Eidolon/HolidayGrineerBootItem",
+     "/Lotus/Types/Items/MiscItems/CustomizationSlotUnlocker",
+     "/Lotus/Types/Items/MiscItems/FormaOmega",
+     "/Lotus/Types/Items/MiscItems/ModSlotUnlocker",
+     "/Lotus/Types/Items/MiscItems/UmbraEchoes",
+     "/Lotus/Types/Items/Plants/MiscItems/IresPlantItem",
+     "/Lotus/Types/Items/Plants/MiscItems/OroFungusAPlantItem",
+     "/Lotus/Types/Items/Plants/MiscItems/OroPorcelainBushAPlantItem",
+     "/Lotus/Types/Items/ShipDecos/1999OnlyneWallPoster",
+     "/Lotus/Types/Items/ShipDecos/AmazingEternals/TAExRocketShipTennoBaumToyDeco",
+     "/Lotus/Types/Items/ShipDecos/GrineerMarineArcticBobbleHead",
+     "/Lotus/Types/Items/ShipDecos/LisetPropGlassTreasureBox",
+     "/Lotus/Types/Items/ShipDecos/LisetPropGrineerCrewship",
+     "/Lotus/Types/Items/ShipDecos/LisetPropSUPosters",
+     "/Lotus/Types/Items/ShipDecos/Props/LisetPropDUVxKitchenBowlA",
+     "/Lotus/Types/Items/ShipDecos/Venus/SUFoodSet",
+     "/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/RopalolystAFItem",
+     "/Lotus/Types/Items/ShipDecos/ZarimanApartment/ZARxPrpFurnitureGroundLockerShortA",
+     "/Lotus/Types/Items/SyndicateDogTags/AutoSharedDogTag",
+     "/Lotus/Types/Recipes/Weapons/BratonBlueprint",
+     "/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeBlueprint",
+     "/Lotus/Types/Restoratives/SelfHealSmall",
+     "/Lotus/Types/Restoratives/SelfShieldHeal",
+     "/Lotus/Types/StoreItems/AvatarImages/AvatarImageLineRyoku",
+     "/Lotus/Types/StoreItems/AvatarImages/AvatarImageLineVena",
+     "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumTeshinGlyph",
+     "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/LastChanceItemA",
+     "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/LastChanceItemB",
+     "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/LastChanceItemC",
+     "/Lotus/Upgrades/Mods/Necromech/NecromechSprintEfficiencyMod",
+     "/Lotus/Upgrades/Skins/Geode/CitrinePrimeHelmet",
+     "/Lotus/Upgrades/Skins/Necramech/EvilBaroNecramechHelmet",
+     "/Lotus/Upgrades/Skins/Operator/Accessories/OperatorNefAnyoMask",
+     "/Lotus/Weapons/CrewShip/Countermeasures/DecoyCountermeasure",
+     "/Lotus/Weapons/CrewShip/Countermeasures/SmokeCountermeasure"
+    ]
+   },
+   "ExportRecipes": {
+    "official": 1913,
+    "inApp": 1911,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Types/Recipes/Weapons/BratonBlueprint",
+     "/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeBlueprint"
+    ]
+   },
+   "ExportRegions": {
+    "official": 281,
+    "inApp": 0,
+    "missing": [
+     "ClanNode0",
+     "ClanNode1",
+     "ClanNode10",
+     "ClanNode11",
+     "ClanNode12",
+     "ClanNode13",
+     "ClanNode14",
+     "ClanNode15",
+     "ClanNode16",
+     "ClanNode17",
+     "ClanNode18",
+     "ClanNode19",
+     "ClanNode2",
+     "ClanNode20",
+     "ClanNode21",
+     "ClanNode22",
+     "ClanNode23",
+     "ClanNode24",
+     "ClanNode25",
+     "ClanNode3",
+     "ClanNode4",
+     "ClanNode5",
+     "ClanNode6",
+     "ClanNode7",
+     "ClanNode8",
+     "ClanNode9",
+     "SettlementNode1",
+     "SettlementNode10",
+     "SettlementNode11",
+     "SettlementNode12",
+     "SettlementNode14",
+     "SettlementNode15",
+     "SettlementNode2",
+     "SettlementNode20",
+     "SettlementNode3",
+     "SolNode1",
+     "SolNode10",
+     "SolNode100",
+     "SolNode101",
+     "SolNode102",
+     "SolNode103",
+     "SolNode104",
+     "SolNode105",
+     "SolNode106",
+     "SolNode107",
+     "SolNode108",
+     "SolNode109",
+     "SolNode11",
+     "SolNode113",
+     "SolNode114",
+     "SolNode118",
+     "SolNode119",
+     "SolNode12",
+     "SolNode121",
+     "SolNode122",
+     "SolNode123",
+     "SolNode125",
+     "SolNode126",
+     "SolNode127",
+     "SolNode128",
+     "SolNode129",
+     "SolNode130",
+     "SolNode131",
+     "SolNode132",
+     "SolNode135",
+     "SolNode137",
+     "SolNode138",
+     "SolNode139",
+     "SolNode14",
+     "SolNode140",
+     "SolNode141",
+     "SolNode144",
+     "SolNode146",
+     "SolNode147",
+     "SolNode149",
+     "SolNode15",
+     "SolNode153",
+     "SolNode16",
+     "SolNode162",
+     "SolNode164",
+     "SolNode166",
+     "SolNode167",
+     "SolNode17",
+     "SolNode171",
+     "SolNode172",
+     "SolNode173",
+     "SolNode175",
+     "SolNode177",
+     "SolNode18",
+     "SolNode181",
+     "SolNode183",
+     "SolNode184",
+     "SolNode185",
+     "SolNode187",
+     "SolNode188",
+     "SolNode189",
+     "SolNode19",
+     "SolNode190",
+     "SolNode191",
+     "SolNode193",
+     "SolNode195",
+     "SolNode196",
+     "SolNode199",
+     "SolNode2",
+     "SolNode20",
+     "SolNode203",
+     "SolNode204",
+     "SolNode205",
+     "SolNode209",
+     "SolNode21",
+     "SolNode210",
+     "SolNode211",
+     "SolNode212",
+     "SolNode214",
+     "SolNode215",
+     "SolNode216",
+     "SolNode217",
+     "SolNode22",
+     "SolNode220",
+     "SolNode223",
+     "SolNode224",
+     "SolNode225",
+     "SolNode226",
+     "SolNode228",
+     "SolNode229",
+     "SolNode23",
+     "SolNode230",
+     "SolNode231",
+     "SolNode232",
+     "SolNode233",
+     "SolNode235",
+     "SolNode236",
+     "SolNode237",
+     "SolNode238",
+     "SolNode239",
+     "SolNode24",
+     "SolNode25",
+     "SolNode250",
+     "SolNode251",
+     "SolNode252",
+     "SolNode253",
+     "SolNode254",
+     "SolNode255",
+     "SolNode256",
+     "SolNode257",
+     "SolNode26",
+     "SolNode27",
+     "SolNode28",
+     "SolNode30",
+     "SolNode300",
+     "SolNode301",
+     "SolNode302",
+     "SolNode304",
+     "SolNode305",
+     "SolNode306",
+     "SolNode307",
+     "SolNode308",
+     "SolNode309",
+     "SolNode31",
+     "SolNode310",
+     "SolNode32",
+     "SolNode33",
+     "SolNode34",
+     "SolNode36",
+     "SolNode38",
+     "SolNode39",
+     "SolNode4",
+     "SolNode400",
+     "SolNode401",
+     "SolNode402",
+     "SolNode403",
+     "SolNode404",
+     "SolNode405",
+     "SolNode406",
+     "SolNode407",
+     "SolNode408",
+     "SolNode409",
+     "SolNode41",
+     "SolNode410",
+     "SolNode411",
+     "SolNode412",
+     "SolNode42",
+     "SolNode43",
+     "SolNode45",
+     "SolNode450",
+     "SolNode451",
+     "SolNode46",
+     "SolNode48",
+     "SolNode49",
+     "SolNode50",
+     "SolNode51",
+     "SolNode53",
+     "SolNode56",
+     "SolNode57",
+     "SolNode58",
+     "SolNode59",
+     "SolNode6",
+     "SolNode60",
+     "SolNode61",
+     "SolNode62",
+     "SolNode63",
+     "SolNode64",
+     "SolNode65",
+     "SolNode66",
+     "SolNode67",
+     "SolNode68",
+     "SolNode69",
+     "SolNode70",
+     "SolNode706",
+     "SolNode707",
+     "SolNode708",
+     "SolNode709",
+     "SolNode710",
+     "SolNode711",
+     "SolNode712",
+     "SolNode713",
+     "SolNode715",
+     "SolNode716",
+     "SolNode717",
+     "SolNode718",
+     "SolNode719",
+     "SolNode72",
+     "SolNode721",
+     "SolNode73",
+     "SolNode74",
+     "SolNode740",
+     "SolNode741",
+     "SolNode742",
+     "SolNode743",
+     "SolNode744",
+     "SolNode745",
+     "SolNode746",
+     "SolNode747",
+     "SolNode748",
+     "SolNode75",
+     "SolNode76",
+     "SolNode78",
+     "SolNode79",
+     "SolNode81",
+     "SolNode82",
+     "SolNode83",
+     "SolNode84",
+     "SolNode85",
+     "SolNode850",
+     "SolNode851",
+     "SolNode852",
+     "SolNode853",
+     "SolNode854",
+     "SolNode855",
+     "SolNode856",
+     "SolNode857",
+     "SolNode858",
+     "SolNode87",
+     "SolNode88",
+     "SolNode89",
+     "SolNode9",
+     "SolNode902",
+     "SolNode903",
+     "SolNode904",
+     "SolNode905",
+     "SolNode906",
+     "SolNode907",
+     "SolNode908",
+     "SolNode93",
+     "SolNode94",
+     "SolNode96",
+     "SolNode97",
+     "SolNode98",
+     "SolNode99",
+     "TauNode102",
+     "TauNode104",
+     "TauNode112",
+     "TauNode120",
+     "TauNode122",
+     "TauNode124",
+     "TauNode151",
+     "TauNode152",
+     "TauNode153",
+     "TauNode154",
+     "TauNode155",
+     "TauNode156"
+    ],
+    "hidden": []
+   },
+   "ExportRelicArcane": {
+    "official": 3546,
+    "inApp": 3546,
+    "missing": [],
+    "hidden": []
+   },
+   "ExportResources": {
+    "official": 3754,
+    "inApp": 3726,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Types/Gameplay/1999Wf/Quest/LoanerWeaponsItem",
+     "/Lotus/Types/Gameplay/Duviri/Resource/DuviriEndlessItem",
+     "/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomSeed",
+     "/Lotus/Types/Gameplay/JadeShadows/Resources/BioplasmaItem",
+     "/Lotus/Types/Gameplay/Venus/Resources/OrokinSensorItem",
+     "/Lotus/Types/Gameplay/Venus/Resources/VenusMushroomItem",
+     "/Lotus/Types/Items/Fish/Eidolon/HolidayGrineerBootItem",
+     "/Lotus/Types/Items/MiscItems/CustomizationSlotUnlocker",
+     "/Lotus/Types/Items/MiscItems/FormaOmega",
+     "/Lotus/Types/Items/MiscItems/ModSlotUnlocker",
+     "/Lotus/Types/Items/MiscItems/UmbraEchoes",
+     "/Lotus/Types/Items/Plants/MiscItems/IresPlantItem",
+     "/Lotus/Types/Items/Plants/MiscItems/OroFungusAPlantItem",
+     "/Lotus/Types/Items/Plants/MiscItems/OroPorcelainBushAPlantItem",
+     "/Lotus/Types/Items/ShipDecos/1999OnlyneWallPoster",
+     "/Lotus/Types/Items/ShipDecos/AmazingEternals/TAExRocketShipTennoBaumToyDeco",
+     "/Lotus/Types/Items/ShipDecos/GrineerMarineArcticBobbleHead",
+     "/Lotus/Types/Items/ShipDecos/LisetPropGlassTreasureBox",
+     "/Lotus/Types/Items/ShipDecos/LisetPropGrineerCrewship",
+     "/Lotus/Types/Items/ShipDecos/LisetPropSUPosters",
+     "/Lotus/Types/Items/ShipDecos/Props/LisetPropDUVxKitchenBowlA",
+     "/Lotus/Types/Items/ShipDecos/Venus/SUFoodSet",
+     "/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/RopalolystAFItem",
+     "/Lotus/Types/Items/ShipDecos/ZarimanApartment/ZARxPrpFurnitureGroundLockerShortA",
+     "/Lotus/Types/Items/SyndicateDogTags/AutoSharedDogTag",
+     "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/LastChanceItemA",
+     "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/LastChanceItemB",
+     "/Lotus/Types/StoreItems/Packages/MegaPrimeVault/LastChanceItemC"
+    ]
+   },
+   "ExportSentinels": {
+    "official": 35,
+    "inApp": 35,
+    "missing": [],
+    "hidden": []
+   },
+   "ExportSortieRewards": {
+    "official": 46,
+    "inApp": 46,
+    "missing": [],
+    "hidden": []
+   },
+   "ExportUpgrades": {
+    "official": 1839,
+    "inApp": 1838,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Upgrades/Mods/Necromech/NecromechSprintEfficiencyMod"
+    ]
+   },
+   "ExportWarframes": {
+    "official": 129,
+    "inApp": 129,
+    "missing": [],
+    "hidden": []
+   },
+   "ExportWeapons": {
+    "official": 988,
+    "inApp": 986,
+    "missing": [],
+    "hidden": [
+     "/Lotus/Weapons/CrewShip/Countermeasures/DecoyCountermeasure",
+     "/Lotus/Weapons/CrewShip/Countermeasures/SmokeCountermeasure"
+    ]
+   }
+  },
+  "missingByFamily": {
+   "/lotus/types/ship": 6,
+   "/lotus/upgrades/mods": 52,
+   "/lotus/types/keys": 1,
+   "/clannode0": 1,
+   "/clannode1": 1,
+   "/clannode10": 1,
+   "/clannode11": 1,
+   "/clannode12": 1,
+   "/clannode13": 1,
+   "/clannode14": 1,
+   "/clannode15": 1,
+   "/clannode16": 1,
+   "/clannode17": 1,
+   "/clannode18": 1,
+   "/clannode19": 1,
+   "/clannode2": 1,
+   "/clannode20": 1,
+   "/clannode21": 1,
+   "/clannode22": 1,
+   "/clannode23": 1,
+   "/clannode24": 1,
+   "/clannode25": 1,
+   "/clannode3": 1,
+   "/clannode4": 1,
+   "/clannode5": 1,
+   "/clannode6": 1,
+   "/clannode7": 1,
+   "/clannode8": 1,
+   "/clannode9": 1,
+   "/settlementnode1": 1,
+   "/settlementnode10": 1,
+   "/settlementnode11": 1,
+   "/settlementnode12": 1,
+   "/settlementnode14": 1,
+   "/settlementnode15": 1,
+   "/settlementnode2": 1,
+   "/settlementnode20": 1,
+   "/settlementnode3": 1,
+   "/solnode1": 1,
+   "/solnode10": 1,
+   "/solnode100": 1,
+   "/solnode101": 1,
+   "/solnode102": 1,
+   "/solnode103": 1,
+   "/solnode104": 1,
+   "/solnode105": 1,
+   "/solnode106": 1,
+   "/solnode107": 1,
+   "/solnode108": 1,
+   "/solnode109": 1,
+   "/solnode11": 1,
+   "/solnode113": 1,
+   "/solnode114": 1,
+   "/solnode118": 1,
+   "/solnode119": 1,
+   "/solnode12": 1,
+   "/solnode121": 1,
+   "/solnode122": 1,
+   "/solnode123": 1,
+   "/solnode125": 1,
+   "/solnode126": 1,
+   "/solnode127": 1,
+   "/solnode128": 1,
+   "/solnode129": 1,
+   "/solnode130": 1,
+   "/solnode131": 1,
+   "/solnode132": 1,
+   "/solnode135": 1,
+   "/solnode137": 1,
+   "/solnode138": 1,
+   "/solnode139": 1,
+   "/solnode14": 1,
+   "/solnode140": 1,
+   "/solnode141": 1,
+   "/solnode144": 1,
+   "/solnode146": 1,
+   "/solnode147": 1,
+   "/solnode149": 1,
+   "/solnode15": 1,
+   "/solnode153": 1,
+   "/solnode16": 1,
+   "/solnode162": 1,
+   "/solnode164": 1,
+   "/solnode166": 1,
+   "/solnode167": 1,
+   "/solnode17": 1,
+   "/solnode171": 1,
+   "/solnode172": 1,
+   "/solnode173": 1,
+   "/solnode175": 1,
+   "/solnode177": 1,
+   "/solnode18": 1,
+   "/solnode181": 1,
+   "/solnode183": 1,
+   "/solnode184": 1,
+   "/solnode185": 1,
+   "/solnode187": 1,
+   "/solnode188": 1,
+   "/solnode189": 1,
+   "/solnode19": 1,
+   "/solnode190": 1,
+   "/solnode191": 1,
+   "/solnode193": 1,
+   "/solnode195": 1,
+   "/solnode196": 1,
+   "/solnode199": 1,
+   "/solnode2": 1,
+   "/solnode20": 1,
+   "/solnode203": 1,
+   "/solnode204": 1,
+   "/solnode205": 1,
+   "/solnode209": 1,
+   "/solnode21": 1,
+   "/solnode210": 1,
+   "/solnode211": 1,
+   "/solnode212": 1,
+   "/solnode214": 1,
+   "/solnode215": 1,
+   "/solnode216": 1,
+   "/solnode217": 1,
+   "/solnode22": 1,
+   "/solnode220": 1,
+   "/solnode223": 1,
+   "/solnode224": 1,
+   "/solnode225": 1,
+   "/solnode226": 1,
+   "/solnode228": 1,
+   "/solnode229": 1,
+   "/solnode23": 1,
+   "/solnode230": 1,
+   "/solnode231": 1,
+   "/solnode232": 1,
+   "/solnode233": 1,
+   "/solnode235": 1,
+   "/solnode236": 1,
+   "/solnode237": 1,
+   "/solnode238": 1,
+   "/solnode239": 1,
+   "/solnode24": 1,
+   "/solnode25": 1,
+   "/solnode250": 1,
+   "/solnode251": 1,
+   "/solnode252": 1,
+   "/solnode253": 1,
+   "/solnode254": 1,
+   "/solnode255": 1,
+   "/solnode256": 1,
+   "/solnode257": 1,
+   "/solnode26": 1,
+   "/solnode27": 1,
+   "/solnode28": 1,
+   "/solnode30": 1,
+   "/solnode300": 1,
+   "/solnode301": 1,
+   "/solnode302": 1,
+   "/solnode304": 1,
+   "/solnode305": 1,
+   "/solnode306": 1,
+   "/solnode307": 1,
+   "/solnode308": 1,
+   "/solnode309": 1,
+   "/solnode31": 1,
+   "/solnode310": 1,
+   "/solnode32": 1,
+   "/solnode33": 1,
+   "/solnode34": 1,
+   "/solnode36": 1,
+   "/solnode38": 1,
+   "/solnode39": 1,
+   "/solnode4": 1,
+   "/solnode400": 1,
+   "/solnode401": 1,
+   "/solnode402": 1,
+   "/solnode403": 1,
+   "/solnode404": 1,
+   "/solnode405": 1,
+   "/solnode406": 1,
+   "/solnode407": 1,
+   "/solnode408": 1,
+   "/solnode409": 1,
+   "/solnode41": 1,
+   "/solnode410": 1,
+   "/solnode411": 1,
+   "/solnode412": 1,
+   "/solnode42": 1,
+   "/solnode43": 1,
+   "/solnode45": 1,
+   "/solnode450": 1,
+   "/solnode451": 1,
+   "/solnode46": 1,
+   "/solnode48": 1,
+   "/solnode49": 1,
+   "/solnode50": 1,
+   "/solnode51": 1,
+   "/solnode53": 1,
+   "/solnode56": 1,
+   "/solnode57": 1,
+   "/solnode58": 1,
+   "/solnode59": 1,
+   "/solnode6": 1,
+   "/solnode60": 1,
+   "/solnode61": 1,
+   "/solnode62": 1,
+   "/solnode63": 1,
+   "/solnode64": 1,
+   "/solnode65": 1,
+   "/solnode66": 1,
+   "/solnode67": 1,
+   "/solnode68": 1,
+   "/solnode69": 1,
+   "/solnode70": 1,
+   "/solnode706": 1,
+   "/solnode707": 1,
+   "/solnode708": 1,
+   "/solnode709": 1,
+   "/solnode710": 1,
+   "/solnode711": 1,
+   "/solnode712": 1,
+   "/solnode713": 1,
+   "/solnode715": 1,
+   "/solnode716": 1,
+   "/solnode717": 1,
+   "/solnode718": 1,
+   "/solnode719": 1,
+   "/solnode72": 1,
+   "/solnode721": 1,
+   "/solnode73": 1,
+   "/solnode74": 1,
+   "/solnode740": 1,
+   "/solnode741": 1,
+   "/solnode742": 1,
+   "/solnode743": 1,
+   "/solnode744": 1,
+   "/solnode745": 1,
+   "/solnode746": 1,
+   "/solnode747": 1,
+   "/solnode748": 1,
+   "/solnode75": 1,
+   "/solnode76": 1,
+   "/solnode78": 1,
+   "/solnode79": 1,
+   "/solnode81": 1,
+   "/solnode82": 1,
+   "/solnode83": 1,
+   "/solnode84": 1,
+   "/solnode85": 1,
+   "/solnode850": 1,
+   "/solnode851": 1,
+   "/solnode852": 1,
+   "/solnode853": 1,
+   "/solnode854": 1,
+   "/solnode855": 1,
+   "/solnode856": 1,
+   "/solnode857": 1,
+   "/solnode858": 1,
+   "/solnode87": 1,
+   "/solnode88": 1,
+   "/solnode89": 1,
+   "/solnode9": 1,
+   "/solnode902": 1,
+   "/solnode903": 1,
+   "/solnode904": 1,
+   "/solnode905": 1,
+   "/solnode906": 1,
+   "/solnode907": 1,
+   "/solnode908": 1,
+   "/solnode93": 1,
+   "/solnode94": 1,
+   "/solnode96": 1,
+   "/solnode97": 1,
+   "/solnode98": 1,
+   "/solnode99": 1,
+   "/taunode102": 1,
+   "/taunode104": 1,
+   "/taunode112": 1,
+   "/taunode120": 1,
+   "/taunode122": 1,
+   "/taunode124": 1,
+   "/taunode151": 1,
+   "/taunode152": 1,
+   "/taunode153": 1,
+   "/taunode154": 1,
+   "/taunode155": 1,
+   "/taunode156": 1
+  },
+  "hiddenNotInOfficial": [
+   "/lotus/types/restoratives/consumable/guildglyphconsumablenocharges"
+  ]
+ },
+ "diff": {
+  "added": [
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Types/Game/MoaPets/BryskoHoundSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/KoumeiDeluxeArmour/KoumeiDeluxeArmourA",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/KoumeiDeluxeArmour/KoumeiDeluxeArmourC",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/KoumeiDeluxeArmour/KoumeiDeluxeArmourL",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourA",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourC",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourL",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/PrimeKullervoArmor/PrimeKullervoArmorA",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/PrimeKullervoArmor/PrimeKullervoArmorC",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/PrimeKullervoArmor/PrimeKullervoArmorL",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/RailjackArmor/Tennobaum2026RailjackAArmor",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/RailjackArmor/Tennobaum2026RailjackCArmor",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/RailjackArmor/Tennobaum2026RailjackLArmor",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/SentBryskoShoulderCape/SentBryskoShoulderCapeAArmor",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/SumpDaxBruteArmour/SumpDaxBruteArmourA",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/SumpDaxSet/SumpDaxShawlArmourC",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/KullervoPrimeArmArmor",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/KullervoPrimeShoulderWristArmor",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/SWShinwaVorunaArmArmor",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/SWShinwasVorunaLegAux",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/SWVorunaDemionnaLegAux",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/SWVorunaKuvaelLegAux",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/VorunaDeluxeLegAux",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/VorunaPrimeLegAux",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/VorunaVoidshellLegAux",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Armor/WarframeDefaults/WerewolfLegAux",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Brysko/BryskoAgileAnims",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Brysko/BryskoAltHelmet",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Brysko/BryskoChimeraHelmet",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Brysko/BryskoChimeraSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Brysko/BryskoHelmet",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Brysko/BryskoNobleAnims",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Brysko/BryskoSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Clan/CNY2027RamEmblem",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Clan/TauEmblemItem",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Crowns/SWCykronoxCrown",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Crowns/SumpDaxCrown",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Crowns/SumpKigahCrown",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Crowns/XmasMistletoeSignaCrown",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Dax/SumpDaxArchgunSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Dax/SumpDaxBowSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Dax/SumpDaxHammerSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Dax/SumpDaxKatanaSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Dax/SumpDaxKunaiSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Dax/SumpDaxLeverRifleSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Dax/SumpDaxMageStaffSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Dax/SumpDaxTeshinGlaiveSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Deluxe/KoumeiDeluxeNaginata",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Effects/CGlaiveDaxDroneEphemera",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Effects/LushEphemera",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Horse/SumpDaxHorseHelmet",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Horse/SumpDaxHorseSaddle",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Horse/SumpDaxHorseTail",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Horse/SumpOrokinHorseBodySkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Koumei/KoumeiDeluxeAux",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Koumei/KoumeiDeluxeHelmet",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Koumei/KoumeiDeluxeSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Nokko/SWNokkoMycosecHelmet",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Operator/Hair/RaverHairA",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Operator/Skirts/SkirtAdultOperatorCatulast",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Operator/Skirts/SkirtOperatorCatulast",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/PaxDuviricus/KullervoPrimeBodyBlades",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/PaxDuviricus/KullervoPrimeHelmet",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/PaxDuviricus/KullervoPrimeSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Promo/Seasonal/Tennobaum2026KompressaSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Promo/Seasonal/Tennobaum2026ThornbakSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Scarves/CGlaiveDaxSquareCape",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Scarves/CGlaiveDaxTwoTailsCape",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Scarves/KoumeiDeluxeSyandana",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Scarves/KullervoPrimeSyandana",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Scarves/SWShinwaSyandana",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Scarves/SentBryskoShoulderCape",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Scarves/SumpDaxDoubleWarbanner",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFive",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFour",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankOne",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankThree",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankTwo",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Sigils/WeGameNewYearRamSigil",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/SteamWorkshop/Melee/HeavyWeapon/SWIgnakkHeavyBladeSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Werewolf/SWShinwaVorunaHelmet",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/Werewolf/SWShinwaVorunaSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/WinterSolstice/Tennobaum2026DexNouchali",
+    "inApp": true
+   },
+   {
+    "category": "ExportCustoms",
+    "uniqueName": "/Lotus/Upgrades/Skins/WinterSolstice/Tennobaum2026Furax",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Emotes/LNY2027RamEmote",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Emotes/LegendaryBryskoEmote",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Emotes/PlatFlipEmote",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/BryskoTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/CleavingGlaiveRank5Title",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/CompleteJeldrinZoffFornaxAssassinateTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/CompletePeritaThumperAssassinateTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/CompleteTauQuestTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/DetectiveModeAllTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/DetectiveModeCasinoTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/DetectiveModeDocksTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/DetectiveModeJunkyardTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/FornaxRank5Title",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/GlaiveBugsTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/HaulersTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/Help100RacketTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/HunraEnforcersKillerTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/KullervoPrimeTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/LoseMillionChipsPortauTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/LoseMillionChipsRouletteTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/LoungeTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/MayhemMillionDamageTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/RoatheTitles/NezhaTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/RomanceLaryndeTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/RustgardenTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/TennoGenTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/WinMillionChipsPortauTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/Items/Titles/WinMillionChipsRouletteTitle",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageLegendaryGlyphElof",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageLegendaryGlyphJqmac",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysJeldrinGlyph",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysLaryndeGlyph",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysZoffGlyph",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumAlbrechtGlyph",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumBryskoGlyph",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumFormaGlyph",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumGiftGlyph",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumLaryndeGlyph",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/LNY2027RamGlyph",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/Primes/ImageKullervoPrimeBright",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/Primes/ImageKullervoPrimeDark",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageBryskoAltBright",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageBryskoAltDark",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageBryskoBright",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageBryskoDark",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/AvatarImages/Warframes/ImageKoumeiDeluxe",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerSentientWomb",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Types/StoreItems/SuitCustomizations/OperatorScleraTinter",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Upgrades/Skins/Brysko/UnlockBryskoAgile",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Upgrades/Skins/Brysko/UnlockBryskoNoble",
+    "inApp": true
+   },
+   {
+    "category": "ExportFlavour",
+    "uniqueName": "/Lotus/Upgrades/Skins/Liset/GrineerShip/LisetGrineerShipPrimeSkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportFusionBundles",
+    "uniqueName": "/Lotus/Upgrades/Mods/FusionBundles/MPVLegendsSplitPackFusionBundle",
+    "inApp": false
+   },
+   {
+    "category": "ExportKeys",
+    "uniqueName": "/Lotus/Types/Keys/TauFornaxQuest/TauFornaxQuestKeyChain",
+    "inApp": false
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/ArmourAttachments/SumpShawlBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/BryskoAltHelmetBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Helmets/DuelistAltHelmetBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/GrineerShip/SkautPrimeBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/ScleraTinterBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Signas/KigahSignaBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Signas/SumpDaxSignaBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Syandanas/SumpDoubleWarbannerSyandanaBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/RautaPrimeBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/SentBryskoShotgunBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/SentEntBryskoFistBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/SentEntTonfaBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/VitricaPrimeBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrelBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiverBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStockBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntletBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntletBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBladeBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRecipes",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandleBlueprint",
+    "inApp": true
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode102",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode104",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode112",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode120",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode122",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode124",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode151",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode152",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode153",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode154",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode155",
+    "inApp": false
+   },
+   {
+    "category": "ExportRegions",
+    "uniqueName": "TauNode156",
+    "inApp": false
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionGlaivePrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionGlaivePrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionGlaivePrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionGlaivePrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeBBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeBGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeBPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeBSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeCBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeCGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeCPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeCSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeDBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeDGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeDPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeDSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeEBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeEGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeEPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionKullervoPrimeESilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionMagPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionMagPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionMagPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionMagPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionMesaPrimeEBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionMesaPrimeEGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionMesaPrimeEPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionMesaPrimeESilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionNovaPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionNovaPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionNovaPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionNovaPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionOdonataPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionOdonataPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionOdonataPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionOdonataPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionVectisPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionVectisPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionVectisPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T1VoidProjectionVectisPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionBoltorPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionBoltorPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionBoltorPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionBoltorPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionCarrierPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionCarrierPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionCarrierPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionCarrierPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionEmberPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionEmberPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionEmberPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionEmberPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeBBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeBGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeBPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeBSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeCBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeCGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeCPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeCSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeDBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeDGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeDPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeDSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeEBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeEGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeEPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionKullervoPrimeESilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionSicarusPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionSicarusPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionSicarusPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionSicarusPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionSomaPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionSomaPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionSomaPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionSomaPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionVoltPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionVoltPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionVoltPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T2VoidProjectionVoltPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionAshPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionAshPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionAshPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionAshPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionDakraPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionDakraPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionDakraPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionDakraPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeBBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeBGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeBPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeBSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeCBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeCGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeCPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeCSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionLokiPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionLokiPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionLokiPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionLokiPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionRedeemerPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionRedeemerPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionRedeemerPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionRedeemerPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionRhinoPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionRhinoPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionRhinoPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T3VoidProjectionRhinoPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionAkjagaraPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionAkjagaraPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionAkjagaraPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionAkjagaraPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionBoarPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionBoarPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionBoarPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionBoarPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeCBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeCGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeCPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeCSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeBBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeBGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeBPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeBSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeCBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeCGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeCPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeCSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeDBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeDGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeDPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeDSilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeEBronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeEGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeEPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionKullervoPrimeESilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionNyxPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionNyxPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionNyxPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionNyxPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionScindoPrimeABronze",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionScindoPrimeAGold",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionScindoPrimeAPlatinum",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Types/Game/Projections/T4VoidProjectionScindoPrimeASilver",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageReductionWhileExalted",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PickupOrbDmgBuff",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/VoidSlingDamageImpact",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvertHealthIntoEnergy",
+    "inApp": true
+   },
+   {
+    "category": "ExportRelicArcane",
+    "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyPickupIncreaseMaxEnergy",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagAce",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagBase",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagJack",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagJoker",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagKing",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagQueen",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChimericDistillate",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHiveDrownedCore",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceHydraulysticFluid",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceLastbloomSignet",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceSentientVitalizer",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionBase",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionC",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionD",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionE",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionF",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceRare",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirCollapsedUnderground",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirLavoPlayplace",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirOrbitArcade",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirSummerTenements",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAmirTechTitans",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiFallOldTown",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiOrbitArcade",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiSummerTerrace",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiWinterHollvanianIntersection",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateAoiWinterSolsticeSquare",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurHollvanianIntersection",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurHollvanianTenements",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurHollvanianTerrace",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurOrbitArcade",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateArthurRoundtable",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorFallOldTown",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorLavoPlayplace",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorPLZG",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorRoundtable",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateEleanorSummerTerrace",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieCollapsedUnderground",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieHollvaniaZoo",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieSolsticeSquare",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieSubwayJunction",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateLettieTenementsinSummer",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyCentralMallSubway",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyHistoricFallQuarter",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyHistoricSpringQuarter",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincyRoundtable",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDateQuincySummerTerrace",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/MiscItems/PhotoboothTileQuestTauNarmerThroneRoom",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubCasino",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubDocks",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubJunkyard",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkCasino",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkDocks",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkJunkyard",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultFiltration",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultIncubation",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultNostalgia",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileQuestAlbrechtsHideaway",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaBoss",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaCannon",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaHub",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothPeritaHMFlora",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/BryskoBobbleHead",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/CitrinePrimeBobbleHead",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterC",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/CommunityKullervoPrimeStyanaxPrimeDisplay",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxGoblet",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksC",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabNecracoil",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomBookF",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomBookK",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomPictureB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxNapkin",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxPot",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxPotLid",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/GlaiveExcaliburMuralPoster",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/GlaiveUrielMuralPoster",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/GyrePrimeBobbleHead",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/JadeShadows/JadeShadowsDinnerSetting",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/KullervoPrimeBobbleHead",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/LaikaStatue",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/LisetPropMafiaBloomDrone",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/MasteryTrophies/Rank37Trophy",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/OSTFruitCNew",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/OSTxFishChunkB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/OSTxMeatChunkA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/OSTxMeatChunkC",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/OSTxMeatChunkD",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Plushies/PlushyAdis",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027BlackRainPictureFrame",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027CirclePictureFrame",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027EyePictureFrame",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoAceCard",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoFlower",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoPokerChip",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/StyanaxPrimeBobbleHead",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/SumpScrawlPosterA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/SumpScrawlPosterB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/SumpScrawlPosterC",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TarotCard2026Tennotober",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TarotCardBrysko",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Tau/CommunityFornaxDrownersPoster",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Tau/CommunityTauPremiumPortrait",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Tau/LisetPropBaroKiTeerXenofloraPedestal",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Tau/LisetPropBryskoHat",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Tau/LisetPropTauPortauTable",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Tau/LisetPropTauSlotMachine",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauAlbrechtBobbleHead",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/AlbrechtsChair",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/AlbrechtsDesk",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoBarA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoBedA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkFernA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkPalmA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkPalmB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantC",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantD",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantE",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandCasinoA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandDocksA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandJunkyardA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperClue2Poster",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperClue5Poster",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperClue7Poster",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperSingleA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperStackA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceBloom",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceCore",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceMoon",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceSun",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackBloom",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackCore",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackMoon",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackSun",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJoker",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingBloom",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingCore",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingMoon",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingSun",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenBloom",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenCore",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenMoon",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenSun",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChip",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommon",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileC",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileD",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolen",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileC",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileD",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileC",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileD",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolen",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileA",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileB",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileC",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileD",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/SecurityBypass",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/SentientCageLarge",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/SentientCageSmall",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugCrate",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrn",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrnEmpty",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrnOpen",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/TauFornax/SentientFinalSafeClosed",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/Venus/OroMoonIntact",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/ShipDecos/VorunaPrimeBobbleHead",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Items/SongItems/NightwaveFablesSongByteSizeItem",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisComponent",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetComponent",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsComponent",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisComponent",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetComponent",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsComponent",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeBarrel",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeReceiver",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/RautaPrimeStock",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrel",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiver",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStock",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntlet",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntlet",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBlade",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandle",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeHandle",
+    "inApp": true
+   },
+   {
+    "category": "ExportResources",
+    "uniqueName": "/Lotus/Types/TauFornax/Quest/OneMillionChipsItem",
+    "inApp": true
+   },
+   {
+    "category": "ExportSentinels",
+    "uniqueName": "/Lotus/Powersuits/Brysko/Hound/BryskoHoundSuit",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Powersuits/Choir/ChoirEruptAugmentCard",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Powersuits/Dagath/DagathHorseAugmentCard",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Powersuits/Runner/RunnerRedlineAugmentCard",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Powersuits/Sandman/SandmanPassiveAugmentCard",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingEventCorrosiveMeleeDamageMeleeMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingWeaponTauDamageMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingEventCorrosiveAmmoMaxRifleMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingWeaponTauDamageMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerOvershieldMaxAuraMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Aura/PlayerStatusChanceAuraMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/DataSpike/Assassin/ElementalAmmoOnEximusExecutionMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/DataSpike/Assassin/ExplodeOnExecutionMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Melee/WeaponTauDamageMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponTauDamageMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Pistol/WeaponWeakpointMercyKillPistolMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/DualStat/CorrosiveFireRateRifleMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponRifleWeakpointDamageMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/WeaponWeakpointMercyKillRifleMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Sets/Alliance/AllianceSetMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModA",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponShotgunWeakpointDamageMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointMercyKillShotgunMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/WeaponWeakpointVoidStatusShotgunMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Warframe/AvatarHealthRegenMaxMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Warframe/AvatarParkourArmorRegenMod",
+    "inApp": true
+   },
+   {
+    "category": "ExportWarframes",
+    "uniqueName": "/Lotus/Powersuits/Brysko/Brysko",
+    "inApp": true
+   },
+   {
+    "category": "ExportWarframes",
+    "uniqueName": "/Lotus/Powersuits/PaxDuviricus/KullervoPrime",
+    "inApp": true
+   },
+   {
+    "category": "ExportWeapons",
+    "uniqueName": "/Lotus/Powersuits/Brysko/BryskoRevolver",
+    "inApp": true
+   },
+   {
+    "category": "ExportWeapons",
+    "uniqueName": "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer",
+    "inApp": true
+   },
+   {
+    "category": "ExportWeapons",
+    "uniqueName": "/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer",
+    "inApp": true
+   },
+   {
+    "category": "ExportWeapons",
+    "uniqueName": "/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon",
+    "inApp": true
+   },
+   {
+    "category": "ExportWeapons",
+    "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta",
+    "inApp": true
+   },
+   {
+    "category": "ExportWeapons",
+    "uniqueName": "/Lotus/Weapons/Tenno/Melee/Swords/PrimeVitrica/PrimeVitrica",
+    "inApp": true
+   }
+  ],
+  "removed": [
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveAkjagaraAugmentMod"
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveGorgonAugmentMod"
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveTigrisAugmentMod"
+   },
+   {
+    "category": "ExportUpgrades",
+    "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod"
+   }
+  ],
+  "onlyInOneSample": [
+   {
+    "category": "ExportManifest",
+    "in": "new",
+    "entries": 20736
+   }
+  ]
+ },
+ "coverageLine": "Official data coverage: 2543 entries read by a screen, 0 deliberately not items, 148 with no screen",
+ "coverageSavedAt": "2026-12-17T00:05:23.160Z"
+}

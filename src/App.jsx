@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense, useEffect, useRef, useCallback } from 'react';
+import { useState, lazy, Suspense, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useMonitoring } from './contexts/MonitoringContext';
 import { formatLastUpdate } from './lib/warframeUtils';
 import { ThemeProvider } from './contexts/ThemeContext';
@@ -17,9 +17,13 @@ import { IS_PREVIEW } from './lib/buildProfile';
 import PreviewAppShell from './preview/shell/PreviewAppShell';
 import { NAV_ICON_NAMES, STABLE_NAV_ITEMS } from './preview/navigation';
 import { ErrorBoundary, CriticalLoadErrorScreen } from './components/ErrorBoundary';
-import { event, installUiDelegation } from './lib/logging/logger';
+import { event, installUiDelegation, setLogContext, startSpan, warn } from './lib/logging/logger';
+import { beginScreenNavigation } from './lib/logging/screenInstrumentation.js';
+import ScreenOpening from './components/ScreenOpening';
 import { WikiNavigationProvider } from './contexts/WikiNavigationContext';
 import { buildScannerHookedNotification } from './lib/scannerNotification';
+import { dropListWarning } from './lib/deDropTables/dropListWarning';
+import { sourceAgeWarnings } from './lib/sourceAgeWarnings';
 
 function useUIIcons(iconNames) {
   const [iconCache, setIconCache] = useState({});
@@ -171,11 +175,22 @@ function SetupScreen() {
 
   const handleLocaleChange = async (l) => {
     setLocale(l);
+    let checkTimeout;
     try {
       await setSetting('gameLocale', l);
-      await invoke('check_exports', { locale: l, force: false });
+      await Promise.race([
+        invoke('check_exports', { locale: l, force: false }),
+        new Promise((resolve) => {
+          checkTimeout = setTimeout(() => {
+            console.error('Language data check timed out after 120 s; reloading anyway');
+            resolve();
+          }, 120000);
+        }),
+      ]);
     } catch (err) {
       console.error('Failed to switch game language:', err);
+    } finally {
+      clearTimeout(checkTimeout);
     }
     await safeReload();
   };
@@ -189,7 +204,7 @@ function SetupScreen() {
   if (!ready || !show) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm">
+    <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/80 backdrop-blur-xs">
       <div className="bg-kronos-bg border border-kronos-accent/20 rounded-2xl p-8 max-w-xl w-full mx-4 shadow-2xl max-h-[90vh] overflow-y-auto">
         <h2 className="text-lg font-black uppercase tracking-tight text-kronos-accent mb-2">{t('ui.setup.welcome')}</h2>
         <p className="text-xs text-kronos-dim mb-6">{t('setup.setup_hint')}</p>
@@ -207,7 +222,7 @@ function SetupScreen() {
           <div className="p-3 bg-kronos-panel/20 rounded-lg border border-white/5">
             <div className="flex gap-2">
               <input type="text" value={cachePath} readOnly placeholder={t('ui.setup.cache_folder_placeholder')}
-              className="flex-1 glass-panel rounded-lg px-4 py-2 text-xs font-mono focus:outline-none focus:glow-border" />
+              className="flex-1 glass-panel rounded-lg px-4 py-2 text-xs font-mono focus:outline-hidden focus:glow-border" />
               <button onClick={handleBrowseCache}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-kronos-accent/10 text-kronos-accent hover:bg-kronos-accent/20 border border-kronos-accent/20 shrink-0">
                 <FolderOpen size={14} />{t('ui.setup.browse')}
@@ -220,7 +235,7 @@ function SetupScreen() {
         {/* Disclaimer */}
         <div className="border-t border-white/5 pt-4">
           <div className="flex items-start gap-3 mb-3">
-            <AlertTriangle className="text-red-500 flex-shrink-0 mt-0.5" size={20} />
+            <AlertTriangle className="text-red-500 shrink-0 mt-0.5" size={20} />
             <div>
               <p className="text-sm font-black uppercase tracking-tight text-red-400">{t('ui.setup.disclaimer_title')}</p>
               <p className="text-xs text-kronos-text/70 mt-1">{t('ui.setup.disclaimer_text')}</p>
@@ -228,7 +243,7 @@ function SetupScreen() {
           </div>
           <label className="flex items-start gap-3 cursor-pointer mb-4">
             <div onClick={() => setChecked((v) => !v)}
-            className={`w-5 h-5 flex-shrink-0 rounded border-2 flex items-center justify-center transition-all mt-0.5 ${checked ? 'bg-kronos-accent border-kronos-accent' : 'border-white/20 hover:border-white/40'}`}>
+            className={`w-5 h-5 shrink-0 rounded border-2 flex items-center justify-center transition-all mt-0.5 ${checked ? 'bg-kronos-accent border-kronos-accent' : 'border-white/20 hover:border-white/40'}`}>
               {checked && <span className="text-kronos-bg text-xs font-black">✓</span>}
             </div>
             <span className="text-xs text-kronos-text/90">{t('ui.setup.accept_text')}</span>
@@ -248,9 +263,28 @@ function SetupScreen() {
 
 function AppContent() {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const chosenRouteRef = useRef('dashboard');
+  const navigationRef = useRef(null);
+  const navigate = useCallback((route) => {
+    if (route === chosenRouteRef.current) return;
+    chosenRouteRef.current = route;
+    navigationRef.current = {
+      route,
+      ...beginScreenNavigation({ route, startSpanFn: startSpan, warnFn: warn, setContextFn: setLogContext }),
+    };
+    setActiveTab(route);
+  }, []);
   const [sidebarActive, setSidebarActive] = useState(false);
   const [sidebarSide, setSidebarSide] = useState('left');
-  const { lastUpdate, monitorResult, isMonitoring, statusText, criticalLoadError } = useMonitoring();
+  const { lastUpdate, monitorResult, isMonitoring, statusText, criticalLoadError, exportData } = useMonitoring();
+  const dropWarning = useMemo(() => dropListWarning(exportData?.DEDropTables), [exportData]);
+  const [dropWarningDismissed, setDropWarningDismissed] = useState(false);
+  const [sourceWarnings, setSourceWarnings] = useState([]);
+  useEffect(() => {
+    // Ages are read after each data load, which comes after the daily refresh.
+    if (!exportData) return;
+    invoke('data_source_ages').then((ages) => setSourceWarnings(sourceAgeWarnings(ages))).catch(() => setSourceWarnings([]));
+  }, [exportData]);
   const { updateState, installLatestUpdate } = useUpdate();
   const [updateBannerDismissed, setUpdateBannerDismissed] = useState(false);
   const [scannerStatus, setScannerStatus] = useState('idle'); // 'idle' | 'waiting' | 'active'
@@ -325,8 +359,8 @@ function AppContent() {
   }, []);
 
   const screens = {
-    dashboard: <Dashboard onNavigate={setActiveTab} />,
-    market: <Market onNavigate={setActiveTab} />,
+    dashboard: <Dashboard onNavigate={navigate} />,
+    market: <Market onNavigate={navigate} />,
     inventory: <Inventory />,
     foundry: <Foundry />,
     rivens: <Rivens />,
@@ -354,7 +388,9 @@ function AppContent() {
         <div className="w-8 h-8 border-2 border-kronos-accent/20 border-t-kronos-accent rounded-full animate-spin" />
       </div>
     }>
-      {screens[activeTab]}
+      <ScreenOpening route={activeTab} navigationRef={navigationRef}>
+        {screens[activeTab]}
+      </ScreenOpening>
     </Suspense>
   );
   const syncLabel = monitorResult === 'success' ? t('sync.success') :
@@ -378,13 +414,13 @@ function AppContent() {
   }
 
   return (
-    <WikiNavigationProvider onNavigate={setActiveTab} currentScreen={activeTab}>
+    <WikiNavigationProvider onNavigate={navigate} currentScreen={activeTab}>
     <>
       {IS_PREVIEW ? (
         <PreviewAppShell
           ref={containerRef}
           activeRouteId={activeTab}
-          onNavigate={setActiveTab}
+          onNavigate={navigate}
           status={previewStatus}
           uiIcon={uiIcon}
           t={t}
@@ -395,9 +431,9 @@ function AppContent() {
         </PreviewAppShell>
       ) : <div ref={containerRef} className={`flex h-screen overflow-hidden ${sidebarActive && sidebarSide === 'right' ? 'flex-row-reverse' : ''}`}>
       {/* Sidebar */}
-      <nav className={`glass-panel w-20 flex flex-col items-center py-6 gap-4 z-40 relative flex-shrink-0 ${sidebarActive && sidebarSide === 'right' ? 'border-l' : 'border-r'}`}>
+      <nav className={`glass-panel w-20 flex flex-col items-center py-6 gap-4 z-40 relative shrink-0 ${sidebarActive && sidebarSide === 'right' ? 'border-l' : 'border-r'}`}>
         {/* Logo */}
-        <div className="mb-4 flex-shrink-0">
+        <div className="mb-4 shrink-0">
           <div className="w-12 h-12 rounded-lg flex items-center justify-center overflow-hidden">
             <img src={uiIcon('IconKieda.png')} alt="Kieda's Orbiter" className="w-full h-full object-contain" />
           </div>
@@ -418,20 +454,20 @@ function AppContent() {
                       data-log-id={`navigation.${item.id}`}
                       data-log-role="navigation"
                       id={item.id === 'settings' ? 'nav-settings' : undefined}
-                      onClick={() => setActiveTab(item.id)}
+                      onClick={() => navigate(item.id)}
                       className={`
                         w-12 h-12 flex items-center justify-center rounded-lg
-                        transition-all duration-200 flex-shrink-0
+                        transition-all duration-200 shrink-0
                         ${isActive ?
                       'bg-kronos-accent/10 text-kronos-accent shadow-[0_0_15px_rgba(var(--kronos-accent-rgb),0.2)]' :
                       'text-kronos-dim hover:bg-white/5 hover:text-white'}
                       `}>
                       
                       {item.lucide ?
-                      <item.lucide className="w-7 h-7 flex-shrink-0 transition-colors duration-200" style={{ opacity: isActive ? 1 : 0.6 }} /> :
+                      <item.lucide className="w-7 h-7 shrink-0 transition-colors duration-200" style={{ opacity: isActive ? 1 : 0.6 }} /> :
 
                       <div
-                        className="w-7 h-7 flex-shrink-0 transition-colors duration-200"
+                        className="w-7 h-7 shrink-0 transition-colors duration-200"
                         style={{
                           backgroundColor: isActive ? 'var(--color-accent, #5590ab)' : 'currentColor',
                           maskImage: `url(${uiIcon(item.icon)})`,
@@ -454,7 +490,7 @@ function AppContent() {
           </div>
         </div>
         {/* Status dots */}
-        <div className="mt-auto flex-shrink-0 flex flex-col items-center gap-3 pt-4 border-t border-white/5 w-full">
+        <div className="mt-auto shrink-0 flex flex-col items-center gap-3 pt-4 border-t border-white/5 w-full">
           <div className="text-xs text-kronos-dim text-center leading-snug px-1">
             {t('last_update')}<br />
             {formatLastUpdate(lastUpdate)}
@@ -468,7 +504,7 @@ function AppContent() {
             'bg-gray-600'}
             `}>
             
-            <div className={`absolute top-1/2 -translate-y-1/2 px-3 py-2 glass-panel rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-[9999] shadow-2xl bg-kronos-bg border border-white/10 font-black uppercase text-[10px] tracking-widest text-kronos-accent ${sidebarActive && sidebarSide === 'right' ? 'right-full mr-3' : 'left-full ml-3'}`}>
+            <div className={`absolute top-1/2 -translate-y-1/2 px-3 py-2 glass-panel rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-9999 shadow-2xl bg-kronos-bg border border-white/10 font-black uppercase text-[10px] tracking-widest text-kronos-accent ${sidebarActive && sidebarSide === 'right' ? 'right-full mr-3' : 'left-full ml-3'}`}>
               {monitorResult === 'success' ? t('sync.success') : monitorResult === 'cached' ? t('sync.cached') : monitorResult === 'error' ? t('sync.error') : t('sync.offline')}
             </div>
           </div>
@@ -482,7 +518,7 @@ function AppContent() {
             `
             }>
             
-            <div className={`absolute top-1/2 -translate-y-1/2 px-3 py-2 glass-panel rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-[9999] shadow-2xl bg-kronos-bg border border-white/10 font-black uppercase text-[10px] tracking-widest text-kronos-accent ${sidebarActive && sidebarSide === 'right' ? 'right-full mr-3' : 'left-full ml-3'}`}>
+            <div className={`absolute top-1/2 -translate-y-1/2 px-3 py-2 glass-panel rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-9999 shadow-2xl bg-kronos-bg border border-white/10 font-black uppercase text-[10px] tracking-widest text-kronos-accent ${sidebarActive && sidebarSide === 'right' ? 'right-full mr-3' : 'left-full ml-3'}`}>
               {scannerStatus === 'active' ? t('scanner.active') :
               scannerStatus === 'waiting' ? t('scanner.waiting') :
               scannerStatus === 'stale_offset' ? t('scanner.stale') :
@@ -502,7 +538,7 @@ function AppContent() {
       {sidebarActive &&
       <div
         ref={resizeRef}
-        className="fixed top-0 bottom-0 w-3 cursor-col-resize z-[9999] flex items-center justify-center hover:bg-kronos-accent/10 transition-colors group"
+        className="fixed top-0 bottom-0 w-3 cursor-col-resize z-9999 flex items-center justify-center hover:bg-kronos-accent/10 transition-colors group"
         style={{ [sidebarSide === 'left' ? 'right' : 'left']: '14px', touchAction: 'none' }}
         onPointerDown={(e) => {
           e.preventDefault();
@@ -537,10 +573,33 @@ function AppContent() {
         </div>
       }
 
+      {/* ── Official drop list warning (kept last good copy; owner's order 2026-12-16) ── */}
+      {(dropWarning || sourceWarnings.length > 0) && !dropWarningDismissed &&
+      <div role="status" className="fixed bottom-4 left-1/2 -translate-x-1/2 z-9999 max-w-md glass-panel rounded-xl border border-amber-400/40 shadow-2xl px-4 py-3 flex items-start gap-3 bg-kronos-bg">
+        <div className="mt-1 w-2 h-2 rounded-full bg-amber-400 shrink-0" />
+        <div className="text-xs text-kronos-text space-y-1">
+          {dropWarning && <p>
+            {dropWarning.kind === 'stale'
+              ? t('app.drop_list_stale', { date: dropWarning.since })
+              : t('app.drop_list_unread', { sections: dropWarning.sections.join(', ') })}
+          </p>}
+          {sourceWarnings.map((w) =>
+            <p key={w.source}>{t('app.source_stale', { source: t('app.source_name.' + w.source), date: w.since })}</p>
+          )}
+        </div>
+        <button
+          onClick={() => setDropWarningDismissed(true)}
+          className="text-kronos-dim hover:text-white text-xs px-1 shrink-0"
+          aria-label={t('app.dismiss')}>
+          ✕
+        </button>
+      </div>
+      }
+
       {/* ── Update available banner ── */}
       {updateState.status === 'available' && !updateBannerDismissed &&
-      <div className="fixed bottom-4 right-4 z-[9999] glass-panel rounded-xl border border-kronos-accent/30 shadow-2xl px-4 py-3 flex items-center gap-3 bg-kronos-bg">
-        <div className="w-2 h-2 rounded-full bg-kronos-accent shadow-[0_0_6px_rgba(var(--kronos-accent-rgb),0.8)] flex-shrink-0" />
+      <div className="fixed bottom-4 right-4 z-9999 glass-panel rounded-xl border border-kronos-accent/30 shadow-2xl px-4 py-3 flex items-center gap-3 bg-kronos-bg">
+        <div className="w-2 h-2 rounded-full bg-kronos-accent shadow-[0_0_6px_rgba(var(--kronos-accent-rgb),0.8)] shrink-0" />
         <div className="text-xs">
           <p className="font-black uppercase tracking-wider text-kronos-text">{t('app.update_available')}</p>
           {updateState.manifest?.version &&
@@ -549,20 +608,20 @@ function AppContent() {
         </div>
         <button
           onClick={installLatestUpdate}
-          className="ml-1 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-kronos-accent text-kronos-bg hover:opacity-90 transition-opacity flex-shrink-0">
+          className="ml-1 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-kronos-accent text-kronos-bg hover:opacity-90 transition-opacity shrink-0">
           {t('app.update_now')}
         </button>
         <button
           onClick={() => setUpdateBannerDismissed(true)}
-          className="text-kronos-dim hover:text-white text-xs px-1 flex-shrink-0"
+          className="text-kronos-dim hover:text-white text-xs px-1 shrink-0"
           aria-label={t('app.dismiss')}>
           ✕
         </button>
       </div>
       }
       {updateState.status === 'installing' &&
-      <div className="fixed bottom-4 right-4 z-[9999] glass-panel rounded-xl border border-kronos-accent/30 shadow-2xl px-4 py-3 flex items-center gap-3 bg-kronos-bg">
-        <div className="w-3 h-3 border-2 border-kronos-accent/30 border-t-kronos-accent rounded-full animate-spin flex-shrink-0" />
+      <div className="fixed bottom-4 right-4 z-9999 glass-panel rounded-xl border border-kronos-accent/30 shadow-2xl px-4 py-3 flex items-center gap-3 bg-kronos-bg">
+        <div className="w-3 h-3 border-2 border-kronos-accent/30 border-t-kronos-accent rounded-full animate-spin shrink-0" />
         <p className="text-xs font-black uppercase tracking-wider text-kronos-text">{t('app.installing_update')}</p>
       </div>
       }
@@ -592,14 +651,18 @@ export default function App() {
     <ErrorBoundary>
       <ThemeProvider>
         <UiProvider>
-          <ErrorBoundary>
-            <MonitoringProvider>
-              <UpdateProvider>
+          {/* The crash screen must sit INSIDE MonitoringProvider: a page crash
+              then leaves the game-watching listeners (relic overlay feed)
+              running. A crash in the providers themselves is still caught by
+              the outer boundary. */}
+          <MonitoringProvider>
+            <UpdateProvider>
+              <ErrorBoundary>
                 <SetupScreen />
                 <AppContent />
-              </UpdateProvider>
-            </MonitoringProvider>
-          </ErrorBoundary>
+              </ErrorBoundary>
+            </UpdateProvider>
+          </MonitoringProvider>
         </UiProvider>
       </ThemeProvider>
     </ErrorBoundary>);

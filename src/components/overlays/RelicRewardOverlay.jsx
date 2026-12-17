@@ -7,6 +7,7 @@ import { listen } from '@tauri-apps/api/event';
 import { convertFileSrc, invoke } from '../../lib/logging/tauri';
 import { getPrice } from '../../lib/marketEngine';
 import { getRelicRewardCounts } from '../../lib/relicRewardModel';
+import { debug } from '../../lib/logging/logger';
 
 const RELIC_TIMEOUT = 14500;
 
@@ -36,6 +37,7 @@ export default function RelicRewardOverlay() {
   const lastSizeRef = useRef({ width: 0, height: 0 });
   const dataRef = useRef(null);
   const sessionIdRef = useRef(0);
+  const pendingOcrRef = useRef([]);
 
   useEffect(() => {
     dataRef.current = data;
@@ -89,7 +91,7 @@ export default function RelicRewardOverlay() {
     // Immediate state reset when scanner triggers
     subs.push(listen('scanner-relic-phase-start', (e) => {
       sessionIdRef.current = e.payload.session_id;
-      console.log(`[RelicOverlay] received event scanner-relic-phase-start (session=${sessionIdRef.current}): squad_size=${e.payload.squad_size}`);
+      debug('relic.overlay.phase_start', { session_id: e.payload.session_id, squad_size: e.payload.squad_size });
       if (closeTimerRef.current) {clearTimeout(closeTimerRef.current);closeTimerRef.current = null;}
       setSquadSize(e.payload.squad_size);
       setOcrResults({});
@@ -104,11 +106,17 @@ export default function RelicRewardOverlay() {
     subs.push(listen('overlay-update-relics', (e) => {
       sessionIdRef.current = e.payload.session_id;
       const relicsCount = e.payload.squad_relics?.length || 0;
-      console.log(`[RelicOverlay] received event overlay-update-relics (count=${relicsCount})`, e.payload);
+      debug('relic.overlay.update_relics', { session_id: e.payload.session_id, count: relicsCount });
       if (closeTimerRef.current) {clearTimeout(closeTimerRef.current);closeTimerRef.current = null;}
+      // Fill the saved copy now, not after the next redraw: reward results can arrive in the same
+      // instant (2026-11-12 22:30:49) and were thrown away as "session inactive", leaving the loading circles.
+      dataRef.current = e.payload.squad_relics || [];
+      // Apply any results that arrived before this message (same session only).
+      const held = pendingOcrRef.current.filter((p) => p.session_id === e.payload.session_id);
+      pendingOcrRef.current = [];
       setData(e.payload.squad_relics || []);
+      setOcrResults(Object.fromEntries(held.map((p) => [p.slot, { confirmed_reward: p.confirmed_reward, item: p.item, unmatched: p.unmatched, raw_text: p.raw_text }])));
       setSquadSize(e.payload.squad_size);
-      setOcrResults({});
       setLocalReward(null);
       setRemaining(RELIC_TIMEOUT);
       setProgress(100);
@@ -119,41 +127,49 @@ export default function RelicRewardOverlay() {
 
     subs.push(listen('overlay-update-reward', (e) => {
       if (e.payload.session_id !== sessionIdRef.current) {
-        console.log(`[RelicOverlay] Discarding stale overlay-update-reward event (session=${e.payload.session_id}, current=${sessionIdRef.current})`);
+        debug('relic.overlay.stale_reward', { session_id: e.payload.session_id, current_session: sessionIdRef.current });
         return;
       }
-      console.log(`[RelicRewardOverlay] EVENT: overlay-update-reward (reward=${e.payload.local_reward?.name})`);
+      debug('relic.overlay.update_reward', { session_id: e.payload.session_id, reward: e.payload.local_reward?.name });
       setLocalReward(e.payload.local_reward);
       setSquadSize(e.payload.squad_size);
     }));
 
     subs.push(listen('overlay-update-ocr', (e) => {
       if (e.payload.session_id !== sessionIdRef.current) {
-        console.log(`[RelicOverlay] Discarding stale OCR event slot=${e.payload.slot} (session=${e.payload.session_id}, current=${sessionIdRef.current})`);
+        debug('relic.overlay.stale_ocr', { slot: e.payload.slot, session_id: e.payload.session_id, current_session: sessionIdRef.current });
         return;
       }
-      if (closeTimerRef.current || !dataRef.current) {
-        console.log(`[RelicOverlay] Discarding late OCR event slot=${e.payload.slot} (session inactive)`);
+      if (!closeTimerRef.current && !dataRef.current) {
+        // The relics message has not been seen yet: keep the result and apply it when it arrives,
+        // instead of dropping it and leaving the loading circles up for the whole screen.
+        debug('relic.overlay.hold_early_ocr', { slot: e.payload.slot });
+        pendingOcrRef.current.push(e.payload);
         return;
       }
-      console.log(`[RelicOverlay] EVENT: overlay-update-ocr slot=${e.payload.slot} reward=${e.payload.confirmed_reward}`, e.payload);
+      if (closeTimerRef.current) {
+        debug('relic.overlay.discard_late_ocr', { slot: e.payload.slot });
+        return;
+      }
+      debug('relic.overlay.update_ocr', { slot: e.payload.slot, reward: e.payload.confirmed_reward });
       const { slot, confirmed_reward, item, unmatched, raw_text } = e.payload;
       setOcrResults((prev) => ({ ...prev, [slot]: { confirmed_reward, item, unmatched, raw_text } }));
     }));
 
     subs.push(listen('overlay-squad-size', (e) => {
       if (e.payload.session_id !== sessionIdRef.current) {
-        console.log(`[RelicOverlay] Discarding stale overlay-squad-size event (session=${e.payload.session_id}, current=${sessionIdRef.current})`);
+        debug('relic.overlay.stale_squad_size', { session_id: e.payload.session_id, current_session: sessionIdRef.current });
         return;
       }
-      console.log(`[RelicRewardOverlay] EVENT: overlay-squad-size (size=${e.payload.squad_size})`);
+      debug('relic.overlay.squad_size', { session_id: e.payload.session_id, size: e.payload.squad_size });
       setSquadSize(e.payload.squad_size);
+      dataRef.current = dataRef.current || [];
       setData((prev) => prev || []); // Ensure data is not null so it renders skeleton
     }));
 
     subs.push(listen('fissure-reward-closed', () => {
       sessionIdRef.current += 1;
-      console.log('[RelicRewardOverlay] received event fissure-reward-closed');
+      debug('relic.overlay.reward_closed', {});
       if (closeTimerRef.current) {clearTimeout(closeTimerRef.current);}
       closeTimerRef.current = setTimeout(() => {
         setData(null);
@@ -289,7 +305,7 @@ export default function RelicRewardOverlay() {
       style={{ width: totalWidth }}>
       
       <div className="relative">
-        <div className="absolute -inset-1 bg-gradient-to-r from-kronos-accent/20 to-kronos-accent/5 rounded-2xl blur-xl opacity-50" />
+        <div className="absolute -inset-1 bg-linear-to-r from-kronos-accent/20 to-kronos-accent/5 rounded-2xl blur-xl opacity-50" />
         <Card glow className="relative border-white/10 bg-kronos-bg/95 backdrop-blur-md overflow-hidden p-1.5">
           <div className="grid gap-0 mb-1.5" style={{ gridTemplateColumns: `repeat(${squadSize}, 1fr)` }}>
             {Array.from({ length: squadSize }).map((_, i) => {
@@ -348,7 +364,7 @@ function UnmatchedSlot({ rawText }) {
     <div className="flex-1 bg-white/5 rounded-xl border border-dashed border-white/10 flex flex-col items-center justify-center p-2 text-center min-h-[140px] mx-1">
       <HelpCircle size={12} className="text-zinc-500 mb-1" />
       <span className="text-[7px] font-black text-zinc-600 uppercase">{t('ui.relic_reward.unrecognized')}</span>
-      {rawText && <span className="text-[7px] text-zinc-500 mt-1 px-1 break-words">{rawText}</span>}
+      {rawText && <span className="text-[7px] text-zinc-500 mt-1 px-1 wrap-break-word">{rawText}</span>}
     </div>);
 }
 
@@ -382,6 +398,11 @@ function RewardSlot({ confirmed, isLocal, price }) {
           <div className="text-[11px] font-black text-white uppercase leading-tight mb-3 text-center tracking-tight">
             {displayName}
           </div>
+          {isRequiem && item.description &&
+          <div className="text-[10px] text-zinc-400 text-center whitespace-pre-line mb-3">
+              {Array.isArray(item.description) ? item.description.join('\n') : item.description}
+            </div>
+          }
           {price > 0 &&
           <div className="flex items-center gap-1.5 justify-evenly mb-2">
               <PriceBadge label="Plat" value={`${price ?? 0}p`} color="blue" iconSrc={iconSrc('Platinum')} />

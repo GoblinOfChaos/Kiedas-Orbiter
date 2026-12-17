@@ -137,6 +137,9 @@ function stripWikiMarkup(value) {
 function stripWikiResidue(value) {
   let text = String(value ?? '')
   const before = text
+  // Strip Railjack tabber labels such as "Apoc Mk III= " before the generic
+  // key=value filter below eats "III= The" and doubles the weapon name.
+  text = text.replace(/^[A-Za-z0-9' -]+\s+Mk\s+[IVX]+\s*=\s*/i, '')
   // These are infobox/template arguments that escaped the wiki extraction.
   // They are metadata, not player-facing acquisition prose.
   text = text.replace(/\b[A-Za-z][\w/-]*\s*=\s*[^\s|{}]+/g, ' ')
@@ -156,7 +159,7 @@ function stripWikiResidue(value) {
 export function isCurrentAppVoiceRoute(sentence) {
   const text = String(sentence ?? '').trim()
   if (!text) return false
-  return /^(?:Purchase from|In-game Market|Included (?:in|with)|Nightwave Series \d+ rank \d+ reward|Nightwave: [^.]+ rank \d+ reward|Reward from Nightwave|Not currently obtainable|No confirmed acquisition|Possible future Movember|Reward for|Twitch Drop|Discord Nitro|Saryn Nitro Bundle|Clan Dojo)\b/i.test(text)
+  return /^(?:Purchase from|In-game Market|Included (?:in|with)|Nightwave Series \d+ rank \d+ reward|Nightwave: [^.]+ rank \d+ reward|Reward from Nightwave|Not currently obtainable|No confirmed acquisition|Possible future Movember|Reward for|Twitch Drop|Discord Nitro|Saryn Nitro Bundle|Clan Dojo|However, it was discontinued after the event officially ended)\b/i.test(text)
 }
 
 export function isHistoricalClause(sentence) {
@@ -186,13 +189,13 @@ function splitSentences(rawText) {
     .replace(/\n\s*[*#:]+\s*/g, '\n')
     // A parenthetical after a full stop belongs to the sentence before it.
     .replace(/\.[ \t]+(\([^()]*\))(?=\s|$)/g, ' $1.')
-    .split(/\n+|(?<=[.!?])\s+/)
+    .split(/\n+|(?<=[.!?])(?<!\bVol\.)\s+/)
     .map((sentence) => sentence.trim())
     .filter(Boolean)
 }
 
 function isUnclean(sentence) {
-  return /{{|}}|\[\[|\]\]|\bfor\s*[.,]|\bfor\s*$|\b(?:price|costs?)\s*[.]$|\b(?:and|or)\s+(?:and|or)\s*[.,]|^[^.!?]{1,60}:$|^Mission$|\b(?:the\s+)?contents?\s+of\s+the\s+[^.?!:]{1,80}\s+(?:are|is)\s+as\s+follows:?$|\b(?:this section is transcluded from|to change it, please edit the transcluded page)\b|^\s*(?:this|that) is for\b|^\s*note that Baro Ki['’]Teer['’]s stock changes\b|^\s*the beacon cannot be traded\b|\b(?:for|cost(?:s|ing)?|priced\s+at)\s+\d[\d,]*(?![\d,])\s*(?:[.,]|$|,?\s+(?:requiring|at\s+rank|upon|when|to\s+purchase)\b)|\b(?:for|cost(?:s|ing)?|priced\s+at)\s+\d[\d,]*(?![\d,])\s+and\s+\d[\d,]*(?=\s*(?:[.,]|$|\s+(?:platinum|credits|standing|ducats)\b))|\b(?:for|cost(?:s|ing)?|priced\s+at)\s+\d[\d,]*(?![\d,])\s+(?:platinum|credits|standing|ducats)\s+and\s+\d[\d,]*(?=\s*[.,]|$)|\b[A-Za-z][\w/-]*\s*=|\b(?:type|class)\b\s*:/i.test(sentence)
+  return /{{|}}|\[\[|\]\]|\bfor\s*[.,]|\bfor\s*$|\b(?:price|costs?)\s*[.]$|\b(?:and|or)\s+(?:and|or)\s*[.,]|^[^.!?]{1,60}:$|^Mission$|\b(?:the\s+)?contents?\s+of\s+the\s+[^.?!:]{1,80}\s+(?:are|is)\s+as\s+follows:?$|\b(?:this section is transcluded from|to change it, please edit the transcluded page)\b|^\s*(?:this|that) is for\b|^\s*note that Baro Ki['’]Teer['’]s stock changes\b|^\s*the beacon cannot be traded\b|\b(?:for|cost(?:s|ing)?|priced\s+at)\s+\d[\d,]*(?![\d,])\s*(?:[.,]|$|,?\s+(?:requiring|at\s+rank|upon|when|to\s+purchase)\b)|\b(?:for|cost(?:s|ing)?|priced\s+at)\s+\d[\d,]*(?![\d,])\s+and\s+\d[\d,]*(?=\s*(?:[.,]|$|\s+(?:platinum|credits|standing|ducats)\b))|\b(?:for|cost(?:s|ing)?|priced\s+at)\s+\d[\d,]*(?![\d,])\s+(?:platinum|credits|standing|ducats)\s+and\s+\d[\d,]*(?![\d,])(?=\s*[.,]|$)|\b[A-Za-z][\w/-]*\s*=|\b(?:type|class)\b\s*:/i.test(sentence)
 }
 
 function normalizeRouteSentence(sentence) {

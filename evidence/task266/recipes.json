@@ -1,0 +1,1504 @@
+{
+ "ExportRecipes": [
+  {
+   "uniqueName": "/Lotus/Types/Friendly/Pets/CreaturePets/LotusGildCreaturePetBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/LotusGildMoaPetBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/CatbrowPetRecipe",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/CatbrowPet/CatbrowPetUpgradedRecipe",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/DistillPrintRecipe",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/KubrowPetRecipe",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/KubrowPetUpgradedRecipe",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Game/KubrowPet/KubrowQuestPetRecipe",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AckAndBruntIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AngstrumIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AnkuIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AtomosIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BallisticaIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BoIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BoarIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BoltorIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BratonIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BroncoIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BurstonIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/CeramicDaggerIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/CestraIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DeraIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DespairIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DestrezaIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DreadIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DualIchorIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DualToxocystIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/FuraxIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/FurisIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/GammacorIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/GorgonIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/HateIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/KunaiIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/LatoIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/LatronIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/LexIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/MagistarIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/MiterIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/NamiSoloIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ObexIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/OkinaIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ParisIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SibearIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SicarusIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SkanaIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SomaIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/StrunIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/StugIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SybarisIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ToridIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/VastoIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/VectisIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ZylokIncarnonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItemBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItemBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItemBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItemBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/AlchemistVialBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/AshShurikenBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/AtlasPetrifyBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/BansheeSilenceBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/BaruukLullBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/ChoirEyesBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/ChromaElementalWardBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/ConcretePillarBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/DagathVolleyBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/DemonFrameHealBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/DuelistThrustBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/EmberFireBlastBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/EquinoxRestAndRageBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/ExcaliburRadialBlindBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/FrostIceWaveBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/FrumentariusCloakBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/GaraSpectrorageBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/GarudaBloodAltarBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/GaussThermalSunderBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/GeodeShardsBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/GrendelNourishBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/GyreSphereBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HarrowCondemnBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthAmmoEfficiencyBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthCompanionBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthEnergyShareBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthHackBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthMaxStatusBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthProcBlockBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthShieldArmorBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthShieldsBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthSpeedBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthStatusBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthStrengthBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthStunBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HelminthTreasureBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HildrynPillageBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HopliteBashBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/HydroidTempestBarrageBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/InarosDesiccationBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/InkCloneBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/IvaraQuiverBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/KhoraEnsnareBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/KoumeiBlockBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/LimboBanishBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/LokiDecoyBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/MagPullBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/MesaShootingGalleryBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/MirageEclipseBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/NekrosTerrifyBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/NezhaFireWalkerBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/NidusLarvaBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/NokkoPowerShroomBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/NovaNullStarBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/NyxMindControlBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/OberonSmiteBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/OctaviaResonatorBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/OraxiaEntangleBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/OrionBuffBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/PagemasterDeathBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/PaxTeleportBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/ProteaDispenserBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/RevenantReaveBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/RhinoRoarBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/SarynMoltBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/SentientStompBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/SiriusBuffBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/TempleShredBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/TitaniaSpellbindBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/TrinityWellOflifeBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/ValkyrWarcryBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/VaubanTeslaNervosBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/VoltShockBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/WerewolfLeapBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/WispBreachSurgeBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/WraithGloomBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/WukongDefyBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/XakuVoidRotBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/YareliDisksBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/AbilityOverrides/ZephyrAirburstBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/Components/FormaOmegaBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Arcanes/BulletToBatteryBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Arcanes/EnergyEfficiencyOnHeadshotBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Recipes/SolarisRecipes/Arcanes/EyeInTheSkyBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/LotusGildHoverboardBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Ostron/Melee/LotusGildWeaponBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/OperatorGildAmpBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/OperatorGildAmpFortunaBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/SolarisUnited/LotusGildInfestedKitgunBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/SolarisUnited/LotusGildKitgunBlueprint",
+   "name": "",
+   "productCategory": "",
+   "parentName": "",
+   "rarity": "",
+   "description": "",
+   "wikiPage": false,
+   "wikiIntro": ""
+  }
+ ]
+}

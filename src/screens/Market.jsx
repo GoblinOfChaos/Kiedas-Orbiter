@@ -343,7 +343,8 @@ export default function Market({ onNavigate }) {
       if (orderFilter === "hidden" && o.visible) return false;
       if (searchQuery.trim()) {
         const info = getItemInfo(o);
-        if (!info.name.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+        const cardText = [info.name, o.rank != null ? 'Rank ' + o.rank : '', o.subtype, o.type].filter(Boolean).join(' ').toLowerCase();
+        if (!cardText.includes(searchQuery.trim().toLowerCase())) return false;
       }
       return true;
     });
@@ -522,19 +523,19 @@ export default function Market({ onNavigate }) {
         if (!isMounted) break;
         const chunk = saleableStock.slice(i, i + chunkSize);
 
+        const updates = {};
         await Promise.all(chunk.map(async part => {
           const id = part.wfmItem.id;
           const existing = priceStatesRef.current[id];
           if (existing && (existing.status === "ready" || existing.status === "no_orders")) return;
           try {
-            const result = await getPriceState(id, part.wfmItem.slug, part.maxRank ?? null);
-            if (!isMounted) return;
-            setPriceStates(prev => ({ ...prev, [id]: result }));
+            updates[id] = await getPriceState(id, part.wfmItem.slug, part.maxRank ?? null);
           } catch {
-            if (!isMounted) return;
-            setPriceStates(prev => ({ ...prev, [id]: { status: "error", timestamp: Date.now() } }));
+            updates[id] = { status: "error", timestamp: Date.now() };
           }
         }));
+        if (!isMounted) return;
+        setPriceStates(prev => ({ ...prev, ...updates }));
       }
     };
 
@@ -559,7 +560,7 @@ export default function Market({ onNavigate }) {
       if (stockFilter === "duplicates" && !item.isDuplicate) return false;
       if (stockFilter === "mastered" && (item.isRiven || !awardsMastery(item) || !item.isMastered)) return false;
       if (stockFilter === "unmastered" && (item.isRiven || !awardsMastery(item) || item.isMastered)) return false;
-      if (stockSearch.trim() && !item.name.toLowerCase().includes(stockSearch.toLowerCase())) return false;
+      if (stockSearch.trim() && ![item.name, item.decisionLabel, item.decisionReason].filter(Boolean).join(' ').toLowerCase().includes(stockSearch.trim().toLowerCase())) return false;
       return true;
     });
 
@@ -574,9 +575,14 @@ export default function Market({ onNavigate }) {
     });
 
     setStockOrderKeys(filtered.map(item => item.unique_name));
-    // Deliberately excludes `marketStockWithPricing`/`priceStates` - see comment above.
+    // Sell for Plat / Best for Ducats must re-run once pricing settles so their
+    // cards fill in; the dependency is null under All, so cards already on
+    // screen never reshuffle while prices stream in.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [saleableStock, marketRivens, stockFilter, stockSort, stockSearch, sortRefreshToken]);
+  }, [saleableStock, marketRivens, stockFilter, stockSort, stockSearch, sortRefreshToken,
+      stockFilter === "sell_plat" || stockFilter === "ducats"
+        ? marketStockWithPricing.filter(i => i.decision === stockFilter).length
+        : null]);
 
   const processedStock = useMemo(() => {
     return stockOrderKeys.map(key => stockByKey.get(key)).filter(Boolean);
@@ -632,7 +638,7 @@ export default function Market({ onNavigate }) {
 
   return (
     <PreviewMarketLayout enabled={IS_PREVIEW}>
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-transparent text-kronos-text" data-preview-market-root={IS_PREVIEW ? "" : undefined}>
+    <div data-screen-loading={loading || (activeTab === 'tradeable_stock' && catalogStatus === 'loading') || undefined} className="flex-1 flex flex-col h-full overflow-hidden bg-transparent text-kronos-text" data-preview-market-root={IS_PREVIEW ? "" : undefined}>
       {/* Header */}
       <div className="p-6 border-b border-white/5 bg-kronos-panel/30 backdrop-blur flex flex-col md:flex-row justify-between items-start md:items-center gap-4" data-preview-market-header={IS_PREVIEW ? "" : undefined}>
         <div>
@@ -644,7 +650,7 @@ export default function Market({ onNavigate }) {
             </span>
           </div>
           <p className="text-xs text-kronos-dim mt-1">
-            {t("market.subtitle")}
+            {t("market.subtitle")} · average of 5 cheapest live offers
           </p>
         </div>
 
@@ -709,7 +715,7 @@ export default function Market({ onNavigate }) {
       {/* Main Container */}
       <div className="flex-1 p-6 flex flex-col gap-6 overflow-y-auto" data-preview-market-main={IS_PREVIEW ? "" : undefined}>
         {/* Metrics Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 flex-shrink-0" data-preview-market-metrics={IS_PREVIEW ? "" : undefined}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 shrink-0" data-preview-market-metrics={IS_PREVIEW ? "" : undefined}>
           <div className="p-4 rounded-xl bg-kronos-panel/40 border border-white/5 flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-kronos-accent/10 border border-kronos-accent/20 flex items-center justify-center text-kronos-accent">
               <Coins className="w-5 h-5" />
@@ -761,7 +767,7 @@ export default function Market({ onNavigate }) {
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex flex-shrink-0 border-b border-white/5 gap-6" data-preview-market-tabs={IS_PREVIEW ? "" : undefined}>
+        <div className="flex shrink-0 border-b border-white/5 gap-6" data-preview-market-tabs={IS_PREVIEW ? "" : undefined}>
           <button
             onClick={() => setActiveTab("active_orders")}
             className={`shrink-0 pb-3 text-sm font-semibold transition border-b-2 flex items-center gap-2 ${
@@ -835,7 +841,7 @@ export default function Market({ onNavigate }) {
                   placeholder={t('market.search_active_listings')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-9 pr-4 py-1.5 bg-kronos-panel/50 border border-white/5 rounded-lg text-xs text-white placeholder-[#64748b] focus:outline-none focus:border-kronos-accent w-full sm:w-64"
+                  className="pl-9 pr-4 py-1.5 bg-kronos-panel/50 border border-white/5 rounded-lg text-xs text-white placeholder-[#64748b] focus:outline-hidden focus:border-kronos-accent w-full sm:w-64"
                 />
               </div>
             </div>
@@ -1055,7 +1061,7 @@ export default function Market({ onNavigate }) {
                     placeholder="Search stock..."
                     value={stockSearch}
                     onChange={(e) => setStockSearch(e.target.value)}
-                    className="pl-9 pr-4 py-1.5 bg-kronos-panel/50 border border-white/5 rounded-lg text-xs text-white placeholder-[#64748b] focus:outline-none focus:border-kronos-accent w-full"
+                    className="pl-9 pr-4 py-1.5 bg-kronos-panel/50 border border-white/5 rounded-lg text-xs text-white placeholder-[#64748b] focus:outline-hidden focus:border-kronos-accent w-full"
                   />
                 </div>
 
@@ -1064,7 +1070,7 @@ export default function Market({ onNavigate }) {
                   <button
                     type="button"
                     onClick={() => setIsSortOpen(prev => !prev)}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-kronos-panel/50 hover:bg-kronos-panel/50 border border-white/5 hover:border-kronos-accent/50 rounded-lg text-xs font-medium text-white transition shadow-sm"
+                    className="flex items-center gap-2 px-3 py-1.5 bg-kronos-panel/50 hover:bg-kronos-panel/50 border border-white/5 hover:border-kronos-accent/50 rounded-lg text-xs font-medium text-white transition shadow-xs"
                   >
                     <ArrowUpDown className="w-3.5 h-3.5 text-kronos-accent" />
                     <span>
@@ -1224,7 +1230,7 @@ export default function Market({ onNavigate }) {
 
                       {/* Pricing & 1-Click Sell Footer */}
                       <div className="pt-2 border-t border-white/5/50 flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5" title="average of 5 cheapest live offers">
                           <span className="text-[10px] text-kronos-dim">{t("market.plat_label")}</span>
                           <input
                             type="number"
@@ -1241,13 +1247,13 @@ export default function Market({ onNavigate }) {
                         {item.isRiven ? (
                           // Rivens cannot be listed from here (no verified auction API), so this is a plain note, not a
                           // disabled green button whose grey text was unreadable.
-                          <span data-market-riven-listing-note className="max-w-[12rem] text-right text-[11px] leading-tight text-kronos-text/80">{t("market.riven_listing_unavailable")}</span>
+                          <span data-market-riven-listing-note className="max-w-48 text-right text-[11px] leading-tight text-kronos-text/80">{t("market.riven_listing_unavailable")}</span>
                         ) : (
                         <button
                           onClick={() => handleSellStockItem(item)}
                           disabled={isListing || isListed || !canSell}
                           title={!canSell ? "Enter a price to enable selling" : undefined}
-                          className={`px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm ${
+                          className={`px-3 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-xs ${
                             isListed
                               ? "bg-emerald-500 text-black cursor-default"
                               : item.decision === "sell_plat"

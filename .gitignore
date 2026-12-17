@@ -57,6 +57,7 @@ __pycache__/
 
 # Ignore target and Cargo.lock
 src-tauri/target/
+src-tauri/target-box/
 src-tauri/Cargo.lock
 
 # C++ build artifacts
@@ -125,3 +126,22 @@ codeql-custom-queries-rust/
 tools/warframe_api.http
 scripts/resolved_nightwave_rewards.json
 *.kate-swp
+
+# Test run output and scratch work areas (disposable)
+tests/.cache/
+scratch/
+scratchwiki/
+
+# Private files: never commit secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+secrets.json
+
+# Official game data samples for the updater checks (not republished)
+tests/fixtures/updater/official-*/
+tests/fixtures/updater/bundle-*.json

@@ -1,0 +1,1185 @@
+{
+  "Alertium": {
+    "uniqueName": "/Lotus/Types/Items/MiscItems/Alertium",
+    "name": "Nitain Extract",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Nitain Extract is a special resource that can be only obtained in few ways and is required to craft many Warframe components and helmets, and some other items (such as weapons, cosmetics, modules and enhancements).",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "few ways and is required to craft many Warframe components and helmets, and some other items (such as weapons, cosmetics, modules and enhancements)"
+      },
+      {
+        "type": "mission",
+        "location": "Kuva Fortress/Dakata (Caches), Rotation C",
+        "dropType": "Nitain Extract",
+        "rarity": "Rare",
+        "chance": 0.02,
+        "region": "Kuva Fortress",
+        "nodeName": "Dakata (Caches)",
+        "node": "Dakata (Caches)",
+        "rotation": "C",
+        "source": "warframe-items",
+        "nodes": [
+          "Dakata, Kuva Fortress"
+        ],
+        "missionType": "Exterminate",
+        "rotationOrTable": "C",
+        "resourceSource": "Kuva Fortress Exterminate Resource Caches",
+        "placeLabel": "Dakata (Caches) — Kuva Fortress — Rot C — Rare"
+      },
+      {
+        "type": "mission",
+        "location": "Neptune/Halimede (Caches), Rotation C",
+        "dropType": "Nitain Extract",
+        "rarity": "Rare",
+        "chance": 0.02,
+        "region": "Neptune",
+        "nodeName": "Halimede (Caches)",
+        "node": "Halimede (Caches)",
+        "rotation": "C",
+        "source": "warframe-items",
+        "placeLabel": "Halimede (Caches) — Neptune — Rot C — Rare"
+      },
+      {
+        "type": "mission",
+        "location": "Neptune/Thalassa (Caches), Rotation C",
+        "dropType": "Nitain Extract",
+        "rarity": "Rare",
+        "chance": 0.02,
+        "region": "Neptune",
+        "nodeName": "Thalassa (Caches)",
+        "node": "Thalassa (Caches)",
+        "rotation": "C",
+        "source": "warframe-items",
+        "placeLabel": "Thalassa (Caches) — Neptune — Rot C — Rare"
+      },
+      {
+        "type": "mission",
+        "location": "Pluto/Charon (Caches), Rotation C",
+        "dropType": "Nitain Extract",
+        "rarity": "Rare",
+        "chance": 0.02,
+        "region": "Pluto",
+        "nodeName": "Charon (Caches)",
+        "node": "Charon (Caches)",
+        "rotation": "C",
+        "source": "warframe-items",
+        "placeLabel": "Charon (Caches) — Pluto — Rot C — Rare"
+      },
+      {
+        "type": "mission",
+        "location": "Pluto/Cypress (Caches), Rotation C",
+        "dropType": "Nitain Extract",
+        "rarity": "Rare",
+        "chance": 0.02,
+        "region": "Pluto",
+        "nodeName": "Cypress (Caches)",
+        "node": "Cypress (Caches)",
+        "rotation": "C",
+        "source": "warframe-items",
+        "nodes": [
+          "Rusalka, Sedna",
+          "Cypress, Pluto"
+        ],
+        "missionType": "Sabotage",
+        "rotationOrTable": "C",
+        "resourceSource": "Tier 3 Reactor Sabotage Resource Caches",
+        "placeLabel": "Cypress (Caches) — Pluto — Rot C — Rare"
+      },
+      {
+        "type": "mission",
+        "location": "Sedna/Phithale (Caches), Rotation C",
+        "dropType": "Nitain Extract",
+        "rarity": "Rare",
+        "chance": 0.02,
+        "region": "Sedna",
+        "nodeName": "Phithale (Caches)",
+        "node": "Phithale (Caches)",
+        "rotation": "C",
+        "source": "warframe-items",
+        "placeLabel": "Phithale (Caches) — Sedna — Rot C — Rare"
+      },
+      {
+        "type": "non-drop",
+        "text": "Lua Exterminate Resource Caches, C, 1x — Plato, Lua",
+        "chance": 0.0129,
+        "quantity": 1,
+        "nodes": [
+          "Plato, Lua"
+        ],
+        "missionType": "Exterminate",
+        "resourceSource": "Lua Exterminate Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Lua Exterminate Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Jupiter Exterminate Resource Caches, C, 1x — Carpo, Jupiter",
+        "chance": 0.01,
+        "quantity": 1,
+        "nodes": [
+          "Carpo, Jupiter"
+        ],
+        "missionType": "Exterminate",
+        "resourceSource": "Jupiter Exterminate Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Jupiter Exterminate Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Ghoul Purge Bounty Lvl 15-25 Final Stage, A, 1x — Plains of Eidolon/Cetus, Earth during Ghoul Purge event — Rare",
+        "chance": 0.0472,
+        "rarity": "Rare",
+        "rotation": "A",
+        "rotationOrTable": "A",
+        "bountyDropEvidence": [
+          {
+            "type": "mission",
+            "location": "Earth/Cetus (Level 15 - 25 Ghoul Bounty), Rotation A",
+            "dropType": "Nitain Extract",
+            "rarity": "Rare",
+            "chance": 0.0472,
+            "region": "Earth",
+            "nodeName": "Cetus (Level 15 - 25 Ghoul Bounty)",
+            "node": "Cetus (Level 15 - 25 Ghoul Bounty)",
+            "rotation": "A",
+            "source": "warframe-items"
+          },
+          {
+            "type": "mission",
+            "location": "Earth/Cetus (Level 15 - 25 Ghoul Bounty), Rotation A",
+            "dropType": "Nitain Extract",
+            "rarity": "Rare",
+            "chance": 0.0357,
+            "region": "Earth",
+            "nodeName": "Cetus (Level 15 - 25 Ghoul Bounty)",
+            "node": "Cetus (Level 15 - 25 Ghoul Bounty)",
+            "rotation": "A",
+            "source": "warframe-items"
+          }
+        ],
+        "quantity": 1,
+        "nodes": [
+          "Plains of Eidolon/Cetus, Earth during Ghoul Purge event"
+        ],
+        "missionType": "Ghoul Bounty",
+        "resourceSource": "Ghoul Purge Bounty Lvl 15-25 Final Stage",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Ghoul Purge Bounty Lvl 15-25 Final Stage — Rot A — Rare"
+      },
+      {
+        "type": "non-drop",
+        "text": "Ghoul Purge Bounty Lvl 40-50 Final Stage, A, 1x — Plains of Eidolon/Cetus, Earth during Ghoul Purge event — Rare",
+        "chance": 0.0472,
+        "rarity": "Rare",
+        "rotation": "A",
+        "rotationOrTable": "A",
+        "bountyDropEvidence": [
+          {
+            "type": "mission",
+            "location": "Earth/Cetus (Level 40 - 50 Ghoul Bounty), Rotation A",
+            "dropType": "Nitain Extract",
+            "rarity": "Rare",
+            "chance": 0.0472,
+            "region": "Earth",
+            "nodeName": "Cetus (Level 40 - 50 Ghoul Bounty)",
+            "node": "Cetus (Level 40 - 50 Ghoul Bounty)",
+            "rotation": "A",
+            "source": "warframe-items"
+          },
+          {
+            "type": "mission",
+            "location": "Earth/Cetus (Level 40 - 50 Ghoul Bounty), Rotation A",
+            "dropType": "Nitain Extract",
+            "rarity": "Rare",
+            "chance": 0.0357,
+            "region": "Earth",
+            "nodeName": "Cetus (Level 40 - 50 Ghoul Bounty)",
+            "node": "Cetus (Level 40 - 50 Ghoul Bounty)",
+            "rotation": "A",
+            "source": "warframe-items"
+          }
+        ],
+        "quantity": 1,
+        "nodes": [
+          "Plains of Eidolon/Cetus, Earth during Ghoul Purge event"
+        ],
+        "missionType": "Ghoul Bounty",
+        "resourceSource": "Ghoul Purge Bounty Lvl 40-50 Final Stage",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Ghoul Purge Bounty Lvl 40-50 Final Stage — Rot A — Rare"
+      },
+      {
+        "type": "non-drop",
+        "text": "Tier 2 Reactor Sabotage Resource Caches, C, 1x — Ker, Ceres",
+        "chance": 0.01,
+        "quantity": 1,
+        "nodes": [
+          "Ker, Ceres",
+          "Thon, Ceres",
+          "Adrastea, Jupiter",
+          "Calypso, Saturn"
+        ],
+        "missionType": "Sabotage",
+        "resourceSource": "Tier 2 Reactor Sabotage Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Tier 2 Reactor Sabotage Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Thon, Ceres",
+        "chance": 0.01,
+        "quantity": 1,
+        "nodes": [
+          "Ker, Ceres",
+          "Thon, Ceres",
+          "Adrastea, Jupiter",
+          "Calypso, Saturn"
+        ],
+        "missionType": "Sabotage",
+        "resourceSource": "Tier 2 Reactor Sabotage Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Tier 2 Reactor Sabotage Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Adrastea, Jupiter",
+        "chance": 0.01,
+        "quantity": 1,
+        "nodes": [
+          "Ker, Ceres",
+          "Thon, Ceres",
+          "Adrastea, Jupiter",
+          "Calypso, Saturn"
+        ],
+        "missionType": "Sabotage",
+        "resourceSource": "Tier 2 Reactor Sabotage Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Tier 2 Reactor Sabotage Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Calypso, Saturn",
+        "chance": 0.01,
+        "quantity": 1,
+        "nodes": [
+          "Ker, Ceres",
+          "Thon, Ceres",
+          "Adrastea, Jupiter",
+          "Calypso, Saturn"
+        ],
+        "missionType": "Sabotage",
+        "resourceSource": "Tier 2 Reactor Sabotage Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Tier 2 Reactor Sabotage Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Tier 1 Reactor Sabotage Resource Caches, C, 1x — Ishtar, Venus",
+        "chance": 0.0067,
+        "quantity": 1,
+        "nodes": [
+          "Ishtar, Venus",
+          "Terminus, Mercury",
+          "Gradivus, Mars"
+        ],
+        "missionType": "Sabotage",
+        "resourceSource": "Tier 1 Reactor Sabotage Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Tier 1 Reactor Sabotage Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Terminus, Mercury",
+        "chance": 0.0067,
+        "quantity": 1,
+        "nodes": [
+          "Ishtar, Venus",
+          "Terminus, Mercury",
+          "Gradivus, Mars"
+        ],
+        "missionType": "Sabotage",
+        "resourceSource": "Tier 1 Reactor Sabotage Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Tier 1 Reactor Sabotage Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Gradivus, Mars",
+        "chance": 0.0067,
+        "quantity": 1,
+        "nodes": [
+          "Ishtar, Venus",
+          "Terminus, Mercury",
+          "Gradivus, Mars"
+        ],
+        "missionType": "Sabotage",
+        "resourceSource": "Tier 1 Reactor Sabotage Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Tier 1 Reactor Sabotage Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Tier 4 Void Sabotage Resource Caches, C, 1x — Marduk, Void",
+        "chance": 0.0101,
+        "quantity": 1,
+        "nodes": [
+          "Marduk, Void"
+        ],
+        "missionType": "Sabotage",
+        "resourceSource": "Tier 4 Void Sabotage Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Tier 4 Void Sabotage Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Tier 2 Void Sabotage Resource Caches, C, 1x — Stribog, Void",
+        "chance": 0.02,
+        "quantity": 1,
+        "nodes": [
+          "Stribog, Void"
+        ],
+        "missionType": "Sabotage",
+        "resourceSource": "Tier 2 Void Sabotage Resource Caches",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Tier 2 Void Sabotage Resource Caches"
+      },
+      {
+        "type": "non-drop",
+        "text": "Primarily obtained from Nightwave Offerings for 15 per x5.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Nightwave"
+      },
+      {
+        "type": "non-drop",
+        "text": "This is an \"evergreen\" offering and is always available for purchase in unlimited quantities.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Nitain Extract"
+      },
+      {
+        "type": "non-drop",
+        "text": "0.67-2% (planet-dependent) drop chance in Resource Cache Rotation C reward (i.e.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Nitain Extract"
+      },
+      {
+        "type": "non-drop",
+        "text": "Finding all three caches) in Reactor Sabotage and Exterminate.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Nitain Extract"
+      },
+      {
+        "type": "non-drop",
+        "text": "3.57-4.72% (stage-dependent) drop chance in Cetus Bounty during a Ghoul Purge event (every few weeks).",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Nitain Extract"
+      },
+      {
+        "type": "non-drop",
+        "text": "0.129% drop chance by the Zealoid Prelate.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Nitain Extract"
+      },
+      {
+        "type": "non-drop",
+        "text": "0.129% drop chance by the Wolf of Saturn Six.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Nitain Extract"
+      },
+      {
+        "type": "non-drop",
+        "text": "Rarely available from Gift from the Lotus alerts.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Nitain Extract"
+      },
+      {
+        "type": "non-drop",
+        "text": "*Primarily obtained from Nightwave Offerings for 15 creds per x5.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Nitain_Extract)",
+        "resourceWiki": true,
+        "placeLabel": "Nightwave"
+      }
+    ]
+  },
+  "Kuva": {
+    "uniqueName": "/Lotus/Types/Items/MiscItems/Kuva",
+    "name": "Kuva",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Found at Kuva Siphon",
+        "source": "Warframe Wiki (https://wiki.warframe.com/index.php?search=Kuva)",
+        "resourceWiki": true,
+        "placeLabel": "Kuva Siphon"
+      },
+      {
+        "type": "non-drop",
+        "text": "Flood.",
+        "source": "Warframe Wiki (https://wiki.warframe.com/index.php?search=Kuva)",
+        "resourceWiki": true,
+        "placeLabel": "Kuva"
+      },
+      {
+        "type": "non-drop",
+        "text": "Survival (Kuva Fortress).",
+        "source": "Warframe Wiki (https://wiki.warframe.com/index.php?search=Kuva)",
+        "resourceWiki": true,
+        "placeLabel": "Kuva"
+      },
+      {
+        "type": "mission",
+        "location": "Demolisher Bailiff",
+        "dropType": "Kuva",
+        "rarity": "Common",
+        "chance": 1,
+        "nodeName": "Demolisher Bailiff",
+        "source": "warframe-items",
+        "placeLabel": "Demolisher Bailiff — Common"
+      },
+      {
+        "type": "mission",
+        "location": "Demolisher Heavy Gunner",
+        "dropType": "Kuva",
+        "rarity": "Common",
+        "chance": 1,
+        "nodeName": "Demolisher Heavy Gunner",
+        "source": "warframe-items",
+        "placeLabel": "Demolisher Heavy Gunner — Common"
+      },
+      {
+        "type": "mission",
+        "location": "Demolisher Kuva Guardian",
+        "dropType": "Kuva",
+        "rarity": "Common",
+        "chance": 1,
+        "nodeName": "Demolisher Kuva Guardian",
+        "source": "warframe-items",
+        "placeLabel": "Demolisher Kuva Guardian — Common"
+      },
+      {
+        "type": "mission",
+        "location": "Demolisher Nox",
+        "dropType": "Kuva",
+        "rarity": "Common",
+        "chance": 1,
+        "nodeName": "Demolisher Nox",
+        "source": "warframe-items",
+        "placeLabel": "Demolisher Nox — Common"
+      },
+      {
+        "type": "mission",
+        "location": "Kuva Fortress/Tamu (Disruption), Rotation A",
+        "dropType": "100X Kuva",
+        "rarity": "Common",
+        "chance": 1,
+        "region": "Kuva Fortress",
+        "nodeName": "Tamu (Disruption)",
+        "node": "Tamu (Disruption)",
+        "rotation": "A",
+        "source": "warframe-items",
+        "placeLabel": "Tamu (Disruption) — Kuva Fortress — Rot A — Common"
+      },
+      {
+        "type": "mission",
+        "location": "Kuva Fortress/Tamu (Disruption), Rotation B",
+        "dropType": "200X Kuva",
+        "rarity": "Common",
+        "chance": 1,
+        "region": "Kuva Fortress",
+        "nodeName": "Tamu (Disruption)",
+        "node": "Tamu (Disruption)",
+        "rotation": "B",
+        "source": "warframe-items",
+        "placeLabel": "Tamu (Disruption) — Kuva Fortress — Rot B — Common"
+      },
+      {
+        "type": "mission",
+        "location": "Steel Meridian, General",
+        "dropType": "Kuva Throne Scene",
+        "rarity": "Common",
+        "chance": 1,
+        "nodeName": "Steel Meridian, General",
+        "source": "warframe-items",
+        "placeLabel": "Steel Meridian, General — Common"
+      },
+      {
+        "type": "mission",
+        "location": "Kuva Fortress/Tamu (Disruption), Rotation C",
+        "dropType": "350X Kuva",
+        "rarity": "Common",
+        "chance": 0.95,
+        "region": "Kuva Fortress",
+        "nodeName": "Tamu (Disruption)",
+        "node": "Tamu (Disruption)",
+        "rotation": "C",
+        "source": "warframe-items",
+        "placeLabel": "Tamu (Disruption) — Kuva Fortress — Rot C — Common"
+      },
+      {
+        "type": "mission",
+        "location": "Venus/Orb Vallis (Level 30 - 50 Orb Vallis Bounty), Rotation C",
+        "dropType": "200X Kuva",
+        "rarity": "Common",
+        "chance": 0.3333,
+        "region": "Venus",
+        "nodeName": "Orb Vallis (Level 30 - 50 Orb Vallis Bounty)",
+        "node": "Orb Vallis (Level 30 - 50 Orb Vallis Bounty)",
+        "rotation": "C",
+        "source": "warframe-items",
+        "placeLabel": "Orb Vallis (Level 30 - 50 Orb Vallis Bounty) — Venus — Rot C — Common"
+      },
+      {
+        "type": "mission",
+        "location": "Earth/Cetus (Level 30 - 50 Cetus Bounty), Rotation C",
+        "dropType": "100X Kuva",
+        "rarity": "Uncommon",
+        "chance": 0.2759,
+        "region": "Earth",
+        "nodeName": "Cetus (Level 30 - 50 Cetus Bounty)",
+        "node": "Cetus (Level 30 - 50 Cetus Bounty)",
+        "rotation": "C",
+        "source": "warframe-items",
+        "placeLabel": "Cetus (Level 30 - 50 Cetus Bounty) — Earth — Rot C — Uncommon"
+      },
+      {
+        "type": "non-drop",
+        "text": "Sold by Nightcap at Rank 3 (Seeker) for 75 Fergolyte.",
+        "source": "Warframe Wiki (Nightcap Wares) + DE ExportVendors"
+      }
+    ]
+  },
+  "OrokinCatalyst": {
+    "uniqueName": "/Lotus/Types/Items/MiscItems/OrokinCatalyst",
+    "name": "Orokin Catalyst",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Purchased from the Market for 20 Platinum",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Market"
+      },
+      {
+        "type": "mission",
+        "rarity": "Rare",
+        "chance": 0.025,
+        "source": "drops.wf",
+        "placeLabel": "Orokin Catalyst"
+      },
+      {
+        "type": "mission",
+        "objectiveName": "The Descendia: Rare Rewards (Steel Path)",
+        "rotation": "",
+        "rarity": "Uncommon",
+        "chance": 0.1936,
+        "source": "drops.wf",
+        "placeLabel": "The Descendia: Rare Rewards (Steel Path) — Uncommon"
+      },
+      {
+        "type": "mission",
+        "sourceName": "Void Surplus",
+        "rarity": "Uncommon",
+        "chance": 0.08,
+        "source": "drops.wf",
+        "placeLabel": "Void Surplus — Uncommon"
+      },
+      {
+        "type": "non-drop",
+        "text": "Nightwave Offerings for 75 creds and certain Nightwave rank rewards.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Nightwave"
+      },
+      {
+        "type": "non-drop",
+        "text": "Fomorian Sabotage and Razorback Armada events.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Orokin Catalyst"
+      },
+      {
+        "type": "non-drop",
+        "text": "First Eris Junction task.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Orokin Catalyst"
+      },
+      {
+        "type": "non-drop",
+        "text": "Sorties (2.5% chance), Archon Hunts (2.5% chance), Invasion battle pay (0.5% chance), and Baro Ki'Teer's Void Surplus offering (8% chance).",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Archon Hunts"
+      },
+      {
+        "type": "non-drop",
+        "text": "Daily Tribute (Days 50, 150, 250, etc.).",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Daily Tribute"
+      },
+      {
+        "type": "non-drop",
+        "text": "Sometimes purchasable from Acrithis's shop for 20 Pathos Clamps",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Orokin Catalyst"
+      },
+      {
+        "type": "non-drop",
+        "text": "Rewarded from completing Infernum 21 of The Steel Path The Descendia, Gift of the Lotus alerts, and Tactical Alert rewards.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Infernum 21 of The Steel Path The Descendia, Gift of the Lotus alerts, and Tactical Alert rewards"
+      }
+    ]
+  },
+  "OrokinCatalystBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/Components/OrokinCatalystBlueprint",
+    "name": "Orokin Catalyst",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Purchased from the Market for 20 Platinum",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Market"
+      },
+      {
+        "type": "mission",
+        "rarity": "Rare",
+        "chance": 0.025,
+        "source": "drops.wf",
+        "placeLabel": "Orokin Catalyst"
+      },
+      {
+        "type": "mission",
+        "objectiveName": "The Descendia: Rare Rewards (Steel Path)",
+        "rotation": "",
+        "rarity": "Uncommon",
+        "chance": 0.1936,
+        "source": "drops.wf",
+        "placeLabel": "The Descendia: Rare Rewards (Steel Path) — Uncommon"
+      },
+      {
+        "type": "mission",
+        "sourceName": "Void Surplus",
+        "rarity": "Uncommon",
+        "chance": 0.08,
+        "source": "drops.wf",
+        "placeLabel": "Void Surplus — Uncommon"
+      },
+      {
+        "type": "non-drop",
+        "text": "Nightwave Offerings for 75 creds and certain Nightwave rank rewards.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Nightwave"
+      },
+      {
+        "type": "non-drop",
+        "text": "Fomorian Sabotage and Razorback Armada events.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Orokin Catalyst"
+      },
+      {
+        "type": "non-drop",
+        "text": "First Eris Junction task.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Orokin Catalyst"
+      },
+      {
+        "type": "non-drop",
+        "text": "Sorties (2.5% chance), Archon Hunts (2.5% chance), Invasion battle pay (0.5% chance), and Baro Ki'Teer's Void Surplus offering (8% chance).",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Archon Hunts"
+      },
+      {
+        "type": "non-drop",
+        "text": "Daily Tribute (Days 50, 150, 250, etc.).",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Daily Tribute"
+      },
+      {
+        "type": "non-drop",
+        "text": "Sometimes purchasable from Acrithis's shop for 20 Pathos Clamps",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Orokin Catalyst"
+      },
+      {
+        "type": "non-drop",
+        "text": "Rewarded from completing Infernum 21 of The Steel Path The Descendia, Gift of the Lotus alerts, and Tactical Alert rewards.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Catalyst)",
+        "resourceWiki": true,
+        "placeLabel": "Infernum 21 of The Steel Path The Descendia, Gift of the Lotus alerts, and Tactical Alert rewards"
+      }
+    ]
+  },
+  "OrokinReactor": {
+    "uniqueName": "/Lotus/Types/Items/MiscItems/OrokinReactor",
+    "name": "Orokin Reactor",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Purchased from the Market for 20 Platinum",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Market"
+      },
+      {
+        "type": "mission",
+        "rarity": "Rare",
+        "chance": 0.025,
+        "source": "drops.wf",
+        "placeLabel": "Orokin Reactor"
+      },
+      {
+        "type": "mission",
+        "objectiveName": "The Descendia: Rare Rewards (Steel Path)",
+        "rotation": "",
+        "rarity": "Uncommon",
+        "chance": 0.1936,
+        "source": "drops.wf",
+        "placeLabel": "The Descendia: Rare Rewards (Steel Path) — Uncommon"
+      },
+      {
+        "type": "mission",
+        "sourceName": "Void Surplus",
+        "rarity": "Uncommon",
+        "chance": 0.08,
+        "source": "drops.wf",
+        "placeLabel": "Void Surplus — Uncommon"
+      },
+      {
+        "type": "non-drop",
+        "text": "Nightwave Offerings for 75 creds and certain Nightwave rank rewards.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Nightwave"
+      },
+      {
+        "type": "non-drop",
+        "text": "Sorties (2.5% chance), Archon Hunts (2.5% chance), Invasion battle pay (0.5% chance), and Baro Ki'Teer's Void Surplus offering (8% chance).",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Archon Hunts"
+      },
+      {
+        "type": "non-drop",
+        "text": "Daily Tribute (Days 50, 150, 250, etc.).",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Daily Tribute"
+      },
+      {
+        "type": "non-drop",
+        "text": "Sometimes purchasable from Acrithis's shop for 20 Pathos Clamps",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Orokin Reactor"
+      },
+      {
+        "type": "non-drop",
+        "text": "Rewarded from completing Infernum 21 of The Steel Path The Descendia, Gift of the Lotus alerts, and Tactical Alert rewards.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Infernum 21 of The Steel Path The Descendia, Gift of the Lotus alerts, and Tactical Alert rewards"
+      }
+    ]
+  },
+  "OrokinReactorBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/Components/OrokinReactorBlueprint",
+    "name": "Orokin Reactor",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Purchased from the Market for 20 Platinum",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Market"
+      },
+      {
+        "type": "mission",
+        "rarity": "Rare",
+        "chance": 0.025,
+        "source": "drops.wf",
+        "placeLabel": "Orokin Reactor"
+      },
+      {
+        "type": "mission",
+        "objectiveName": "The Descendia: Rare Rewards (Steel Path)",
+        "rotation": "",
+        "rarity": "Uncommon",
+        "chance": 0.1936,
+        "source": "drops.wf",
+        "placeLabel": "The Descendia: Rare Rewards (Steel Path) — Uncommon"
+      },
+      {
+        "type": "mission",
+        "sourceName": "Void Surplus",
+        "rarity": "Uncommon",
+        "chance": 0.08,
+        "source": "drops.wf",
+        "placeLabel": "Void Surplus — Uncommon"
+      },
+      {
+        "type": "non-drop",
+        "text": "Nightwave Offerings for 75 creds and certain Nightwave rank rewards.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Nightwave"
+      },
+      {
+        "type": "non-drop",
+        "text": "Sorties (2.5% chance), Archon Hunts (2.5% chance), Invasion battle pay (0.5% chance), and Baro Ki'Teer's Void Surplus offering (8% chance).",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Archon Hunts"
+      },
+      {
+        "type": "non-drop",
+        "text": "Daily Tribute (Days 50, 150, 250, etc.).",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Daily Tribute"
+      },
+      {
+        "type": "non-drop",
+        "text": "Sometimes purchasable from Acrithis's shop for 20 Pathos Clamps",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Orokin Reactor"
+      },
+      {
+        "type": "non-drop",
+        "text": "Rewarded from completing Infernum 21 of The Steel Path The Descendia, Gift of the Lotus alerts, and Tactical Alert rewards.",
+        "section": "Acquisition",
+        "source": "Warframe Wiki (https://wiki.warframe.com/w/Orokin_Reactor)",
+        "resourceWiki": true,
+        "placeLabel": "Infernum 21 of The Steel Path The Descendia, Gift of the Lotus alerts, and Tactical Alert rewards"
+      }
+    ]
+  },
+  "TrapperChassisBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisBlueprint",
+    "name": "Vauban Chassis",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Blueprint sold by Nightwave for 25 Nora's Mix Vol. 6 Cred.",
+        "source": "Warframe Wiki",
+        "placeLabel": "Nightwave"
+      }
+    ]
+  },
+  "TrapperChassisComponent": {
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisComponent",
+    "name": "Vauban Chassis",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Blueprint sold by Nightwave.",
+        "source": "Warframe Wiki",
+        "placeLabel": "Nightwave"
+      }
+    ]
+  },
+  "TrapperHelmetBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetBlueprint",
+    "name": "Vauban Neuroptics",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Blueprint sold by Nightwave for 25 Nora's Mix Vol. 6 Cred.",
+        "source": "Warframe Wiki",
+        "placeLabel": "Nightwave"
+      }
+    ]
+  },
+  "TrapperHelmetComponent": {
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetComponent",
+    "name": "Vauban Neuroptics",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Blueprint sold by Nightwave.",
+        "source": "Warframe Wiki",
+        "placeLabel": "Nightwave"
+      }
+    ]
+  },
+  "TrapperSystemsBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsBlueprint",
+    "name": "Vauban Systems",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Blueprint sold by Nightwave for 25 Nora's Mix Vol. 6 Cred.",
+        "source": "Warframe Wiki",
+        "placeLabel": "Nightwave"
+      }
+    ]
+  },
+  "TrapperSystemsComponent": {
+    "uniqueName": "/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsComponent",
+    "name": "Vauban Systems",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Blueprint sold by Nightwave.",
+        "source": "Warframe Wiki",
+        "placeLabel": "Nightwave"
+      }
+    ]
+  },
+  "NoraShipBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
+    "name": "Nightwave",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Listed by Nora Nightwave Cred offerings.",
+        "priceClause": " for 35 Amir's Shockwave Cred",
+        "fixedPrice": "35x Amir's Shockwave Cred",
+        "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Events/RadioLegionIntermission16VendorManifest",
+        "placeLabel": "Nightwave"
+      },
+      {
+        "type": "non-drop",
+        "text": "Price listed in the export: 35x Amir's Shockwave Cred.",
+        "priceClause": " for 35 Amir's Shockwave Cred",
+        "fixedPrice": "35x Amir's Shockwave Cred",
+        "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Events/RadioLegionIntermission16VendorManifest",
+        "placeLabel": "Nightwave"
+      }
+    ]
+  },
+  "NoraShip": {
+    "uniqueName": "/Lotus/Types/Items/Ships/NoraShip",
+    "name": "Nightwave",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Building requires the Landing Craft Foundry Segment.",
+        "source": "Warframe Wiki exact Nightwave (Landing Craft) acquisition section",
+        "placeLabel": "Nightwave"
+      }
+    ]
+  },
+  "NoraShipAvionicsBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
+    "name": "Nightwave Avionics",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Listed by Nora Nightwave Cred offerings.",
+        "priceClause": " for 35 Amir's Shockwave Cred",
+        "fixedPrice": "35x Amir's Shockwave Cred",
+        "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Events/RadioLegionIntermission16VendorManifest",
+        "placeLabel": "Nightwave"
+      },
+      {
+        "type": "non-drop",
+        "text": "Price listed in the export: 35x Amir's Shockwave Cred.",
+        "priceClause": " for 35 Amir's Shockwave Cred",
+        "fixedPrice": "35x Amir's Shockwave Cred",
+        "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Events/RadioLegionIntermission16VendorManifest",
+        "placeLabel": "Nightwave Avionics"
+      }
+    ]
+  },
+  "NoraShipAvionicsComponent": {
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsComponent",
+    "name": "Nightwave Avionics",
+    "rows": [
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Built in the Foundry from a blueprint.",
+        "placeLabel": "Nightwave Avionics"
+      },
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Build cost: 15,000 Credits.",
+        "placeLabel": "Nightwave Avionics"
+      },
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Rush: 25 Platinum.",
+        "placeLabel": "Nightwave Avionics"
+      },
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Components: 11000x Nano Spores, 4800x Plastids, 6x Neural Sensors, 8x Control Module.",
+        "placeLabel": "Nightwave Avionics"
+      }
+    ]
+  },
+  "NoraShipEnginesBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesBlueprint",
+    "name": "Nightwave Engines",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Listed by Nora Nightwave Cred offerings.",
+        "priceClause": " for 35 Amir's Shockwave Cred",
+        "fixedPrice": "35x Amir's Shockwave Cred",
+        "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Events/RadioLegionIntermission16VendorManifest",
+        "placeLabel": "Nightwave"
+      },
+      {
+        "type": "non-drop",
+        "text": "Price listed in the export: 35x Amir's Shockwave Cred.",
+        "priceClause": " for 35 Amir's Shockwave Cred",
+        "fixedPrice": "35x Amir's Shockwave Cred",
+        "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Events/RadioLegionIntermission16VendorManifest",
+        "placeLabel": "Nightwave Engines"
+      }
+    ]
+  },
+  "NoraShipEnginesComponent": {
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipEnginesComponent",
+    "name": "Nightwave Engines",
+    "rows": [
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Built in the Foundry from a blueprint.",
+        "placeLabel": "Nightwave Engines"
+      },
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Build cost: 15,000 Credits.",
+        "placeLabel": "Nightwave Engines"
+      },
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Rush: 25 Platinum.",
+        "placeLabel": "Nightwave Engines"
+      },
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Components: 7500x Polymer Bundle, 7500x Ferrite, 5200x Rubedo, 3x Argon Crystal.",
+        "placeLabel": "Components: 7500x Polymer Bundle"
+      }
+    ]
+  },
+  "NoraShipFuselageBlueprint": {
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageBlueprint",
+    "name": "Nightwave Fuselage",
+    "rows": [
+      {
+        "type": "non-drop",
+        "text": "Listed by Nora Nightwave Cred offerings.",
+        "priceClause": " for 35 Amir's Shockwave Cred",
+        "fixedPrice": "35x Amir's Shockwave Cred",
+        "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Events/RadioLegionIntermission16VendorManifest",
+        "placeLabel": "Nightwave"
+      },
+      {
+        "type": "non-drop",
+        "text": "Price listed in the export: 35x Amir's Shockwave Cred.",
+        "priceClause": " for 35 Amir's Shockwave Cred",
+        "fixedPrice": "35x Amir's Shockwave Cred",
+        "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Events/RadioLegionIntermission16VendorManifest",
+        "placeLabel": "Nightwave Fuselage"
+      }
+    ]
+  },
+  "NoraShipFuselageComponent": {
+    "uniqueName": "/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipFuselageComponent",
+    "name": "Nightwave Fuselage",
+    "rows": [
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Built in the Foundry from a blueprint.",
+        "placeLabel": "Nightwave Fuselage"
+      },
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Build cost: 15,000 Credits.",
+        "placeLabel": "Nightwave Fuselage"
+      },
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Rush: 25 Platinum.",
+        "placeLabel": "Nightwave Fuselage"
+      },
+      {
+        "type": "non-drop",
+        "source": "DE export",
+        "text": "Components: 9000x Salvage, 1800x Oxium, 4500x Circuits, 10x Morphics.",
+        "placeLabel": "Nightwave Fuselage"
+      }
+    ]
+  }
+}

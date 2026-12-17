@@ -43,10 +43,10 @@ export default function RelicPickerOverlay() {
 
     subs.push(listen('relic-picker-data', (e) => {
       const data = e.payload
-      // Empty arrays are truthy: a player with no relics of the fissure's era
-      // yields ducat_top/plat_top/need_top (or by_era) present but empty, which
-      // would render an opaque overlay with nothing but column headings.
-      if (data?.ducat_top?.length || data?.plat_top?.length || data?.need_top?.length || data?.by_era?.length) {
+      // Empty arrays are truthy: a player with no owned relics yields by_era
+      // present but empty, which would render an opaque overlay with nothing
+      // but column headings.
+      if (data?.by_era?.length) {
         setRelics(data)
         showWindow(true)
       } else {
@@ -66,7 +66,7 @@ export default function RelicPickerOverlay() {
   }, [])
 
   useEffect(() => {
-    if (!relics || relics.by_era || !knownEraContainerRef.current) return
+    if (!relics || !knownEraContainerRef.current) return
     const resize = () => {
       const height = Math.max(40, Math.ceil(knownEraContainerRef.current.scrollHeight))
       invoke('resize_overlay_window', {
@@ -79,35 +79,15 @@ export default function RelicPickerOverlay() {
     return () => cancelAnimationFrame(frame)
   }, [relics])
 
-  if (!relics) return null
+  // The flat "Top Ducat / Top Plat / Top Need" lists were removed on
+  // 2026-11-14 (owner order, TASK-120): they never said which part was
+  // missing. Every opening now shows this one table.
+  if (!relics?.by_era) return null
 
-  // Known single era (in-mission or a confirmed non-endless fissure): the
-  // existing flat top-5-per-metric view, already filtered to one era.
-  if (!relics.by_era) {
-    const eraSuffix = relics.era ? ` (${relics.era})` : ''
-    return (
-      <div ref={knownEraContainerRef} className="w-full min-h-0 bg-zinc-900 flex flex-col">
-        <div className="p-4">
-          <div className="w-full">
-            <div className="flex gap-3">
-              <Column items={relics.ducat_top} title={t('relic_picker.top_ducat_ev', { eraSuffix })} accent="text-amber-400" valueKey="evDucats" suffix="" />
-              <Column items={relics.plat_top} title={t('relic_picker.top_plat_ev', { eraSuffix })} accent="text-blue-400" valueKey="evPlat" suffix="p" />
-              {relics.need_top &&
-                <Column items={relics.need_top} title={t('relic_picker.top_need_ev', { eraSuffix })} accent="text-green-400" valueKey="evDucatsNeed" suffix="" />
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  // Era unknown pre-mission (or Omnia): one compact row per era, no
-  // scrolling, instead of a flat list mixing every era together - the era
-  // genuinely can't be detected before the mission starts.
+  // One compact row per era, no scrolling.
   return (
-    <div className="w-full h-full bg-zinc-900 flex flex-col">
-      <div className="flex-1 flex items-center justify-center p-4">
+    <div ref={knownEraContainerRef} className="w-full min-h-0 bg-zinc-900 flex flex-col">
+      <div className="p-4">
         <div className="w-full max-w-xl mx-auto rounded-2xl border border-white/10 bg-black/40 p-5">
           <div className="flex items-center gap-2 mb-1">
             <span className="w-2 h-2 rounded-full bg-kronos-accent-secondary shadow-[0_0_8px_rgba(185,147,84,0.7)]" />
@@ -148,37 +128,11 @@ export default function RelicPickerOverlay() {
 
 function EraCell({ item, valueClass, value }) {
   return (
-    <div className="rounded-lg bg-white/[0.03] border border-white/5 px-2 py-2 text-center">
+    <div className="rounded-lg bg-white/3 border border-white/5 px-2 py-2 text-center">
       <div className="text-sm font-bold text-white truncate">{item ? item.name : '—'}</div>
       {value != null &&
         <div className={`text-xs font-bold ${valueClass} mt-0.5`}>{value}</div>
       }
-    </div>
-  )
-}
-
-function Column({ items, title, accent, valueKey, suffix }) {
-  return (
-    <div className="flex-1 min-w-0">
-      <div className={`text-[11px] font-black uppercase tracking-widest text-center mb-1.5 ${accent}`}>
-        {title}
-      </div>
-      <div className="flex flex-col gap-1">
-        {items?.map((item, i) => (
-          <div
-            key={item.name}
-            className="flex items-start justify-between gap-1.5 px-2.5 py-1.5 rounded bg-black/40 border border-white/5"
-          >
-            <div className="flex items-start gap-1.5 min-w-0 flex-1">
-              <span className="text-[10px] font-black text-kronos-dim w-3 flex-shrink-0 leading-tight pt-px">{i + 1}.</span>
-              <span className="text-[13px] font-bold text-white leading-tight break-words">{item.name}</span>
-            </div>
-            <span className={`text-[11px] font-black flex-shrink-0 leading-tight pt-px ${accent}`}>
-              {item[valueKey]}{suffix}
-            </span>
-          </div>
-        ))}
-      </div>
     </div>
   )
 }

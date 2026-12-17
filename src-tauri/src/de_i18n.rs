@@ -26,6 +26,22 @@ pub const DE_LOCALE_CATEGORIES: &[&str] = &[
     "ExportSortieRewards",
 ];
 
+pub(crate) const DE_ENGLISH_EXTRA_CATEGORIES: &[&str] = &[
+    "ExportDrones",
+    "ExportFusionBundles",
+    "ExportSortieRewards",
+];
+
+fn categories_for_locale(locale: &str) -> Result<&'static [&'static str], String> {
+    if locale == "en" {
+        Ok(DE_ENGLISH_EXTRA_CATEGORIES)
+    } else if DE_LOCALES.contains(&locale) {
+        Ok(DE_LOCALE_CATEGORIES)
+    } else {
+        Err(format!("unsupported DE locale {}", locale))
+    }
+}
+
 fn count_records(value: &Value, category: &str) -> usize {
     if let Some(records) = value.as_array() {
         return records.len();
@@ -66,23 +82,54 @@ async fn fetch_json(client: &Client, url: &str) -> Result<Value, String> {
     serde_json::from_slice(&bytes).map_err(|e| format!("invalid JSON from {}: {}", url, e))
 }
 
+async fn refresh_category(
+    client: &Client,
+    de_dir: &Path,
+    category: &str,
+    locale: &str,
+    index_text: &str,
+    force: bool,
+) -> Result<bool, String> {
+    let destination = de_dir.join(format!("{}_{}.json", category, locale));
+    if !force && destination.exists() && crate::file_age_secs(&destination) <= 86_400 {
+        return Ok(false);
+    }
+    let manifest_line = index_target(category, locale, index_text)?;
+    tokio::time::sleep(Duration::from_secs(1)).await;
+    let url = format!("{}/Manifest/{}", DE_BASE, manifest_line);
+    let value = fetch_json(client, &url).await?;
+    let count = count_records(&value, category);
+    if count < 1 {
+        return Err(format!("{} has no records", category));
+    }
+    if let Ok(previous_bytes) = std::fs::read(&destination) {
+        if let Ok(previous) = serde_json::from_slice::<Value>(&previous_bytes) {
+            let previous_count = count_records(&previous, category);
+            if previous_count > 0 && count * 100 < previous_count * 80 {
+                return Err(format!(
+                    "{} count collapsed from {} to {}",
+                    category, previous_count, count
+                ));
+            }
+        }
+    }
+    crate::write_export_json_atomic(&destination, &value)?;
+    Ok(true)
+}
+
 /// Refreshes literal DE PublicExport localization tables. A failed category
-/// never removes its previous good file; callers treat all failures as non-fatal.
+/// never removes its previous good file or stops the remaining categories;
+/// callers treat all failures as non-fatal.
 pub async fn refresh_de_locale(
     client: &Client,
     export_dir: &Path,
     locale: &str,
     force: bool,
 ) -> Result<u32, String> {
-    if locale == "en" {
-        return Ok(0);
-    }
-    if !DE_LOCALES.contains(&locale) {
-        return Err(format!("unsupported DE locale {}", locale));
-    }
+    let categories = categories_for_locale(locale)?;
     let de_dir = export_dir.join("de");
     let needs_index = force
-        || DE_LOCALE_CATEGORIES.iter().any(|category| {
+        || categories.iter().any(|category| {
             let path = de_dir.join(format!("{}_{}.json", category, locale));
             !path.exists() || crate::file_age_secs(&path) > 86_400
         });
@@ -103,35 +150,41 @@ pub async fn refresh_de_locale(
             index_response.status()
         ));
     }
+    let (index_status, index_content_type) = crate::response_meta(&index_response);
     let index_bytes = index_response.bytes().await.map_err(|e| e.to_string())?;
-    let index_text = crate::decompress_lzma(&index_bytes)?;
+    let index_text = crate::decompress_index_logged("DE locale index", index_status, index_content_type.as_deref(), &index_bytes)?;
     let mut updated = 0u32;
-    for category in DE_LOCALE_CATEGORIES {
-        let destination = de_dir.join(format!("{}_{}.json", category, locale));
-        if !force && destination.exists() && crate::file_age_secs(&destination) <= 86_400 {
-            continue;
+    let mut failures = Vec::new();
+    for category in categories {
+        match refresh_category(client, &de_dir, category, locale, &index_text, force).await {
+            Ok(true) => updated += 1,
+            Ok(false) => {}
+            Err(e) => failures.push(format!("{}_{}: {}", category, locale, e)),
         }
-        let manifest_line = index_target(category, locale, &index_text)?;
-        tokio::time::sleep(Duration::from_secs(1)).await;
-        let url = format!("{}/Manifest/{}", DE_BASE, manifest_line);
-        let value = fetch_json(client, &url).await?;
-        let count = count_records(&value, category);
-        if count < 1 {
-            return Err(format!("{} has no records", category));
-        }
-        if let Ok(previous_bytes) = std::fs::read(&destination) {
-            if let Ok(previous) = serde_json::from_slice::<Value>(&previous_bytes) {
-                let previous_count = count_records(&previous, category);
-                if previous_count > 0 && count * 100 < previous_count * 80 {
-                    return Err(format!(
-                        "{} count collapsed from {} to {}",
-                        category, previous_count, count
-                    ));
-                }
-            }
-        }
-        crate::write_export_json_atomic(&destination, &value)?;
-        updated += 1;
     }
-    Ok(updated)
+    if failures.is_empty() {
+        Ok(updated)
+    } else {
+        Err(failures.join("; "))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn english_refresh_selects_only_the_three_extra_files() {
+        assert_eq!(categories_for_locale("en").unwrap(), &[
+            "ExportDrones", "ExportFusionBundles", "ExportSortieRewards"
+        ]);
+    }
+
+    #[test]
+    fn other_locales_keep_their_existing_categories() {
+        for locale in DE_LOCALES {
+            assert_eq!(categories_for_locale(locale).unwrap(), DE_LOCALE_CATEGORIES);
+        }
+        assert!(categories_for_locale("invalid").is_err());
+    }
 }

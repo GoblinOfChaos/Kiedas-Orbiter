@@ -1,64 +1,19 @@
 import { useState } from 'react';
-import { resolveBlueprintOrigin } from '../lib/acquisitionData';
-import { buildBlueprintAcquisitionRows } from '../lib/relicSources';
-import { ACQUISITION_MODEL_RELICS, replaceRelicRows } from '../lib/acquisitionModel/relicRows';
-
-function blueprintWord(t) {
-  return String(t('acquisition_drawer.blueprint_label') || 'Blueprint').replace(/[：:]\s*$/, '').trim();
-}
-
-function sourceRowsWithUniqueLabels(rows, getSourceLabel, t) {
-  const seen = new Set();
-  const unique = [];
-  for (const row of rows) {
-    if (row?.type?.endsWith('-group')) {
-      const children = sourceRowsWithUniqueLabels(row.sources || [], getSourceLabel, t);
-      unique.push({ ...row, sources: children });
-      continue;
-    }
-    const label = getSourceLabel(row, t);
-    const identity = `${label}|${row?.chance ?? ''}`;
-    if (!label || seen.has(identity)) continue;
-    seen.add(identity);
-    unique.push(row);
-  }
-  return unique;
-}
+export { sourceRowsWithUniqueLabels } from '../lib/acquisitionDrawerContract';
 
 function sourceRowKey(row, index) {
   return `${row?.type || 'source'}-${row?.location || row?.relicName || row?.text || index}`;
 }
 
 export default function BlueprintAcquisitionBox({
-  displayName,
-  recipe,
-  dropIndex,
-  fallbackDrops,
-  rarityIndex,
+  blueprint,
   t,
   getSourceLabel,
   formatChance,
-  originSources = [],
-  relicModelContext = null,
   variant = 'preview',
 }) {
   const [expandedGroups, setExpandedGroups] = useState({});
-  if (!recipe?.blueprintUniqueName) return null;
-
-  const blueprintOrigin = resolveBlueprintOrigin(displayName, recipe);
-  const rows = buildBlueprintAcquisitionRows(
-    displayName,
-    recipe,
-    dropIndex,
-    fallbackDrops,
-    rarityIndex,
-    blueprintOrigin,
-    originSources,
-  );
-  const modelRows = ACQUISITION_MODEL_RELICS
-    ? replaceRelicRows(recipe.blueprintUniqueName, rows, relicModelContext || {}, { t })
-    : rows;
-  const sourceRows = sourceRowsWithUniqueLabels(modelRows, getSourceLabel, t);
+  const sourceRows = blueprint?.rows || [];
   if (sourceRows.length === 0) return null;
 
   const preview = variant === 'preview';
@@ -74,7 +29,7 @@ export default function BlueprintAcquisitionBox({
   const rowClassName = preview
     ? 'preview-acq-ingredient-source-row'
     : 'flex items-start justify-between gap-2 text-[11px] text-kronos-dim';
-  const textClassName = preview ? undefined : 'whitespace-normal break-words';
+  const textClassName = preview ? undefined : 'whitespace-normal wrap-break-word';
   const chanceClassName = preview ? 'preview-acq-chance-sm' : 'shrink-0 font-black text-kronos-accent';
   const renderRow = (row, index, groupKey = '') => {
     const key = `${groupKey}${sourceRowKey(row, index)}`;
@@ -106,7 +61,7 @@ export default function BlueprintAcquisitionBox({
   return (
     <div className={boxClassName} data-blueprint-box="true">
       <div className={headingClassName}>
-        <span data-blueprint-heading="true">{`1x ${displayName} ${blueprintWord(t)}`}</span>
+        <span data-blueprint-heading="true">{blueprint.heading}</span>
       </div>
       <div className={sourcesClassName}>
         {sourceRows.map((row, index) => renderRow(row, index))}
@@ -115,4 +70,3 @@ export default function BlueprintAcquisitionBox({
   );
 }
 
-export { sourceRowsWithUniqueLabels };

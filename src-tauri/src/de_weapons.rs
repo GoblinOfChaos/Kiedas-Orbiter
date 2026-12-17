@@ -5,31 +5,17 @@ use std::time::Duration;
 
 const INDEX_URL: &str = "https://origin.warframe.com/PublicExport/index_en.txt.lzma";
 const MANIFEST_BASE: &str = "https://content.warframe.com/PublicExport/Manifest";
-const MERGE_FIELDS: &[&str] = &[
-    "codexSecret", "damagePerShot", "totalDamage", "criticalChance", "criticalMultiplier",
-    "procChance", "fireRate", "masteryReq", "productCategory", "slot", "accuracy",
-    "omegaAttenuation", "primeOmegaAttenuation", "noise", "trigger", "magazineSize",
-    "reloadTime", "multishot", "blockingAngle", "comboDuration", "followThrough",
-    "heavyAttackDamage", "heavySlamAttack", "heavySlamRadialDamage", "heavySlamRadius",
-    "range", "sentinel", "slamAttack", "slamRadialDamage", "slamRadius", "slideAttack",
-    "windUp", "excludeFromCodex", "maxLevelCap", "name", "description",
-];
-const ADAPTER_FIELDS: &[&str] = &[
-    "uniqueName", "name", "description", "codexSecret", "damagePerShot", "totalDamage",
-    "criticalChance", "criticalMultiplier", "procChance", "fireRate", "masteryReq",
-    "productCategory", "slot", "accuracy", "omegaAttenuation", "primeOmegaAttenuation",
-    "noise", "trigger", "magazineSize", "reloadTime", "multishot", "blockingAngle",
-    "comboDuration", "followThrough", "heavyAttackDamage", "heavySlamAttack",
-    "heavySlamRadialDamage", "heavySlamRadius", "range", "sentinel", "slamAttack",
-    "slamRadialDamage", "slamRadius", "slideAttack", "windUp", "excludeFromCodex",
-    "maxLevelCap",
-];
-
 #[derive(Debug, Default)]
 pub struct MergeSummary { pub mirror: usize, pub de: usize, pub merged: usize, pub changed: usize, pub added: usize, pub mirror_only: usize }
 
 fn records(value: &Value) -> Vec<(String, Value)> {
-    let source = value.get("ExportWeapons").unwrap_or(value);
+    if value.get("ExportWeapons").is_some() || value.get("ExportRailjackWeapons").is_some() {
+        return ["ExportWeapons", "ExportRailjackWeapons"].iter()
+            .filter_map(|key| value.get(*key))
+            .flat_map(records)
+            .collect();
+    }
+    let source = value;
     if let Some(array) = source.as_array() {
         return array.iter().filter_map(|record| Some((record.get("uniqueName")?.as_str()?.to_owned(), record.clone()))).collect();
     }
@@ -44,7 +30,7 @@ fn map_records(value: &Value) -> BTreeMap<String, Map<String, Value>> {
 }
 
 fn adapted_record(raw: &Map<String, Value>) -> Map<String, Value> {
-    ADAPTER_FIELDS.iter().filter_map(|field| raw.get(*field).map(|value| ((*field).to_owned(), normalize_numbers(value)))).collect()
+    raw.iter().map(|(field, value)| (field.clone(), normalize_numbers(value))).collect()
 }
 
 fn rounded_number(value: &Value) -> Value {
@@ -80,12 +66,12 @@ pub fn merge_weapons(mirror_export: &Value, de_export: &Value) -> (Value, MergeS
             (Some(mirror_record), Some(de_record)) => {
                 let mut result = mirror_record.clone();
                 let mut changed = false;
-                for field in MERGE_FIELDS {
-                    let Some(value) = de_record.get(*field) else { continue };
+                for (field, value) in de_record {
+                    if field == "uniqueName" { continue; }
                     let value = normalize_numbers(value);
-                    let mirror_value = result.get(*field).map(normalize_numbers);
+                    let mirror_value = result.get(field).map(normalize_numbers);
                     if mirror_value.as_ref() != Some(&value) { changed = true; }
-                    result.insert((*field).into(), value);
+                    result.insert(field.clone(), value);
                 }
                 if changed { summary.changed += 1; }
                 merged.insert(unique_name, Value::Object(ordered_record(result)));
@@ -101,6 +87,18 @@ pub fn merge_weapons(mirror_export: &Value, de_export: &Value) -> (Value, MergeS
 mod tests {
     use super::{merge_weapons, normalize_numbers, rounded_number};
     use serde_json::json;
+
+    #[test]
+    fn accepts_new_official_fields_and_keeps_mirror_extras() {
+        let mirror = json!({"/a": {"uniqueName":"/a", "newStat":1, "icon":"mirror"}, "/mirror": {"uniqueName":"/mirror"}});
+        let de = json!({"ExportWeapons":[{"uniqueName":"/a", "newStat":2, "newList":[1,2]}, {"uniqueName":"/de", "newStat":3}]});
+        let (merged, _) = merge_weapons(&mirror, &de);
+        assert_eq!(merged["/a"]["newStat"], 2);
+        assert_eq!(merged["/a"]["newList"], json!([1,2]));
+        assert_eq!(merged["/a"]["icon"], "mirror");
+        assert_eq!(merged["/de"]["newStat"], 3);
+        assert!(merged.get("/mirror").is_some());
+    }
 
     #[test]
     fn rounds_scalars_and_preserves_integer_numbers() {
@@ -122,6 +120,34 @@ mod tests {
         assert_eq!(merged["/a"]["name"], "English");
         assert_eq!(merged["/a"]["description"], "Text");
     }
+
+    #[test]
+    fn keeps_railjack_alongside_ordinary_and_mirror_only_weapons() {
+        let key = "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierB";
+        let mirror = json!({"/mirror": {"uniqueName":"/mirror", "name":"Mirror only"}});
+        let de = json!({
+            "ExportWeapons": [{"uniqueName":"/ordinary", "name":"Ordinary"}],
+            "ExportRailjackWeapons": [{"uniqueName":key, "name":"Zetki Talyn MK II", "productCategory":"CrewShipWeapons"}]
+        });
+        let (merged, summary) = merge_weapons(&mirror, &de);
+        assert_eq!(summary.de, 2);
+        assert_eq!(summary.merged, 3);
+        assert_eq!(merged[key]["name"], "Zetki Talyn MK II");
+        assert_eq!(merged[key]["productCategory"], "CrewShipWeapons");
+        assert_eq!(merged["/ordinary"]["name"], "Ordinary");
+        assert_eq!(merged["/mirror"]["name"], "Mirror only");
+        // A second refresh consumes the flat saved map without losing records.
+        assert_eq!(merge_weapons(&merged, &de).0, merged);
+    }
+
+    #[test]
+    fn accepts_a_railjack_only_wrapped_export() {
+        let (merged, summary) = merge_weapons(&json!({}), &json!({
+            "ExportRailjackWeapons": [{"uniqueName":"/railjack", "name":"Railjack", "productCategory":"CrewShipWeapons"}]
+        }));
+        assert_eq!(summary.de, 1);
+        assert_eq!(merged["/railjack"]["productCategory"], "CrewShipWeapons");
+    }
 }
 
 fn count_records(value: &Value) -> usize { map_records(value).len() }
@@ -133,7 +159,8 @@ pub async fn refresh_de_weapons(client: &reqwest::Client, export_dir: &Path) -> 
     let mirror_count = count_records(&mirror);
     let index = client.get(INDEX_URL).header("User-Agent", "KiedasOrbiter/1.3.3").send().await.map_err(|e| e.to_string())?;
     if !index.status().is_success() { return Err(format!("DE Weapons index returned HTTP {}", index.status())); }
-    let line = crate::decompress_lzma(&index.bytes().await.map_err(|e| e.to_string())?)?.lines().map(str::trim).find(|line| line.starts_with("ExportWeapons_en.json!")).ok_or("ExportWeapons_en.json missing from DE manifest index")?.to_owned();
+    let text = crate::read_index_text(index, "DE Weapons index").await?;
+    let line = text.lines().map(str::trim).find(|line| line.starts_with("ExportWeapons_en.json!")).ok_or("ExportWeapons_en.json missing from DE manifest index")?.to_owned();
     tokio::time::sleep(Duration::from_secs(1)).await;
     let response = client.get(format!("{}/{}", MANIFEST_BASE, line.replace('!', "%21"))).header("User-Agent", "KiedasOrbiter/1.3.3").send().await.map_err(|e| e.to_string())?;
     if !response.status().is_success() { return Err(format!("DE Weapons returned HTTP {}", response.status())); }

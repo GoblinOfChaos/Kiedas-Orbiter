@@ -70,6 +70,7 @@ export function isCosmeticCustomsEntry(uniqueName) {
   if (BASE_APPEARANCE_ITEMS.has(value)) return false;
   return /\/Upgrades\/Skins\//i.test(value)
     || /^\/Lotus\/Types\/Game\/[A-Za-z]+Pet\/Patterns\//.test(value)
+    || /^\/Lotus\/Types\/Game\/MoaPets\/.+Skin$/.test(value)
     || /^\/Lotus\/Characters\/Tenno\/Accessory\/Scarves\//.test(value)
     || /^\/Lotus\/Weapons\/Tenno\/Melee\/.+Skin$/.test(value);
 }
@@ -78,10 +79,13 @@ export function cosmeticType(uniqueName, icon, kind, warframeFamilies) {
   if (kind !== 'Skin') return kind;
   const value = `${uniqueName || ''} ${icon || ''}`.toLowerCase();
 
+  if (/voidshell|\/cosmetics\/tileabletextures\//.test(value)) return 'Voidshell';
+  if (/\/upgrades\/skins\/parazon\/|parazonskin/.test(value)) return 'Parazon';
   if (/storeicons\/weapons\/secondaryweapons\//.test(value)) return 'Secondary';
   if (/storeicons\/weapons\/primaryweapons\//.test(value)) return 'Primary';
   if (/storeicons\/weapons\/meleeweapons\//.test(value)) return 'Melee';
   if (/^\/lotus\/types\/game\/[a-z]+pet\/patterns\//.test(value)) return 'Companion';
+  if (/^\/lotus\/types\/game\/moapets\//.test(value)) return 'Companion';
   if (/^\/lotus\/characters\/tenno\/accessory\/scarves\//.test(value)) return 'Syandana';
   if (/^\/lotus\/weapons\/tenno\/melee\//.test(value)) return 'Melee';
   if (/\/upgrades\/skins\/weapons\/(pistols|dspistols)\//.test(value)) return 'Secondary';
@@ -118,7 +122,7 @@ export function cosmeticType(uniqueName, icon, kind, warframeFamilies) {
   if (/\/upgrades\/skins\/(kubrows|catbrows|moapet)\//.test(value)) return 'Companion';
   if (/\/upgrades\/skins\/holstercustomizations\//.test(value)) return 'Holster';
   // Sugatras: melee-weapon charms (every item's icon is under Cosmetics/Sugatras/).
-  if (/\/upgrades\/skins\/meleedangles\//.test(value)) return 'Melee';
+  if (/\/upgrades\/skins\/meleedangles\//.test(value)) return 'Sugatra';
 
   const folderMatch = /\/upgrades\/skins\/([a-z0-9]+)\//.exec(value);
   if (folderMatch) {
@@ -129,5 +133,18 @@ export function cosmeticType(uniqueName, icon, kind, warframeFamilies) {
     }
     if (warframeFamilies?.has(familyKey)) return 'Warframe';
   }
+
+  // Icon-folder rules for skins in shared/promo/TennoGen folders whose
+  // uniqueName folder is not a frame or weapon slot.
+  if (/\/weapon\/(opticor|sybaris)\//.test(value)) return 'Primary';
+  if (/\/weapons\/(arrowskins|exaltedweapons)\//.test(value)) return 'Primary';
+  if (/\/weapon\/(dagger|heavyblade|hammer|katana|sword|polearm|rapier|staff|tonfa|twohandedkatana|whip)\//.test(value)) return 'Melee';
+  if (/\/heavyweapons\/skins\//.test(value)) return 'Archwing';
+  if (/\/cosmetics\/(helmets|warframeskins|face)\//.test(value)) return 'Warframe';
+  if (/\/masks\/theme\//.test(value)) return 'Warframe';
+  if (/\/cosmetics\/(eyepieces|earpieces|mustaches)\//.test(value)) return 'Operator';
+  if (/\/cosmetics\/emblems\//.test(value)) return 'Emblem';
+
+  if (/\/upgrades\/skins\/lotus\//.test(value)) return 'Lotus';
   return 'Other';
 }

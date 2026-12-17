@@ -36,9 +36,7 @@ test('P63 switch makes all existing acquisition-model adapters opt in together',
   assert.equal(ACQUISITION_MODEL_RELICS, true)
   const root = path.resolve('.')
   for (const file of [
-    'src/components/AcquisitionDrawer.jsx',
-    'src/preview/acquisition/PreviewAcquisitionDrawer.jsx',
-    'src/components/BlueprintAcquisitionBox.jsx',
+    'src/lib/acquisitionDrawerContract.js',
     'src/components/PrimeSetCard.jsx',
     'src/lib/primeResurgence.js',
     'src/lib/farmingTargets/relicPlaces.js',
@@ -124,7 +122,8 @@ test('real data: relic catalog and Relic Planner reward direction agree with DE 
 })
 
 test('P63 guard: no presentation adds a new drop-index relic-row builder outside the explicit legacy adapter allowlist', () => {
-  const allowed = new Set(['src/lib/relicSources.js', 'src/lib/acquisitionInfo.js', 'src/lib/acquisitionModel/buildItemAcquisition.js'])
+  // primeSets.js only reads and filters rows from the shared source to work out vaulted status; it builds none.
+  const allowed = new Set(['src/lib/relicSources.js', 'src/lib/acquisitionInfo.js', 'src/lib/acquisitionModel/buildItemAcquisition.js', 'src/lib/primeSets.js'])
   const offenders = []
   const visit = (directory) => {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {

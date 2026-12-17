@@ -6,6 +6,7 @@ import { useUi } from '../../contexts/UiContext';
 import { loadSettings, getSetting } from '../../lib/settings';
 import {
   cleanStatName,
+  pricerKeyToGradeStat,
   displayStatName,
   parseRivenOcr,
   foldVariants,
@@ -14,6 +15,16 @@ import {
 '../../lib/rivenOcrI18n';
 import { getRivenStatGrade, loadRivenGoodRolls } from '../../lib/rivenGrader';
 import { getRivenBaseData, computeRivenPerfectness } from '../../lib/rivenPerfectness';
+import {
+  weaponTypeFromRivenType,
+  rivenStatGrade,
+  maxRankValueFromOcr,
+  resolveRivenRank,
+  lenientStatKey,
+  isBadCardStat,
+  ocrStatUncertainty,
+  STAT_GRADE_COLORS } from
+'../../lib/rivenStatGrade';
 import { applyRivenArming, createRivenArmingState, RIVEN_ARMING_EVENTS } from '../../lib/rivenArming';
 
 
@@ -53,6 +64,10 @@ export default function RivenOverlay() {
   const [estimatedPrice, setEstimatedPrice] = useState(null);
   const [rivenInfo, setRivenInfo] = useState(null);
   const [statGrade, setStatGrade] = useState(null);
+  // Per-stat letters (TASK-11): one per parsed.stats entry, or null when
+  // that stat has no wiki range row (resolved async with the weapon data).
+  const [statLetterGrades, setStatLetterGrades] = useState(null);
+  const [priceUnavailable, setPriceUnavailable] = useState(false);
   const [knownWeapons, setKnownWeapons] = useState([]);
   const { locale, i18nData, t } = useUi();
   const statAliases = useMemo(() => buildStatAliases(locale, i18nData?.rivenStats), [locale, i18nData]);
@@ -172,8 +187,10 @@ export default function RivenOverlay() {
     return cleaned.trim().split(/\s+/)[0].replace(/^\d+\s*[-–—]\s*/, '') || cleaned;
   }
 
-  const doPricing = useCallback((p) => {
-    if (!p || !p.stats.length) {setEstimatedPrice(null);setRivenInfo(null);setStatGrade(null);return;}
+  // starRank: the card's rank read from the row of stars under it (0-8), or
+  // null when that row could not be read.
+  const doPricing = useCallback((p, starRank = null) => {
+    if (!p || !p.stats.length) {setEstimatedPrice(null);setRivenInfo(null);setStatGrade(null);setStatLetterGrades(null);setPriceUnavailable(false);return;}
     // rivenInfo is only written once estimate_riven_full resolves below (an
     // async round-trip), but statGrade is set synchronously a few lines down
     // - without resetting rivenInfo here too, a fresh capture briefly showed
@@ -189,9 +206,11 @@ export default function RivenOverlay() {
     // represent (a stat can't be both) and silently mis-grades as if the riven
     // had an extra real positive stat instead. Confirmed live: this made a
     // real D-grade/122p Bubonico riven price as S-grade/166p.
-    const isNegativeValue = (value) => value.startsWith('-') || /^x/i.test(value);
-    const pos = p.stats.filter((s) => !isNegativeValue(s.value)).map((s) => cleanStatName(s.name, statAliases));
-    const neg = p.stats.filter((s) => isNegativeValue(s.value)).map((s) => cleanStatName(s.name, statAliases));
+    // Good or bad is NOT just the sign: Recoil is reversed (a minus is good) and
+    // faction damage "x1.43" is good at 1 or more (see isBadCardStat).
+    const isBadStat = (s) => isBadCardStat(cleanStatName(s.name, statAliases), s.value);
+    const pos = p.stats.filter((s) => !isBadStat(s)).map((s) => cleanStatName(s.name, statAliases));
+    const neg = p.stats.filter((s) => isBadStat(s)).map((s) => cleanStatName(s.name, statAliases));
 
     // Stat-quality grade (S/A/B/C/D) must come from the same place the main
     // Rivens screen uses (getRivenStatGrade) - not a separately-computed
@@ -199,26 +218,78 @@ export default function RivenOverlay() {
     // scale looked like a contradiction (e.g. app said D, overlay said S)
     // when they were actually answering different questions; there must be
     // one grading system, not two.
-    const gradeStats = [
-      ...pos.map((statKey) => ({ statKey, positive: true })),
-      ...neg.map((statKey) => ({ statKey, positive: false })),
+    // The grading table and the Rivens screen use English stat names
+    // ('Multishot', 'Melee Damage'), not the price model's keys ('multishot'),
+    // so the keys are converted back first (TASK-143). The weapon class decides
+    // Damage vs Melee Damage and only arrives with getRivenBaseData below.
+    const toGradeStats = (weaponType = null) => [
+      ...pos.map((statKey) => ({ statKey: pricerKeyToGradeStat(statKey, weaponType), positive: true })),
+      ...neg.map((statKey) => ({ statKey: pricerKeyToGradeStat(statKey, weaponType), positive: false })),
     ];
-    setStatGrade(getRivenStatGrade({ stats: gradeStats, perfectness: 0 }, weaponName));
+    setStatGrade(getRivenStatGrade({ stats: toGradeStats(), perfectness: 0 }, weaponName));
+
+    // Per-stat letters (TASK-11). Done BEFORE the unknown-stat rejection below on
+    // purpose: a garbled stat name (e.g. "入mpact" for Impact) must cost only that
+    // one stat its letter, not every letter on the card. Names are matched
+    // leniently here (one character off from exactly one known stat); the price
+    // estimate below keeps the strict reader.
+    getRivenBaseData(weaponName).then((baseData) => {
+      if (!aliveRef.current || captureGenRef.current !== gen || !baseData) return;
+      const weaponType = weaponTypeFromRivenType(baseData.riven_type);
+      const letterStats = p.stats.map((s) => {
+        const statKey = lenientStatKey(s.name, statAliases);
+        return { statKey, positive: !isBadCardStat(statKey, s.value), rawValue: s.value };
+      });
+      const nGoods = letterStats.filter((s) => s.positive).length;
+      const nBads = letterStats.length - nGoods;
+      // The row of stars under the card gives the rank directly; the numbers are
+      // only a cross-check (see resolveRivenRank). No rank = no letters.
+      const cardRank = resolveRivenRank(weaponType, letterStats, nGoods, nBads, starRank);
+      setStatLetterGrades(cardRank == null ? null : letterStats.map((s) => {
+        const maxRankValue = maxRankValueFromOcr(s.rawValue, cardRank);
+        if (maxRankValue == null) return null;
+        const g = rivenStatGrade(weaponType, s.statKey, s.positive, nGoods, nBads, maxRankValue, ocrStatUncertainty(s.rawValue, cardRank));
+        // approximate: the card's rounding of a low-rank number is too coarse
+        // for an exact letter, so it is shown as an estimate with a "?".
+        return g ? { grade: g.grade, approximate: g.approximate } : null;
+      }));
+    }).catch(() => {});
+
+    // Reject the whole estimate when any stat is unrecognized (cleanStatName
+    // returns '' for unknown stats): a guessed or omitted stat would produce
+    // a misleading price - same rule as the main Rivens screen's
+    // 'unsupported_stat' (TASK-31). Show an explicit unavailable state.
+    if (pos.some((statKey) => !statKey) || neg.some((statKey) => !statKey)) {
+      setPriceUnavailable(true);
+      setEstimatedPrice(null);
+      setRivenInfo(null);
+      return;
+    }
+    setPriceUnavailable(false);
 
     // Upgrade the grade with a real perfectness score once the weapon's
-    // Riven disposition/base-stat data resolves (async Tauri round-trip) -
+    // Riven weapon class resolves (async Tauri round-trip) -
     // this can only ever raise A -> S (see GOD_ROLL_THRESHOLD in
     // rivenGrader.js), never change the underlying stat-combo grade itself.
     getRivenBaseData(weaponName).then((baseData) => {
       if (!aliveRef.current || captureGenRef.current !== gen || !baseData) return;
+      const weaponType = weaponTypeFromRivenType(baseData.riven_type);
       const perfStats = p.stats.map((s) => ({
         statKey: cleanStatName(s.name, statAliases),
-        positive: !isNegativeValue(s.value),
+        positive: !isBadStat(s),
         rawValue: s.value
       }));
-      const perfectness = computeRivenPerfectness(baseData, perfStats);
-      if (perfectness == null) return;
-      setStatGrade(getRivenStatGrade({ stats: gradeStats, perfectness }, weaponName));
+      // The card's rank is not readable as text, and ranked-up cards are
+      // common, so work it out from the numbers themselves: the one rank (0-8)
+      // at which every stat lands inside its wiki range. No single fit = no
+      // rank = no letters and no perfectness upgrade (never a guess).
+      const nGoods = perfStats.filter((s) => s.positive).length;
+      const nBads = perfStats.length - nGoods;
+      const cardRank = resolveRivenRank(weaponType, perfStats, nGoods, nBads, starRank);
+      const perfectness = cardRank == null ? null : computeRivenPerfectness(baseData, perfStats, cardRank);
+      // Still regrade without a perfectness: the weapon class is needed to name
+      // melee base damage correctly, and a missing rank only means perfectness 0.
+      setStatGrade(getRivenStatGrade({ stats: toGradeStats(weaponType), perfectness: perfectness ?? 0 }, weaponName));
     }).catch(() => {});
 
     invoke('estimate_riven_full', {
@@ -252,6 +323,11 @@ export default function RivenOverlay() {
     }
   }, []);
 
+  // How many read stat names the strict reader does not recognise.
+  const unknownStatCount = useCallback((parsedCard) => (
+    parsedCard ? parsedCard.stats.filter((s) => !cleanStatName(s.name, statAliases)).length : 0
+  ), [statAliases]);
+
   const doOcr = useCallback((pos) => {
     if (!aliveRef.current) return;
     captureGenRef.current++;
@@ -260,24 +336,43 @@ export default function RivenOverlay() {
     setOcrLoading(true);
     setParsed(null);
     setEstimatedPrice(null);
+    setPriceUnavailable(false);
+    setStatLetterGrades(null);
     invoke('ocr_riven_card', { position: pos }).
     then((res) => {
       if (aliveRef.current && captureGenRef.current === gen) {
         const p = parseRivenOcr(res.text, garbageRe);
         setParsed(p);
-        doPricing(p);
+        doPricing(p, res.rank ?? null);
         if (!p) {
           // Nothing readable on this capture - arm the safety net instead of
           // leaving "waiting for card" up forever with no retry in flight.
           stuckHideTimerRef.current = setTimeout(() => {
             if (aliveRef.current && captureGenRef.current === gen) hide();
           }, STUCK_HIDE_MS);
+        } else if (unknownStatCount(p) > 0) {
+          // A stat name came out garbled (the small stat icons can be misread as
+          // a letter, and it varies from one reading to the next). Take ONE more
+          // look shortly after; use it only if it recognises more stats.
+          setTimeout(() => {
+            if (!(aliveRef.current && captureGenRef.current === gen)) return;
+            invoke('ocr_riven_card', { position: pos }).
+            then((res2) => {
+              if (!(aliveRef.current && captureGenRef.current === gen)) return;
+              const p2 = parseRivenOcr(res2.text, garbageRe);
+              if (p2 && unknownStatCount(p2) < unknownStatCount(p)) {
+                setParsed(p2);
+                doPricing(p2, res2.rank ?? null);
+              }
+            }).
+            catch(() => {});
+          }, 900);
         }
       }
     }).
     catch(() => {if (aliveRef.current && captureGenRef.current === gen) setParsed({ name: '', mr: '', stats: [], raw: '[OCR failed]' });}).
     finally(() => {if (aliveRef.current && captureGenRef.current === gen) setOcrLoading(false);});
-  }, [doPricing, garbageRe, clearStuckHideTimer]);
+  }, [doPricing, garbageRe, clearStuckHideTimer, unknownStatCount]);
 
   const show = useCallback(() => {
     if (showingRef.current) return;
@@ -311,6 +406,8 @@ export default function RivenOverlay() {
     setVisible(false);
     setParsed(null);
     setEstimatedPrice(null);
+    setPriceUnavailable(false);
+    setStatLetterGrades(null);
     invoke('hide_overlay_window', { label }).catch(() => {});
   }, [label, clearStuckHideTimer, clearDelayedHideTimer]);
 
@@ -318,8 +415,10 @@ export default function RivenOverlay() {
     setParsed(null);
     setOcrLoading(false);
     setEstimatedPrice(null);
+    setPriceUnavailable(false);
     setRivenInfo(null);
     setStatGrade(null);
+    setStatLetterGrades(null);
   }, []);
 
   const applyArmingEvent = useCallback((event) => {
@@ -339,6 +438,18 @@ export default function RivenOverlay() {
 
   useEffect(() => {
     const unsubs = [];
+    unsubs.push(listen('riven-test-card', (e) => {
+      if (isNew && e.payload.cards !== 2) { hide(); return; }
+      captureGenRef.current++;
+      clearStuckHideTimer();
+      clearDelayedHideTimer();
+      clearResult();
+      aliveRef.current = true;
+      setVisible(true);
+      // Deliberately synthetic: no OCR, game capture, grading or market request.
+      setParsed({ name: 'Sample Riven', mr: '', stats: [{ name: 'Sample stat', value: '+10%' }], raw: '' });
+      stuckHideTimerRef.current = setTimeout(hide, STUCK_HIDE_MS);
+    }));
     const gradeOnce = () => {
       const next = applyArmingEvent(RIVEN_ARMING_EVENTS.GRADE_ARMED);
       if (next.startOcr) {
@@ -386,14 +497,13 @@ export default function RivenOverlay() {
 
   if (!visible) return null;
 
-  const posClass = (v) => {
+  // Green = good stat, red = bad stat - by the same rule as the grading, not
+  // just the sign (a minus Recoil is good; faction "x1.43" is good).
+  const posClass = (s) => {
+    const v = s?.value;
     if (!v) return 'text-kronos-text';
-    // x-prefixed values (e.g. "x0.65") are negative modifiers
-    if (/^x/i.test(v)) return 'text-red-400';
-    const num = parseFloat(v);
-    if (num > 0) return 'text-green-400';
-    if (num < 0) return 'text-red-400';
-    return 'text-kronos-text';
+    if (!/^x/i.test(v) && !(parseFloat(v) > 0) && !(parseFloat(v) < 0)) return 'text-kronos-text';
+    return isBadCardStat(cleanStatName(s.name, statAliases), v) ? 'text-red-400' : 'text-green-400';
   };
 
   const fmtVal = (v) => {
@@ -405,7 +515,7 @@ export default function RivenOverlay() {
 
   return (
     <div className="w-full h-full overflow-hidden relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-zinc-900 via-black to-black" />
+      <div className="absolute inset-0 bg-linear-to-b from-zinc-900 via-black to-black" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(168,85,247,0.06),transparent_70%)]" />
 
       <div className="relative z-10 flex flex-col w-full h-full">
@@ -443,33 +553,45 @@ export default function RivenOverlay() {
               {parsed.stats.length > 0 &&
             <div className="space-y-[2px]">
                   {parsed.stats.map((s, i) =>
-              <div key={i} className="flex justify-between items-center px-2.5 py-1.5 rounded bg-white/[0.03]">
+              <div key={i} className="flex justify-between items-center px-2.5 py-1.5 rounded bg-white/3">
                       <span className="text-[12px] text-zinc-200 font-medium truncate pr-2">
                         {displayStatName(s.name, statAliases)}
                       </span>
-                      <span className={`text-[13px] font-black whitespace-nowrap ${posClass(s.value)}`}>
+                      <span className={`text-[13px] font-black whitespace-nowrap ${posClass(s)}`}>
                         {fmtVal(s.value)}
+                        {statLetterGrades?.[i] &&
+                  <span className={`ml-1.5 rounded px-1 py-px text-[10px] font-black align-middle ${STAT_GRADE_COLORS[statLetterGrades[i].grade] || ''} ${statLetterGrades[i].approximate ? 'opacity-60 border border-dashed border-white/70' : ''}`}>{statLetterGrades[i].grade}{statLetterGrades[i].approximate ? '?' : ''}</span>
+                  }
                       </span>
                     </div>
               )}
                 </div>
             }
 
+              {statGrade?.grade &&
+            <p className="px-2.5 pt-1 text-[10px] font-semibold leading-tight text-zinc-400">{t('ui.riven_overlay.letters_caption')}</p>
+            }
+
+              {/* Only when at least one letter is an estimate ("~") */}
+              {statLetterGrades?.some((g) => g?.approximate) &&
+            <p className="px-2.5 pt-1 text-[10px] font-semibold leading-tight text-zinc-400">{t('ui.riven_overlay.letter_estimate')}</p>
+            }
+
               {/* Pricing info — always shown */}
-              <div className="grid grid-cols-3 gap-[1px] rounded-lg overflow-hidden mt-0.5">
-                <div className="bg-white/[0.04] px-2 py-2 text-center">
+              <div className="grid grid-cols-3 gap-px rounded-lg overflow-hidden mt-0.5">
+                <div className="bg-white/4 px-2 py-2 text-center">
                   <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest block">{t('ui.riven_overlay.avg_value')}</span>
                   <span className="text-[14px] font-black text-yellow-400">{rivenInfo ? `${Math.round(rivenInfo.expected_value)}p` : '--'}</span>
                 </div>
-                <div className="bg-white/[0.04] px-2 py-2 text-center">
+                <div className="bg-white/4 px-2 py-2 text-center">
                   <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest block">{t('ui.riven_card.your_value')}</span>
                   <span className="text-[14px] font-black text-yellow-400">{rivenInfo ? `${Math.round(estimatedPrice)}p` : '--'}</span>
                 </div>
-                <div className="bg-white/[0.04] px-2 py-2 text-center" title={t('ui.riven_card.reroll_potential_hint')}>
+                <div className="bg-white/4 px-2 py-2 text-center" title={t('ui.riven_card.reroll_potential_hint')}>
                   <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest block">{t('ui.riven_card.reroll_potential')}</span>
                   <span className="text-[14px] font-black text-zinc-500">{rivenInfo ? `${Math.round((1 - (rivenInfo.probability_stagnant ?? 0.5)) * 100)}%` : '--'}</span>
                 </div>
-                <div className="bg-white/[0.04] px-2 py-2 text-center col-span-3">
+                <div className="bg-white/4 px-2 py-2 text-center col-span-3">
                   {rivenInfo ?
                 (() => {
                   const wr = rivenInfo.weapon_rank ?? 999;
@@ -483,7 +605,7 @@ export default function RivenOverlay() {
 
                 })() :
 
-                <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">{t('ui.riven_overlay.waiting_price')}</span>
+                <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">{priceUnavailable ? t('ui.market.riven_estimate_unavailable') : t('ui.riven_overlay.waiting_price')}</span>
                 }
                 </div>
               </div>

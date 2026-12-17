@@ -23,6 +23,7 @@
  */
 import { BLUEPRINT_SUFFIX } from './warframeUtils.js'
 import { normalizeRelicEntry, relicRewardPool } from './relicEntry.js'
+import { weaponTypeFromRivenType, rivenStatText, isPercentRivenStat } from './rivenStatGrade.js'
 import { debug as logDebug } from './logging/logger.js'
 import { isIncarnonWeapon } from './incarnonState.js'
 import placeholderExceptions from '../../src-tauri/data/assets/data/placeholder-exceptions.json' with { type: 'json' }
@@ -189,6 +190,12 @@ export const INVENTORY_RESOURCE_EXCLUDED_PARENT_NAMES = new Set([
   '/Lotus/Types/Game/VoidProjectionItem',
 ]);
 
+// Real player item (the wiki says it arrives in the inbox after Whispers in the Walls) that DE files
+// under the ship-feature parent; the other ShipFeatureItem children stay hidden.
+const INVENTORY_SHIP_FEATURE_EXCEPTION_UNIQUE_NAMES = new Set([
+  '/Lotus/Types/Items/ShipFeatureItems/ArsenalMeleeFeatureItem',
+]);
+
 export const INVENTORY_RESOURCE_EXCLUDED_PRODUCT_CATEGORIES = new Set([
   'ShipDecorations', 'Glyphs', 'Emotes', 'Flavour', 'ShipFeatures',
 ]);
@@ -217,7 +224,8 @@ export function isExcludedInventoryResourceEntry(entry, uniqueName = '') {
   // the path, so it is not listed.
   if (entry && Object.hasOwn(entry, 'name') && !String(entry.name ?? '').trim()) return true;
   const parentName = entry?.parentName ?? '';
-  if (INVENTORY_RESOURCE_EXCLUDED_PARENT_NAMES.has(parentName)) return true;
+  if (INVENTORY_RESOURCE_EXCLUDED_PARENT_NAMES.has(parentName)
+    && !INVENTORY_SHIP_FEATURE_EXCEPTION_UNIQUE_NAMES.has(uniqueName)) return true;
   if (INVENTORY_RESOURCE_EXCLUDED_PRODUCT_CATEGORIES.has(entry?.productCategory)) return true;
   if (/\/ShipDecos\/|\/Glyphs\/|\/GlyphBoxes\/|\/Emotes\//i.test(`${parentName}${uniqueName}`)) return true;
   if (/VoidProjection/i.test(`${parentName}${uniqueName}`)) return true;
@@ -245,9 +253,9 @@ const INVENTORY_DEDUPE_ORDER = [
 
 const canonicalInventoryUniqueName = (value = '') => value.replaceAll('/StoreItems/', '/');
 
-function mergeInventoryQuantities(target, source) {
+function mergeInventoryQuantities(target, source, sharedPartCount = false) {
   for (const key of ['quantity', 'blueprint_quantity', 'crafted_quantity']) {
-    if (typeof source[key] === 'number') target[key] = (target[key] ?? 0) + source[key];
+    if (!sharedPartCount && typeof source[key] === 'number') target[key] = (target[key] ?? 0) + source[key];
   }
   if (source.owned) target.owned = true;
   for (const [key, value] of Object.entries(source)) {
@@ -257,7 +265,7 @@ function mergeInventoryQuantities(target, source) {
 }
 
 function hasCatalogVariantLeaf(uniqueName = '') {
-  return /(?:Large|Medium|Mythic|CapturedInfested[A-Za-z]+)Token$/i.test(uniqueName.split('/').pop() || '') || /FishItem(?:Large|Medium)$/i.test(uniqueName);
+  return /(?:Large|Medium|Mythic|CapturedInfested[A-Za-z]+)Token$/i.test(uniqueName.split('/').pop() || '') || /Fish[A-Z]?Item(?:Large|Medium)?$/i.test(uniqueName);
 }
 
 function sameCatalogIdentity(left, right) {
@@ -269,6 +277,13 @@ function sameCatalogIdentity(left, right) {
 
 function catalogNameSuffix(uniqueName = '') {
   const leaf = uniqueName.split('/').filter(Boolean).at(-1) || uniqueName;
+  // Fish sizes keep one row per size: DE names the Small size with a plain
+  // "...FishXItem" leaf, so only Large/Medium carry a size word.
+  if (/Fish[A-Z]?Item(?:Large|Medium)?$/i.test(leaf)) {
+    if (/ItemLarge$/i.test(leaf)) return 'Large';
+    if (/ItemMedium$/i.test(leaf)) return 'Medium';
+    return 'Small';
+  }
   const cleaned = leaf
     .replace(/^(CapturedInfested)/i, '')
     .replace(/Token$/i, '')
@@ -293,7 +308,10 @@ export function reconcileInventoryBuckets(bucketMap) {
         owners.set(key, { bucket, item });
         continue;
       }
-      mergeInventoryQuantities(owner.item, item);
+      // Parts already sum their MiscItems entries; resources/components are
+      // another view of those same entries, not additional owned items.
+      const sharedPartCount = owner.bucket === 'parts' && ['resources', 'components'].includes(bucket);
+      mergeInventoryQuantities(owner.item, item, sharedPartCount);
       summaries.duplicateUniqueNames++;
       summaries.removed[bucket] = (summaries.removed[bucket] || 0) + 1;
     }
@@ -560,7 +578,7 @@ function nameFromPath(path = '') {
  * with a depth of 0 to prevent runaway recursion on circular references.
  * Called by: createItem, relic reward mapping, riven parsing, and most of parseInventory.
  */
-function resolveName(un, dict, locale = 'en', ...tables) {
+export function resolveName(un, dict, locale = 'en', ...tables) {
   return _resolveNameInternal(un, dict, locale, 0, ...tables);
 }
 
@@ -704,6 +722,10 @@ const AUTHORITATIVE_ITEM_ICONS = {
   // existing browse.wf cache path only as the LAST-RESORT community fallback.
   '/Lotus/Powersuits/Frumentarius/Frumentarius': '/Lotus/Interface/Icons/StoreIcons/Warframes/Frumentarius.png',
   '/Lotus/Powersuits/Choir/Choir': '/Lotus/Interface/Icons/StoreIcons/Warframes/Jade.png',
+  '/Lotus/Types/Keys/CorpusCaptureKey': '/Lotus/Interface/Icons/StoreIcons/LevelKeys/CorpusVoidKey.png',
+  '/Lotus/Types/Items/Research/CaptureKeyBlueprint': '/Lotus/Interface/Icons/StoreIcons/LevelKeys/CorpusVoidKey.png',
+  '/Lotus/Types/Keys/NightmareKeyShipyardsRetrieval': 'asset-cache://content.warframe.com/PublicExport/ItemFallbacks/TethraShieldCipher.png',
+  '/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon': '/Lotus/Interface/Icons/StoreIcons/Operator/Amps/SentTrainingAmpAssembled.png',
 };
 
 function resolveImage(un, ...tables) {
@@ -1012,9 +1034,12 @@ function isModExilus(un, entry, originalEntry) {
   return !!un && (un.includes('ExilusMod') || entry?.isUtility === true || originalEntry?.isUtility === true)
 }
 
-function resolveArcaneDesc(levelStats, dict) {
+export function resolveArcaneDesc(levelStats, dict) {
   if (!levelStats || !Array.isArray(levelStats) || !levelStats.length) return ''
   const rankEntry = levelStats[levelStats.length - 1]
+  if (Array.isArray(rankEntry?.stats)) {
+    return rankEntry.stats.join('; ').replace(/<[^>]*>/g, '').replace(/[\r\n]+/g, ' ').trim()
+  }
   if (!Array.isArray(rankEntry)) return ''
   const parts = rankEntry.map(statObj => {
     if (!statObj?.tag || !dict) return ''
@@ -1430,18 +1455,8 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
       if (!EM[un]) EM[un] = entry;
     }
   }
-  // If a patched ExportUpgrades file is available (with levelStats, modSet), merge its entries
-  if (exports.ExportUpgradesFixed) {
-    const fixedMap = toMap(exports.ExportUpgradesFixed, 'ExportUpgradesFixed');
-    for (const [un, entry] of Object.entries(fixedMap)) {
-      if (EM[un]) {
-        if (entry.levelStats && !EM[un].levelStats) EM[un].levelStats = entry.levelStats;
-        if (entry.modSet && !EM[un].modSet) EM[un].modSet = entry.modSet;
-      }
-    }
-  }
   // Merge locale-specific ExportUpgrades from DE public manifest (localized levelStats)
-  // These override the English _fixed.json stats with proper translations.
+  // These override the English stats with proper translations.
   if (exports.ExportUpgradesLocalized) {
     const locArr = exports.ExportUpgradesLocalized.ExportUpgrades || exports.ExportUpgradesLocalized;
     const locMap = toMap(locArr, 'ExportUpgrades');
@@ -1507,6 +1522,10 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     : toMap(exports.ExportRelics, 'ExportRelics');
   const ERew = toMap(exports.ExportRewards, 'ExportRewards');
   const ERecipe = toMap(exports.ExportRecipes, 'ExportRecipes');
+  // Quest/clan keys (ExportKeys) are recipe results and ingredients in the
+  // Foundry; without this catalog their names fall back to path-derived
+  // spellings ("Dojo Key" instead of DE's official "Clan Key").
+  const EKeys = toMap(exports.ExportKeys, 'ExportKeys');
   const ECust = useWI
     ? mergeWithOrig(exports.WI_Customs, 'ExportCustoms')
     : toMap(exports.ExportCustoms, 'ExportCustoms');
@@ -1516,6 +1535,9 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
   const EGearOrig = toMap(exports.ExportGear, 'ExportGear');
   const ECustOrig = toMap(exports.ExportCustoms, 'ExportCustoms');
   const EB = toMap(exports.ExportBundles, 'ExportBundles');
+  const EDrones = toMap(exports.ExportDrones, 'ExportDrones');
+  const EFusion = toMap(exports.ExportFusionBundles, 'ExportFusionBundles');
+  const EOther = toMap(exports.ExportOther ?? exports.ExportSortieRewards?.ExportOther, 'ExportOther');
 
   // ── XP lookup ──
   // inventory.XPInfo contains per-item affinity totals, referenced by ItemType.
@@ -1651,7 +1673,6 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
 
       // Gilding is indicated by having a non-empty Name in Details
       const hasName = sourceItem?.Details?.Name && sourceItem.Details.Name.length > 0;
-      const isGilded = hasName;
 
       const beastRankRaw = sourceItem?.UpgradeLevel;
       const beastRank = beastRankRaw ? parseInt(beastRankRaw, 10) : rank;
@@ -1660,7 +1681,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
       if (isBeast) {
         const needsGilding = !isKubrow && !isKavat;
 
-        if (!needsGilding || isGilded) {
+        if (!needsGilding || hasName) {
           // Kubrows/Kavats always give mastery, or others if they have a name (gilded)
           mastery_xp = effectiveRank * baseMasteryPerRank;
           mastered = effectiveRank >= limit;
@@ -1782,18 +1803,11 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     };
   };
 
-  const FOUNDER_ITEMS = new Set([
-    '/Lotus/Powersuits/Excalibur/ExcaliburPrime',
-    '/Lotus/Weapons/Tenno/Pistol/LatoPrime',
-    '/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime'
-  ]);
-
   const processCategory = (map, category, nameTbls, imgTbls, filterFn = null) => {
     const results = [];
     for (const [un, entry] of Object.entries(map)) {
       if (filterFn && !filterFn(entry, un)) continue;
       const instances = ownedItems[un];
-      if (!instances && FOUNDER_ITEMS.has(un)) continue;
       // `category` may be a resolver (entry, un) => categoryString instead of
       // a fixed string - needed so mastery computation inside createItem
       // (which gates Kitgun/Zaw/Amp mastery on `modularCategories.includes
@@ -1834,7 +1848,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     return 'weapons';
   }, [EW], [EW], (e) => {
     if (e.sentinel) return false;
-    if (['SpaceGuns', 'SpaceMelee', 'SentinelWeapons'].includes(e.productCategory)) return false;
+    if (['SpaceGuns', 'SpaceMelee', 'SentinelWeapons', 'CrewShipWeapons'].includes(e.productCategory)) return false;
     // Include hidden weapons if they are known special variants
     const name = (e.name || "").toLowerCase();
     const isSpecial = name.includes('vandal') || name.includes('wraith') || name.includes('prisma') || name.includes('prime');
@@ -1920,19 +1934,9 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
   // and Mutagen parts live in ES with no icon/thumbnail, but DE's weapons export
   // carries their real StoreIcons art. resolveImage walks tables in order, so ES
   // still wins for every companion that already resolves from it.
-  // codexSecret entries (currently only Prisma Shade) are Baro/vault items DE
-  // withholds from the public Codex until discovered - same field the
-  // Cosmetics screen already uses to hide undiscovered skins. Confirmed
-  // against the user's real profile: including Prisma Shade + its default
-  // weapon Prisma Burst Laser Pistol overcounts the combined Sentinels/MOA/
-  // Hound/Sentinel-Weapon ("Robotics") mastery total by exactly 2 relative to
-  // the in-game total (34/48 computed vs 34/46 actual).
-  // The filterFn runs before the ownedItems lookup below, so excluding every
-  // codexSecret entry unconditionally would also drop a genuinely-owned
-  // Prisma Shade from this array entirely - and Inventory.jsx reads
-  // inventoryData.sentinels directly, so that would hide an owned item from
-  // the player's own Companions list, not just trim the mastery denominator.
-  // Only exclude it when unowned.
+  // Show codexSecret companions (including Prisma Shade) even when unowned.
+  // Mark only unowned copies non-masterable to preserve the Robotics mastery
+  // total without hiding real items. Owned copies keep their mastery rules.
   // Resolve MOAs/Hounds/Beasts to their real category up front (not the
   // generic 'companions' string), for the same reason Kitgun/Zaw parts get
   // an early resolver above: createItem's isModular/masterable gate and its
@@ -1955,12 +1959,13 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     ].includes(un)) return 'beasts';
     return 'companions';
   };
-  const companionsRaw = processCategory(ES, resolveCompanionCategory, [ES], [ES, EW], (e, un) => !e.codexSecret || ownedItems[un]);
+  const companionsRaw = processCategory(ES, resolveCompanionCategory, [ES], [ES, EW]);
   const sentinels = [], moas = [], hounds = [], beasts = [], robotics = [];
 
   companionsRaw.forEach(i => {
     const un = i.unique_name;
     const entry = ES[un];
+    if (entry?.codexSecret && !ownedItems[un]) i.masterable = false;
 
     // Note: Venari and Venari Prime have productCategory 'SpecialItems' in ES
     // but the game DOES count them toward Kavat mastery. They are explicitly
@@ -2006,10 +2011,11 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     }
   });
 
-  // Same ownership carve-out as companionsRaw above: never hide a genuinely-
-  // owned codexSecret item (e.g. Prisma Burst Laser Pistol) from Inventory,
-  // only exclude it from the catalog/mastery total while unowned.
-  const companion_weapons = processCategory(EW, 'companion_weapons', [EW], [EW], (e, un) => e.productCategory === 'SentinelWeapons' && (!e.codexSecret || ownedItems[un]));
+  // Show secret companion weapons too, preserving the unowned mastery total.
+  const companion_weapons = processCategory(EW, 'companion_weapons', [EW], [EW], (e) => e.productCategory === 'SentinelWeapons');
+  companion_weapons.forEach(i => {
+    if (EW[i.unique_name]?.codexSecret && !ownedItems[i.unique_name]) i.masterable = false;
+  });
 
   const archweapons = processCategory(EW, 'archweapons', [EW], [EW], (e) => ['SpaceGuns', 'SpaceMelee'].includes(e.productCategory))
     .map(i => { i.weapon_type = EW[i.unique_name].productCategory === 'SpaceGuns' ? 'archgun' : 'archmelee'; return i; });
@@ -2361,10 +2367,6 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
         mod._isSticker = true;
       }
       let modSet = entry?.modSet;
-      if (!modSet && exports.ExportUpgradesFixed) {
-        const fe = exports.ExportUpgradesFixed[un];
-        if (fe?.modSet) modSet = fe.modSet;
-      }
       if (!modSet) {
         const m = un.match(/\/Lotus\/Upgrades\/Mods\/Sets\/([^/]+)\//);
         if (m) modSet = `/Lotus/Upgrades/Mods/Sets/${m[1]}/${m[1]}SetMod`;
@@ -2526,18 +2528,10 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
       ownedArcaneNameMap.set(nameKey, named);
     }
   }
-  const acquisitionArcaneNames = new Set(
-    (exports.AcquisitionItems ?? [])
-      .filter(item => item?.uniqueName?.includes('/Upgrades/CosmeticEnhancers/'))
-      .map(item => item.name?.trim().toLowerCase())
-      .filter(Boolean)
-  );
-  // The checked-in acquisition catalog can lag the live DE export. These
-  // current Arcanes are present in ExportArcanes but absent from that older
-  // catalog, so retain them without reopening the known phantom entries.
-  for (const name of ['secondary cryogenic', 'pax soar']) {
-    acquisitionArcaneNames.add(name);
-  }
+  const RETIRED_UNOWNED_ARCANES = new Set([
+    'arcane protection', 'arcane liquid', 'arcane shield', 'arcane detoxifier',
+    'arcane defense', 'arcane temperance', 'arcane survival',
+  ]);
   const arcanesByName = new Map();
   for (const [un, entry] of Object.entries(EAOrig)) {
     const name = resolveName(un, dict, locale, EAOrig, EA, EM) || nameFromPath(un);
@@ -2545,10 +2539,9 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     const owned = ownedArcaneMap.get(canonicalUniqueName(un))
       ?? ownedArcaneNameMap.get(nameKey)
       ?? { quantity: 0, rank: 0 };
-    // ExportArcanes includes internal/retired entries. The acquisition catalog
-    // is the maintained in-game allowlist; preserve an owned item even if it
-    // is not present there so ownership is never silently lost.
-    if (acquisitionArcaneNames.size && !acquisitionArcaneNames.has(nameKey) && !owned.quantity) continue;
+    // Only the known retired entries are excluded when unowned. Acquisition
+    // coverage can lag current Arcanes and must not decide catalog visibility.
+    if (RETIRED_UNOWNED_ARCANES.has(nameKey) && !owned.quantity) continue;
     // Listener/helper entries such as Steadfast's four ability listeners have
     // no level data and are not standalone Arcanes.
     if (!entry?.levelStats?.length && !owned.quantity) continue;
@@ -2638,6 +2631,8 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     });
   }
   const consumablesByName = new Map();
+  // Two game records can share a name (e.g. Squad Health Restore (Small)); keep the one the Foundry recipes build.
+  const recipeResultTypes = new Set(Object.values(ERecipe).map(r => r?.resultType).filter(Boolean));
   for (const [un, entry] of Object.entries(EGearOrig)) {
     const owned = ownedConsumableMap.get(canonicalConsumableName(un));
     const name = resolveName(un, dict, locale, EGearOrig, EGear, ER, ERecipe) || nameFromPath(un);
@@ -2672,11 +2667,49 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     };
     const nameKey = name.toLowerCase();
     const existing = consumablesByName.get(nameKey);
-    if (!existing || (!existing.owned && candidate.owned) || (existing.unique_name.endsWith('NoCharges') && !candidate.unique_name.endsWith('NoCharges'))) {
+    const prefersCandidate = !existing?.owned && !candidate.owned
+      && !recipeResultTypes.has(existing?.unique_name) && recipeResultTypes.has(candidate.unique_name);
+    if (!existing || (!existing.owned && candidate.owned) || prefersCandidate || (existing.unique_name.endsWith('NoCharges') && !candidate.unique_name.endsWith('NoCharges'))) {
       consumablesByName.set(nameKey, candidate);
     }
   }
   const consumables_catalog = Array.from(consumablesByName.values());
+
+  // TASK-181 (owner-approved 2026-12-07): the Baro Void-Signal key is sold by
+  // Baro Ki'Teer and is never a recipe result or ingredient, so the ExportKeys
+  // catalog never reaches the Inventory (EKeys above is used for names only).
+  // This single key is the one approved exception; do not extend it to the
+  // other ExportKeys entries.
+  // TASK-183 (owner-approved 2026-12-07): Enter Nihil's Oubliette (bought with
+  // Nightwave Creds) is the second approved key; TASK-184 (2026-12-07) adds the Abyssal Beacon and the three Grendel Locators. Pictures are named by the wiki's
+  // key data page; the game's export has none.
+  const approvedKeys = [
+    { path: '/Lotus/Types/Keys/WeeklyMissions/BaroWeeklyMission', image: 'asset-cache://browse.wf/wiki/BaroVoid-Signal.png' },
+    { path: '/Lotus/Types/Keys/Nightwave/GlassmakerBossFightKey', image: 'asset-cache://browse.wf/wiki/EnterNihilsOubliette.png' },
+    { path: '/Lotus/Types/Keys/SyndicateCacheHuntBaseKeyItem', image: 'asset-cache://browse.wf/wiki/AbyssalBeacon.png' },
+    { path: '/Lotus/Types/Keys/GrendelKeyA', image: 'asset-cache://browse.wf/wiki/GrendelChassisLocator.png' },
+    { path: '/Lotus/Types/Keys/GrendelKeyB', image: 'asset-cache://browse.wf/wiki/GrendelNeuropticsLocator.png' },
+    { path: '/Lotus/Types/Keys/GrendelKeyC', image: 'asset-cache://browse.wf/wiki/GrendelSystemsLocator.png' },
+  ];
+  for (const approved of approvedKeys) {
+    const keyPath = approved.path;
+    const keyCount = (raw.Keys ?? [])
+      .filter(k => k.ItemType === keyPath)
+      .reduce((sum, k) => sum + (k.ItemCount ?? 1), 0);
+    const keyDescLoctag = EKeys[keyPath]?.description ?? '';
+    const keyDesc = keyDescLoctag
+      ? (dict[keyDescLoctag] || dict['/' + keyDescLoctag] || '')
+      : '';
+    consumables_catalog.push({
+      unique_name: keyPath,
+      name: resolveName(keyPath, dict, locale, EKeys) || nameFromPath(keyPath),
+      description: keyDesc.replace(/\|[^|]+\|/g, '').replace(/<[^>]*>/g, '').trim(),
+      image: approved.image,
+      category: 'consumables',
+      quantity: keyCount,
+      owned: keyCount > 0,
+    });
+  }
 
   // "Appearance" Foundry category: craftable armor sets/attachments and
   // sentinel masks under /Upgrades/Skins/ that have a real build recipe -
@@ -2768,7 +2801,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
   const seenPrimeSets = new Set();
   for (const [bpKey, recipe] of Object.entries(ERecipe ?? {})) {
     if (!recipe?.resultType) continue;
-    const resultName = resolveName(recipe.resultType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe);
+    const resultName = resolveName(recipe.resultType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe, EKeys);
 
     // Check if this is a prime item (but not a component blueprint)
     if (!/Prime$/i.test(resultName)) continue;
@@ -2794,7 +2827,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     // Add the main item blueprint (always include, even if not owned)
     const bpQty = primeItemCounts.get(bpKey) ?? 0;
     setParts.push({ unique_name: bpKey, name: resultName + (BLUEPRINT_SUFFIX[locale] ?? ' Blueprint'), image: parentImage, quantity: bpQty, owned: bpQty > 0, isBlueprint: true, ducats: ERecipe?.[bpKey]?.primeSellingPrice || ER?.[bpKey]?.primeSellingPrice || 0 });
-    if (bpQty > 0) ownedCount += bpQty;
+    if (bpQty > 0) ownedCount += 1;
     totalCount += 1;
 
     // Add prime components from recipe ingredients (exclude resources like orokin cells).
@@ -2815,7 +2848,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     };
     const ingredientMap = new Map();
     for (const ing of (recipe.ingredients ?? [])) {
-      const ingName = resolveName(ing.ItemType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe);
+      const ingName = resolveName(ing.ItemType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe, EKeys);
       if (!isPrimeComponent(ing.ItemType) && !isPrimeWeaponIngredient(ing.ItemType, ingName)) continue;
       const key = ing.ItemType;
       if (ingredientMap.has(key)) {
@@ -2895,6 +2928,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
         ].find((item) => item.name === baseName || item.name === `${baseName} Prime`);
         prime_parts.push({
           ...p,
+          ...(p.crafted !== undefined ? { blueprint_quantity: p.quantity, quantity: p.crafted } : {}),
           setName: baseName,
           category: 'prime_parts',
           mastered: isBaseMastered,
@@ -3012,13 +3046,40 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     }
   }
 
-  // Railjack salvage and installed weapon skins are inventory records, but
-  // their catalog identities live in DE's ExportCustoms rather than the
-  // normal equipment exports. Keep the complete named Railjack catalog in
-  // Parts and aggregate both raw inventory lists because the same ItemType
-  // can occur as salvage and as an installed skin. Entries without a name
-  // resolved from the DE export are deliberately omitted; never derive a
-  // display name from the internal path.
+  // Railjack weapons and ship upgrades share their own inventory tab. Salvage
+  // includes installed weapons in the saved inventory; use the larger count
+  // rather than adding those same weapons twice. Installed-only saves work too.
+  const railjack = [];
+  const railjackWeaponCounts = (list) => {
+    const counts = new Map();
+    for (const entry of list ?? []) {
+      if (!entry?.ItemType) continue;
+      counts.set(entry.ItemType, (counts.get(entry.ItemType) ?? 0) + (entry.ItemCount ?? 1));
+    }
+    return counts;
+  };
+  const salvageWeapons = railjackWeaponCounts(raw.CrewShipRawSalvage);
+  const installedWeapons = railjackWeaponCounts(raw.CrewShipWeapons);
+  const railjackWeaponCatalog = toMap(exports.ExportWeapons, 'ExportWeapons');
+  for (const [uniqueName, entry] of Object.entries(railjackWeaponCatalog)) {
+    if (entry.productCategory !== 'CrewShipWeapons') continue;
+    const exportName = entry.name;
+    const name = isLotusPath(exportName) ? dict[exportName] : exportName;
+    if (!name || isLotusPath(name)) continue;
+    const quantity = Math.max(salvageWeapons.get(uniqueName) ?? 0, installedWeapons.get(uniqueName) ?? 0);
+    railjack.push({
+      unique_name: uniqueName, name,
+      image: resolveImage(uniqueName, railjackWeaponCatalog),
+      category: 'railjack', railjack_type: 'weapons',
+      quantity, owned: quantity > 0,
+      description: entry.description || '',
+      xp: 0, rank: 0, max_rank: 0,
+      mastered: false, masterable: false, no_mastery: true,
+      mastery_xp: 0, max_mastery_xp: 0,
+    });
+  }
+  // Ship upgrades are named in DE's ExportCustoms. Keep their existing name,
+  // image and ownership rules; never derive a display name from an item path.
   const railjackPartCounts = new Map();
   for (const list of [raw.CrewShipRawSalvage, raw.CrewShipWeaponSkins]) {
     for (const entry of list ?? []) {
@@ -3035,11 +3096,12 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     const name = resolveName(uniqueName, dict, locale, ECustOrig);
     if (!name || isLotusPath(name)) continue;
     const quantity = railjackPartCounts.get(uniqueName) ?? 0;
-    parts.push({
+    railjack.push({
       unique_name: uniqueName,
       name,
       image: resolveImage(uniqueName, ECustOrig),
-      category: 'parts',
+      category: 'railjack',
+      railjack_type: 'ship_upgrades',
       real_unique_name: uniqueName,
       blueprint_quantity: 0,
       crafted_quantity: quantity,
@@ -3050,6 +3112,10 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
       rank: 0,
       max_rank: 0,
       mastered: false,
+      masterable: false,
+      no_mastery: true,
+      mastery_xp: 0,
+      max_mastery_xp: 0,
       is_prime: false,
       railjack_part: true,
     });
@@ -3079,6 +3145,8 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     extractorBlueprintCounts.set(recipe.resultType, (extractorBlueprintCounts.get(recipe.resultType) ?? 0) + (entry.ItemCount ?? 1));
   }
   const extractors = extractorDefinitions.map(([uniqueName, name]) => {
+    const official = EDrones[uniqueName];
+    name = official?.name ? resolveName(uniqueName, dict, locale, EDrones) : name;
     const craftedQuantity = extractorDroneCounts.get(uniqueName) ?? 0;
     const blueprintQuantity = extractorBlueprintCounts.get(uniqueName) ?? 0;
     const image = resolveImage(uniqueName, { [uniqueName]: { icon: EXTRACTOR_IMAGE_PATHS[uniqueName] } });
@@ -3095,7 +3163,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
       quantity: craftedQuantity,
       owned: craftedQuantity > 0,
       blueprintOwned: blueprintQuantity > 0,
-      description: '',
+      description: official?.description ? (dict[official.description] || official.description) : '',
       xp: 0,
       rank: 0,
       max_rank: 0,
@@ -3236,9 +3304,29 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     });
   }
 
+  // Predasite/Vulpaphyla Antigens and Mutagens only reach `companions` through
+  // the extra item catalog that loads after start-up. File them there from the
+  // first load too, so the Foundry Companions tab is complete straight away
+  // (they already sit in `components`; this only avoids the temporary gap).
+  const COMPANION_PET_PART_TYPES = new Set(['LWPT_CATBROW_ANTIGEN', 'LWPT_CATBROW_MUTAGEN', 'LWPT_KUBROW_ANTIGEN', 'LWPT_KUBROW_MUTAGEN']);
+  const companionUnique = new Set(companionsRaw.map((c) => c.unique_name));
+  for (const part of components) {
+    if (!COMPANION_PET_PART_TYPES.has(EW[part.unique_name]?.partType) || companionUnique.has(part.unique_name)) continue;
+    companionsRaw.push(part);
+    companionUnique.add(part.unique_name);
+  }
+
   // Full DE resource catalog: parentName is the authoritative family field.
   // The explicit exclusions above remove cosmetics/decorations; all other
   // ExportResources entries are browsable even when quantity is zero.
+  // Ayatan Sculptures live in raw.FusionTreasures (split across rows by Sockets),
+  // not raw.MiscItems; sum ItemCount per ItemType so the catalog loop reflects owned counts.
+  const fusionTreasureCounts = new Map();
+  for (const ft of (raw.FusionTreasures ?? [])) {
+    const un = ft?.ItemType ?? '';
+    if (!un) continue;
+    fusionTreasureCounts.set(un, (fusionTreasureCounts.get(un) ?? 0) + (ft.ItemCount ?? 1));
+  }
   const ownedResourceUns = new Set([...resources, ...components].map((r) => r.unique_name));
   for (const [un, entry] of Object.entries(ER)) {
     if (isExcludedInventoryResourceEntry(entry, un)) continue;
@@ -3252,7 +3340,34 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     const resDescLoctag = entry?.description ?? '';
     const resRawDesc = resDescLoctag ? (dict[resDescLoctag] || dict['/' + resDescLoctag] || '') : '';
     const resDescription = resRawDesc ? resRawDesc.replace(/\|[^|]+\|/g, '').replace(/<[^>]*>/g, '').trim() : '';
-    resources.push({ unique_name: un, name, description: resDescription, image: resolveImage(un, ER, ERel, EW, ES), category: 'resources', resource_family: resourceFamilyForParent(entry?.parentName), parent_name: entry?.parentName ?? '', quantity: 0, owned: false });
+    const ftQty = fusionTreasureCounts.get(un) ?? 0;
+    resources.push({ unique_name: un, name, description: resDescription, image: resolveImage(un, ER, ERel, EW, ES), category: 'resources', resource_family: resourceFamilyForParent(entry?.parentName), parent_name: entry?.parentName ?? '', quantity: ftQty, owned: ftQty > 0 });
+  }
+
+  // Official catalogs not represented by the mirror. Preserve every identity,
+  // including distinct Endo rewards with the same amount.
+  const extractorKeys = new Set(extractorDefinitions.map(([key]) => key));
+  for (const [table, category] of [[EDrones, 'consumables'], [EFusion, 'resources'], [EOther, 'resources']]) {
+    for (const [uniqueName, entry] of Object.entries(table)) {
+      if (extractorKeys.has(uniqueName)) continue;
+      const description = dict[entry.description] || entry.description || '';
+      const fusionName = `${/Railjack/i.test(description) ? 'Railjack Endo' : 'Endo'} ${entry.fusionPoints}`;
+      const name = entry.name ? resolveName(uniqueName, dict, locale, table) : table === EFusion ? fusionName : '';
+      if (!name) continue;
+      const target = category === 'consumables' ? consumables_catalog : resources;
+      const existing = target.find(item => canonicalInventoryUniqueName(item.unique_name) === canonicalInventoryUniqueName(uniqueName));
+      if (existing) {
+        Object.assign(existing, { name, description });
+        continue;
+      }
+      const quantity = (category === 'consumables' ? [...(raw.Drones ?? []), ...(raw.Consumables ?? [])] : raw.MiscItems ?? [])
+        .filter(item => canonicalInventoryUniqueName(item.ItemType) === canonicalInventoryUniqueName(uniqueName))
+        .reduce((sum, item) => sum + (item.ItemCount ?? 1), 0);
+      const item = { unique_name: uniqueName, name, description, image: resolveImage(uniqueName, table), category,
+        quantity, owned: quantity > 0, ...(category === 'resources' ? { resource_family: 'other' } : {}) };
+      target.push(item);
+      if (category === 'consumables' && !consumables.some(item => item.unique_name === uniqueName)) consumables.push(item);
+    }
   }
 
   const resolveRelicRewards = (entry, dict, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe, ERew) => {
@@ -3265,7 +3380,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
 
       return {
         uniqueName: un,
-        name: resolveName(un, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe),
+        name: resolveName(un, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe, EKeys),
         rarity: r.rarity,
         tier: r.rarity === 'COMMON' ? 0 : (r.rarity === 'UNCOMMON' ? 1 : 2),
         ducats: recipe?.primeSellingPrice || itemData?.primeSellingPrice || 0,
@@ -3387,82 +3502,30 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
       }
 
 
-      // ── Riven stat formula ── (ported from calamity-inc/warframe-riven-info/RivenParser.js)
+      // ── Riven stat values ── (TASK-128)
       //
-      // rivenIntToFloat: maps Value ∈ [0, 0x3FFFFFFF] → [0, 1]
-      // roll: lerp(0.9, 1.1, rivenIntToFloat(Value))  ← random multiplier per stat
-      //
-      // Buff:
-      //   base * (1.5 * dispo * 10) * pow(1.25, nCurses) * roll * numBuffsAtten[nBuffs] * (lvl+1)
-      //
-      // Curse:
-      //   base * -1 * (1.5 * dispo * 10) * roll * numBuffsCurseAtten[nBuffs] * numBuffsAtten[nCurses] * (lvl+1)
-      //
-      // numBuffsAtten      = [0, 1, 0.66, 0.5, 0.4, 0.35]
-      // numBuffsCurseAtten = [0, 1, 0.33, 0.5, 1.25, 1.5]
+      // The numbers the game prints on a saved Riven come from the official
+      // wiki max-rank range tables plus the saved roll:
+      //   roll = Value / 0x3FFFFFFF (0-1 fraction of the stat's range)
+      //   value at full rank = min + roll x (max - min)   (buffs AND curses:
+      //   do not flip the roll for curses)
+      //   value at rank r  = that x (r + 1) / 9
+      // That maths lives in ONE place - rivenStatText/rivenStatValue in
+      // rivenStatGrade.js - shared with the OCR pop-up. See TASK-128.
 
-      const RIVEN_INT_MAX = 0x3FFFFFFF; // 1073741823
-      const numBuffsAtten = [0, 1, 0.66000003, 0.5, 0.40000001, 0.34999999];
-      const numBuffsCurseAtten = [0, 1, 0.33000001, 0.5, 1.25, 1.5];
-
-      const rivenIntToFloat = (v) => { const f = v / RIVEN_INT_MAX; return (f >= 0 && f <= 1) ? f : 0; };
-      const rivenLerp = (a, b, t) => a + (b - a) * t;
-
-      const dispo = EW[weaponUn]?.omegaAttenuation ?? 1.0;
+      const rivenTypeName = u.ItemType.split('/').pop(); // e.g. LotusRifleRandomModRare
+      const rivenTagList = rivenTagInfo[rivenTypeName] ?? {};
+      const weaponType = weaponTypeFromRivenType(rivenTypeName);
       const lvl = parseInt(fp.lvl ?? u.UpgradeLevel ?? 0, 10);
       const nBuffs = (fp.buffs ?? []).length;
       const nCurses = (fp.curses ?? []).length;
-      const attenuation = 1.5 * dispo * 10;
-      const curseAtten = Math.pow(1.25, nCurses);
-
-      // Per-type stat data from ExportUpgrades (see rivenTagInfo above),
-      // keyed by riven type (last path segment).
-      const rivenTypeName = u.ItemType.split('/').pop(); // e.g. LotusRifleRandomModRare
-      const rivenTagList = rivenTagInfo[rivenTypeName] ?? {};
-      const getBase = (tag) => rivenTagList[tag]?.value ?? 0.01;
 
       const formatStat = (s, pos) => {
-        const tag = s.Tag.split('/').pop();
-        const roll = rivenLerp(0.9, 1.1, rivenIntToFloat(s.Value));
-        const base = Math.abs(getBase(tag));
-
-        let val;
-        if (pos) {
-          val = base * attenuation * curseAtten * roll
-            * numBuffsAtten[Math.min(nBuffs, numBuffsAtten.length - 1)]
-            * (lvl + 1);
-        } else {
-          val = base * attenuation * roll
-            * numBuffsCurseAtten[Math.min(nBuffs, numBuffsCurseAtten.length - 1)]
-            * numBuffsAtten[Math.min(nCurses, numBuffsAtten.length - 1)]
-            * (lvl + 1);
-        }
-
-        // Faction damage and other special stats often have different base scales or display formats.
-        // User reports Aksomati curse is -0.95 (likely a multiplier display for the curse).
-        const SPECIAL_FACTOR = new Set(['WeaponFactionDamageGrineer', 'WeaponFactionDamageCorpus', 'WeaponFactionDamageInfested', 'WeaponMeleeFactionDamageGrineer', 'WeaponMeleeFactionDamageCorpus', 'WeaponMeleeFactionDamageInfested']);
-        const SPECIAL_ONE_DP = new Set(['WeaponMeleeComboInitialBonusMod', 'ComboDurationMod', 'WeaponMeleeRangeIncMod']);
-
-        let displayVal;
-        let finalSign = pos ? 1 : -1;
-
-        if (SPECIAL_FACTOR.has(tag)) {
-          if (!pos) {
-            // Curse format: 1.0 - penalty (e.g. 1.0 - 0.05 = 0.95 multiplier)
-            displayVal = 1 - (val * 1); // val is usually 0.04-0.05
-            finalSign = 1; // It's shown as a positive multiplier 0.95
-          } else {
-            displayVal = val * 100; // Positive faction damage is usually shown as a percentage +30%
-          }
-        } else if (SPECIAL_ONE_DP.has(tag)) {
-          displayVal = val * 10;
-        } else {
-          displayVal = val * 100; // standard percentage
-        }
         // English statKey first — the price model matches on English keys only.
         // Display label resolves from the game dict (DE's own strings) via the
         // export's stat locTag; falls back to the per-locale i18n rivenStats
         // table, then the English key.
+        const tag = s.Tag.split('/').pop();
         const statKey = RIVEN_STAT_MAP[s.Tag] || RIVEN_STAT_MAP[tag]
           || splitPascal(tag.replace(/^(Weapon|Avatar|Innate|Player|Mod)/g, '').replace(/Mod$/g, '').replace(/Damage$/, ' Damage').replace(/Faction/, 'Faction ').replace(/Melee/, '').trim()) || tag;
         let tagName = '';
@@ -3472,24 +3535,28 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
         }
         if (!tagName) tagName = i18nData?.rivenStats?.[statKey] || statKey;
 
-        const isMultiplier = SPECIAL_FACTOR.has(tag) && !pos;
-        let valueStr = (displayVal * finalSign).toFixed(isMultiplier ? 2 : 1);
-        if (isMultiplier) valueStr = `x ${valueStr}`;
+        const roll = s.Value / 0x3FFFFFFF;
+        // The number exactly as the game prints it (sign, %, x-multiplier, s).
+        // Null when the stat has no wiki range row: shown as no number rather
+        // than a guess.
+        const value = rivenStatText(weaponType, statKey, pos, nBuffs, nCurses, roll, lvl);
+        if (value == null) {
+          logDebug(`riven stat ${tag} (${statKey}) has no wiki range row for ${rivenTypeName} layout ${nBuffs}-${nCurses}; showing no number`);
+        }
 
         // 0-100% roll quality: how close this stat's raw Value landed to the
         // maximum possible roll (buffs) or minimum possible roll (curses,
         // where a "better" curse is a smaller magnitude). Used for stat-based
         // riven grading (perfectness threshold for "God Roll").
-        const rollFrac = rivenIntToFloat(s.Value);
-        const perfectness = Math.round((pos ? rollFrac : 1 - rollFrac) * 1000) / 10;
+        const perfectness = Math.round((pos ? roll : 1 - roll) * 1000) / 10;
 
         return {
           tag: tagName,
-          value: valueStr,
+          value: value ?? '',
           positive: pos,
           rawTag: s.Tag,
           statKey,
-          isPercent: !isMultiplier && !SPECIAL_ONE_DP.has(tag),
+          isPercent: isPercentRivenStat(statKey),
           perfectness
         };
       };
@@ -3748,7 +3815,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     if (!un) continue;
     const parentUn = exaltedParentOf[un.replace('/StoreItems/', '/')];
     if (!parentUn) continue;
-    const name = resolveName(un, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe);
+    const name = resolveName(un, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe, EKeys);
     const image = resolveImage(un, EW, EWf, ES, ER);
     (exaltedWeaponsByParent[parentUn] ??= []).push({ unique_name: un, name, image, xp: item.XP ?? 0, owned: true });
   }
@@ -3780,7 +3847,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     return weaponsRaw.filter((item) => !shownElsewhere.has(item.unique_name) && !item.alternate_mode);
   })();
 
-  const catalogItems = [...warframes, ...primary, ...secondary, ...melee, ...kitguns, ...zaws, ...sentinels, ...moas, ...hounds, ...beasts, ...archwings, ...kdrives, ...archweapons, ...necramechs, ...amps, ...arcanes, ...consumables, ...resources, ...components, ...rivens, ...prime_parts, ...parts, ...weaponsTab];
+  const catalogItems = [...warframes, ...primary, ...secondary, ...melee, ...kitguns, ...zaws, ...sentinels, ...moas, ...hounds, ...beasts, ...archwings, ...kdrives, ...archweapons, ...necramechs, ...amps, ...arcanes, ...consumables, ...resources, ...components, ...rivens, ...prime_parts, ...parts, ...railjack, ...weaponsTab];
 
   // Backfill images DE does ship but our export records don't point at: DE's
   // StoreIcons files for weapons/archwings are named after the item's English
@@ -3812,15 +3879,13 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
   const miscItems = raw.MiscItems ?? [];
   const voidTraces = miscItems.find(i => i.ItemType === '/Lotus/Types/Items/MiscItems/VoidTearDrop')?.ItemCount ?? 0;
   const voidTracesMax = (playerLevel * 50) + 100;
-  // Paths confirmed against this build's own bundled export data (GitHub
-  // issue #109: header currency counters), not guessed from memory. Regal
-  // Aya and Vitus Essence are NOT included here - neither path exists
-  // anywhere in the bundled export data (checked directly), likely the
-  // same export-plus staleness already tracked as DATA-001 in #109 - do not
-  // add a guessed path for either without re-verifying against fresh data.
+  // Currency paths verified against the bundled DE export. Vitus Essence
+  // is named Elitium internally. Regal Aya still has no verified currency
+  // record in this bundle; do not invent a path or balance for it.
   const ducats = miscItems.find(i => i.ItemType === '/Lotus/Types/Items/MiscItems/PrimeBucks')?.ItemCount ?? 0;
   const aya = miscItems.find(i => i.ItemType === '/Lotus/Types/Items/MiscItems/SchismKey')?.ItemCount ?? 0;
   const steelEssence = miscItems.find(i => i.ItemType === '/Lotus/Types/Items/MiscItems/SteelEssence')?.ItemCount ?? 0;
+  const vitusEssence = miscItems.find(i => i.ItemType === '/Lotus/Types/Items/MiscItems/Elitium')?.ItemCount ?? 0;
   const rivenSlivers = miscItems.find(i => i.ItemType === '/Lotus/Types/Items/MiscItems/RivenFragment')?.ItemCount ?? 0;
   // Resolved directly here (not looked up from the `resources` array) since
   // that array only contains an entry when the player owns at least one -
@@ -3828,6 +3893,8 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
   // with 0 Ducats/Aya).
   const ayaImage = resolveImage('/Lotus/Types/Items/MiscItems/SchismKey', ER, ERel, EW, ES);
   const steelEssenceImage = resolveImage('/Lotus/Types/Items/MiscItems/SteelEssence', ER, ERel, EW, ES);
+  const vitusEssenceImage = resolveImage('/Lotus/Types/Items/MiscItems/Elitium', ER, ERel, EW, ES);
+  const vitusEssenceName = resolveName('/Lotus/Types/Items/MiscItems/Elitium', dict, locale, ER);
   const rivenSliversImage = resolveImage('/Lotus/Types/Items/MiscItems/RivenFragment', ER, ERel, EW, ES);
 
   const formaCount = miscItems.find(i => i.ItemType === '/Lotus/Types/Items/MiscItems/Forma')?.ItemCount ?? 0;
@@ -3869,7 +3936,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     if (recipe.resultType?.includes('/Abilities/')) return;
     if (bpKey.includes('Quest')) return;
     if (bpKey.includes('HelmetBlueprint') || bpKey.includes('ChassisBlueprint') || bpKey.includes('SystemsBlueprint') || bpKey.includes('HarnessBlueprint') || bpKey.includes('WingsBlueprint')) return;
-    const resultName = resolveName(recipe.resultType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe);
+    const resultName = resolveName(recipe.resultType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe, EKeys);
     (recipe.ingredients ?? []).forEach(ing => {
       if (!ing.ItemType) return;
       if (!neededForCrafting[ing.ItemType]) neededForCrafting[ing.ItemType] = [];
@@ -3896,11 +3963,24 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     return null;
   }).filter(Boolean);
 
-  // Recipes the equipment-driven `craftable` catalog leaves out (component
-  // blueprints, Helminth abilities, quest items, non-equipment results).
-  // Filled by the craftable builder below so the Foundry can list every DE
-  // recipe; each entry carries `foundryGroup`.
-  let craftableExtraItems = [];
+  // Recipes outside the equipment catalog (the old `craftable_extra` /
+  // "More Recipes" tab) are now split into normal, clickable catalog buckets:
+  // foundry_misc_catalog stays on the Foundry under the new "Miscellaneous"
+  // tab (still grouped by the old group headings), the other four folds are
+  // merged into the existing Appearance/Gear/Landing Craft/Primary tabs, and
+  // recipes that are not built in the Foundry at all (hidden recipes, DE's
+  // FormaOmega test blueprint, Railjack Dry Dock hull repairs, vendor Pax
+  // arcanes) are dropped. Each catalog entry carries `foundryGroup`.
+  const foundryMiscCatalog = [];
+  const foundryAppearanceCatalog = [];
+  const foundryGearCatalog = [];
+  const foundryLandingCraftCatalog = [];
+  const foundryPrimaryCatalog = [];
+  const foundryWarframeCatalog = [];
+  const foundrySecondaryCatalog = [];
+  const foundryMeleeCatalog = [];
+  const foundryModularCatalog = [];
+  const foundryArchCatalog = [];
 
   const webAddressImageItems = all.filter((item) => /^https?:\/\//i.test(item.image || ''));
   const unresolvedImageItems = all.filter((item) => !item.image || isLotusPath(item.image) || webAddressImageItems.includes(item));
@@ -3928,6 +4008,9 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
       aya_image: ayaImage,
       steel_essence: steelEssence,
       steel_essence_image: steelEssenceImage,
+      vitus_essence: vitusEssence,
+      vitus_essence_image: vitusEssenceImage,
+      vitus_essence_name: vitusEssenceName,
       riven_slivers: rivenSlivers,
       riven_slivers_image: rivenSliversImage,
       forma: formaCount,
@@ -3948,6 +4031,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     warframes,
     // Compatibility list behind the Inventory Weapons tab (see `weaponsTab`).
     weapons: weaponsTab,
+    railjack,
     primary, secondary, melee, kitguns, zaws,
     companions: companionsRaw, // Compatibility
     sentinels, moas, hounds, beasts, robotics,
@@ -3997,7 +4081,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
     // ── Craftable Items (all recipes with ingredient checks) ──
     craftable: (() => {
       const craftableItems = [];
-      const extraItems = [];
+      const foundryResultSeen = new Set();
 
       // DE's recipe export carries no category field, so a recipe outside
       // the equipment catalog is grouped by its result item's own
@@ -4099,7 +4183,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
       all.forEach(item => {
         if (item.owned && item.unique_name && item.category !== 'resources') {
           const key = canonicalInventoryType(item.unique_name);
-          if (!(key in ownedItemCounts) && !(key in resourceCounts)) ownedItemCounts[key] = 1;
+          if (!(key in ownedItemCounts) && !(key in resourceCounts)) ownedItemCounts[key] = item.unique_name.endsWith('Component') ? (item.quantity ?? 0) : 1;
         }
       });
 
@@ -4133,11 +4217,108 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
         'archwings', 'archweapons', 'necramechs', 'kdrives', 'amps',
       ]);
 
+      // Quest items that must stay on Miscellaneous even if they appear in a
+      // Warframe/weapon recipe chain or have consumable/quest categories.
+      const QUEST_MISC_RECIPE_PATHS = new Set([
+        '/Lotus/Types/Keys/PatientZeroKeyBlueprint',
+        '/Lotus/Types/Recipes/Components/BrandRemovalBlueprint',
+        '/Lotus/Types/Recipes/Components/InfestedIrradiatedBaitBallBlueprint',
+        '/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint',
+        '/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint',
+        '/Lotus/Types/Recipes/HunhowTrinketBlueprint',
+        '/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint',
+        '/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint',
+        '/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint',
+        '/Lotus/Types/Gameplay/EntratiLab/Quest/GargoyleRecipeItem',
+        '/Lotus/Types/Keys/BardQuest/BardQuestSequencerBlueprint',
+        '/Lotus/Types/Keys/FairyQuestKeyBlueprint',
+        '/Lotus/Types/Keys/GolemQuestKeyBlueprint',
+        '/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladKeyBlueprint',
+        '/Lotus/Types/Keys/LimboQuest/LimboChassisKeyBlueprint',
+        '/Lotus/Types/Keys/LimboQuest/LimboHelmetKeyBlueprint',
+        '/Lotus/Types/Keys/LimboQuest/LimboSystemsKeyBlueprint',
+        '/Lotus/Types/Keys/LimboQuestKeyBlueprint',
+        '/Lotus/Types/Keys/MirageQuestKeyBlueprint',
+        '/Lotus/Types/Keys/MummyQuestKeyBlueprint',
+      ]);
+
+      const ARCHON_MELEE_BLUEPRINTS = new Set([
+        '/Lotus/Types/Recipes/Weapons/NewWar/ArchonDualDaggersBlueprint',
+        '/Lotus/Types/Recipes/Weapons/NewWar/ArchonTridentBlueprint',
+        '/Lotus/Types/Recipes/Weapons/NewWar/ArchonWhipBlueprint',
+      ]);
+
+      // Build ingredient -> consumer recipes index ONCE before the recipe loop
+      // so part blueprints can be placed by following the game's recipe chain.
+      const recipesByIngredient = new Map();
+      for (const [rKey, rVal] of Object.entries(ERecipe ?? {})) {
+        if (!rVal?.resultType || rVal.hidden === true) continue;
+        for (const ing of (rVal.ingredients ?? [])) {
+          if (!ing?.ItemType) continue;
+          const ingKey = canonicalInventoryType(ing.ItemType);
+          let list = recipesByIngredient.get(ingKey);
+          if (!list) {
+            list = [];
+            recipesByIngredient.set(ingKey, list);
+          }
+          list.push({ bpKey: rKey, recipe: rVal });
+        }
+      }
+
+      const finishedItemTabFor = (resultType) => {
+        const wf = EWf?.[resultType];
+        if (wf) {
+          if (wf.productCategory === 'Suits') return 'warframe';
+          if (wf.productCategory === 'SpaceSuits' || wf.productCategory === 'MechSuits') return 'arch';
+        }
+        const wep = EW?.[resultType];
+        if (wep) {
+          if (wep.productCategory === 'LongGuns') return 'primary';
+          if (wep.productCategory === 'Pistols') return 'secondary';
+          if (wep.productCategory === 'Melee') return 'melee';
+          if (wep.productCategory === 'SpaceGuns' || wep.productCategory === 'SpaceMelee') return 'arch';
+        }
+        return null;
+      };
+
+      const isPartRecipeResult = (resultType) => {
+        if (!resultType) return false;
+        return resultType.startsWith('/Lotus/Types/Recipes/WarframeRecipes/')
+          || resultType.startsWith('/Lotus/Types/Recipes/ArchwingRecipes/')
+          || resultType.startsWith('/Lotus/Types/Recipes/Weapons/WeaponParts/')
+          || resultType.startsWith('/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/');
+      };
+
+      const resolvePartTabByChain = (startResultType) => {
+        const visited = new Set([canonicalInventoryType(startResultType)]);
+        let frontier = [canonicalInventoryType(startResultType)];
+        for (let depth = 0; depth < 3 && frontier.length > 0; depth += 1) {
+          const nextFrontier = [];
+          for (const itemKey of frontier) {
+            const consumers = recipesByIngredient.get(itemKey);
+            if (!consumers) continue;
+            for (const { recipe: nextRecipe } of consumers) {
+              const nextResult = nextRecipe?.resultType;
+              if (!nextResult) continue;
+              const tab = finishedItemTabFor(nextResult);
+              if (tab) return tab;
+              const nextKey = canonicalInventoryType(nextResult);
+              if (!visited.has(nextKey)) {
+                visited.add(nextKey);
+                nextFrontier.push(nextKey);
+              }
+            }
+          }
+          frontier = nextFrontier;
+        }
+        return null;
+      };
+
       // Process each recipe
       Object.entries(ERecipe ?? {}).forEach(([bpKey, recipe]) => {
         if (!recipe || !recipe.resultType) return;
 
-        const resultName = resolveName(recipe.resultType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe);
+        const resultName = resolveName(recipe.resultType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe, EKeys);
 
         // Helminth abilities, quest items, and component blueprints (Helmet/
         // Chassis/Systems/Harness/Wings - shown as components in the main BP)
@@ -4163,7 +4344,13 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
         const isExportedEquipment = [EW, EWf, ES].some((table) =>
           table && Object.prototype.hasOwnProperty.call(table, recipe.resultType)
         );
-        let showBP = isOwned || equipmentCategories.has(catalogItem?.category) || isExportedEquipment;
+        // A resource result (e.g. Purified Heciphron) has no equipment bucket:
+        // the Foundry only iterates the buckets in ALL_KEYS, and a resource
+        // item lives in `resources`, which carries no recipe row. Owning the
+        // blueprint must not skip the catalog placement for such a result, or
+        // the recipe is lost to the screen entirely (TASK-159).
+        const resultHasEquipmentBucket = equipmentCategories.has(catalogItem?.category) || isExportedEquipment;
+        let showBP = isOwned || resultHasEquipmentBucket;
 
         // If it's a main BP and player doesn't own it, also show it when they
         // own any component BPs for it - but only to ADD to showBP, never to
@@ -4185,6 +4372,10 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
         }
 
         if (!showBP) isExtra = true;
+        if (isOwned && !resultHasEquipmentBucket) isExtra = true;
+        if (recipe.hidden === true || recipe.resultType?.includes('/Vehicles/Hoverboard/HoverboardParts/PartComponents/') || ARCHON_MELEE_BLUEPRINTS.has(bpKey)) {
+          isExtra = true;
+        }
 
         // Get count of this BP owned
         const bpCount = ownedItemCounts[canonicalInventoryType(bpKey)] ?? 0;
@@ -4220,7 +4411,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
         // satisfy both rows independently.
         const ingredientUsage = {};
         const ingredients = (recipe.ingredients ?? []).map(ing => {
-          const ingName = resolveName(ing.ItemType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe);
+          const ingName = resolveName(ing.ItemType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe, EKeys);
 
           let have = 0;
           let bpOwned = 0;
@@ -4261,7 +4452,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
                 const subHave = Math.max(0, (resourceCounts[subKey] ?? 0) + (ownedItemCounts[subKey] ?? 0) - subAlreadyAllocated);
                 ingredientUsage[subKey] = subAlreadyAllocated + subNeed;
                 return {
-                  name: resolveName(subIng.ItemType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe),
+                  name: resolveName(subIng.ItemType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe, EKeys),
                   itemType: subIng.ItemType,
                   have: subHave,
                   need: subNeed,
@@ -4294,7 +4485,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
 
         // No separate "parts" section needed - ingredients already has everything
 
-        (isExtra ? extraItems : craftableItems).push({
+        const recipeRow = {
           ...(isExtra ? { foundryGroup: foundryGroupFor(bpKey, recipe.resultType, isComponentBlueprint) } : {}),
           bpName: resultName,
           baseName,
@@ -4313,7 +4504,76 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
           uniqueName: bpKey,
           resultType: recipe.resultType,
           outputQty: recipe.num === undefined ? 1 : recipe.num
-        });
+        };
+
+        if (!isExtra) {
+          craftableItems.push(recipeRow);
+        } else {
+          // Placement rules for the recipes the equipment catalog excludes
+          // (the old "More Recipes" tab, now "Miscellaneous" plus four
+          // existing tabs). Recipes not actually built in the Foundry leave
+          // the screen entirely: hidden game records, DE's FormaOmega test
+          // blueprint (Fixed Facts above show the current counts), Railjack
+          // hull parts repaired at the clan Dry Dock, and the vendor-bought
+          // Pax kitgun arcanes.
+          const extraGroup = recipeRow.foundryGroup;
+          const extraParentEntry = [ER, EM, ECust, EGear].map((table) => table?.[recipe.resultType]).find(Boolean);
+          const extraParentName = extraParentEntry?.parentName ?? '';
+          const extraProductCategory = productCategoryFor(recipe.resultType);
+          const leavesFoundry = recipe.hidden === true
+            || bpKey.endsWith('/FormaOmegaBlueprint')
+            || extraParentName === '/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItem'
+            || bpKey === '/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint'
+            || bpKey === '/Lotus/Types/Recipes/SolarisRecipes/Arcanes/BulletToBatteryBlueprint'
+            || bpKey === '/Lotus/Types/Recipes/SolarisRecipes/Arcanes/EnergyEfficiencyOnHeadshotBlueprint'
+            || bpKey === '/Lotus/Types/Recipes/SolarisRecipes/Arcanes/EyeInTheSkyBlueprint';
+          if (!leavesFoundry) {
+            // Keep the recipe in `craftable` (so the normal Foundry card and
+            // recipe drawer resolve it through `recipeByResult`) and add a
+            // catalog row for exactly one Foundry tab. A result with two
+            // recipes appears only once: the first recipe wins.
+            craftableItems.push(recipeRow);
+            if (!foundryResultSeen.has(canonicalInventoryType(recipe.resultType))) {
+              foundryResultSeen.add(canonicalInventoryType(recipe.resultType));
+              const catalogItem = {
+                unique_name: recipe.resultType,
+                name: resultName,
+                image: recipeRow.image,
+                owned: false,
+                masterable: false,
+                foundryGroup: extraGroup,
+              };
+              if (QUEST_MISC_RECIPE_PATHS.has(bpKey)) {
+                foundryMiscCatalog.push(catalogItem);
+              } else if (recipe.resultType?.includes('/Vehicles/Hoverboard/HoverboardParts/PartComponents/')
+                || recipe.resultType?.includes('/OperatorAmplifiers/')) {
+                foundryModularCatalog.push(catalogItem);
+              } else if (ARCHON_MELEE_BLUEPRINTS.has(bpKey)) {
+                foundryMeleeCatalog.push(catalogItem);
+              } else if (extraGroup === 'skins' || (extraGroup === 'component_blueprints' && extraProductCategory === 'WeaponSkins')) {
+                foundryAppearanceCatalog.push(catalogItem);
+              } else if (extraGroup === 'consumables'
+                || (extraGroup === 'other' && (extraParentName === '/Lotus/Types/Game/Restorative' || extraParentName === '/Lotus/Types/Game/SummonNpcItem'))
+                || (extraGroup === 'quest' && extraParentName === '/Lotus/Types/Restoratives/TitaniaQuest/SpecterSummonBase')
+                || recipe.resultType === '/Lotus/Types/Items/Eidolon/InfestedEventClanIngredient'
+                || recipe.resultType === '/Lotus/Types/Items/Eidolon/InfestedEventIngredient') {
+                foundryGearCatalog.push(catalogItem);
+              } else if (extraProductCategory === 'Ships' || extraParentName === '/Lotus/Types/Items/MiscItems/ShipComponentItem') {
+                foundryLandingCraftCatalog.push(catalogItem);
+              } else if (extraProductCategory === 'LongGuns') {
+                foundryPrimaryCatalog.push(catalogItem);
+              } else {
+                const partTab = isPartRecipeResult(recipe.resultType) ? resolvePartTabByChain(recipe.resultType) : null;
+                if (partTab === 'warframe') foundryWarframeCatalog.push(catalogItem);
+                else if (partTab === 'primary') foundryPrimaryCatalog.push(catalogItem);
+                else if (partTab === 'secondary') foundrySecondaryCatalog.push(catalogItem);
+                else if (partTab === 'melee') foundryMeleeCatalog.push(catalogItem);
+                else if (partTab === 'arch') foundryArchCatalog.push(catalogItem);
+                else foundryMiscCatalog.push(catalogItem);
+              }
+            }
+          }
+        }
       });
 
       // The parser also runs in plain Node test processes and in contexts
@@ -4325,16 +4585,24 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
         || typeof globalThis.window?.__TAURI_INTERNALS__?.invoke === 'function';
       if (hasTauriBridge) {
         logDebug('state.parse.foundry_counts', {
-          recipes: craftableItems.length + extraItems.length,
+          recipes: craftableItems.length,
           recipes_with_built_components: recipesWithBuiltComponents,
           in_progress_builds: pendingBuildCount,
         }, { screen: 'foundry', phase: 'complete' });
       }
 
-      craftableExtraItems = extraItems;
       return craftableItems;
     })(),
-    craftable_extra: craftableExtraItems,
+    foundry_misc_catalog: foundryMiscCatalog,
+    foundry_appearance_catalog: foundryAppearanceCatalog,
+    foundry_gear_catalog: foundryGearCatalog,
+    foundry_landing_craft_catalog: foundryLandingCraftCatalog,
+    foundry_primary_catalog: foundryPrimaryCatalog,
+    foundry_warframe_catalog: foundryWarframeCatalog,
+    foundry_secondary_catalog: foundrySecondaryCatalog,
+    foundry_melee_catalog: foundryMeleeCatalog,
+    foundry_modular_catalog: foundryModularCatalog,
+    foundry_arch_catalog: foundryArchCatalog,
 
     foundry: (raw.PendingRecipes ?? []).map(p => {
       const recipe = ERecipe[p.ItemType];
@@ -4342,7 +4610,7 @@ export function parseInventory(raw, exports, dict, locale = 'en', i18nData = nul
       const completionDate = p.CompletionDate?.$date?.$numberLong;
       const finishTime = completionDate ? parseInt(completionDate, 10) / 1000 : 0;
 
-      const name = resolveName(resultType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe);
+      const name = resolveName(resultType, dict, locale, EW, ES, ER, EWf, EA, EM, ECust, EGear, ERecipe, EKeys);
 
       // Try to find if this is a subcomponent (Systems, Neuroptics, Chassis, Barrel, etc)
       // and find its "Parent" item.

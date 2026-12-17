@@ -16,6 +16,20 @@ export const KNOWN_SECTIONS = [
   ...PLACE_SECTIONS, ...SOURCE_SECTIONS, ...ITEM_SECTIONS,
 ];
 
+// One rule for every drop-page section: the documented ids, then new ids by
+// their name, so a new region's tables are read without a code change.
+// null means the section cannot be read and is skipped and named.
+export function sectionKind(id) {
+  if (BOUNTY_SECTIONS.has(id)) return 'bounty';
+  if (PLACE_SECTIONS.has(id)) return 'place';
+  if (SOURCE_SECTIONS.has(id)) return 'source';
+  if (ITEM_SECTIONS.has(id)) return 'item';
+  if (/Rewards$/.test(id)) return 'bounty';
+  if (/ByAvatar$/.test(id)) return 'source';
+  if (/ByDrop$/.test(id)) return 'item';
+  return null;
+}
+
 export class DropTablesFormatError extends Error {
   constructor(message, section, sample) {
     super(message);
@@ -71,21 +85,39 @@ export function parseDropTablesHtml(html) {
   const sections = Object.fromEntries(KNOWN_SECTIONS.map((name) => [name, []]));
   const stats = { rows: 0, places: 0 };
   const places = new Set();
+  const newSections = [];
+  const unreadSections = [];
   const headings = [...html.matchAll(/<h3\s+id="([^"\s]+)"[^>]*>/gi)];
 
   for (let index = 0; index < headings.length; index += 1) {
     const section = headings[index][1];
     const start = headings[index].index + headings[index][0].length;
     const end = index + 1 < headings.length ? headings[index + 1].index : html.length;
-    if (!KNOWN_SECTIONS.includes(section)) {
-      throw new DropTablesFormatError(`Unknown drop-table section ${section}`, section, headings[index][0]);
+    const kind = sectionKind(section);
+    if (!kind) { unreadSections.push({ section, reason: 'unknown kind of section' }); continue; }
+    const isNew = !KNOWN_SECTIONS.includes(section);
+    const out = [];
+    const sectionPlaces = new Set();
+    try {
+      readSection();
+    } catch (error) {
+      // Known sections stay strict; a new section that cannot be read is skipped and named.
+      if (!isNew || !(error instanceof DropTablesFormatError)) throw error;
+      unreadSections.push({ section, reason: error.message });
+      continue;
     }
+    sections[section] = [...(sections[section] ?? []), ...out];
+    stats.rows += out.length;
+    for (const place of sectionPlaces) places.add(place);
+    if (isNew) newSections.push(section);
+
+    function readSection() {
     let currentPlace = null;
     let rotation = null;
     let stage = null;
     let currentItem = null;
     const header = (text) => {
-      if (BOUNTY_SECTIONS.has(section) && !/^Rotation\s+/i.test(text)) stage = text;
+      if (kind === 'bounty' && !/^Rotation\s+/i.test(text)) stage = text;
       else { rotation = text; stage = null; }
     };
     for (const rowMatch of sectionBody(html, start, end).matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/gi)) {
@@ -94,10 +126,10 @@ export function parseDropTablesHtml(html) {
       const cells = cellsOf(row);
       if (!cells.length || cells.every((cell) => !cell.text)) continue;
 
-      if (PLACE_SECTIONS.has(section)) {
+      if (kind === 'place' || kind === 'bounty') {
         if (cells.length === 1 && cells[0].kind === 'th') {
           if (/^Rotation\s+/i.test(cells[0].text)) { rotation = cells[0].text; stage = null; }
-          else { currentPlace = cells[0].text; rotation = null; stage = null; places.add(currentPlace); }
+          else { currentPlace = cells[0].text; rotation = null; stage = null; sectionPlaces.add(currentPlace); }
           continue;
         }
         if (cells.length === 2 && cells[0].kind === 'th' && cells[1].kind === 'td' && !cells[1].text && cells[0].text) {
@@ -110,29 +142,26 @@ export function parseDropTablesHtml(html) {
         }
         if (cells.length === 2 && cells.every((cell) => cell.kind === 'td') && currentPlace) {
           const parsed = probability(cells[1].text, section, row);
-          sections[section].push({ place: currentPlace, rotation, ...(stage ? { stage } : {}), item: cells[0].text, ...parsed });
-          stats.rows += 1;
+          out.push({ place: currentPlace, rotation, ...(stage ? { stage } : {}), item: cells[0].text, ...parsed });
           continue;
         }
         if (cells.length === 3 && cells[0].kind === 'td' && !cells[0].text && cells[1].kind === 'td' && cells[2].kind === 'td' && currentPlace) {
           const parsed = probability(cells[2].text, section, row);
-          sections[section].push({ place: currentPlace, rotation, ...(stage ? { stage } : {}), item: cells[1].text, ...parsed });
-          stats.rows += 1;
+          out.push({ place: currentPlace, rotation, ...(stage ? { stage } : {}), item: cells[1].text, ...parsed });
           continue;
         }
         formatError(section, row);
-      } else if (SOURCE_SECTIONS.has(section)) {
+      } else if (kind === 'source') {
         if (cells.length === 2 && cells.every((cell) => cell.kind === 'th') && /Drop Chance:\s*\d+(?:\.\d+)?%$/i.test(cells[1].text)) {
           const match = cells[1].text.match(/Drop Chance:\s*(\d+(?:\.\d+)?)%$/i);
           currentPlace = cells[0].text;
-          places.add(currentPlace);
+          sectionPlaces.add(currentPlace);
           currentItem = { source: currentPlace, sourceChance: Number(match[1]) / 100 };
           continue;
         }
         if (cells.length === 3 && cells[0].kind === 'td' && !cells[0].text && cells[1].kind === 'td' && cells[2].kind === 'td' && currentItem) {
           const parsed = probability(cells[2].text, section, row);
-          sections[section].push({ ...currentItem, item: cells[1].text, ...parsed });
-          stats.rows += 1;
+          out.push({ ...currentItem, item: cells[1].text, ...parsed });
           continue;
         }
         formatError(section, row);
@@ -144,17 +173,17 @@ export function parseDropTablesHtml(html) {
         if (cells.length === 3 && cells.every((cell) => cell.kind === 'th') && cells[0].text === 'Source') continue;
         if (cells.length === 3 && cells.every((cell) => cell.kind === 'td') && currentItem) {
           const parsed = probability(cells[2].text, section, row);
-          sections[section].push({ item: currentItem, source: cells[0].text, ...parsed });
-          stats.rows += 1;
-          places.add(cells[0].text);
+          out.push({ item: currentItem, source: cells[0].text, ...parsed });
+          sectionPlaces.add(cells[0].text);
           continue;
         }
         formatError(section, row);
       }
     }
+    }
   }
   stats.places = places.size;
-  return { sections, stats };
+  return { sections, stats, newSections, unreadSections };
 }
 
 export function realDropRows(rows) {

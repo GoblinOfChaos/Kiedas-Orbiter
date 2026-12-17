@@ -11,6 +11,24 @@ use std::time::Duration;
 /// Set to true by log_scanner when 10-reactant fires, false when reward screen
 /// closes or mission exits. The icon poll loop checks this each iteration.
 pub static ICON_SCAN_ACTIVE: AtomicBool = AtomicBool::new(false);
+/// True once the game has logged "ProjectionRewardChoice.lua: Got rewards" for the current reward
+/// screen. Rarity icons cannot be on screen before that line, so the icon scan takes no pictures
+/// until it is set. An empty reward screen (player left the relic picker without a relic: the game
+/// logs "Relic rewards initialized" but never "Got rewards") then costs no screen grabs at all.
+pub static REWARDS_RECEIVED: AtomicBool = AtomicBool::new(false);
+/// How long the icon scan waits for the game's "Got rewards" line before scanning anyway.
+const REWARD_LINE_FALLBACK_MS: u128 = 1500;
+/// True once the game has written "Subscribing for ProjectionRewardChoice.swf" since the last reward
+/// screen closed. On every real reward screen that line comes BEFORE "Relic rewards initialized"
+/// (6 of 6 checked 2026-11-12); on the 5-second "pick your next relic" countdown it comes after.
+pub static REWARD_SCREEN_SUBSCRIBED: AtomicBool = AtomicBool::new(false);
+/// Decided once when "Relic rewards initialized" arrives: may this round scan without the "Got rewards" line?
+pub static REWARD_FALLBACK_ALLOWED: AtomicBool = AtomicBool::new(false);
+
+/// The "scan anyway" fallback is only for a lost "Got rewards" line on a real reward screen.
+fn should_scan_without_reward_line(elapsed_ms: u128, fallback_allowed: bool) -> bool {
+    fallback_allowed && elapsed_ms >= REWARD_LINE_FALLBACK_MS
+}
 
 /// Bumped by log_scanner whenever the riven screen closes. Unlike
 /// ICON_SCAN_ACTIVE's simple flag, ocr_riven_card has no poll loop to check a
@@ -33,6 +51,122 @@ pub enum RivenCardPosition {
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct RivenOcrResult {
     pub text: String,
+    /// The card's rank (0-8) read from the row of 8 small stars under the card:
+    /// one lit (bright blue) star per rank. With "Show Ranked" ticked the game
+    /// lights all eight and shows rank-8 numbers, with it unticked the stars and
+    /// numbers show the real rank, so the stars always match the numbers shown.
+    /// None when the row could not be read clearly.
+    pub rank: Option<u32>,
+}
+
+/// Blue-minus-red score above which a star counts as lit. Measured on real
+/// 2560x1440 reroll screens (2026-11-16): lit stars about 90, unlit about 8.
+const RANK_DOT_LIT_SCORE: f64 = 45.0;
+
+/// Turns the 8 per-star scores (left to right) into a rank: the lit stars must
+/// be an unbroken run from the left, otherwise the reading is unclear (None).
+fn rank_from_dot_scores(scores: &[f64; 8]) -> Option<u32> {
+    let lit: Vec<bool> = scores.iter().map(|s| *s > RANK_DOT_LIT_SCORE).collect();
+    let count = lit.iter().filter(|l| **l).count();
+    if lit.iter().take(count).all(|l| *l) {
+        Some(count as u32)
+    } else {
+        None
+    }
+}
+
+/// Reads the rank stars under a card. The card crop (cx, cy, cw, ch) is the
+/// same one the text reading uses; on the 1920x1080 layout the star row sits
+/// about 1.7% of the card height below its bottom edge, centred on the card,
+/// with a star spacing of about 5.4% of the card width (measured on the real
+/// Middle card: stars at x 907-1016, y 889, card 815-1107 x 468-882).
+fn read_rank_dots(full: &DynamicImage, cx: u32, cy: u32, cw: u32, ch: u32) -> Option<u32> {
+    use image::GenericImageView;
+    let spacing = cw as f64 * 0.0541;
+    let center_x = cx as f64 + cw as f64 / 2.0;
+    let row_y = (cy + ch) as f64 + ch as f64 * 0.0169;
+    let reach = ((cw as f64 * 0.009).round() as i32).max(2);
+    let (iw, ih) = full.dimensions();
+    let mut scores = [0.0f64; 8];
+    for (i, score) in scores.iter_mut().enumerate() {
+        let dx = (center_x + (i as f64 - 3.5) * spacing).round() as i32;
+        let mut best = f64::MIN;
+        // A few rows up and down: the row's height varies a little between layouts.
+        for dy in -2i32..=2 {
+            let y0 = row_y.round() as i32 + dy;
+            let mut sum = 0.0;
+            let mut n = 0.0;
+            for yy in (y0 - reach)..=(y0 + reach) {
+                for xx in (dx - reach)..=(dx + reach) {
+                    if xx < 0 || yy < 0 || xx as u32 >= iw || yy as u32 >= ih {
+                        continue;
+                    }
+                    let p = full.get_pixel(xx as u32, yy as u32);
+                    sum += p[2] as f64 - p[0] as f64;
+                    n += 1.0;
+                }
+            }
+            if n > 0.0 {
+                best = best.max(sum / n);
+            }
+        }
+        if best == f64::MIN {
+            return None;
+        }
+        *score = best;
+    }
+    rank_from_dot_scores(&scores)
+}
+
+#[cfg(test)]
+mod rank_dot_tests {
+    use super::*;
+
+    #[test]
+    fn counts_lit_stars_from_the_left() {
+        assert_eq!(rank_from_dot_scores(&[8.0; 8]), Some(0));
+        assert_eq!(rank_from_dot_scores(&[90.0; 8]), Some(8));
+        assert_eq!(rank_from_dot_scores(&[90.0, 88.0, 91.0, 92.0, 9.0, 8.0, 10.0, 7.0]), Some(4));
+    }
+
+    /// Real full-screen reroll pictures taken by the owner on 2026-11-16 (2560x1440,
+    /// kept in the Pictures folder, not in the project). Skipped when absent.
+    #[test]
+    fn real_reroll_pictures_if_present() {
+        let dir = std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default())
+            .join("Pictures/Screenshots/Kiedas Orbiter/Riven Ranks");
+        // (file, card bounds at 1920x1080, expected rank, what it shows)
+        let cases: [(&str, (f64, f64, f64, f64), Option<u32>); 5] = [
+            ("Single Card.png", (815.0, 468.0, 292.0, 414.0), Some(8)),
+            ("ShowRankedOn.png", (815.0, 468.0, 292.0, 414.0), Some(8)),
+            ("ShowRankedOff.png", (815.0, 468.0, 292.0, 414.0), Some(0)),
+            ("Two card, new roll in middle.png", (815.0, 468.0, 292.0, 414.0), Some(8)),
+            ("Two card, old in middle.png", (815.0, 468.0, 292.0, 414.0), Some(8)),
+        ];
+        let mut checked = 0;
+        for (file, (bx, by, bw, bh), expected) in cases {
+            let path = dir.join(file);
+            if !path.exists() { continue; }
+            let img = image::open(&path).expect("open picture");
+            let sx = img.width() as f64 / 1920.0;
+            let sy = img.height() as f64 / 1080.0;
+            let cx = (bx * sx).round() as u32;
+            let cy = (by * sy).round() as u32;
+            let cw = (bw * sx).round() as u32;
+            let ch = (bh * sy).round() as u32;
+            let got = read_rank_dots(&img, cx, cy, cw, ch);
+            println!("RANKDOTS {} bounds=({},{}) -> {:?}", file, bx, by, got);
+            assert_eq!(got, expected, "{} at {:?}", file, (bx, by));
+            checked += 1;
+        }
+        println!("RANKDOTS pictures checked: {}", checked);
+    }
+
+    #[test]
+    fn broken_runs_give_no_rank() {
+        assert_eq!(rank_from_dot_scores(&[90.0, 8.0, 90.0, 8.0, 8.0, 8.0, 8.0, 8.0]), None);
+        assert_eq!(rank_from_dot_scores(&[8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 90.0]), None);
+    }
 }
 
 /// Card bounds at 1920×1080: (x1, y1, x2, y2) → stored as (x1, y1, w, h)
@@ -187,7 +321,18 @@ fn ocr_card_image_impl(app: &AppHandle, full: DynamicImage, position: RivenCardP
     let combined = merged.join(" | ");
     crate::logger::log_to_disk(app, &format!("[RIVEN OCR] Card {:?}: {:?}", position, combined));
 
-    Ok(RivenOcrResult { text: combined })
+    // Only the Middle card's star row has been measured against real pictures
+    // (5 of 5 right). The dimmed, smaller side cards read wrongly (a rank-8 card
+    // came back as 0), so those give no reading and the pop-up falls back to
+    // working the rank out from the numbers.
+    let rank = if matches!(position, RivenCardPosition::Middle) {
+        read_rank_dots(&full, cx, cy, cw, ch)
+    } else {
+        None
+    };
+    crate::logger::log_to_disk(app, &format!("[RIVEN OCR] Rank stars {:?}: {:?}", position, rank));
+
+    Ok(RivenOcrResult { text: combined, rank })
 }
 
 #[tauri::command]
@@ -339,6 +484,38 @@ fn is_kde_kwin() -> bool {
     std::env::var("XDG_CURRENT_DESKTOP")
         .map(|v| v.to_lowercase().contains("kde"))
         .unwrap_or(false)
+}
+
+/// Fast path for the reward screen: grab only the Warframe window (it runs under XWayland) instead of the
+/// whole monitor. Measured on the real KDE Wayland session on 2026-11-11: 38-55 ms per grab against
+/// 625-897 ms for `Monitor::capture_image`, same 2560x1440 picture. Returns None on any doubt (no window
+/// titled exactly "Warframe", tiny or blank picture) so the caller falls back to the whole-monitor grab.
+#[cfg(target_os = "linux")]
+fn capture_warframe_window_fast(app: &AppHandle) -> Option<image::RgbaImage> {
+    let started = std::time::Instant::now();
+    let windows = xcap::Window::all().ok()?;
+    let warframe = windows.iter().find(|w| w.title().as_deref().unwrap_or("") == "Warframe")?;
+    let img = warframe.capture_image().ok()?;
+    let (w, h) = img.dimensions();
+    if w < 640 || h < 360 || !is_valid_capture(&img) {
+        crate::logger::log_to_disk(app, &format!("[OCR] Warframe window grab discarded ({}x{}), using whole screen", w, h));
+        return None;
+    }
+    crate::logger::log_to_disk(app, &format!("[OCR] Capture via Warframe window ({} ms, {}x{})", started.elapsed().as_millis(), w, h));
+    Some(img)
+}
+
+/// Screen grab for the reward pop-up (icon scan and name reading): the fast window grab first, the whole
+/// monitor as before if that fails. Other features (riven cards, debug screenshots) keep using
+/// `capture_monitor_image` unchanged.
+pub(crate) fn capture_reward_image(app: &AppHandle, monitor: &Monitor) -> Result<image::RgbaImage, String> {
+    #[cfg(target_os = "linux")]
+    {
+        if let Some(img) = capture_warframe_window_fast(app) {
+            return Ok(img);
+        }
+    }
+    capture_monitor_image(app, monitor)
 }
 
 pub(crate) fn capture_monitor_image(app: &AppHandle, monitor: &Monitor) -> Result<image::RgbaImage, String> {
@@ -877,6 +1054,76 @@ fn score_config(slot_scores: &[f32; 7], indices: &[usize], min_score: f32) -> (f
     (mean, above)
 }
 
+fn reward_sample_has_room(dir: &std::path::Path, max: usize) -> std::io::Result<bool> {
+    let mut count = 0;
+    for entry in std::fs::read_dir(dir)? {
+        let entry = entry?;
+        let name = entry.file_name();
+        let name = name.to_string_lossy();
+        if name.starts_with("reward_sample_") && name.ends_with(".png")
+            && entry.file_type()?.is_file()
+        {
+            count += 1;
+        }
+    }
+    Ok(count < max)
+}
+
+fn save_reward_sample(app: &AppHandle, screen: &image::RgbImage, slots: usize) {
+    // Keep simultaneous successful scans from exceeding the three-picture limit.
+    static SAVE_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _guard = match SAVE_LOCK.try_lock() {
+        Ok(guard) => guard,
+        Err(error) => {
+            crate::logger::log_to_disk(app, &format!("[OCR] Reward sample NOT saved: {}", error));
+            return;
+        }
+    };
+    let result = (|| -> Result<Option<std::path::PathBuf>, Box<dyn std::error::Error>> {
+        let dir = crate::get_data_root().join("data/user/reward_samples");
+        std::fs::create_dir_all(&dir)?;
+        // Keep the three newest pictures: drop the oldest when full, so a new real
+        // reward screen is always on file (the first three used to block all later ones).
+        while !reward_sample_has_room(&dir, 3)? {
+            let mut oldest: Option<std::path::PathBuf> = None;
+            for entry in std::fs::read_dir(&dir)? {
+                let path = entry?.path();
+                let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                if name.starts_with("reward_sample_") && name.ends_with(".png")
+                    && oldest.as_ref().map_or(true, |o| path < *o)
+                {
+                    oldest = Some(path);
+                }
+            }
+            match oldest {
+                Some(path) => std::fs::remove_file(path)?,
+                None => break,
+            }
+        }
+        let seconds = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)?.as_secs();
+        let path = dir.join(format!(
+            "reward_sample_{}_{}slots_{}x{}.png",
+            seconds, slots, screen.width(), screen.height(),
+        ));
+        // Do not overwrite an earlier picture if two scans share a timestamp.
+        let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(&path)?;
+        if let Err(error) = screen.write_to(&mut file, image::ImageFormat::Png) {
+            drop(file);
+            let _ = std::fs::remove_file(&path);
+            return Err(error.into());
+        }
+        Ok(Some(path))
+    })();
+    match result {
+        Ok(Some(path)) => crate::logger::log_to_disk(app, &format!(
+            "[OCR] Reward sample saved: {} ({}x{})", path.display(), screen.width(), screen.height(),
+        )),
+        Ok(None) => {},
+        Err(error) => crate::logger::log_to_disk(app, &format!("[OCR] Reward sample NOT saved: {}", error)),
+    }
+}
+
 // ── Main detection function ────────────────────────────────────────────────────
 
 /// Polls the screen after the 10-reactant trigger until rarity icons are found,
@@ -885,30 +1132,50 @@ fn score_config(slot_scores: &[f32; 7], indices: &[usize], min_score: f32) -> (f
 /// If `manual` is false, loops until icons found or ICON_SCAN_ACTIVE is cleared.
 pub fn detect_slot_count_from_icons(app: AppHandle, manual: bool) {
     std::thread::spawn(move || {
-        std::thread::sleep(std::time::Duration::from_millis(500));
+        let scan_start = std::time::Instant::now();
         let templates = get_templates();
         if templates.is_empty() {
-            ocr_log!(&app, "[OCR] WARN: no rarity templates loaded, aborting icon scan");
+            ocr_log!(&app, "[OCR] WARN: no rarity templates loaded, aborting icon scan; total {} ms", scan_start.elapsed().as_millis());
             return;
         }
 
         let mut attempt = 0u32;
         let start_time = std::time::Instant::now();
         const MANUAL_TIMEOUT_SECS: u64 = 5;
-        // Give the OCR at least 4 attempts (~1.6s) before honouring an
+        // Give the OCR at least 4 attempts before honouring an
         // ICON_SCAN_ACTIVE clear - the reward screen can close very quickly
         // for round 2+ in endless missions (Step 5 races against Step 4),
         // and we want to guarantee at least a few detection passes.
         const MIN_ATTEMPTS_BEFORE_YIELD: u32 = 4;
 
+        let mut logged_fallback = false;
         let mut cached_scale = 0.0f64;
         let mut cached_sx = 0.0f64;
         let mut cached_sy = 0.0f64;
         let mut scaled_templates: Vec<TemplateData> = Vec::new();
 
         loop {
+            // Wait for the game's "Got rewards" line before taking any picture (see REWARDS_RECEIVED).
+            // Waiting is not an attempt. The scan still ends when ICON_SCAN_ACTIVE is cleared.
+            if !manual && !REWARDS_RECEIVED.load(Ordering::SeqCst) {
+                if !ICON_SCAN_ACTIVE.load(Ordering::SeqCst) {
+                    ocr_log!(&app, "[OCR] Icon scan: flag cleared while waiting for the game's reward line, no pictures taken; total {} ms", scan_start.elapsed().as_millis());
+                    return;
+                }
+                // On 2026-11-12 the line was written by the game but never reached the
+                // scanner, so the pop-up never came up. After a short wait, scan anyway;
+                // the rarity-icon check rejects screens that are not reward screens.
+                if !should_scan_without_reward_line(scan_start.elapsed().as_millis(), REWARD_FALLBACK_ALLOWED.load(Ordering::SeqCst)) {
+                    std::thread::sleep(std::time::Duration::from_millis(50));
+                    continue;
+                }
+                if !logged_fallback {
+                    ocr_log!(&app, "[OCR] Game's reward line not seen after {} ms; scanning anyway", scan_start.elapsed().as_millis());
+                    logged_fallback = true;
+                }
+            }
             if manual && start_time.elapsed().as_secs() >= MANUAL_TIMEOUT_SECS {
-                ocr_log!(&app, "[OCR] Icon scan timed out after {} attempts", attempt);
+                ocr_log!(&app, "[OCR] Icon scan timed out after {} attempts; total {} ms", attempt, scan_start.elapsed().as_millis());
                 ICON_SCAN_ACTIVE.store(false, Ordering::SeqCst);
                 if let Some(window) = app.get_webview_window("overlay-relic") { let _ = window.hide(); }
                 app.emit("fissure-reward-closed", ()).unwrap_or_default();
@@ -917,24 +1184,31 @@ pub fn detect_slot_count_from_icons(app: AppHandle, manual: bool) {
 
             attempt += 1;
             if attempt > 1 {
-                std::thread::sleep(std::time::Duration::from_millis(400));
+                std::thread::sleep(std::time::Duration::from_millis(150));
             }
 
             if attempt >= MIN_ATTEMPTS_BEFORE_YIELD && !ICON_SCAN_ACTIVE.load(Ordering::SeqCst) {
-                ocr_log!(&app, "[OCR] Icon scan: flag cleared, stopping (attempt {})", attempt);
+                ocr_log!(&app, "[OCR] Attempt {}: capture skipped, matching skipped; flag cleared", attempt);
+                ocr_log!(&app, "[OCR] Icon scan: flag cleared, stopping (attempt {}); total {} ms", attempt, scan_start.elapsed().as_millis());
                 return;
             }
 
             // ── Screen capture ─────────────────────────────────────────────────
-            let Some(monitor) = get_target_monitor(&app) else { continue; };
+            let Some(monitor) = get_target_monitor(&app) else {
+                ocr_log!(&app, "[OCR] Attempt {}: capture skipped, matching skipped; no target monitor", attempt);
+                continue;
+            };
 
-            let screen = match capture_monitor_image(&app, &monitor) {
+            let capture_start = std::time::Instant::now();
+            let screen = match capture_reward_image(&app, &monitor) {
                 Ok(s) => s,
                 Err(e) => {
-                    ocr_log!(&app, "[OCR] Capture failed (attempt {}): {}", attempt, e);
+                    ocr_log!(&app, "[OCR] Attempt {}: capture {} ms, matching skipped; capture failed: {}", attempt, capture_start.elapsed().as_millis(), e);
                     continue;
                 }
             };
+            let capture_ms = capture_start.elapsed().as_millis();
+            let matching_start = std::time::Instant::now();
 
             let sw = screen.width()  as f64;
             let sh = screen.height() as f64;
@@ -962,6 +1236,7 @@ pub fn detect_slot_count_from_icons(app: AppHandle, manual: bool) {
 
             let rgb_full = DynamicImage::ImageRgba8(screen).to_rgb8();
             if strip_x + strip_w > rgb_full.width() || strip_y + strip_h > rgb_full.height() {
+                ocr_log!(&app, "[OCR] Attempt {}: capture {} ms, matching {} ms; reward strip outside image", attempt, capture_ms, matching_start.elapsed().as_millis());
                 continue;
             }
             let strip = image::imageops::crop_imm(
@@ -987,7 +1262,10 @@ pub fn detect_slot_count_from_icons(app: AppHandle, manual: bool) {
                 }).collect();
             }
 
-            if scaled_templates.is_empty() { continue; }
+            if scaled_templates.is_empty() {
+                ocr_log!(&app, "[OCR] Attempt {}: capture {} ms, matching {} ms; no usable scaled templates", attempt, capture_ms, matching_start.elapsed().as_millis());
+                continue;
+            }
 
             // ── Evaluate NCC at each of the 7 canonical positions ─────────────
             // 
@@ -1030,14 +1308,6 @@ pub fn detect_slot_count_from_icons(app: AppHandle, manual: bool) {
                 slot_scores[i] = best_slot_score;
             }
 
-            ocr_log!(&app,
-                "[OCR] Attempt {:>3}: NCC @ [595={:.3} 717={:.3} 838={:.3} 960={:.3} 1080={:.3} 1202={:.3} 1323={:.3}] scale={:.2}",
-                attempt,
-                slot_scores[0], slot_scores[1], slot_scores[2], slot_scores[3],
-                slot_scores[4], slot_scores[5], slot_scores[6],
-                active_scale,
-            );
-
             // ── Score each squad-size configuration ────────────────────────────
             //
             // Each configuration (2, 3, or 4 slots) is scored based on the 
@@ -1077,6 +1347,14 @@ pub fn detect_slot_count_from_icons(app: AppHandle, manual: bool) {
             let config4_near_miss = valid4 == 3
                 && CONFIG_4.iter().all(|&i| slot_scores[i] >= NEAR_MISS_FLOOR);
 
+            ocr_log!(&app,
+                "[OCR] Attempt {:>3}: capture {} ms, matching {} ms; icon scores @ [595={:.3} 717={:.3} 838={:.3} 960={:.3} 1080={:.3} 1202={:.3} 1323={:.3}] scale={:.2}",
+                attempt, capture_ms, matching_start.elapsed().as_millis(),
+                slot_scores[0], slot_scores[1], slot_scores[2], slot_scores[3],
+                slot_scores[4], slot_scores[5], slot_scores[6],
+                active_scale,
+            );
+
             // Priority-based deduction:
             // Larger squad sizes are checked first. If 4 valid icons are found,
             // it is a 4-slot layout, regardless of what sub-configurations match.
@@ -1097,9 +1375,16 @@ pub fn detect_slot_count_from_icons(app: AppHandle, manual: bool) {
 
             // ── Matched - fire the OCR pipeline ───────────────────────────────
             ocr_log!(&app,
-                "[OCR] Icon scan SUCCESS: {} slots detected (attempt {}, scale={:.2})",
-                deduced_size, attempt, active_scale,
+                "[OCR] Icon scan SUCCESS: {} slots detected (attempt {}, scale={:.2}); total {} ms",
+                deduced_size, attempt, active_scale, scan_start.elapsed().as_millis(),
             );
+
+            // Saved on its own thread so encoding a full-screen picture never delays the reward pop-up.
+            {
+                let app_for_sample = app.clone();
+                let screen_for_sample = rgb_full.clone();
+                std::thread::spawn(move || save_reward_sample(&app_for_sample, &screen_for_sample, deduced_size));
+            }
 
             ICON_SCAN_ACTIVE.store(false, Ordering::SeqCst);
             // show_window_internal is called by the frontend on scanner-relic-phase-start,
@@ -1310,14 +1595,18 @@ fn clean_ocr_output(raw: &str) -> String {
             // their existing behavior (a trailing hyphen is left as read).
             let cleaned = strip_prefix_junk(token)
                 .trim_end_matches(|c: char| matches!(c, '\'' | '\u{2019}' | '\u{2018}' | '`' | '"'));
-            if cleaned.len() < 2
-                || cleaned.chars().any(|c| c.is_ascii_digit())
-                || !cleaned.chars().all(|c| c.is_alphabetic())
-            {
-                continue;
+            // An apostrophe between two words ("Prime'Chassis") is a space the reader
+            // misread; split there instead of dropping both words.
+            for piece in cleaned.split(|c: char| matches!(c, '\'' | '\u{2019}' | '\u{2018}' | '`')) {
+                if piece.len() < 2
+                    || piece.chars().any(|c| c.is_ascii_digit())
+                    || !piece.chars().all(|c| c.is_alphabetic())
+                {
+                    continue;
+                }
+                if !result.is_empty() { result.push(' '); }
+                result.push_str(piece);
             }
-            if !result.is_empty() { result.push(' '); }
-            result.push_str(cleaned);
         }
         if !result.is_empty() { return result; }
     }
@@ -1328,6 +1617,40 @@ fn clean_ocr_output(raw: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::clean_ocr_output;
+
+    #[test]
+    fn scan_anyway_fallback_only_runs_on_a_real_reward_screen() {
+        assert!(!super::should_scan_without_reward_line(1499, true));
+        assert!(super::should_scan_without_reward_line(1500, true));
+        // The 5-second relic countdown (no Subscribing line before "initialized") never scans.
+        assert!(!super::should_scan_without_reward_line(5000, false));
+    }
+
+    #[test]
+    fn apostrophe_between_words_is_a_space_not_a_dropped_word() {
+        assert_eq!(clean_ocr_output("Caliban Prime'Chassis BlUEpRINt"), "Caliban Prime Chassis BlUEpRINt");
+        assert_eq!(clean_ocr_output("c Vadarya Prime Stock"), "Vadarya Prime Stock");
+    }
+
+    #[test]
+    fn reward_sample_limit_counts_only_sample_png_files() {
+        let unique = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
+        let dir = std::env::temp_dir().join(format!("reward_sample_test_{}_{}", std::process::id(), unique));
+        std::fs::create_dir(&dir).unwrap();
+        assert!(super::reward_sample_has_room(&dir, 3).unwrap());
+        for name in ["unrelated.png", "reward_sample_notes.txt", "other_reward_sample_1.png"] {
+            std::fs::write(dir.join(name), b"").unwrap();
+        }
+        assert!(super::reward_sample_has_room(&dir, 3).unwrap());
+        for name in ["reward_sample_1.png", "reward_sample_2.png"] {
+            std::fs::write(dir.join(name), b"").unwrap();
+        }
+        assert!(super::reward_sample_has_room(&dir, 3).unwrap());
+        std::fs::write(dir.join("reward_sample_3.png"), b"").unwrap();
+        assert!(!super::reward_sample_has_room(&dir, 3).unwrap());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 
     #[test]
     fn keeps_a_word_with_a_trailing_apostrophe() {
@@ -1388,10 +1711,10 @@ fn run_ocr_with_retry(app: AppHandle, squad_size: usize, is_debug: bool, capture
         let start_time = std::time::Instant::now();
         let dynamic_image = if let Some(img) = captured_image.clone() { img } else {
             let Some(monitor) = get_target_monitor(&app_c) else { return; };
-            let Ok(image) = capture_monitor_image(&app_c, &monitor) else { return; };
+            let Ok(image) = capture_reward_image(&app_c, &monitor) else { return; };
             DynamicImage::ImageRgba8(image)
         };
-        
+
         ocr_log!(&app_c, "[OCR] Starting contrast normalization...");
 
         let active_scale = USER_UI_SCALE.load(Ordering::SeqCst) as f64 / 100.0;

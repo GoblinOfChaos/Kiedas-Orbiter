@@ -1,0 +1,12 @@
+[Unit]
+Description=Kiedas Orbiter: game data check, hourly (plus every 15 minutes on Wednesday 10:30 to 13:00 Pacific, when Warframe updates)
+
+[Timer]
+OnCalendar=*-*-* *:05:00
+OnCalendar=Wed *-*-* 10:30,45:00
+OnCalendar=Wed *-*-* 11,12:00,15,30,45:00
+OnCalendar=Wed *-*-* 13:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

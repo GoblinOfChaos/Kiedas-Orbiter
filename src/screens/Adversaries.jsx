@@ -156,7 +156,7 @@ export default function Adversaries() {
                     {iconsPath && n.element &&
                   <img
                     src={iconSrc(iconsPath, n.element)}
-                    className="w-4 h-4 object-contain flex-shrink-0"
+                    className="w-4 h-4 object-contain shrink-0"
                     alt=""
                      />
 

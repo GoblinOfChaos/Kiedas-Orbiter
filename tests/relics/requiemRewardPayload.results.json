@@ -1,0 +1,22 @@
+[
+  {
+    "name": "all eight Requiem scan results carry official IDs, descriptions, manifest art and real ownership",
+    "result": "pass"
+  },
+  {
+    "name": "unknown Requiem scan text stays unrecognized instead of inventing an item",
+    "result": "pass"
+  },
+  {
+    "name": "missing pictures produce the requested warning for scanned, local and squad rewards",
+    "result": "pass"
+  },
+  {
+    "name": "ordinary rewards still use the existing matching and inventory checks",
+    "result": "pass"
+  },
+  {
+    "name": "Requiem cards include the official description beside their existing name and Owned count",
+    "result": "pass"
+  }
+]

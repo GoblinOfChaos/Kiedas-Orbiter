@@ -1,3 +1,5 @@
+import { usePanelClosingRule } from '../lib/panelClosingRule';
+import { useSectionWidth } from '../lib/useSectionWidth';
 /**
  * FarmingTargets.jsx
  *
@@ -9,7 +11,7 @@
  * Preview adds reservations, target lifecycle metadata, due-date badges, and
  * shared entry points while keeping Stable on its existing path.
  */
-import { useState, useEffect, useMemo, useCallback, memo } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, memo } from 'react';
 import { Search, Plus, Minus, Trash2, Target as TargetIcon, ChevronRight, Archive, CheckCircle2 } from 'lucide-react';
 import { invoke } from '../lib/logging/tauri';
 import { PageLayout, Card, Input, Button, MonitorState, Tabs, Select, Toggle } from '../components/UI';
@@ -19,6 +21,7 @@ import ItemImage from '../components/ItemImage';
 import AcquisitionDrawer, { useAcquisitionDrawer } from '../components/AcquisitionDrawer';
 import PreviewAcquisitionDrawer from '../preview/acquisition/PreviewAcquisitionDrawer';
 import { IS_PREVIEW } from '../lib/buildProfile';
+import { useSidePanelRoom } from '../lib/useSidePanelRoom';
 import { getAcquisitionInfo } from '../lib/acquisitionInfo';
 import { categoryDisplayLabel } from '../lib/categoryLabels';
 import {
@@ -80,7 +83,7 @@ const RelicPlaceRow = memo(function RelicPlaceRow({ row, total, t, onHowToGet })
   const visibleItems = expanded ? row.coveredItems : row.coveredItems.slice(0, 6);
   return <div data-farming-place-row className="p-4 space-y-2">
     <div className="flex flex-wrap items-center gap-2"><ChevronRight size={14} className="text-kronos-accent" /><strong className="text-sm">{row.place.name}</strong><HonestyBadge place={row.place.vaulted ? { ...row.place, level: 'vaulted' } : row.place} t={t} /><span className="ml-auto text-xs font-bold text-kronos-accent">{t('farming_targets.covers', { count: row.coverage, total })}</span></div>
-    <div className="flex flex-wrap gap-2 text-[10px] text-kronos-dim"><span>{t('farming_targets.relic_owned', { count: row.place.ownedCount })}</span>{RELIC_REFINEMENTS.map((refinement) => <span key={refinement}>{refinement}: {row.place.refinements[refinement] ?? 0}</span>)}{row.place.obtainable && row.place.sources.length > 0 && <button type="button" onClick={() => onHowToGet(row.place.uniqueName)} className="text-kronos-accent hover:underline">{t('farming_targets.relic_how_to_get')}</button>}</div>
+    <div className="flex flex-wrap gap-2 text-[10px] text-kronos-dim"><span>{t('farming_targets.relic_owned', { count: row.place.ownedCount })}</span>{RELIC_REFINEMENTS.map((refinement) => <span key={refinement}>{refinement}: {row.place.refinements[refinement] ?? 0}</span>)}{row.place.obtainable && row.place.sources.length > 0 && <button type="button" onClick={(event) => onHowToGet(row.place.uniqueName, event.currentTarget)} className="text-kronos-accent hover:underline">{t('farming_targets.relic_how_to_get')}</button>}</div>
     <div className="flex flex-wrap gap-2">{visibleItems.map((item) => <span key={item.itemType} className="rounded-md bg-black/20 px-2 py-1 text-[10px]"><span className="text-kronos-text">{item.name}</span>{RELIC_REFINEMENTS.map((refinement) => <span key={refinement} className="ml-2 text-kronos-accent">{refinement[0]} {item.chances[refinement] == null ? '—' : `${(item.chances[refinement] * 100).toFixed(2)}%`}</span>)}</span>)}{hiddenCount > 0 && <button type="button" className="rounded-md bg-black/30 px-2 py-1 text-[10px] text-kronos-accent" onClick={() => setExpanded((value) => !value)} aria-label={expanded ? 'Collapse items' : `Show ${hiddenCount} more items`}>{expanded ? '−' : `+${hiddenCount}`}</button>}</div>
   </div>;
 });
@@ -103,9 +106,10 @@ const GroupedPlanetRow = memo(function GroupedPlanetRow({ row, t, total }) {
     vendor: t('farming_targets.honesty_vendor'),
     'source-only': t('farming_targets.honesty_source'),
   };
-  const groupTitle = row.planet ?? kindLabels[row.kind] ?? row.place.name;
+  // A group without a planet (bosses, caches, events) keeps the real name when it holds one place, and lists every name when it holds several.
+  const groupTitle = row.planet ?? (row.members.length === 1 ? row.place.name : (kindLabels[row.kind] ?? row.place.name));
   return <div data-farming-place-row className="p-4 space-y-2">
-    <div className="flex flex-wrap items-center gap-2"><ChevronRight size={14} className="text-kronos-accent" /><strong className="text-sm">{groupTitle}</strong>{row.planet && <details className="ml-auto text-[10px] text-kronos-dim"><summary className="cursor-pointer list-none rounded-full border border-white/10 px-2 py-0.5 hover:text-kronos-text">{t('farming_targets.node_count', { count: row.members.length })}</summary><div className="mt-2 w-full min-w-[14rem] space-y-3 rounded-md border border-white/5 bg-black/10 p-2">{row.members.map((member) => <div key={member.place.id} className="space-y-1"><div className="flex flex-wrap items-center gap-2"><strong className="text-xs">{member.place.name}</strong><HonestyBadge place={member.place} t={t} />{member.place.pvp && <span className="rounded-full bg-fuchsia-400/15 px-2 py-0.5 text-[9px] text-fuchsia-300">{t('farming_targets.pvp')}</span>}<span className="ml-auto text-[10px] text-kronos-accent">{t('farming_targets.covers', { count: member.coverage, total })}</span></div><CoveredItems items={member.coveredItems} /></div>)}</div></details>}{!row.planet && <HonestyBadge place={row.place} t={t} />}<span className={`${row.planet ? '' : 'ml-auto '}text-xs font-bold text-kronos-accent`}>{t('farming_targets.covers', { count: row.coverage, total })}</span></div>
+    <div className="flex flex-wrap items-center gap-2"><ChevronRight size={14} className="text-kronos-accent" /><strong className="text-sm">{groupTitle}</strong>{(row.planet || row.members.length > 1) && <details className="ml-auto text-[10px] text-kronos-dim"><summary className="cursor-pointer list-none rounded-full border border-white/10 px-2 py-0.5 hover:text-kronos-text">{t('farming_targets.node_count', { count: row.members.length })}</summary><div className="mt-2 w-full min-w-56 space-y-3 rounded-md border border-white/5 bg-black/10 p-2">{row.members.map((member) => <div key={member.place.id} className="space-y-1"><div className="flex flex-wrap items-center gap-2"><strong className="text-xs">{member.place.name}</strong><HonestyBadge place={member.place} t={t} />{member.place.pvp && <span className="rounded-full bg-fuchsia-400/15 px-2 py-0.5 text-[9px] text-fuchsia-300">{t('farming_targets.pvp')}</span>}<span className="ml-auto text-[10px] text-kronos-accent">{t('farming_targets.covers', { count: member.coverage, total })}</span></div><CoveredItems items={member.coveredItems} /></div>)}</div></details>}{!row.planet && <HonestyBadge place={row.place} t={t} />}<span className={`${row.planet ? '' : 'ml-auto '}text-xs font-bold text-kronos-accent`}>{t('farming_targets.covers', { count: row.coverage, total })}</span></div>
     <CoveredItems items={row.coveredItems} />
   </div>;
 });
@@ -190,7 +194,7 @@ export function PreviewFarmingView({ targets, closedTargets = [], reservations, 
 
       <Card className="p-0 overflow-x-auto">
         <div className="p-4 border-b border-white/5"><h2 className="text-sm font-black uppercase">{t('farming_targets.ledger')}</h2></div>
-              <table className="w-full min-w-[860px] text-left text-xs"><thead className="text-[10px] uppercase text-kronos-dim"><tr>{['item', 'required', 'owned', 'reserved', 'still_needed', 'used_by', 'source'].map((key) => <th key={key} className="px-4 py-3">{t(`farming_targets.column_${key}`)}</th>)}<th className="px-4 py-3">{t('farming_targets.reserve')}</th></tr></thead><tbody className="divide-y divide-white/5">{model.ledger.filter((row) => !hideDone || row.stillNeeded > 0).map((row) => <tr key={row.itemType} className={row.overcommitted ? 'bg-red-500/10' : ''}><td className="px-4 py-3 font-bold"><span className="inline-flex items-center gap-2"><ItemImage src={row.image} className="h-6 w-6 object-contain" placeholderClassName="h-6 w-6" /><span>{row.name}</span></span>{row.overcommitted && <span className="ml-2 text-[9px] text-red-300">{t('farming_targets.overcommitted')}</span>}</td><td className="px-4 py-3">{formatCount(row.required)}</td><td className="px-4 py-3">{formatCount(row.owned)}</td><td className="px-4 py-3">{formatCount(row.reserved)}{row.overcommitted && <span data-farming-overcommitted className="ml-2 rounded-full bg-amber-400/15 px-2 py-0.5 text-[9px] text-amber-300">{t('farming_targets.overcommitted')}</span>}</td><td className={`px-4 py-3 font-black ${row.stillNeeded ? 'text-red-300' : 'text-emerald-300'}`}>{formatCount(row.stillNeeded)}</td><td className="px-4 py-3 text-kronos-dim">{row.usedBy.length}</td><td className="px-4 py-3"><button type="button" onClick={() => toggle(row.itemType)} className="text-kronos-accent hover:underline">{t('farming_targets.view_sources')}</button></td><td className="px-4 py-3"><input aria-label={t('farming_targets.reserve_for', { item: row.name })} type="number" min="0" max={row.owned} value={targetReservationQuantity(reservations, row.itemType, effectiveTargetId)} onChange={(event) => onReserve(row.itemType, Number(event.target.value), effectiveTargetId)} className="w-16 rounded bg-black/30 px-1 py-1 text-xs" /></td></tr>)}</tbody></table>
+              <table className="w-full min-w-[860px] text-left text-xs"><thead className="text-[10px] uppercase text-kronos-dim"><tr>{['item', 'required', 'owned', 'reserved', 'still_needed', 'used_by', 'source'].map((key) => <th key={key} className="px-4 py-3">{t(`farming_targets.column_${key}`)}</th>)}<th className="px-4 py-3">{t('farming_targets.reserve')}</th></tr></thead><tbody className="divide-y divide-white/5">{model.ledger.filter((row) => !hideDone || row.stillNeeded > 0).map((row) => <tr data-farming-ledger-row key={row.itemType} className={row.overcommitted ? 'bg-red-500/10' : ''}><td className="px-4 py-3 font-bold"><span className="inline-flex items-center gap-2"><ItemImage src={row.image} className="h-6 w-6 object-contain" placeholderClassName="h-6 w-6" /><span>{row.name}</span></span>{row.overcommitted && <span className="ml-2 text-[9px] text-red-300">{t('farming_targets.overcommitted')}</span>}</td><td className="px-4 py-3">{formatCount(row.required)}</td><td className="px-4 py-3">{formatCount(row.owned)}</td><td className="px-4 py-3">{formatCount(row.reserved)}{row.overcommitted && <span data-farming-overcommitted className="ml-2 rounded-full bg-amber-400/15 px-2 py-0.5 text-[9px] text-amber-300">{t('farming_targets.overcommitted')}</span>}</td><td className={`px-4 py-3 font-black ${row.stillNeeded ? 'text-red-300' : 'text-emerald-300'}`}>{formatCount(row.stillNeeded)}</td><td className="px-4 py-3 text-kronos-dim">{row.usedBy.length}</td><td className="px-4 py-3"><button type="button" onClick={(event) => toggle(row.itemType, event.currentTarget)} className="text-kronos-accent hover:underline">{t('farming_targets.view_sources')}</button></td><td className="px-4 py-3"><input aria-label={t('farming_targets.reserve_for', { item: row.name })} type="number" min="0" max={row.owned} value={targetReservationQuantity(reservations, row.itemType, effectiveTargetId)} onChange={(event) => onReserve(row.itemType, Number(event.target.value), effectiveTargetId)} className="w-16 rounded bg-black/30 px-1 py-1 text-xs" /></td></tr>)}</tbody></table>
       </Card>
 
       {targets.length > 0 && <div className="grid grid-cols-1 md:grid-cols-2 gap-2">{targets.map((item) => <Card key={item.id} className="p-3 flex flex-col gap-2"><div className="flex items-center gap-3"><ItemImage src={item.image} className="w-9 h-9 object-contain" placeholderClassName="w-9 h-9" /><div className="min-w-0 flex-1"><p className="truncate text-xs font-bold">{item.name}</p><p className="text-[9px] text-kronos-dim">{t('farming_targets.target_quantity', { count: item.quantity })}</p></div>{dueState(item) === 'due' && <span className="rounded-full bg-amber-400/15 px-2 py-1 text-[9px] text-amber-300">{t('farming_targets.due')}</span>}<button type="button" onClick={() => onRemoveTarget(item.id)} aria-label={t('farming_targets.remove_target')}><Trash2 size={13} /></button></div><div className="flex flex-wrap items-center gap-2"><button type="button" onClick={() => onQuantityChange(item.id, -1)} aria-label={t('farming_targets.decrease_quantity')}><Minus size={13} /></button><span className="text-xs font-bold w-6 text-center">{item.quantity}</span><button type="button" onClick={() => onQuantityChange(item.id, 1)} aria-label={t('farming_targets.increase_quantity')}><Plus size={13} /></button><label className="flex items-center gap-1 text-[9px] text-kronos-dim"><input type="checkbox" checked={item.countOwned === true} onChange={(event) => onTargetChange(item.id, setTargetCountOwned, event.target.checked)} />{t('farming_targets.count_owned')}</label><label className="ml-auto text-[9px] text-kronos-dim">{t('farming_targets.priority')} <select value={item.priority ?? 0} onChange={(event) => onTargetChange(item.id, setTargetPriority, event.target.value)} className="rounded bg-black/30 px-1 py-1"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><input type="date" value={item.dueAt ? String(item.dueAt).slice(0, 10) : ''} onChange={(event) => onTargetChange(item.id, setTargetDueDate, event.target.value === '' ? null : (validLocalDate(event.target.value) ? event.target.value : item.dueAt))} aria-label={t('farming_targets.due_date')} className="rounded bg-black/30 px-1 py-1 text-[9px]" /></div><div className="flex gap-2"><button type="button" onClick={() => onTargetChange(item.id, setTargetStatus, 'complete')} className="text-[9px] text-emerald-300"><CheckCircle2 size={12} className="inline mr-1" />{t('farming_targets.complete')}</button><button type="button" onClick={() => onTargetChange(item.id, setTargetStatus, 'archived')} className="text-[9px] text-kronos-dim"><Archive size={12} className="inline mr-1" />{t('farming_targets.archive')}</button></div></Card>)}</div>}
@@ -253,6 +257,18 @@ export default function FarmingTargets() {
   const [groupPlanet, setGroupPlanet] = useState(false);
   const [selectedTarget, setSelectedTarget] = useState(null);
   const { openKey, toggle, close } = useAcquisitionDrawer();
+  usePanelClosingRule({ open: !!openKey, onClose: close, cardSelector: '[data-farming-place-row], [data-farming-ledger-row]', enabled: IS_PREVIEW, escape: false });
+  const [sectionWidth, setSectionWidth] = useState(0);
+  const sectionRef = useRef(null);
+  const clickedButton = useRef(null);
+  const { sideBySide, reserve: panelReserve } = useSidePanelRoom({ enabled: IS_PREVIEW, open: !!openKey, sectionWidth });
+  useLayoutEffect(() => {
+    if (sideBySide && openKey) clickedButton.current?.scrollIntoView({ block: 'nearest' });
+  }, [sideBySide, openKey]);
+  const togglePreviewItem = useCallback((key, button) => {
+    clickedButton.current = button;
+    toggle(key);
+  }, [toggle]);
 
   const targets = useMemo(() => activeTargets(store?.targets), [store?.targets]);
   const closedTargets = useMemo(() => (store?.targets ?? []).filter((target) => target?.status === 'archived' || target?.status === 'complete'), [store?.targets]);
@@ -273,17 +289,28 @@ export default function FarmingTargets() {
     if (!q) return [];
     const targetKeys = new Set(targets.map((tg) => tg.uniqueName));
     return catalog
-      .filter((item) => item.name?.toLowerCase().includes(q) && !targetKeys.has(item.unique_name))
+      .filter((item) => [item.name, categoryDisplayLabel(item.category, t)].filter(Boolean).join(' ').toLowerCase().includes(q) && !targetKeys.has(item.unique_name))
       .slice(0, 20);
-  }, [catalog, search, targets]);
+  }, [catalog, search, targets, t]);
 
   const view = useMemo(() => computeFarmingTargetsView(targets, inventoryData), [targets, inventoryData]);
-  const previewPlaceIndex = useMemo(() => IS_PREVIEW ? runFarmingSpan('farming.place_index.build', () => buildPreviewPlaceIndex({ dropIndex, wikiResourceIndex, wikiVendorIndex, exportVendorIndex, marketIndex, acquisitionOverrides, exportData, dict: exportData?.dict ?? {}, regions: exportData?.ExportRegions }), {
+  // Wait for opening data instead of rebuilding partial places before targets can appear.
+  // If the drop data never arrives (its background build failed), stop waiting after 15 s and show what we have.
+  const [dropWaitExpired, setDropWaitExpired] = useState(false);
+  useEffect(() => {
+    if (!IS_PREVIEW || dropIndex || !exportData) return undefined;
+    const timer = setTimeout(() => setDropWaitExpired(true), 15000);
+    return () => clearTimeout(timer);
+  }, [Boolean(dropIndex), Boolean(exportData)]);
+  const previewReady = IS_PREVIEW && !isInventoryLoading && Boolean(store && inventoryData && exportData && acquisitionOverrides) && (Boolean(dropIndex) || dropWaitExpired);
+  const previewLoaded = IS_PREVIEW && !isInventoryLoading && !!store && previewReady;
+  useSectionWidth(sectionRef, previewLoaded, setSectionWidth);
+  const previewPlaceIndex = useMemo(() => previewReady ? runFarmingSpan('farming.place_index.build', () => buildPreviewPlaceIndex({ dropIndex, wikiResourceIndex, wikiVendorIndex, exportVendorIndex, marketIndex, acquisitionOverrides, exportData, dict: exportData?.dict ?? {}, regions: exportData?.ExportRegions }), {
     startSpanFn: startSpan,
     payload: { source_items: Object.keys(dropIndex ?? {}).length },
     size: (index) => ({ places: index.places.size, sources: [...index.byItem.values()].reduce((count, rows) => count + rows.length, 0), ...index.stats }),
-  }) : null, [dropIndex, wikiResourceIndex, wikiVendorIndex, exportVendorIndex, marketIndex, acquisitionOverrides, exportData]);
-  const screenModel = useMemo(() => IS_PREVIEW ? runFarmingSpan('farming.model.build', () => buildFarmingTargetsScreenModel({
+  }) : null, [previewReady, dropIndex, wikiResourceIndex, wikiVendorIndex, exportVendorIndex, marketIndex, acquisitionOverrides, exportData]);
+  const screenModel = useMemo(() => previewPlaceIndex ? runFarmingSpan('farming.model.build', () => buildFarmingTargetsScreenModel({
       targets, reservations: store?.reservations, inventoryData, exportData, dropIndex, wikiResourceIndex, wikiVendorIndex, exportVendorIndex, imageMaps: { EI, nameToImage, uniqueNameToName },
       placeIndex: previewPlaceIndex,
       filters: { tab: farmTab, minChance: minChanceOn && minChancePct !== '' && Number.isFinite(Number(minChancePct)) ? Number(minChancePct) / 100 : undefined, hideConclave },
@@ -294,10 +321,10 @@ export default function FarmingTargets() {
     }) : { ledger: [], ranked: [], relicPlaces: [], conclaveOnlyItems: [] }, [targets, store?.reservations, inventoryData, exportData, dropIndex, wikiResourceIndex, wikiVendorIndex, exportVendorIndex, previewPlaceIndex, EI, nameToImage, uniqueNameToName, farmTab, minChanceOn, minChancePct, hideConclave]);
 
   useEffect(() => {
-    if (!IS_PREVIEW || isInventoryLoading || !store) return;
+    if (!previewReady) return;
     event('farming.targets.summary', { targets: targets.length, ledger: screenModel.ledger.length, still_needed: screenModel.ledger.filter((row) => row.stillNeeded > 0).length, places: screenModel.ranked.length, conclave_only: screenModel.conclaveOnlyItems.length, overcommitted: screenModel.ledger.filter((row) => row.overcommitted).length });
     event('farming.relics.summary', { places: screenModel.relicPlaces?.length ?? 0, vaulted: screenModel.relicPlaces?.filter((row) => row.place.vaulted).length ?? 0, owned: screenModel.relicPlaces?.filter((row) => row.place.ownedCount > 0).length ?? 0 });
-  }, [isInventoryLoading, Boolean(store), targets.length]);
+  }, [previewReady, targets.length]);
 
   const handleAddTarget = useCallback((item) => {
     if (!store) return;
@@ -382,22 +409,24 @@ export default function FarmingTargets() {
     </div>
   );
 
-  if (isInventoryLoading || !store) {
+  if (isInventoryLoading || !store || (IS_PREVIEW && !previewReady)) {
     return <PageLayout title={t('nav.farming-targets')}><MonitorState isLoading className="py-20" /></PageLayout>;
   }
 
   if (IS_PREVIEW) {
     return <>
+      <section ref={sectionRef} className="h-full min-w-0" style={panelReserve ? { paddingRight: `${panelReserve}px` } : undefined}>
       <PageLayout title={t('nav.farming-targets')} subtitle={t('farming_targets.subtitle', { count: targets.length })} headerPanel={renderHeaderPanel()}>
         {store.readOnlyCorrupt && <div role="alert" className="mb-4 rounded-lg border border-amber-400/40 bg-amber-400/10 p-3 text-xs text-amber-200">{t('farming_targets.corrupt_warning')}</div>}
         <PreviewFarmingView
           targets={targets} closedTargets={closedTargets} reservations={store?.reservations} model={screenModel} t={t} selectedTarget={selectedTarget} setSelectedTarget={setSelectedTarget}
           tab={farmTab} setTab={setFarmTab} minChanceOn={minChanceOn} setMinChanceOn={setMinChanceOn} minChancePct={minChancePct} setMinChancePct={setMinChancePct} hideDone={hideDone} setHideDone={setHideDone} hideConclave={hideConclave} setHideConclave={setHideConclave}
-          groupPlanet={groupPlanet} setGroupPlanet={setGroupPlanet} toggle={toggle}
+          groupPlanet={groupPlanet} setGroupPlanet={setGroupPlanet} toggle={togglePreviewItem}
           onRemoveTarget={handleRemoveTarget} onQuantityChange={handleQuantityChange} onTargetChange={handleTargetChange} onReserve={handleReserve}
         />
       </PageLayout>
-      {openItem && <PreviewAcquisitionDrawer item={openItem} onClose={close} />}
+      </section>
+      {openItem && <PreviewAcquisitionDrawer item={openItem} onClose={close} sideBySide={sideBySide} />}
     </>;
   }
 

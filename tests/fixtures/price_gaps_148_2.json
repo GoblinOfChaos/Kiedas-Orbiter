@@ -1,0 +1,4747 @@
+[
+{
+"item": "/Lotus/Upgrades/Skins/Clan/ConservationBadgeDeimosItem",
+"vendor": "ConservationRewardsManifest",
+"drawer_lines": [
+"Sold by Son."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedMaggotCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedMaggotUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedMaggotRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedCritterCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedCritterUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedCritterRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedPredatorCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedPredatorUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedPredatorRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedMergooCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedMergooUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedMergooRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedKdriveCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedKdriveUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Deimos/AnimalTagInfestedKdriveRare"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Deimos/LisetPropEntratiLamp",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedCrate",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedCystC",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedCystD",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedPlantA",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedPlantC",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Deimos/LisetPropInfestedPlantE",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Props/LisetPropOrbStone",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother in The Necralisk for Entrati Family Tokens (daily-rotating selection)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Deimos/LisetPropOrokinBeamBase",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Deimos/LisetPropOrokinBlock",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Props/Nokko/LisetPropOroPlanterSmallNoTree",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother in The Necralisk for Entrati Family Tokens (daily-rotating selection)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Deimos/LisetPropOrokinFloorLight",
+"vendor": "EntratiFragmentVendorProductsManifest",
+"drawer_lines": [
+"Sold by Grandmother."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/Deimos/AnimalTagInfestedCritterRare",
+"vendor": "PetVendorManifest",
+"drawer_lines": [
+"Listed by Son (Predasite/Vulpaphyla) in the Necralisk."
+],
+"game_price": {
+"platinum": {
+"minValue": 30,
+"maxValue": 45
+}
+}
+},
+{
+"item": "/Lotus/Types/Items/Deimos/AnimalTagInfestedKdriveUncommon",
+"vendor": "PetVendorManifest",
+"drawer_lines": [
+"Listed by Son (Predasite/Vulpaphyla) in the Necralisk."
+],
+"game_price": {
+"platinum": {
+"minValue": 20,
+"maxValue": 30
+}
+}
+},
+{
+"item": "/Lotus/Types/Items/Deimos/AnimalTagInfestedMaggotUncommon",
+"vendor": "PetVendorManifest",
+"drawer_lines": [
+"Listed by Son (Predasite/Vulpaphyla) in the Necralisk."
+],
+"game_price": {
+"platinum": {
+"minValue": 20,
+"maxValue": 30
+}
+}
+},
+{
+"item": "/Lotus/Types/Items/Deimos/AnimalTagInfestedMergooCommon",
+"vendor": "PetVendorManifest",
+"drawer_lines": [
+"Listed by Son (Predasite/Vulpaphyla) in the Necralisk."
+],
+"game_price": {
+"platinum": {
+"minValue": 10,
+"maxValue": 15
+}
+}
+},
+{
+"item": "/Lotus/Types/Items/Deimos/AnimalTagInfestedMergooUncommon",
+"vendor": "PetVendorManifest",
+"drawer_lines": [
+"Listed by Son (Predasite/Vulpaphyla) in the Necralisk."
+],
+"game_price": {
+"platinum": {
+"minValue": 20,
+"maxValue": 30
+}
+}
+},
+{
+"item": "/Lotus/Types/Items/Deimos/AnimalTagInfestedMergooRare",
+"vendor": "PetVendorManifest",
+"drawer_lines": [
+"Listed by Son (Predasite/Vulpaphyla) in the Necralisk."
+],
+"game_price": {
+"platinum": {
+"minValue": 30,
+"maxValue": 45
+}
+}
+},
+{
+"item": "/Lotus/Types/Items/Deimos/AnimalTagInfestedNexiferaRare",
+"vendor": "PetVendorManifest",
+"drawer_lines": [
+"Listed by Son (Predasite/Vulpaphyla) in the Necralisk."
+],
+"game_price": {
+"platinum": {
+"minValue": 30,
+"maxValue": 45
+}
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxBarrelLarge",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxBarrelSmall",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxContainerA",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxContainerB",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxContainerC",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxPlanterHangingPot",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxPlanterHangingPotB",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxPlanterHangingPotC",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxPlanterPotA",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxPlanterPotB",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxPlanterPotC",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxPlanterPotD",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Duviri/DUVxPlanterPotE",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Props/LisetPropDUVxRockContainerItem",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Props/LisetPropDUVxLootCrateB",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Props/LisetPropDuviriProcessedItemContainer",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Props/LisetPropDUVxFractalItem",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/LisetPropDUVxGardeningCactus",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleSignatureLibrary",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/LisetPropDUVxGardeningPlantAGrown",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/LisetPropDUVxGardeningPlantBGrown",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/LisetPropDUVxGardeningPlantCGrown",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/LisetPropDUVxGardeningPlantDGrown",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/LisetPropDUVxGardeningPlantEGrown",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/LisetPropDUVxGardeningPlantFGrown",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/LisetPropDuvxDuviriMushroomItem2m",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDUVxBushA",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDUVxFernA",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDUVxFlowerGroupingB",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDUVxFlowerGroupingD",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDUVxFlowerGroupingE",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDUVxFlowerGroupingF",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDUVxFlowerGroupingG",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDUVxFoliageShrub",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDUVxFractalBushA",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDUVxMushroomsB",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDuvArtichokesA",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDuvTreeFractalShrubA",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plants/Nokko/LisetPropDuvxDuviriPlantSeedE",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis in Duviri, in exchange for Duviri resources (exact resource/cost not confirmed for this item)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaOpera",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaPark",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleSignatureAmphitheatre",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriMainlandA",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriMainlandAEast",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriMainlandAWest",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriMainlandTown",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriDragonArena",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriTeshinsCave",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaDaxCamp",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaLivingQuarters",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaLunaro",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaTown",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaVoidNether",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapA",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapB",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapC",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapD",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapE",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/HealthWhileUsingChanneledAbilities",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryJamEnemyWeaponsOnMagneticProc",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OperatorHeavyMeleeDamageOnTransference",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryEnergyRegenOnImpactProc",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityStrengthOnCast",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnSliding",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForCombo",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealthRegenAndArmorOnMeleeKill",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryExtraDamagePerFreezeStack",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Sold by Acrithis."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/DangerRoom/DangerRoomTileDuviriDragonArena",
+"vendor": "AcrithisVendorManifest",
+"drawer_lines": [
+"Listed by Acrithis in Duviri."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabChairA",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabChairB",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabChaiseLounge",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabLightChandelierA",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabLightChandelierB",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabLightChandelierD",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabLightWallCandleA",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabLoveSeat",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabMachineB",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabMachineD",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabMachineJ",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabOttoman",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabStool",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Props/LisetPropMITWxLootCrateA",
+"vendor": "EntratiLabVendorManifest",
+"drawer_lines": [
+"Sold by Bird 3 (Sanctum Anatomica) in exchange for resources from Albrecht's Laboratories - cycling offers every 24 hours."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/DangerRoom/DangerRoomTileArena",
+"vendor": "DeimosHalloweenVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 55,
+"ItemType": "/Lotus/Types/Items/Deimos/EntratiFragmentUncommonB"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/HoundingKubrowSigil",
+"vendor": "DeimosHalloweenVendorManifest",
+"drawer_lines": [
+"Purchased from Daughter in the Necralisk during Nights of Naberus for Mother Tokens."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Items/Deimos/EntratiFragmentUncommonB"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/SomberStalkerSigil",
+"vendor": "DeimosHalloweenVendorManifest",
+"drawer_lines": [
+"Purchased from Daughter in the Necralisk during Nights of Naberus for Mother Tokens."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Items/Deimos/EntratiFragmentUncommonB"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilMaskedEffect",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 9,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilTwoTone",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 9,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilBasicAdd",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 9,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Crowns/LaurelHaloCrown",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 9,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/ResourceDecoItemCetusWispTwitch",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 9,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Events/ArchRocketCrossbowGrineer",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 17,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/DangerRoom/DangerRoomTileArena",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 9,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneArmorOnFinisher",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GolemArcaneShieldRegenOnDamage",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneBonusDamageOnWallLatch",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 22,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 22,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+"vendor": "DuviriMurmurInvasionVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 22,
+"ItemType": "/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Crowns/LaurelHaloCrown",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilMaskedEffect",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilTwoTone",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilBasicAdd",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/ResourceDecoItemCetusWispTwitch",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Events/ArchRocketCrossbowGrineer",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/DangerRoom/DangerRoomTileArena",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneAimGlideOnHeadshot",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MagneticProcResist",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FreezeProcResist",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneArmorOnFinisher",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GolemArcaneShieldRegenOnDamage",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneBonusDamageOnWallLatch",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 12,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 12,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+"vendor": "EntratiEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 12,
+"ItemType": "/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Weapons/Tenno/Melee/AxeML/StavikaDualSwordSkin",
+"vendor": "FortunaValentinesVendorManifest",
+"drawer_lines": [
+"It can also be purchased from Ticker during the Star Days seasonal event for debt-bonds."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Items/Solaris/DebtTokenC"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilMaskedEffect",
+"vendor": "JadeShadowsEventClanManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilTwoTone",
+"vendor": "JadeShadowsEventClanManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilBasicAdd",
+"vendor": "JadeShadowsEventClanManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup",
+"vendor": "JadeShadowsEventClanManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 30,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+"vendor": "JadeShadowsEventClanManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 30,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+"vendor": "JadeShadowsEventClanManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 30,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Crowns/LaurelHaloCrown",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 10,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/ResourceDecoItemCetusWispTwitch",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Events/ArchRocketCrossbowGrineer",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 30,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/DangerRoom/DangerRoomTileArena",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneAimGlideOnHeadshot",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MagneticProcResist",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FreezeProcResist",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneArmorOnFinisher",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GolemArcaneShieldRegenOnDamage",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneBonusDamageOnWallLatch",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+"vendor": "JadeShadowsEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionEventResourceItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/DangerRoom/DangerRoomTileArena",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1000,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilBasicAdd",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 200,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilTwoTone",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 200,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilMaskedEffect",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 200,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 200,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneAimGlideOnHeadshot",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 200,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MagneticProcResist",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 200,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FreezeProcResist",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 200,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 300,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 400,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 400,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneArmorOnFinisher",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 400,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GolemArcaneShieldRegenOnDamage",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 400,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneBonusDamageOnWallLatch",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 400,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 400,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 400,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 400,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 800,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 800,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+"vendor": "MechSurvivalVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 800,
+"ItemType": "/Lotus/Types/Items/MiscItems/MechSurvivalEventCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Nightwave/CephPolearmSkin",
+"vendor": "RadioLegionIntermission14VendorManifest",
+"drawer_lines": [
+"Purchase from Nightwave Cred Offerings."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 50,
+"ItemType": "/Lotus/Types/Items/MiscItems/NoraIntermissionFourteenCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Nightwave/CephPolearmSkin",
+"vendor": "RadioLegionIntermission15VendorManifest",
+"drawer_lines": [
+"Purchase from Nightwave Cred Offerings."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 50,
+"ItemType": "/Lotus/Types/Items/MiscItems/NoraIntermissionFifteenCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Nightwave/CephPolearmSkin",
+"vendor": "RadioLegionIntermission16VendorManifest",
+"drawer_lines": [
+"Purchase from Nightwave Cred Offerings."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 50,
+"ItemType": "/Lotus/Types/Items/MiscItems/NoraIntermissionSixteenCreds"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/DangerRoom/DangerRoomTileArena",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilBasicAdd",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilTwoTone",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilMaskedEffect",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneAimGlideOnHeadshot",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MagneticProcResist",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FreezeProcResist",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1500,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneArmorOnFinisher",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GolemArcaneShieldRegenOnDamage",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneBonusDamageOnWallLatch",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+"vendor": "ScarletSpearManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4000,
+"ItemType": "/Lotus/Types/Items/Events/OperationsCredits"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Weapons/Redeemer/TnSpikeGunbladeSkin",
+"vendor": "ShadowgrapherEventVendorManifest",
+"drawer_lines": [
+"This skin is purchasable as a recurring event reward, for the following:"
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 30,
+"ItemType": "/Lotus/Types/Gameplay/Shadowgrapher/Resources/ShadowgrapherEventResource"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilBasicAdd",
+"vendor": "ShadowgrapherEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/Shadowgrapher/Resources/ShadowgrapherEventResource"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilTwoTone",
+"vendor": "ShadowgrapherEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/Shadowgrapher/Resources/ShadowgrapherEventResource"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilMaskedEffect",
+"vendor": "ShadowgrapherEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/Shadowgrapher/Resources/ShadowgrapherEventResource"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Crowns/LaurelHaloCrown",
+"vendor": "ShadowgrapherEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/Shadowgrapher/Resources/ShadowgrapherEventResource"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/DangerRoom/DangerRoomTileArena",
+"vendor": "ShadowgrapherEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/Shadowgrapher/Resources/ShadowgrapherEventResource"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/CaliberChicks/AshGeminiCaliberChicksRifleSkin",
+"vendor": "HunhowVendorManifest",
+"drawer_lines": [
+"Purchase with Emerald Talents from the secret vendor in Pontis Tower."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 60,
+"ItemType": "/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/AshFavor"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Clan/ConservationBadgeCItem",
+"vendor": "ConservationRewardsManifest",
+"drawer_lines": [
+"Sold by Master Teasonai."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Eidolon/AnimalTagKuakaCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Eidolon/AnimalTagKuakaUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Eidolon/AnimalTagKuakaRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Eidolon/AnimalTagCondrocCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Eidolon/AnimalTagCondrocUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Eidolon/AnimalTagCondrocRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Eidolon/AnimalTagMergooCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Eidolon/AnimalTagMergooUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Eidolon/AnimalTagMergooRare"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Ostron/ExcaliburMask",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak on Cetus.",
+"Available wares and prices cycle daily."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Ostron/GrineerMask",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak on Cetus.",
+"Available wares and prices cycle daily."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Ostron/MagMask",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak on Cetus.",
+"Available wares and prices cycle daily."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Ostron/TrinityMask",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak on Cetus.",
+"Available wares and prices cycle daily."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Ostron/VoltMask",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak on Cetus.",
+"Available wares and prices cycle daily."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Ostron/RevenantMask",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak on Cetus.",
+"Available wares and prices cycle daily."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plushies/PlushyThumper",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak in Cetus."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem"
+}
+],
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plushies/PlushyThumperMedium",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak in Cetus."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem"
+}
+],
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plushies/PlushyThumperLarge",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak in Cetus."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem"
+}
+],
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Operator/Hoods/HoodNorg",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak on Cetus.",
+"Available wares and prices cycle daily."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Operator/Hoods/HoodLotusWisp",
+"vendor": "MaskSalesmanManifest",
+"drawer_lines": [
+"Sold by Nakak on Cetus.",
+"Available wares and prices cycle daily."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/LisetPropOstRodentCage",
+"vendor": "PetVendorManifest",
+"drawer_lines": [
+"Sold by Master Teasonai in Cetus for randomized Plains resources."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/LisetPropOstBirdCage",
+"vendor": "PetVendorManifest",
+"drawer_lines": [
+"Sold by Master Teasonai in Cetus for randomized Plains resources."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Plushies/PlushySawgawUncommon",
+"vendor": "ConservationRewardsManifest",
+"drawer_lines": [
+"Sold by The Business in Fortuna."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 5,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagSawgawUncommon"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Clan/ConservationBadgeItem",
+"vendor": "ConservationRewardsManifest",
+"drawer_lines": [
+"Sold by The Business."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagPobbersCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagPobbersUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagPobbersRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagVirminkCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagVirminkUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagVirminkRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagBolarolaCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagBolarolaUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagBolarolaRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagKubrodonCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagKubrodonUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagKubrodonRare"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Clan/ConservationBadgeBItem",
+"vendor": "ConservationRewardsManifest",
+"drawer_lines": [
+"Sold by The Business."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagSawgawCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagSawgawUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagSawgawRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagHorrasqueCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagHorrasqueUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagHorrasqueRare"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagStoverCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagStoverUncommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagStoverRare"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Sentinels/SentinelPrecepts/BeastCreditDoublingMod",
+"vendor": "ConservationRewardsManifest",
+"drawer_lines": [
+"Sold by The Business."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagPobbersCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagVirminkCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagSawgawCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagBolarolaCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagHorrasqueCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagStoverCommon"
+},
+{
+"ItemCount": 1,
+"ItemType": "/Lotus/Types/Items/Solaris/AnimalTagKubrodonCommon"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUBookAOpen",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUContainerCrate",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUFoodBox",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUFoodCans",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUSupplyCartA",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUSupplyCartB",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUSupplyRack",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUTechToolA",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUTechToolB",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUTechToolC",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUTechToolD",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUToolBox",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 1
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUToolBoxLarge",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/SUTruckSmall",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 2
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/Venus/VenusBountyTrap",
+"vendor": "DebtTokenVendorRepossessionsManifest",
+"drawer_lines": [
+"Sold by Ticker in Fortuna for Debt-Bonds (daily-rotating selection, price randomized)."
+],
+"game_price": {
+"numRandomItemPrices": 3
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Crowns/LaurelHaloCrown",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/ResourceDecoItemCetusWispTwitch",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 20,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Events/ArchRocketCrossbowGrineer",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 30,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilMaskedEffect",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 20,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilTwoTone",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 20,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/Skins/Sigils/ClanSigilBasicAdd",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 20,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/DangerRoom/DangerRoomTileArena",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 15,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FreezeProcResist",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MagneticProcResist",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneAimGlideOnHeadshot",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 2,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 3,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneArmorOnFinisher",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GolemArcaneShieldRegenOnDamage",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneBonusDamageOnWallLatch",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 4,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+"vendor": "TriadEventVendorManifest",
+"drawer_lines": [
+"Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 6,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/TwelveResourceCurrencyItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceObjLiminalBossArena",
+"vendor": "TriadPityVendorManifest",
+"drawer_lines": [
+"Purchase from Roathe's Surplus."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 100,
+"ItemType": "/Lotus/Types/Gameplay/Tau/Resources/CoHResourceRareItem"
+}
+]
+}
+},
+{
+"item": "/Lotus/Types/Items/ShipDecos/1999FlareBandPoster",
+"vendor": "Temple1999VendorManifest",
+"drawer_lines": [
+"Purchased from Flare for Beating Heartstrings."
+],
+"game_price": {
+"itemPrices": [
+{
+"ItemCount": 30,
+"ItemType": "/Lotus/Types/Gameplay/1999Wf/Resources/1999ResourceDefense"
+}
+]
+}
+}
+]

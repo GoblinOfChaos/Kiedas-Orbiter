@@ -8,11 +8,45 @@ import routeBaseline from '../fixtures/has-route-baseline.json' with { type: 'js
 
 const auditRoot = path.resolve(process.env.P36_AUDIT_REPO || path.join(import.meta.dirname, '../..'))
 const overrides = JSON.parse(fs.readFileSync(path.join(auditRoot, 'src-tauri/data/assets/data/acquisition_overrides.json'), 'utf8'))
+const placeholderExceptions = JSON.parse(fs.readFileSync(path.join(auditRoot, 'src-tauri/data/assets/data/placeholder-exceptions.json'), 'utf8'))
+// Items the owner decided are not real or not attainable are excluded from the
+// acquisition-research scope (same set as src/lib/cosmeticType.js).
+const HIDDEN_UNIQUE_NAMES = new Set()
+for (const item of placeholderExceptions.items ?? []) {
+  HIDDEN_UNIQUE_NAMES.add(String(item.uniqueName).replaceAll('/StoreItems/', '/'))
+  HIDDEN_UNIQUE_NAMES.add(String(item.uniqueName))
+}
 const haveRealData = fs.existsSync(path.join(DEFAULT_DATA_DIR, 'export'))
 const HAS_ROUTE_BASELINE = new Set(routeBaseline.uniqueNames)
 
 // Reviewed current routes whose year is part of a name, not history.
 const ALLOWED_VIOLATIONS = new Map([
+  ["/Lotus/Types/Items/ShipDecos/Tennocon2026CosplayDisplay|Twitch drop during the TennoCon 2026 Cosplay Contest",
+    "\"TennoCon 2026\" names the event that dropped the item (wiki, TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/RawMeleeRandomMod|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/RawModularMeleeRandomMod|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/RawModularPistolRandomMod|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/RawPistolRandomMod|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/RawRifleRandomMod|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
+  ["/Lotus/Upgrades/Mods/Randomized/RawShotgunRandomMod|Sporadically awarded from Nightwave rank rewards (depending on the series), the 1999 Calendar, Tactical Alerts, Gift from the Lotus Alerts, Daily Tribute Evergreen milestones (three Riven Mods and three Riven Slots), and Clan Weekly Initiatives (Tier 2).",
+    "\"1999 Calendar\" is the name of the Warframe: 1999 calendar; the Riven sources are on the wiki Riven Mods page (TASK-153)."],
   ["/Lotus/Upgrades/Skins/Volt/WF1999VoltAuxHat|Included with the Amir Gemini Skin, available for Platinum in the 1999 Gemini Pact Collection and related 1999 collections.",
     '"1999" is the Warframe: 1999 update and collection name; the skin is sold in the Market today (wiki).'],
   ['/Lotus/Types/Items/ShipDecos/ConqueraValkyrDisplay|Reward for reaching the $20,000 donation goal in the Conquera 2026 (Quest to Conquer Cancer) campaign.',
@@ -63,6 +97,7 @@ function catalogEntries(exportsBundle) {
     const table = exportsBundle[key]
     const entries = Array.isArray(table) ? table.map((entry) => [entry.uniqueName, entry]) : Object.entries(table || {})
     for (const [uniqueName, entry] of entries) {
+      if (HIDDEN_UNIQUE_NAMES.has(uniqueName)) continue
       if (uniqueName && entry && (entry.name || entry.displayName) && !isPlaceholder(uniqueName, entry.name || entry.displayName || '')) all.push({ uniqueName, name: entry.name || entry.displayName || '' })
     }
   }
@@ -211,7 +246,8 @@ test('real data: P36 route contract holds for every catalog drawer', { skip: !ha
   const harness = await loadRealHarness({ locale: 'en' })
   const { buildDropIndex } = await import(path.join(auditRoot, 'src/lib/dropsParser.js'))
   const acquisitionModule = await import(path.join(auditRoot, 'src/lib/acquisitionInfo.js'))
-  const { buildAllAcquisitionIndexes, getAcquisitionInfo, getAcquisitionAuditStats } = acquisitionModule
+  const { buildAllAcquisitionIndexes, getAcquisitionInfo, getAcquisitionAuditStats, isJunkAcquisitionRowText } = acquisitionModule
+  assert.equal(typeof isJunkAcquisitionRowText, 'function', 'acquisitionInfo.js must export isJunkAcquisitionRowText')
   const isAcquisitionFact = acquisitionModule.isAcquisitionFact || p41AcquisitionFact
   let sourceLabel = null
   try { sourceLabel = (await import(path.join(auditRoot, 'src/lib/sourceLabel.js'))).sourceLabel } catch {}
@@ -246,7 +282,10 @@ test('real data: P36 route contract holds for every catalog drawer', { skip: !ha
       for (const kind of p40PlaceViolations(source)) violations.push({ kind, name: displayName, uniqueName: entry.uniqueName, text: `${source.placeLabel || ''} | ${text}` })
       if (text.length > 300) violations.push({ kind: 'longRow', name: displayName, uniqueName: entry.uniqueName, text })
       if (/±|\d+\.\d+%\s+\d/.test(text)) violations.push({ kind: 'flattenedTable', name: displayName, uniqueName: entry.uniqueName, text })
-      if (source.type !== 'legacy-fallback' && !/^Warframe Wiki\b/i.test(source.source || '') && text && !isAcquisitionFact(text)) violations.push({ kind: 'noAcquisitionSignal', name: displayName, uniqueName: entry.uniqueName, text })
+      const overrideRow = source.type === 'override' || source.source === 'manual override'
+      const dropFromRow = /^Drop from:\s*\S/i.test(text)
+      if (source.type !== 'legacy-fallback' && !/^Warframe Wiki\b/i.test(source.source || '') && !overrideRow && !dropFromRow && text && !isAcquisitionFact(text)) violations.push({ kind: 'noAcquisitionSignal', name: displayName, uniqueName: entry.uniqueName, text })
+      if (isJunkAcquisitionRowText(text)) violations.push({ kind: 'junkRow', name: displayName, uniqueName: entry.uniqueName, text })
       if (source.type !== 'legacy-fallback' && /^(?:Once\b|For details\b|Note\b|The names\b|Please\b|See\b)/i.test(text)) violations.push({ kind: 'loreRow', name: displayName, uniqueName: entry.uniqueName, text })
       const key = canonicalRouteText(text)
       if (key && seen.some((prior) => prior === key || prior.includes(key) || key.includes(prior))) violations.push({ kind: 'duplicateRoute', name: displayName, uniqueName: entry.uniqueName, text })
@@ -312,14 +351,15 @@ test('P36 optional verified routes use the same normalized rows', async () => {
 test('P39 real verified routes are all loaded and normalized', { skip: !haveRealData }, async () => {
   const harness = await loadRealHarness({ locale: 'en' })
   const { buildDropIndex } = await import(path.join(auditRoot, 'src/lib/dropsParser.js'))
-  const { buildAllAcquisitionIndexes, getAcquisitionInfo } = await import(path.join(auditRoot, 'src/lib/acquisitionInfo.js'))
+  const { buildAllAcquisitionIndexes, getAcquisitionInfo, isJunkAcquisitionRowText } = await import(path.join(auditRoot, 'src/lib/acquisitionInfo.js'))
   const indexes = buildAllAcquisitionIndexes(harness.exportsBundle)
   const dropIndex = buildDropIndex(harness.exportsBundle)
   const verified = harness.exportsBundle.VerifiedRoutes || {}
   let rawRoutes = 0
   let normalizedRoutes = 0
   for (const [uniqueName, entry] of Object.entries(verified)) {
-    rawRoutes += entry.routes.length
+    // Routes whose text the owner rejected (acquisition-junk-rows.json) are hidden on purpose.
+    rawRoutes += entry.routes.filter((route) => !isJunkAcquisitionRowText(route.text)).length
     const result = getAcquisitionInfo(
       uniqueName, entry.name || uniqueName.split('/').pop(), dropIndex, overrides,
       indexes.recipeResultIndex, indexes.marketIndex, indexes.bundleIndex, indexes.syndicateIndex,
@@ -329,13 +369,14 @@ test('P39 real verified routes are all loaded and normalized', { skip: !haveReal
       indexes.wikiResourceIndex, indexes.wikiPageAcquisitionIndex, indexes.wikiAcquisitionStatusIndex,
       indexes.exaltedWeaponIndex, indexes.exportComponentIndex,
     )
-    normalizedRoutes += sourceRows(result.sources).filter((source) => source.type !== 'unresearched').length
+    // Only the verified routes themselves: the app adds other rows (vendor price lists, rank lines) beside them.
+    normalizedRoutes += sourceRows(result.sources).filter((source) => source.type === 'verified-route' || source.type === 'drop').length
   }
   console.log(`P39 verified routes: entries=${Object.keys(verified).length}; raw=${rawRoutes}; normalized=${normalizedRoutes}`)
   // The expected counts come from the data file itself, never from constants: the research data grows.
   const fileData = JSON.parse(fs.readFileSync(path.join(auditRoot, 'src-tauri/data/assets/data/verified-routes.json'), 'utf8'))
   assert.equal(Object.keys(verified).length, Object.keys(fileData).length)
-  assert.equal(rawRoutes, Object.values(fileData).reduce((sum, entry) => sum + entry.routes.length, 0))
+  assert.equal(rawRoutes, Object.values(fileData).reduce((sum, entry) => sum + entry.routes.filter((route) => !isJunkAcquisitionRowText(route.text)).length, 0))
   assert.equal(normalizedRoutes, rawRoutes)
 })
 
@@ -388,7 +429,7 @@ test('P36 normalizer handles the reported route strings', async () => {
   }
 })
 
-test('P40 normalizer repairs pattern-table wording and removes lore rows', async () => {
+test('P40 normalizer repairs pattern-table wording and labels the route row', async () => {
   const { normalizeAcquisitionRoutes } = await import(path.join(auditRoot, 'src/lib/acquisitionInfo.js'))
   const cases = [
     ['Included in the Atrox (Credits 150,000 + Ducats 285) - Kubrow color/pattern.', 'Atrox', 'Sold for 150,000 Credits and 285 Ducats.'],
@@ -409,9 +450,11 @@ test('P40 normalizer repairs pattern-table wording and removes lore rows', async
     { type: 'override', text: 'For details regarding how patterns are passed down, please refer to this page.', placeLabel: 'page' },
     { type: 'override', text: 'The names listed below are unofficial.', placeLabel: 'names' },
   ], { itemName: 'Hyacinth Fur Pattern' })
-  assert.equal(rows.length, 1)
-  assert.equal(rows[0].placeLabel, 'Market')
-  assert.match(rows[0].text, /acquired through the Market/)
+  // Curated override rows are kept by the normalizer (TASK-59-FILTER); lore texts are removed by the owner-approved
+  // junk list in the app and flagged by the loreRow audit check, so here all four rows stay and the route row is labelled.
+  assert.equal(rows.length, 4)
+  const routeRow = rows.find((row) => /acquired through the Market/.test(row.text))
+  assert.equal(routeRow?.placeLabel, 'Market')
 })
 
 test('P40 places never fall back to a random word', async () => {
@@ -420,8 +463,9 @@ test('P40 places never fall back to a random word', async () => {
     { type: 'override', text: 'This item is useful in many ways.' },
     { type: 'override', text: 'Obtained from the named vendor for 5 Platinum.' },
   ], { itemName: 'Named Cosmetic' })
-  assert.equal(rows.length, 1)
-  assert.equal(rows[0].placeLabel, 'named vendor')
+  assert.equal(rows.length, 2)
+  assert.equal(rows[0].placeLabel, 'Named Cosmetic')
+  assert.equal(rows[1].placeLabel, 'named vendor')
 })
 
 function routeRows(sources) {

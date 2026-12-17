@@ -1,0 +1,1978 @@
+{
+ "/Lotus/Upgrades/Skins/Archer/ObsidianIvaraHelmet": {
+  "name": "Ivara Obsidian Helmet",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in the Ultimate Obsidian Collection.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "IvaraObsidianHelmet.png|[[Ivara/Equip|Ivara Obsidian Helmet]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/ArbiterOfHexisArmor/ArbiterOfHexisArmorA": {
+  "name": "Hexis Arm Plates",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Arbiters of Hexis for 125,000 Standing.",
+    "place": "Arbiters of Hexis",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:HexisArmPlates.png|x70px]]<br />[[Hexis Arm Plates]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/ArbiterOfHexisArmor/ArbiterOfHexisArmorC": {
+  "name": "Hexis Chest Plate",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Arbiters of Hexis for 125,000 Standing.",
+    "place": "Arbiters of Hexis",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:HexisChestPlate.png|x70px]]<br />[[Hexis Chest Plate]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/ArbiterOfHexisArmor/ArbiterOfHexisArmorL": {
+  "name": "Hexis Spurs",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Arbiters of Hexis for 125,000 Standing.",
+    "place": "Arbiters of Hexis",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:HexisSpurs.png|x70px]]<br />[[Hexis Spurs]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/CephArmor/CephArmorA": {
+  "name": "Suda Arm Spurs",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Cephalon Suda for 125,000 Standing.",
+    "place": "Cephalon Suda",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:SudaArmSpurs.png|x70px]]<br />[[Suda Arm Spurs]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/CephArmor/CephArmorC": {
+  "name": "Suda Chest Piece",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Cephalon Suda for 125,000 Standing.",
+    "place": "Cephalon Suda",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:SudaChestPiece.png|x70px]]<br />[[Suda Chest Piece]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/CephArmor/CephArmorL": {
+  "name": "Suda Leg Spurs",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Cephalon Suda for 125,000 Standing.",
+    "place": "Cephalon Suda",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:SudaLegSpurs.png|x70px]]<br />[[Suda Leg Spurs]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/Microsoft/JadeAxaArmourL": {
+  "name": "Jade Axa Leg Plate",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Prestige Pack X.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "JadeAxaLegPlate.png|[[Armor (Cosmetic)#Other|Jade Axa Leg Plates]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/NLokaArmor/NLokaAArmor": {
+  "name": "Lokan Arm Plates",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from New Loka for 125,000 Standing.",
+    "place": "New Loka",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:LokanArmPlates.png|x70px]]<br />[[Lokan Arm Plates]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/NLokaArmor/NLokaCArmor": {
+  "name": "Lokan Chest Piece",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from New Loka for 125,000 Standing.",
+    "place": "New Loka",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:LokanChestPiece.png|x70px]]<br />[[Lokan Chest Piece]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/NLokaArmor/NLokaLArmor": {
+  "name": "Lokan Knee Spurs",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from New Loka for 125,000 Standing.",
+    "place": "New Loka",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:LokanKneeSpurs.png|x70px]]<br />[[Lokan Knee Spurs]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/OstronCrewArmor/OstronCrewArmorA": {
+  "name": "Ostron Arm Guards",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Ostron, Hok for 125,000 Standing.",
+    "place": "Ostron, Hok",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:OstronArmGuards.png|x70px]]<br />[[Ostron Arm Guards]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/OstronCrewArmor/OstronCrewArmorL": {
+  "name": "Ostron Leg Guards",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Ostron, Hok for 125,000 Standing.",
+    "place": "Ostron, Hok",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:OstronLegGuards.png|x70px]]<br />[[Ostron Leg Guards]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/PerrinSequenceArmor/PerrinSequenceArmorA": {
+  "name": "Perrin Arm Guards",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from The Perrin Sequence for 125,000 Standing.",
+    "place": "The Perrin Sequence",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:PerrinArmGuards.png|x70px]]<br />[[Perrin Arm Guards]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/PerrinSequenceArmor/PerrinSequenceArmorC": {
+  "name": "Perrin Chest Piece",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from The Perrin Sequence for 125,000 Standing.",
+    "place": "The Perrin Sequence",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:PerrinChestPiece.png|x70px]]<br />[[Perrin Chest Piece]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/PerrinSequenceArmor/PerrinSequenceArmorL": {
+  "name": "Perrin Leg Guards",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from The Perrin Sequence for 125,000 Standing.",
+    "place": "The Perrin Sequence",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:PerrinLegGuards.png|x70px]]<br />[[Perrin Leg Guards]]"
+    },
+    "price": {
+     "amount": 125000,
+     "currency": "Standing"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/StalkerShoulderArmor/StalkerShoulderArmorA": {
+  "name": "Deathmark Shoulder Armor",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Available from Nightwave.",
+    "place": "Nightwave",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Deathmark Shoulder Armor",
+     "url": "https://wiki.warframe.com/w/Deathmark_Shoulder_Armor",
+     "quote": "Obtained from the following {{Faction|Nightwave}} season(s):"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Catbrows/NexusCatbrowFur": {
+  "name": "Nexus Kavat Fur Pattern",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Offered by Baro Ki'Teer as part of the Nexus bundle for 200 Ducats and 300,000 Credits.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Kavat Cosmetics",
+     "url": "https://wiki.warframe.com/w/Kavat_Cosmetics",
+     "quote": "{{dc|200}} + {{cc|300,000}}<br />([[Baro Ki'Teer]]'s offering)"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Catbrows/SolsticeCatbrowFur": {
+  "name": "Solstice Kavat Fur Pattern",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "The Winter Solstice Skin Bundle lists the Solstice Kavat Fur Pattern for 40 Platinum.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Winter Solstice Skin Bundle",
+     "url": "https://wiki.warframe.com/w/Winter_Solstice_Skin_Bundle",
+     "quote": "SolsticeKavatSkin.png|[[Kavat Cosmetics|Solstice Kavat Fur Pattern]]<br"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Clan/PS5OkinaBadgeItem": {
+  "name": "Okina Emblem",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in PlayStation Plus Booster Pack VII, available for a limited time.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "Display your Okina proudly with the Okina Emblem and mark your territory with the Mesa Okina Glyph, both available exclusively to PlayStation Tenno!"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Effects/InfestedEphemeraA": {
+  "name": "Spore Ephemera",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Available from Nightwave.",
+    "place": "Nightwave",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Spore Ephemera",
+     "url": "https://wiki.warframe.com/w/Spore_Ephemera",
+     "quote": "Awarded from reaching certain ranks in [[Nightwave]]:"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Guandao/NintendoGaundaoSkin": {
+  "name": "Guandao Opal Skin",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Esteem Pack I for Nintendo Switch.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "GuandaoOpalSkin.png|[[Weapon Cosmetics#Opal Skins (Nintendo Switch)|Guandao Opal Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenAklato": {
+  "name": "Aklato Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Aklato Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Aklato_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenAmprex": {
+  "name": "Amprex Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Amprex Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Amprex_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenAngstrum": {
+  "name": "Angstrum Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Angstrum Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Angstrum_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenArchSword": {
+  "name": "Veritux Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Veritux Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Veritux_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenBoltor": {
+  "name": "Boltor Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Boltor Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Boltor_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenBraton": {
+  "name": "Braton Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Braton Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Braton_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenBuzlok": {
+  "name": "Buzlok Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Buzlok Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Buzlok_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenDaikyu": {
+  "name": "Daikyu Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Daikyu Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Daikyu_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenDarkDagger": {
+  "name": "Dark Dagger Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Dark Dagger Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Dark_Dagger_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenDarkSplitSword": {
+  "name": "Dark Split-Sword Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Dark Split-Sword Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Dark_Split-Sword_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenDragonNikana": {
+  "name": "Dragon Nikana Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Dragon Nikana Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Dragon_Nikana_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenDualZoren": {
+  "name": "Dual Zoren Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Dual Zoren Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Dual_Zoren_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenGalatine": {
+  "name": "Galatine Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Galatine Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Galatine_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenGlaive": {
+  "name": "Glaive Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Glaive Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Glaive_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenGlaxion": {
+  "name": "Glaxion Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Glaxion Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Glaxion_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenGorgon": {
+  "name": "Gorgon Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Gorgon Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Gorgon_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenGrakata": {
+  "name": "Grakata Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Grakata Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Grakata_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenGrinlok": {
+  "name": "Grinlok Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Grinlok Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Grinlok_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenImperator": {
+  "name": "Imperator Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Imperator Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Imperator_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenJatKittag": {
+  "name": "Jat Kittag Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Jat Kittag Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Jat_Kittag_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenKronen": {
+  "name": "Kronen Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Kronen Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Kronen_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenKunai": {
+  "name": "Kunai Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Kunai Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Kunai_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenLato": {
+  "name": "Lato Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Lato Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Lato_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenMarelok": {
+  "name": "Marelok Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Marelok Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Marelok_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenNikana": {
+  "name": "Nikana Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Nikana Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Nikana_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenNukor": {
+  "name": "Nukor Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Nukor Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Nukor_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenOpticor": {
+  "name": "Opticor Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Opticor Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Opticor_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenOrthos": {
+  "name": "Orthos Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Orthos Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Orthos_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenParis": {
+  "name": "Paris Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Paris Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Paris_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenRegorAxeShield": {
+  "name": "Ack & Brunt Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the Day of the Dead Skins event.",
+    "place": "Nights of Naberus",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Ack & Brunt Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Ack_&_Brunt_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}} or as part of [[Day of the Dead Weapon Skin Pack III]] {{pc|175}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenSarpa": {
+  "name": "Sarpa Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sarpa Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Sarpa_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenScindo": {
+  "name": "Scindo Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Scindo Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Scindo_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenSimulor": {
+  "name": "Simulor Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Simulor Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Simulor_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenSkana": {
+  "name": "Skana Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Skana Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Skana_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenSobek": {
+  "name": "Sobek Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sobek Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Sobek_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenSoma": {
+  "name": "Soma Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Soma Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Soma_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenSonicor": {
+  "name": "Sonicor Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sonicor Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Sonicor_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenSpira": {
+  "name": "Spira Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Spira Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Spira_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenStradavar": {
+  "name": "Stradavar Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Stradavar Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Stradavar_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenTonkor": {
+  "name": "Tonkor Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Tonkor Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Tonkor_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenTwinGrakatas": {
+  "name": "Twin Grakatas Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Twin Grakatas Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Twin_Grakatas_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenTwinGremlins": {
+  "name": "Gremlins Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Gremlins Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Gremlins_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Halloween/HalloweenVasto": {
+  "name": "Vasto Day of the Dead Skin",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Purchase from the Market during the listed event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Vasto Day of the Dead Skin",
+     "url": "https://wiki.warframe.com/w/Vasto_Day_of_the_Dead_Skin",
+     "quote": "This skin is available for purchase for limited time from in-game market during [[Nights of Naberus]] separately for {{pc|20}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/MeleeDangles/Sugotchi1999MeleeDangle": {
+  "name": "Tammpet Sugatra",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Amir's Fables & Frontiers Shop for 15,000 Standing.",
+    "place": "Nightwave",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sugatra",
+     "url": "https://wiki.warframe.com/w/Sugatra",
+     "quote": "|Purchased from Amir's [[Fables & Frontiers|Fables & Frontiers Shop]] for {{sc|15,000}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Nightwave/DaybreakGrnBannerScarf": {
+  "name": "Daybreak Vanquished Banner",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Obtained at rank 4 in Nightwave's Nora's Mix Volume 6.",
+    "place": "Market",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Nightwave/Nora's Mix Volume 6",
+     "url": "https://wiki.warframe.com/w/Nightwave/Nora's_Mix_Volume_6",
+     "quote": "*''Rank 4 - {{sc|40,000}}: [[Syandana|Daybreak Vanquished Banner]]''"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Nightwave/InfHeavyClawsSkin": {
+  "name": "Eukar Claw Skin",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Obtain from Daughter during Nights of Naberus for 125 Mother Tokens.",
+    "place": "Reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Eukar Claw Skin",
+     "url": "https://wiki.warframe.com/w/Eukar_Claw_Skin",
+     "quote": "*Can be acquired from [[Daughter]] during [[Nights of Naberus]] for '''125''' {{Resource|Mother Token}}."
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Scarves/DOTD2025MonarchSyandana": {
+  "name": "Monarcierro Day of the Dead Syandana",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Obtain from Nightwave Nora's Mix: Dreams of the Dead at rank 30.",
+    "place": "Market",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Monarcierro Day of the Dead Syandana",
+     "url": "https://wiki.warframe.com/w/Monarcierro_Day_of_the_Dead_Syandana",
+     "quote": "Obtained from the following {{Faction|Nightwave}} season(s):"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Scarves/IceSpikeCape": {
+  "name": "Glacia Syandana",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Obtain from Nightwave Nora's Mix Volume 1 at rank 30.",
+    "place": "Market",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Glacia Syandana",
+     "url": "https://wiki.warframe.com/w/Glacia_Syandana",
+     "quote": "Obtained from the following {{Faction|Nightwave}} season(s):"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Scarves/SolsticeCenturionCape": {
+  "name": "Solstice Centuria Syandana",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the Solstice Centuria Syandana event.",
+    "place": "Limited-time reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Solstice Centuria Syandana",
+     "url": "https://wiki.warframe.com/w/Solstice_Centuria_Syandana",
+     "quote": "Obtained from a [[Gift from the Lotus]] alert, last seen in December 20, 2019{{Cite}}."
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Scarves/TnPyraV2Syandana": {
+  "name": "Stelflare Syandana",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Obtain from Nightwave Nora's Mix Volume 5 at rank 30.",
+    "place": "Market",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Stelflare Syandana",
+     "url": "https://wiki.warframe.com/w/Stelflare_Syandana",
+     "quote": "Obtained from the following {{Faction|Nightwave}} season(s):"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Scarves/TnRailjackCosmosSyandana": {
+  "name": "Raya Sigma Syandana",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Obtain from Nightwave Nora's Mix Volume 9 at rank 18.",
+    "place": "Market",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Raya Sigma Syandana",
+     "url": "https://wiki.warframe.com/w/Raya_Sigma_Syandana",
+     "quote": "Obtained from the following {{Faction|Nightwave}} season(s):"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ExcaliburPSPlusSkinHelmet": {
+  "name": "Excalibur Obsidian Helmet",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Renown Pack III and the Renown Collection.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "ExcaliburObsidianHelmet.png|[[Excalibur Obsidian Skin#Helmet|Excalibur Obsidian Helmet]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianAttica": {
+  "name": "Attica Obsidian Skin",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Renown Pack IX.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "AtticaObsidianSkin.png|[[Weapon Cosmetics#Obsidian Skins (PlayStation)|Attica Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianHelios": {
+  "name": "Helios Obsidian Skin",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Renown Pack V.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "HeliosObsidianSkin.png|[[Sentinel Cosmetics|Helios Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianScoliac": {
+  "name": "Scoliac Obsidian Skin",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Renown Pack XIV.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "ScoliacObsidianSkin.png|[[Weapon Cosmetics#Obsidian Skins (PlayStation)|Scoliac Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianSilvaAndAegis": {
+  "name": "Silva & Aegis Obsidian Skin",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Renown Pack VII.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "Silva&AegisObsidianSkin.png|[[Weapon_Cosmetics#Obsidian_Skins_(PlayStation)|Silva & Aegis Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianViper": {
+  "name": "Viper Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the Third Party Deals and Rewards event.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "ViperObsidianSkin.png|[[Weapon_Cosmetics#Obsidian_Skins_(PlayStation)|Viper Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianWyrm": {
+  "name": "Wyrm Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the Third Party Deals and Rewards event.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "WyrmObsidianSkin.png|[[Sentinel Cosmetics|Wyrm Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/PS4Lato": {
+  "name": "Lato Obsidian Skin",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Renown Pack II.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "LatoObsidianSkin.png|[[Weapon_Cosmetics#Obsidian_Skins_(PlayStation)|Lato Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/PS4Skana": {
+  "name": "Skana Obsidian Skin",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Renown Pack II.",
+    "place": "Third-party promotion",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "SkanaObsidianSkin.png|[[Weapon_Cosmetics#Obsidian_Skins_(PlayStation)|Skana Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/OstronCrewArmor/OstronCrewArmorC": {
+  "name": "Ostron Chest Guard",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Ostron, Hok for 125,000 Standing.",
+    "place": "Ostron, Hok",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:OstronChestGuard.png|x70px]]<br />[[Ostron Chest Guard]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/SolarisUnitedArmor/SolarisUnitedCArmor": {
+  "name": "Solaris Chest Marker",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from Solaris United, Rude Zuud for 125,000 Standing.",
+    "place": "Solaris United, Rude Zuud",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:SolarisChestMarker.png|x70px]]<br />[[Solaris Chest Marker]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SolsticeSetThreeChestArmor": {
+  "name": "Solstice Daedalus Chest Plate",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Included in the Solstice Daedalus Armor Bundle for 100 Platinum.",
+    "place": "Market",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:SolsticeDaedalusArmorBundle.png|x70px]]<br />[[Solstice Daedalus Armor Bundle]]<br />{{pc|100}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SolsticeSetThreeArmArmor": {
+  "name": "Solstice Daedalus Shoulder Plates",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Included in the Solstice Daedalus Armor Bundle for 100 Platinum.",
+    "place": "Market",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:SolsticeDaedalusArmorBundle.png|x70px]]<br />[[Solstice Daedalus Armor Bundle]]<br />{{pc|100}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SolsticeSetThreeLegArmor": {
+  "name": "Solstice Daedalus Knee Plates",
+  "routes": [
+   {
+    "kind": "market",
+    "text": "Included in the Solstice Daedalus Armor Bundle for 100 Platinum.",
+    "place": "Market",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "|[[File:SolsticeDaedalusArmorBundle.png|x70px]]<br />[[Solstice Daedalus Armor Bundle]]<br />{{pc|100}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Clan/FalseProfitEventBadgeItem": {
+  "name": "False Profit Emblem",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the Operation: False Profit event.",
+    "place": "Event reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Operation: False Profit",
+     "url": "https://wiki.warframe.com/w/Operation:_False_Profit",
+     "quote": "|style=\"background:radial-gradient(#3F565D, #0F181B);\"|[[File:RiotMoaEventBadge.png|150px|center|link=False Profit Emblem|Event Badge]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Clan/SlingStone2EmblemItem": {
+  "name": "Eyes of Blight Emblem",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the Eyes of Blight Emblem event.",
+    "place": "Event reward",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Eyes of Blight Emblem",
+     "url": "https://wiki.warframe.com/w/Eyes_of_Blight_Emblem",
+     "quote": "awarded by the [[Lotus]] via mail to the players for those who participated in destroying at least three (two in consoles) [[Balor Fomorian]]s in [[Operation Eyes of Blight]]."
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/CorpusFencer/PS4CrpFncLArmor": {
+  "name": "Dendra Obsidian Leg Guard",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Renown Pack VIII.",
+    "place": "PlayStation Renown Pack",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "DendraLeg.png|[[Armor (Cosmetic)|Dendra Obsidian Leg Guard]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/CorpusFencer/PS4CrpFncAArmor": {
+  "name": "Dendra Obsidian Shoulder Guard",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Renown Pack VIII.",
+    "place": "PlayStation Renown Pack",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "DendraShoulder.png|[[Armor (Cosmetic)|Dendra Obsidian Shoulder Guard]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/Microsoft/JadeAxaArmourA": {
+  "name": "Jade Axa Shoulder Plate",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in Prestige Pack X.",
+    "place": "PlayStation Prestige Pack",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "JadeAxaShoulderPlate.png|[[Armor (Cosmetic)#Other|Jade Axa Shoulder Plates]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Paladin/OberonPS4Alt2Helmet": {
+  "name": "Oberon Obsidian Markhor Helmet",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the Third Party Deals and Rewards event.",
+    "place": "PlayStation Renown Pack",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "OberonObsidianMarkhorHelmet.png|[[Oberon#Alternate Equipment|Oberon Obsidian Markhor Helmet]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Scarves/PS5Syandana": {
+  "name": "Obsidian Sedai Syandana",
+  "routes": [
+   {
+    "kind": "reward",
+    "text": "Included in PlayStation Plus Booster Pack V.",
+    "place": "PlayStation Plus Booster Pack",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "ObsidianSedaiSyandana.png|[[Syandana#Other Exclusives|Obsidian Sedai Syandana]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/GuideOfTheLotus/GuideOfTheLotusArmArmor": {
+  "name": "Mantle of the Lotus",
+  "routes": [
+   {
+    "kind": "not_obtainable",
+    "text": "Not currently obtainable; the Guides of the Lotus reward is retired.",
+    "place": "Armor (Cosmetic)",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Armor (Cosmetic)",
+     "url": "https://wiki.warframe.com/w/Armor_(Cosmetic)",
+     "quote": "| [[Guides of the Lotus]] Reward (Retired)"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Armor/PS5Armor/PS5ArmorA": {
+  "name": "Obsidian Deko Shoulder Plates",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "ObsidianDekoShoulderPlates.png|[[Armor_(Cosmetic)#Other_Exclusives|Obsidian Deko Shoulder Plates]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Excalibur/ObsidianExcaliburHelmetB": {
+  "name": "Excalibur Obsidian Azura Helmet",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "ExcaliburObsidianAzuraHelmet.png|[[Excalibur Obsidian Azura Skin#Helmet|Excalibur Obsidian Azura Helmet]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/GrineerAssaultRifle/NintendoGrineerAssaultRifleSkin": {
+  "name": "Twin Grakatas Opal Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "TwinGrakatasOpalSkin.png|[[Weapon Cosmetics#Opal Skins (Nintendo Switch)|Twin Grakatas Opal Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Scarves/JadeTurtleNeckScarf": {
+  "name": "Imperator Jade Syandana",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "ImperatorJadeSyandana.png|{{Cosmetic|Imperator Jade Syandana}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Scarves/ObsidianCrowSyandana": {
+  "name": "Obsidian Corvus Syandana",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "ObsidianCorvusSyandana.png|[[Syandana#Other Exclusives|Obsidian Corvus Syandana]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Scarves/ObsidianSamiaScarf": {
+  "name": "Obsidian Samia Syandana",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "ObsidianSamiaSyandana.png|[[Syandana#Other Exclusives|Obsidian Samia Syandana]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Scarves/PS4ArmScarf": {
+  "name": "Yomo Obsidian Syandana",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "YomoObsidianSyandana.png|{{Cosmetic|Yomo Obsidian Syandana}}"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sigils/ArchwingSigil": {
+  "name": "Empyrean Sigil",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Sigils",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sigils",
+     "url": "https://wiki.warframe.com/w/Sigils",
+     "quote": "The '''Empyrean Sigil''' was available from December 12th, 2019 to August 25th, 2020 from the Empyrean Supporter Pack."
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sigils/ClanSigilBasic": {
+  "name": "Clan Sigil",
+  "routes": [
+   {
+    "kind": "vendor",
+    "text": "Purchase from the listed vendor.",
+    "place": "Sigils",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sigils",
+     "url": "https://wiki.warframe.com/w/Sigils",
+     "quote": "originally available for purchase during [[Operation: Scarlet Spear]], purchased from [[Little Duck]] in the Scarlet Spear Flotilla Relay for 2,000 {{Resource|Scarlet Credits}} each."
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sigils/HeirloomSigil": {
+  "name": "Deca Heirloom Sigil",
+  "routes": [
+   {
+    "kind": "not_obtainable",
+    "text": "Not currently obtainable; its Risen and Zenith Heirloom Collections have been retired.",
+    "place": "Sigils",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sigils",
+     "url": "https://wiki.warframe.com/w/Sigils",
+     "quote": "[[Zenith Heirloom Collection]], sold for real-world currency for a limited time. These bundles have since been retired and are no longer available for purchase."
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sigils/StarterPackASigil": {
+  "name": "Nava Sigil",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Sigils",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sigils",
+     "url": "https://wiki.warframe.com/w/Sigils",
+     "quote": "The '''Nava Sigil''' was available from a previous iteration of WARFRAME's [https://www.warframe.com/starterpack Starter Pack], which was discontinued on June 25th, 2019."
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sigils/StarterPackLotusSigil": {
+  "name": "Kumuda Sigil",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Sigils",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sigils",
+     "url": "https://wiki.warframe.com/w/Sigils",
+     "quote": "The '''Kumuda Sigil''' was available from June 25th, 2019 to August 25th, 2020 from a previous Starter Pack."
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sigils/TennoGenSigil": {
+  "name": "TennoGen Sigil",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Awarded to players who have had a TennoGen skin added to the game.",
+    "place": "Sigils",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sigils",
+     "url": "https://wiki.warframe.com/w/Sigils",
+     "quote": "The '''TennoGen Sigil''' is awarded to players who have had a TennoGen skin implemented in the game."
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sigils/Winter2016Sigil": {
+  "name": "Solstice Sigil",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Sigils",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Sigils",
+     "url": "https://wiki.warframe.com/w/Sigils",
+     "quote": "The '''Solstice Sigil''' was given to all Tenno during December 2016 after achieving the first donation milestone of Tennobaum."
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianGalatine": {
+  "name": "Galatine Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "GalatineObsidianSkin.png|[[Weapon Cosmetics#Obsidian Skins (PlayStation)|Galatine Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianGorgon": {
+  "name": "Gorgon Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "GorgonObsidianSkin.png|[[Weapon_Cosmetics#Obsidian_Skins_(PlayStation)|Gorgon Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianHek": {
+  "name": "Hek Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "HekObsidianSkin.png|[[Weapon Cosmetics#Obsidian Skins (PlayStation)|Hek Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianNikana": {
+  "name": "Nikana Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "NikanaObsidianSkin.png|[[Weapon Cosmetics#Obsidian Skins (PlayStation)|Nikana Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianQuanta": {
+  "name": "Quanta Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "QuantaObsidianSkin.png|[[Weapon Cosmetics#Obsidian Skins (PlayStation)|Quanta Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianSerro": {
+  "name": "Serro Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "SerroObsidianSkin.png|[[Weapon Cosmetics#Obsidian Skins (PlayStation)|Serro Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianSonicor": {
+  "name": "Sonicor Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "SonicorObsidianSkin.png|[[Weapon Cosmetics#Obsidian Skins (PlayStation)|Sonicor Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianSpira": {
+  "name": "Spira Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "SpiraObsidianSkin.png|[[Weapon Cosmetics#Obsidian Skins (PlayStation)|Spira Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Sony/ObsidianStandardArchwingSkin": {
+  "name": "Odonata Obsidian Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "OdonataObsidianSkin.png|[[Odonata#Alternate_Equipment|Odonata Obsidian Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/TnHeavyShotgun/NintendoTnHeavyShotgunSkin": {
+  "name": "Corinth Opal Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "CorinthOpalSkin.png|[[Weapon Cosmetics#Opal Skins (Nintendo Switch)|Corinth Opal Skin]]"
+    }
+   }
+  ]
+ },
+ "/Lotus/Upgrades/Skins/Weapons/Hammers/NintendoFragor": {
+  "name": "Fragor Opal Skin",
+  "routes": [
+   {
+    "kind": "event",
+    "text": "Reward from the listed event or bundle.",
+    "place": "Third Party Deals and Rewards",
+    "source": {
+     "archive": "wiki_store",
+     "page": "Third Party Deals and Rewards",
+     "url": "https://wiki.warframe.com/w/Third_Party_Deals_and_Rewards",
+     "quote": "FragorOpalSkin.png|[[Weapon Cosmetics#Opal Skins (Nintendo Switch)|Fragor Opal Skin]]"
+    }
+   }
+  ]
+ }
+}

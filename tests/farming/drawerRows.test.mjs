@@ -144,7 +144,7 @@ test('real data: resource mission rows have useful labels and stay bounded', { s
       assert.ok(label && label !== 'Mission', `${displayName} has an unlabeled mission row: ${JSON.stringify(row)}`)
     }
     if (/^(Orokin Cell|Alloy Plate)$/.test(displayName)) {
-      assert.ok(rows.some((row) => /Adrastea|Cephalon Capture|Gradivus|Terminus|Neruda/i.test(getSourceLabel(row, t))))
+      assert.ok(rows.flatMap((row) => row.type.endsWith('-group') ? row.sources : [row]).some((row) => /Adrastea|Cephalon Capture|Gradivus|Terminus|Neruda/i.test(getSourceLabel(row, t))))
     }
   }
   for (const [uniqueName, displayName] of [
@@ -157,7 +157,7 @@ test('real data: resource mission rows have useful labels and stay bounded', { s
       itemType: result.recipe?.blueprintUniqueName || uniqueName,
     })
     assert.ok(rows.length <= 40, `${displayName} has ${rows.length} top-level rows`)
-    assert.ok(rows.some((row) => /Adrastea|Cephalon Capture|Gradivus|Terminus|Neruda/i.test(getSourceLabel(row, t))))
+    assert.ok(rows.flatMap((row) => row.type.endsWith('-group') ? row.sources : [row]).some((row) => /Adrastea|Cephalon Capture|Gradivus|Terminus|Neruda/i.test(getSourceLabel(row, t))))
   }
 })
 

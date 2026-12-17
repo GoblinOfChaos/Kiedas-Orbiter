@@ -1,6 +1,6 @@
 # Completeness matrix
 
-Generated: 2026-09-25T16:12:16.536Z
+Generated: 2026-10-26T18:46:47.474Z
 
 Real-data run after applying DE merges. Discovery is the set of DE cache entries absent from the pre-merge mirror export, plus the three canaries.
 
@@ -9,16 +9,101 @@ Real-data run after applying DE merges. Discovery is the set of DE cache entries
 | Category | PASS | FAIL | CANNOT |
 | --- | ---: | ---: | ---: |
 | companions | 1 | 0 | 0 |
-| cosmetics | 70 | 0 | 0 |
-| gear | 1 | 0 | 0 |
-| keys | 3 | 0 | 0 |
-| mods | 4 | 0 | 0 |
-| relics | 108 | 0 | 0 |
+| gear | 0 | 0 | 1 |
+| relics | 24 | 0 | 88 |
 | warframes | 3 | 0 | 0 |
 
 ## Failing rows and rules
 
-- None
+- **CANNOT** Fass Residue [gear] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** N14 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** N14 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** N14 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** N14 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** B10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** B10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** B10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** B10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C12 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C12 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C12 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C12 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S21 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S21 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S21 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S21 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** H5 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** H5 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** H5 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** H5 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** N25 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** N25 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** N25 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** N25 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** Y2 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** Y2 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** Y2 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** Y2 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C11 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C11 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C11 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C11 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** V13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** V13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** V13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** V13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** K10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** K10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** K10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** K10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C10 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** E8 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** E8 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** E8 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** E8 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** K9 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** K9 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** K9 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** K9 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** D9 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** D9 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** D9 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** D9 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** V17 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** V17 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** V17 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** V17 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C11 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C11 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C11 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C11 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S20 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S20 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S20 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S20 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C15 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C15 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C15 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** C15 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S19 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S19 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S19 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** S19 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** L8 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** L8 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** L8 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** L8 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** A13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** A13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** A13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
+- **CANNOT** A13 [relics] — rules: U5_acquisition; screens: Drawer; reason: drawer returned an unlabelled or unsorted acquisition source
 
 ## Merged app export
 
@@ -28,39 +113,39 @@ Real-data run after applying DE merges. Discovery is the set of DE cache entries
 | Citrine Prime | warframes | PASS | PASS | PASS | PASS | Inventory:PASS, Foundry:PASS, Mastery:PASS, Drawer:PASS, Prime Parts:PASS, Relic Planner:PASS, Prime Resurgence:PASS | PASS |
 | Volt Prime | warframes | PASS | PASS | PASS | PASS | Inventory:PASS, Foundry:PASS, Mastery:PASS, Drawer:PASS, Prime Parts:PASS, Relic Planner:PASS, Prime Resurgence:PASS | PASS |
 | Venari Prime | companions | PASS | PASS | PASS | PASS | Inventory:PASS, Mastery:PASS, Drawer:PASS, Prime Parts:PASS, Relic Planner:PASS, Prime Resurgence:PASS | PASS |
-| Fass Residue | gear | PASS | PASS | PASS | PASS | Inventory:PASS, Drawer:PASS | PASS |
-| Brood's Oversurge | mods | PASS | PASS | PASS | PASS | Inventory:PASS, Mod catalog:PASS, Drawer:PASS | PASS |
-| Cold Front | mods | PASS | PASS | PASS | PASS | Inventory:PASS, Mod catalog:PASS, Drawer:PASS | PASS |
-| Gastroparesis | mods | PASS | PASS | PASS | PASS | Inventory:PASS, Mod catalog:PASS, Drawer:PASS | PASS |
-| Infernum | mods | PASS | PASS | PASS | PASS | Inventory:PASS, Mod catalog:PASS, Drawer:PASS | PASS |
-| N14 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| N14 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| N14 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| N14 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| B10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| B10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| B10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| B10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
+| Fass Residue | gear | PASS | PASS | PASS | CANNOT | Inventory:PASS, Drawer:PASS | CANNOT |
+| N14 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| N14 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| N14 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| N14 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| B10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| B10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| B10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| B10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
 | A23 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | A23 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | A23 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | A23 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C12 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C12 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C12 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C12 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S21 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S21 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S21 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S21 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| H5 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| H5 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| H5 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| H5 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| N25 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| N25 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| N25 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| N25 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
+| C13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C12 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C12 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C12 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C12 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S21 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S21 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S21 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S21 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| H5 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| H5 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| H5 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| H5 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| N25 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| N25 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| N25 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| N25 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
 | O4 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | O4 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | O4 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
@@ -69,30 +154,30 @@ Real-data run after applying DE merges. Discovery is the set of DE cache entries
 | P11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | P11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | P11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| Y2 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| Y2 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| Y2 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| Y2 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| V13 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| V13 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| V13 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| V13 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| K10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| K10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| K10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| K10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C10 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| E8 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| E8 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| E8 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| E8 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
+| Y2 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| Y2 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| Y2 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| Y2 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C11 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C11 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C11 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C11 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| V13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| V13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| V13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| V13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| K10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| K10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| K10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| K10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C10 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| E8 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| E8 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| E8 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| E8 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
 | V16 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | V16 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | V16 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
@@ -101,121 +186,49 @@ Real-data run after applying DE merges. Discovery is the set of DE cache entries
 | I3 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | I3 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | I3 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| K9 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| K9 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| K9 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| K9 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| D9 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| D9 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| D9 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| D9 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| V17 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| V17 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| V17 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| V17 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C11 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S20 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S20 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S20 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S20 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
+| K9 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| K9 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| K9 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| K9 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| D9 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| D9 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| D9 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| D9 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| V17 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| V17 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| V17 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| V17 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C11 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C11 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C11 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C11 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S20 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S20 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S20 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S20 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
 | B12 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | B12 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | B12 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
 | B12 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C15 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C15 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C15 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| C15 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S19 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S19 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S19 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| S19 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| L8 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| L8 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| L8 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| L8 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| A13 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| A13 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| A13 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| A13 | relics | PASS | PASS | PASS | PASS | Relics:PASS, Relic Planner:PASS, Drawer:PASS | PASS |
-| Tidon Shoulder Medallion | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Tidon Chest Medallion | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Tidon Leg Medallion | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Contegorus Pauldrons | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Contegorus Chest Plate | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Contegorus Greaves | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Eskhatos Pauldrons | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Opula Shoulder Armor | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Opula Chest Armor | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Opula Leg Armor | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Jade Coven Helmet | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Jade Coven Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Epoch Operation Vessel Emblem | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Eskhatos Sekhara | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Mandonel Chythedra Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Qorvex Basilica Helmet | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Qorvex Basilica Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Isageum Signa | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Conquera Cateura Signa | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Gothica Signa | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Vermis Signa | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Banshee Threnodia Shoulder Armor | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Banshee Threnodia Helmet | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Banshee Threnodia Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Narin Agile Animation Set | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Narin Baridegi Helmet | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Narin Helmet | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Narin Noble Animation Set | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Narin Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Eskhatos Infinitas Ephemera | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Conquera III Ephemera | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Gangrim Ephemera | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Seonang Ephemera | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Belfri Ephemera | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Citrine Prime Helmet | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Citrine Prime Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Citrine Heliotropia Helmet | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Eskhatos Sugatra | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Alumeti Prime Sugatra | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Jack O'Naut Keychain Sugatra | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Eskhatos Mausolon Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Eschatos Necramech Helmet | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Eskhatos Necramech Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Spinele Prime Earpiece | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Spinele Prime Oculus | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Spinele Prime Facial Accessory | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Vacis Amp Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Beard D | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Beard E | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Eskhatos Parazon Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Dhampyre Syandana | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Durumi Syandana | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Sphatika Prime Syandana | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Garkulek Syandana | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Reliquia Syandana | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Gast Sentinel Mask | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Gast Sentinel Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Gast Sentinel Tail | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Gast Sentinel Wings | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Taubound Sigil | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Glacium Sigil | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Niveus Nepheri Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Niveus Orvius Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Niveus Paracesis Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Niveus Glaxion Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Niveus Quellor Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Neote Rapier Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Niveus Dark Dagger Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Niveus Dark Split-Sword Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Niveus Dark Sword Skin | cosmetics | PASS | PASS | PASS | PASS | Cosmetics:PASS, Drawer:PASS | PASS |
-| Lua | keys | PASS | PASS | PASS | PASS | Worldstate:PASS, Acquisition:PASS | PASS |
-| Vessel | keys | PASS | PASS | PASS | PASS | Worldstate:PASS, Acquisition:PASS | PASS |
-| Eris Mortem | keys | PASS | PASS | PASS | PASS | Worldstate:PASS, Acquisition:PASS | PASS |
+| C15 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C15 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C15 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| C15 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S19 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S19 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S19 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| S19 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| L8 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| L8 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| L8 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| L8 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| A13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| A13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| A13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
+| A13 | relics | PASS | PASS | PASS | CANNOT | Relics:PASS, Relic Planner:PASS, Drawer:PASS | CANNOT |
 
 ## Cannot be checked
 
 - U4 display-name collision requires the rendered override/prex/Somachord stores
 - U7 owned-state requires an inventory payload accepted by the current exporter shape
+- drawer returned an unlabelled or unsorted acquisition source

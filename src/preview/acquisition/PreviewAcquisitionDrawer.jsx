@@ -1,22 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { handlePanelEscape } from '../../lib/panelClosingRule';
+import { useEffect, useRef, useState } from 'react';
 import { Map, X, ChevronDown, ExternalLink, Flag } from 'lucide-react';
 import {
   useAcquisitionDrawerData,
   formatChance,
   getSourceLabel,
   splitUnconfirmed,
-  formatCredits,
-  formatDuration,
 } from '../../components/AcquisitionDrawer';
-import { getItemDrops } from '../../lib/acquisitionData';
-import { buildIngredientSourceRows, buildRelicRarityIndex, prepareAcquisitionSources } from '../../lib/relicSources';
-import { ACQUISITION_MODEL_INGREDIENT_RELICS, buildIngredientRowsWithModel } from '../../lib/acquisitionModel/ingredientRelicRows';
-import { ACQUISITION_MODEL_RELICS, replaceComponentRelicRows, replaceRelicRows } from '../../lib/acquisitionModel/relicRows';
+import { hasFanDropLines } from '../../lib/acquisitionDrawerContract';
 import BlueprintAcquisitionBox from '../../components/BlueprintAcquisitionBox';
 import ItemImage from '../../components/ItemImage';
 import BugReporterModal from '../../components/BugReporterModal';
 import { useUi } from '../../contexts/UiContext';
-import { useMonitoring } from '../../contexts/MonitoringContext';
 import './preview-acquisition.css';
 import FarmingTargetAction from '../../components/FarmingTargetAction';
 
@@ -26,18 +21,15 @@ import FarmingTargetAction from '../../components/FarmingTargetAction';
  * resolver AcquisitionDrawer.jsx's Stable/legacy-Preview variants use, so
  * this never re-derives acquisition facts of its own.
  */
-export default function PreviewAcquisitionDrawer({ item, onClose }) {
+export default function PreviewAcquisitionDrawer({ item, onClose, sideBySide = false, topOffset = 0, panelElementRef }) {
   const { t, i18nData } = useUi();
-  const { dropIndex, exportData } = useMonitoring();
-  const { displayName, uniqueName, info, wikiLink, openWikiLink, recipe, sources, componentSources, codexLoading } = useAcquisitionDrawerData(item);
+  const { header: { displayName, uniqueName }, wikiLink, openWikiLink, recipe, displaySources, displayComponentSources, sourceStatus, showAcquisition, blueprint, ingredients, blueprintCost, buildCost, buildDuration, fanFilledItem, browseWfSource } = useAcquisitionDrawerData(item);
   const [showReportModal, setShowReportModal] = useState(false);
   const [altsExpanded, setAltsExpanded] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState({});
   const drawerRef = useRef(null);
   const previousFocusRef = useRef(null);
   const headingId = 'preview-acq-drawer-title';
-  const relicRarityIndex = useMemo(() => buildRelicRarityIndex(exportData), [exportData]);
-  const ingredientRelicContext = useMemo(() => ({ exportData }), [exportData]);
 
   // Reset the disclosure/scroll state whenever the drawer starts showing a
   // different item (the drawer stays mounted, only `item` changes) so a
@@ -54,21 +46,24 @@ export default function PreviewAcquisitionDrawer({ item, onClose }) {
   // Focus trap + Escape + focus restoration. Suspended entirely while the
   // nested report modal is open - that modal owns its own close semantics,
   // and closing it must not also close this drawer.
+  // sideBySide (TASK-131): the list narrowed itself so no card sits under
+  // the panel - there is no backdrop, so the drawer must not steal focus or
+  // trap Tab (the cards stay usable); Escape and the close button still
+  // close it.
   useEffect(() => {
     if (!item) return undefined;
-    previousFocusRef.current = document.activeElement;
     const drawer = drawerRef.current;
+    if (!sideBySide) previousFocusRef.current = document.activeElement;
     const focusable = () => drawer?.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])') || [];
-    focusable()[0]?.focus();
+    if (!sideBySide) focusable()[0]?.focus();
 
     const onKeyDown = (event) => {
       if (showReportModal) return;
       if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose();
+        handlePanelEscape(event, onClose);
         return;
       }
-      if (event.key !== 'Tab') return;
+      if (sideBySide || event.key !== 'Tab') return;
       const items = focusable();
       if (items.length === 0) return;
       const first = items[0];
@@ -84,46 +79,49 @@ export default function PreviewAcquisitionDrawer({ item, onClose }) {
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      if (previousFocusRef.current && document.contains(previousFocusRef.current)) {
+      if (!sideBySide && previousFocusRef.current && document.contains(previousFocusRef.current)) {
         previousFocusRef.current.focus();
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [item, showReportModal]);
+  }, [item, showReportModal, sideBySide]);
 
   if (!item) return null;
 
-  const ownRows = ACQUISITION_MODEL_RELICS
-    ? replaceRelicRows(uniqueName, sources, ingredientRelicContext, { t })
-    : sources;
-  const displaySources = prepareAcquisitionSources(ownRows, {
-    rarityIndex: relicRarityIndex,
-    itemType: recipe?.blueprintUniqueName || uniqueName,
-  });
-  const componentRows = ACQUISITION_MODEL_RELICS
-    ? replaceComponentRelicRows(componentSources, recipe, ingredientRelicContext, { t })
-    : componentSources;
-  const displayComponentSources = prepareAcquisitionSources(componentRows, {
-    rarityIndex: relicRarityIndex,
-    itemType: recipe?.blueprintUniqueName || uniqueName,
-  });
   const featured = displaySources[0] || null;
   const alternatives = displaySources.slice(1);
   const featuredSplit = featured ? splitUnconfirmed(getSourceLabel(featured, t, i18nData)) : null;
-  const blueprintCost = recipe?.blueprintMarketEligible === false ? null : formatCredits(recipe?.blueprintCost);
+
+  const renderSourceGroup = (source, groupKey) => (
+    <div key={groupKey} className="preview-acq-alt-row preview-acq-source-group">
+      <button type="button" className="preview-acq-disclosure-toggle" aria-expanded={!!expandedGroups[groupKey]} onClick={() => setExpandedGroups((current) => ({ ...current, [groupKey]: !current[groupKey] }))}>
+        <ChevronDown size={14} className={`preview-acq-chevron ${expandedGroups[groupKey] ? 'is-open' : ''}`} />
+        <span>{splitUnconfirmed(getSourceLabel(source, t, i18nData)).text}</span>
+      </button>
+      {expandedGroups[groupKey] && <div className="preview-acq-alt-rows">
+        {source.sources.map((child, childIndex) => <div key={`${groupKey}-${childIndex}`} className="preview-acq-alt-row">
+          <span className="preview-acq-alt-row-text">{getSourceLabel(child, t, i18nData)}</span>
+          {typeof child.chance === 'number' && <span className="preview-acq-chance-sm">{formatChance(child.chance)}</span>}
+        </div>)}
+      </div>}
+    </div>
+  );
 
   return (
     <>
+      {!sideBySide &&
+        <div
+          className="preview-acq-backdrop"
+          onClick={onClose}
+        />
+      }
       <div
-        className="preview-acq-backdrop"
-        onClick={onClose}
-      />
-      <div
-        ref={drawerRef}
+        ref={(node) => { drawerRef.current = node; if (panelElementRef) panelElementRef.current = node; }}
         role="dialog"
-        aria-modal="true"
+        aria-modal={sideBySide ? false : true}
         aria-labelledby={headingId}
         className="preview-acq-drawer"
+        style={topOffset ? { top: `${topOffset}px` } : undefined}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="preview-acq-topstrip">
@@ -150,14 +148,15 @@ export default function PreviewAcquisitionDrawer({ item, onClose }) {
                 <ItemImage src={item.image} alt="" placeholderClassName="preview-acq-hero-image" />
               </div>
             </div>
-            <FarmingTargetAction item={{ ...item, uniqueName, name: item.name || displayName }} className="mt-2" />
+            {item.category !== 'Honoria' && <FarmingTargetAction item={{ ...item, uniqueName, name: item.name || displayName }} className="mt-2" />}
             {recipe && <span className="preview-acq-badge">{t('acquisition_drawer.recipe_badge')}</span>}
+            {fanFilledItem && <p className="preview-acq-muted italic">{t('acquisition_drawer.fan_item_note')}</p>}
           </div>
 
           {/* A pure recipe-only item (no sources at all) leads with the
               recipe instead of an empty "Where to start / 0 sources"
               heading - per the handoff spec's required-states table. */}
-          {(displaySources.length > 0 || !recipe) &&
+          {showAcquisition &&
             <>
               <div className="preview-acq-section-head">
                 <h3>{t('acquisition_drawer.where_to_start')}</h3>
@@ -175,11 +174,14 @@ export default function PreviewAcquisitionDrawer({ item, onClose }) {
                   {featuredSplit.unconfirmed &&
                     <span className="preview-acq-unconfirmed-badge">{t('acquisition_drawer.unconfirmed_badge')}</span>
                   }
-                  <p className="preview-acq-featured-text">{featuredSplit.text}</p>
+                  {featured.type.endsWith('-group')
+                    ? renderSourceGroup(featured, `featured-${featured.type}`)
+                    : <p className="preview-acq-featured-text">{featuredSplit.text}</p>
+                  }
                 </div>
-              : info?.vaulted === true ?
+              : sourceStatus === 'vaulted' ?
                 <p className="preview-acq-vaulted-note">{t('acquisition_drawer.vaulted_no_source')}</p>
-              : codexLoading ?
+              : sourceStatus === 'loading' ?
                 <p className="preview-acq-muted italic">{t('acquisition_drawer.checking_item_data')}</p>
               :
                 <div className="preview-acq-no-source">
@@ -189,6 +191,12 @@ export default function PreviewAcquisitionDrawer({ item, onClose }) {
                     {t('acquisition_drawer.know_where_found')}
                   </button>
                 </div>
+              }
+              {hasFanDropLines(displaySources) &&
+                <p className="preview-acq-muted italic">{t('acquisition_drawer.fan_drop_note')}</p>
+              }
+              {browseWfSource &&
+                <p className="preview-acq-muted italic">{t('acquisition_drawer.browse_wf_note')}</p>
               }
             </>
           }
@@ -211,18 +219,7 @@ export default function PreviewAcquisitionDrawer({ item, onClose }) {
                     const { text, unconfirmed } = splitUnconfirmed(getSourceLabel(s, t, i18nData));
                     const groupKey = `${s.type}-${i}`;
                     if (s.type.endsWith('-group')) {
-                      return <div key={groupKey} className="preview-acq-alt-row preview-acq-source-group">
-                        <button type="button" className="preview-acq-disclosure-toggle" aria-expanded={!!expandedGroups[groupKey]} onClick={() => setExpandedGroups((current) => ({ ...current, [groupKey]: !current[groupKey] }))}>
-                          <ChevronDown size={14} className={`preview-acq-chevron ${expandedGroups[groupKey] ? 'is-open' : ''}`} />
-                          <span>{text}</span>
-                        </button>
-                        {expandedGroups[groupKey] && <div className="preview-acq-alt-rows">
-                          {s.sources.map((child, childIndex) => <div key={`${groupKey}-${childIndex}`} className="preview-acq-alt-row">
-                            <span className="preview-acq-alt-row-text">{getSourceLabel(child, t, i18nData)}</span>
-                            {typeof child.chance === 'number' && <span className="preview-acq-chance-sm">{formatChance(child.chance)}</span>}
-                          </div>)}
-                        </div>}
-                      </div>;
+                      return renderSourceGroup(s, groupKey);
                     }
                     return (
                       <div key={i} className="preview-acq-alt-row">
@@ -278,30 +275,20 @@ export default function PreviewAcquisitionDrawer({ item, onClose }) {
               <h3>{t('acquisition_drawer.crafting_requirements')}</h3>
               <div className="preview-acq-recipe-costs">
                 {blueprintCost && <span>{t('acquisition_drawer.blueprint_label')} <strong>{blueprintCost}</strong></span>}
-                {formatCredits(recipe.buildCost) && <span>{t('acquisition_drawer.build_label')} <strong>{formatCredits(recipe.buildCost)}</strong></span>}
-                {formatDuration(recipe.buildTime) && <span>{t('acquisition_drawer.time_label')} <strong>{formatDuration(recipe.buildTime)}</strong></span>}
+                {buildCost && <span>{t('acquisition_drawer.build_label')} <strong>{buildCost}</strong></span>}
+                {buildDuration && <span>{t('acquisition_drawer.time_label')} <strong>{buildDuration}</strong></span>}
                 {recipe.rushCost > 0 && <span>{t('acquisition_drawer.rush_label')} <strong>{recipe.rushCost} {t('ui.dashboard.platinum')}</strong></span>}
               </div>
               <BlueprintAcquisitionBox
-                displayName={displayName}
-                recipe={recipe}
-                dropIndex={dropIndex}
-                fallbackDrops={getItemDrops(recipe.blueprintUniqueName)}
-                rarityIndex={relicRarityIndex}
+                blueprint={blueprint}
                 t={t}
                 getSourceLabel={getSourceLabel}
                 formatChance={formatChance}
-                originSources={sources}
-                relicModelContext={ingredientRelicContext}
                 variant="preview"
               />
-              {recipe.ingredients?.length > 0 &&
+              {ingredients.length > 0 &&
                 <div className="preview-acq-ingredients">
-                  {recipe.ingredients.map((ingredient, i) => {
-                    const existingRows = buildIngredientSourceRows(ingredient, dropIndex, getItemDrops(ingredient.itemType), relicRarityIndex);
-                    const drops = ACQUISITION_MODEL_INGREDIENT_RELICS
-                      ? buildIngredientRowsWithModel(ingredient, existingRows, ingredientRelicContext, { t })
-                      : existingRows;
+                  {ingredients.map(({ ingredient, drops }, i) => {
                     return (
                       <div key={`${ingredient.itemType || ingredient.name}-${i}`} className="preview-acq-ingredient">
                         <div className="preview-acq-ingredient-row">

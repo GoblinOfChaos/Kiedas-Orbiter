@@ -9,35 +9,22 @@ from pathlib import Path
 sys.path.insert(0, "scripts")
 from extract_acquisition_wikitext import classify
 
-WIKITEXT_DIR = Path("wiki_article_wikitext")
 
 
 def safe_filename(title):
     return re.sub(r'[/\\:*?"<>|]', "_", title) + ".wikitext"
 
 
-def fetch_raw(title):
-    path = WIKITEXT_DIR / safe_filename(title)
-    if path.exists() and path.stat().st_size > 0:
-        return path.read_text()
-    cmd = ["curl", "-sL", "-A", "Mozilla/5.0", "--max-time", "30",
-           "--get", "--data-urlencode", f"title={title}", "--data-urlencode", "action=raw",
-           "https://wiki.warframe.com/index.php"]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    time.sleep(0.35)
-    if r.returncode == 0 and r.stdout.strip():
-        path.write_text(r.stdout)
-        return r.stdout
-    return None
+from wiki_xml_source import fetch_raw  # reads the XML-built saved wiki, no live fetch
 
 
 def canon(p):
     return p.replace('/StoreItems/', '/') if isinstance(p, str) else p
 
 
-comp = json.load(open("wiki_module_json/Module_Companions_data.json"))["Companions"]
-drop_index = json.load(open("wiki_module_json/drop_reverse_index_v2.json"))
-baro = json.load(open("wiki_module_json/Module_Baro_data.json"))["Items"]
+comp = json.load(open("wiki_xml_export/module-json/Module_Companions_data.json"))["Companions"]
+drop_index = json.load(open("wiki_xml_export/game-data/drop_reverse_index_v2.json"))
+baro = json.load(open("wiki_xml_export/module-json/Module_Baro_data.json"))["Items"]
 
 resolved, ambiguous, no_data = {}, {}, {}
 

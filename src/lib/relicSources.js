@@ -193,7 +193,12 @@ export function normalizeRelicSources(sources = [], { rarityIndex = null, itemTy
     const existing = relics.get(key)
     const sourceItemType = source?.componentType || source?.itemType || itemType
     const exportRarity = resolveRelicRarity(rarityIndex, relicName, sourceItemType)
-    const isExportRelic = source.type === 'relic' && source.chance == null && source.state == null
+    // DE's own ExportRelics/ExportRewards rows carry no chance/state and name
+    // their source. Recognize them by that source even when a caller relabelled
+    // `type` (the resource drawer forces 'mission' before calling this), so the
+    // DE tier always wins the merge over a drops.wf chance-bracket row
+    // ("Uncommon" at 25.33% for a reward DE tiers COMMON).
+    const isExportRelic = (source.type === 'relic' || /ExportRelics/i.test(String(source.source || ''))) && source.chance == null && source.state == null
     const isIntactMirror = /^Intact$/i.test(source.state || '')
     const { rarity: _bundledRarity, ...sourceWithoutRarity } = source
     const fallbackRarity = rarityIndex ? undefined : _bundledRarity
@@ -230,7 +235,7 @@ function sourceGroup(type, sources, extra = {}) {
 }
 
 function dedupeMissionSources(sources) {
-  const seen = new Set()
+  const seen = new Map()
   return sources.filter((source) => {
     const node = source.nodeName || source.node || source.location || ''
     if (!node) return true
@@ -240,11 +245,19 @@ function dedupeMissionSources(sources) {
     const numericChance = chanceValue(source.chance)
     const chance = numericChance == null ? (source.chance ?? '') : numericChance.toFixed(4)
     const key = `${node}|${rotation}|${chance}`
-    if (seen.has(key)) {
-      // Keep the more descriptive duplicate (the one that names its region).
+    const region = String(source.region || '')
+    const regionsSeen = seen.get(key)
+    if (regionsSeen) {
+      // The same node name on a DIFFERENT planet is a different place (Cephalon Capture on Neptune and on Saturn):
+      // keep it. A repeat without a region, or on a planet already listed, is the same drop from a second data source.
+      if (region && regionsSeen.size > 0 && !regionsSeen.has(region)) {
+        regionsSeen.add(region)
+        return true
+      }
+      if (region) regionsSeen.add(region)
       return false
     }
-    seen.add(key)
+    seen.set(key, new Set(region ? [region] : []))
     return true
   })
 }

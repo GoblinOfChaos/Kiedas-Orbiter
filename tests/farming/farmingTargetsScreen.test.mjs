@@ -12,13 +12,13 @@ test('Preview drawer lookup includes ledger ingredients', () => {
 });
 
 test('summary telemetry is not keyed to every screen model or filter change', () => {
-  assert.match(source, /\}, \[isInventoryLoading, Boolean\(store\), targets\.length\]\);/);
+  assert.match(source, /\}, \[previewReady, targets\.length\]\);/);
   assert.doesNotMatch(source, /\}, \[isInventoryLoading, store, targets\.length, screenModel\]\);/);
 });
 
 test('place index is memoized separately from filter-dependent ranking', () => {
-  assert.match(source, /const previewPlaceIndex = useMemo\(\(\) => IS_PREVIEW \? runFarmingSpan\('farming\.place_index\.build'/);
-  assert.match(source, /\[dropIndex, wikiResourceIndex, wikiVendorIndex, exportVendorIndex, marketIndex, acquisitionOverrides, exportData\]\);/);
+  assert.match(source, /const previewPlaceIndex = useMemo\(\(\) => previewReady \? runFarmingSpan\('farming\.place_index\.build'/);
+  assert.match(source, /\[previewReady, dropIndex, wikiResourceIndex, wikiVendorIndex, exportVendorIndex, marketIndex, acquisitionOverrides, exportData\]\);/);
   assert.match(source, /placeIndex: previewPlaceIndex/);
 });
 

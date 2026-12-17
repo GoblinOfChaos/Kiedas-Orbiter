@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execSync } from 'node:child_process'
@@ -33,7 +34,7 @@ function buildId() {
 
 export default defineConfig({
   define: { __KIEDA_BUILD_ID__: JSON.stringify(buildId()) },
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   // Allow JSON imports (needed for warframe-public-export-plus/dict.en.json)
   json: { stringify: false },
   clearScreen: false,

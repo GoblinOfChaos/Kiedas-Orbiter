@@ -67,6 +67,9 @@ fn normalize_numbers(value: &Value) -> Value {
     if let Some(array) = value.as_array() {
         return Value::Array(array.iter().map(normalize_numbers).collect());
     }
+    if let Some(object) = value.as_object() {
+        return Value::Object(object.iter().map(|(key, value)| (key.clone(), normalize_numbers(value))).collect());
+    }
     value.clone()
 }
 
@@ -81,14 +84,47 @@ fn ordered(record: Map<String, Value>) -> Map<String, Value> {
 fn de_overlay(record: &Map<String, Value>) -> Map<String, Value> {
     record
         .iter()
-        .filter_map(|(field, value)| {
-            if field == "levelStats" || value.is_number() || field == "name" || field == "description" {
-                Some((field.clone(), if value.is_number() { normalize_numbers(value) } else { value.clone() }))
-            } else {
-                None
-            }
-        })
+        .filter(|(field, _)| *field != "uniqueName")
+        .map(|(field, value)| (field.clone(), normalize_numbers(value)))
         .collect()
+}
+
+fn merge_upgrade_entries(mirror: &Value, de: &Value) -> Option<Value> {
+    let mirror = mirror.as_array()?;
+    let de = de.as_array()?;
+    let valid = |entries: &[Value]| entries.iter().all(|entry| {
+        entry.as_object().is_some() && entry.get("tag").and_then(Value::as_str).is_some()
+    });
+    if !valid(mirror) || !valid(de) {
+        return None;
+    }
+    let mut entries = Vec::new();
+    for official in de {
+        let tag = official.get("tag").and_then(Value::as_str)?;
+        if let Some(existing) = mirror.iter().find(|entry| entry.get("tag").and_then(Value::as_str) == Some(tag)) {
+            let mut entry = existing.clone();
+            if let (Some(values), Some(official_values)) = (
+                entry.get_mut("upgradeValues").and_then(Value::as_array_mut),
+                official.get("upgradeValues").and_then(Value::as_array),
+            ) {
+                for (value, official_value) in values.iter_mut().zip(official_values) {
+                    if let (Some(object), Some(number)) = (value.as_object_mut(), official_value.get("value").filter(|v| v.is_number())) {
+                        object.insert("value".into(), normalize_numbers(number));
+                    }
+                }
+            }
+            entries.push(entry);
+        } else {
+            entries.push(official.clone());
+        }
+    }
+    for existing in mirror {
+        let tag = existing.get("tag").and_then(Value::as_str)?;
+        if !de.iter().any(|entry| entry.get("tag").and_then(Value::as_str) == Some(tag)) {
+            entries.push(existing.clone());
+        }
+    }
+    Some(Value::Array(entries))
 }
 
 #[cfg(test)]
@@ -114,6 +150,114 @@ mod tests {
         assert_eq!(merged["/a"]["name"], "English");
         assert_eq!(merged["/a"]["description"], "Text");
         assert_eq!(merged["/a"]["levelStats"][0]["value"], 2);
+    }
+
+    #[test]
+    fn official_fields_replace_mirror_fields_and_extras_survive() {
+        let mirror = json!({
+            "/shared": {"upgradeEntries": [1, 2], "icon": "mirror.png", "compat": "weapon", "label": "old"},
+            "/mirror-only": {"name": "Mirror"}
+        });
+        let de = json!({"ExportUpgrades": [
+            {"uniqueName": "/shared", "upgradeEntries": [1, 2, {"value": 1.23456789}], "label": "official"},
+            {"uniqueName": "/de-only", "name": "Official"}
+        ]});
+        let (merged, _) = merge_upgrades(&mirror, &de);
+        assert_eq!(merged["/shared"]["upgradeEntries"].as_array().unwrap().len(), 3);
+        assert_eq!(merged["/shared"]["upgradeEntries"][2]["value"], json!(1.234568));
+        assert_eq!(merged["/shared"]["icon"], "mirror.png");
+        assert_eq!(merged["/shared"]["compat"], "weapon");
+        assert_eq!(merged["/shared"]["label"], "official");
+        assert!(merged["/shared"].get("uniqueName").is_none());
+        assert_eq!(merged["/de-only"]["name"], "Official");
+        assert_eq!(merged["/mirror-only"]["name"], "Mirror");
+    }
+
+    // A Riven-style record: mirror list has 2 entries, DE list has 3; the merged list has 3.
+    #[test]
+    fn de_list_replaces_shorter_mirror_list() {
+        let mirror = json!({"/riven": {
+            "uniqueName": "/riven",
+            "levelStats": [{"value": 10}, {"value": 20}],
+        }});
+        let de = json!({"/riven": {
+            "levelStats": [{"value": 30}, {"value": 40}, {"value": 50}],
+        }});
+        let (merged, summary) = merge_upgrades(&mirror, &de);
+        let merged_len = merged["/riven"]["levelStats"].as_array().map(|entries| entries.len());
+        assert_eq!(merged_len, Some(3));
+        assert_eq!(summary.changed, 1);
+    }
+
+    // An item only in DE is added to the merged copy.
+    #[test]
+    fn de_only_item_is_added() {
+        let mirror = json!({});
+        let de = json!({"/b": {"name": "New"}});
+        let (merged, summary) = merge_upgrades(&mirror, &de);
+        assert_eq!(merged["/b"]["name"], "New");
+        assert_eq!(summary.added, 1);
+    }
+
+    // An item only in the mirror is kept in the merged copy.
+    #[test]
+    fn mirror_only_item_is_kept() {
+        let mirror = json!({"/c": {"name": "Mirror item"}});
+        let de = json!({});
+        let (merged, summary) = merge_upgrades(&mirror, &de);
+        assert_eq!(merged["/c"]["name"], "Mirror item");
+        assert_eq!(summary.mirror_only, 1);
+    }
+
+    // `uniqueName` is the object key of the merged map and is never written back as a field.
+    #[test]
+    fn unique_name_not_added_as_field() {
+        let mirror = json!({"/a": {"name": "Mirror"}});
+        let de = json!({"/a": {"uniqueName": "/a", "name": "DE"}});
+        let (merged, _) = merge_upgrades(&mirror, &de);
+        assert_eq!(merged["/a"].get("uniqueName"), None);
+        assert_eq!(merged["/a"]["name"], "DE");
+    }
+
+    #[test]
+    fn upgrade_entries_keep_keys_and_flags_in_official_order() {
+        let mirror = json!({"/riven": {"upgradeEntries": [
+            {"tag": "shared", "prefixTag": "/prefix", "suffixTag": "/suffix", "canBeBuff": true,
+             "canBeCurse": false, "buffRestrictions": ["DamageTypes"],
+             "upgradeValues": [{"locTag": "/label", "value": 1}]},
+            {"tag": "old", "prefixTag": "/old"}
+        ]}});
+        let de = json!({"/riven": {"upgradeEntries": [
+            {"tag": "new", "prefixTag": "new text", "upgradeValues": [{"value": 2}]},
+            {"tag": "shared", "prefixTag": "text", "suffixTag": "text", "upgradeValues": [{"locTag": "text", "value": 1.23456789}]}
+        ]}});
+        let (merged, _) = merge_upgrades(&mirror, &de);
+        let entries = merged["/riven"]["upgradeEntries"].as_array().unwrap();
+        assert_eq!(entries.len(), 3);
+        assert_eq!(entries[0], de["/riven"]["upgradeEntries"][0]);
+        assert_eq!(entries[1]["tag"], "shared");
+        assert_eq!(entries[1]["prefixTag"], "/prefix");
+        assert_eq!(entries[1]["suffixTag"], "/suffix");
+        assert_eq!(entries[1]["canBeBuff"], true);
+        assert_eq!(entries[1]["canBeCurse"], false);
+        assert_eq!(entries[1]["buffRestrictions"][0], "DamageTypes");
+        assert_eq!(entries[1]["upgradeValues"][0]["locTag"], "/label");
+        assert_eq!(entries[1]["upgradeValues"][0]["value"], json!(1.234568));
+        assert_eq!(entries[2]["tag"], "old");
+    }
+
+    #[test]
+    fn invalid_tagged_lists_use_official_value() {
+        for (mirror_entries, de_entries) in [
+            (json!([{"tag": "a"}]), json!([{"value": 2}])),
+            (json!([{"tag": 1}]), json!([{"tag": "b"}])),
+            (json!({}), json!([{"tag": "b"}])),
+        ] {
+            let mirror = json!({"/a": {"upgradeEntries": mirror_entries}});
+            let de = json!({"/a": {"upgradeEntries": de_entries}});
+            let (merged, _) = merge_upgrades(&mirror, &de);
+            assert_eq!(merged["/a"]["upgradeEntries"], de["/a"]["upgradeEntries"]);
+        }
     }
 }
 
@@ -144,7 +288,14 @@ pub fn merge_upgrades(mirror_export: &Value, de_export: &Value) -> (Value, Merge
             (Some(mirror_record), Some(de_record)) => {
                 let mut result = mirror_record.clone();
                 let mut changed = false;
-                for (field, value) in de_overlay(de_record) {
+                for (field, mut value) in de_overlay(de_record) {
+                    if field == "upgradeEntries" {
+                        if let Some(existing) = result.get(&field) {
+                            if let Some(combined) = merge_upgrade_entries(existing, &value) {
+                                value = combined;
+                            }
+                        }
+                    }
                     if result.get(&field) != Some(&value) {
                         changed = true;
                     }
@@ -269,7 +420,7 @@ pub async fn refresh_de_upgrades(
             index_response.status()
         ));
     }
-    let index = crate::decompress_lzma(&index_response.bytes().await.map_err(|e| e.to_string())?)?;
+    let index = crate::read_index_text(index_response, "DE upgrades index").await?;
     let upgrades_bytes = fetch_asset(client, &index, "ExportUpgrades_en.json").await?;
     let manifest_bytes = std::fs::read(export_dir.join("de/ExportManifest.json")).map_err(|e| format!("read DE manifest cache: {}", e))?;
     let de: Value =

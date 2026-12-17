@@ -66,6 +66,18 @@ export default function PreviewMarketLayout({ enabled, children }) {
           background: rgba(var(--color-accent-rgb), 0.35);
           border-radius: 10px;
         }
+        /* The Tradeable Stock tab scrolls this main area - an unstyled bar here
+           is what WebKitGTK draws as a giant white native scrollbar. */
+        .preview-market-shell [data-preview-market-main]::-webkit-scrollbar {
+          width: 8px;
+        }
+        .preview-market-shell [data-preview-market-main]::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .preview-market-shell [data-preview-market-main]::-webkit-scrollbar-thumb {
+          background: rgba(var(--color-accent-rgb), 0.35);
+          border-radius: 10px;
+        }
 
         .preview-market-shell [data-preview-market-tabs] > * {
           flex: 0 0 auto;

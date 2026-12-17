@@ -1,0 +1,11 @@
+{
+  "_comment": "Owner decisions that cover a whole kind of item, so every future item of that kind is placed the same way. match is a folder (lower case); * stands for one folder name. place is a screen place from the sorting table, or hidden. Items the app already shows keep their place. Add entries only on the owner's decision.",
+  "rules": [
+    {
+      "match": "/lotus/upgrades/focus/*/",
+      "place": "hidden",
+      "why": "Focus upgrades (the abilities inside each Focus school) stay hidden. Focus lenses are not covered and stay shown.",
+      "decided": "2026-11-13"
+    }
+  ]
+}

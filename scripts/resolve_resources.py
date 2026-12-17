@@ -5,10 +5,10 @@ data) + Baro + Vendors + a direct quote of the Description's own
 inference)."""
 import json, re
 
-resources = json.load(open("wiki_module_json/Module_Resources_data.json"))["Resources"]
-drop_index = json.load(open("wiki_module_json/drop_reverse_index_v2.json"))
-baro = json.load(open("wiki_module_json/Module_Baro_data.json"))["Items"]
-vendors = json.load(open("wiki_module_json/Module_Vendors_data.json"))["Vendors"]
+resources = json.load(open("wiki_xml_export/module-json/Module_Resources_data.json"))["Resources"]
+drop_index = json.load(open("wiki_xml_export/game-data/drop_reverse_index_v2.json"))
+baro = json.load(open("wiki_xml_export/module-json/Module_Baro_data.json"))["Items"]
+vendors = json.load(open("wiki_xml_export/module-json/Module_Vendors_data.json"))["Vendors"]
 
 vendor_item_index = {}
 for vname, v in vendors.items():

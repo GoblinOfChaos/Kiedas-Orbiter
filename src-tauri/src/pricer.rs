@@ -22,7 +22,6 @@ pub struct RivenFullEstimate {
     pub grade: String,
     pub cdf_percentile: f32,
     pub expected_value: f32,
-    pub expected_on_reroll: f32,
     pub probability_stagnant: f32,
     pub weapon_rank: Option<i32>,
     pub total_weapons: i32,
@@ -316,7 +315,6 @@ pub fn estimate_full(input: &RivenInput) -> Option<RivenFullEstimate> {
     };
 
     let probability_stagnant = cdf_percentile / 100.0;
-    let expected_on_reroll = expected_value;
 
     Some(RivenFullEstimate {
         price,
@@ -324,7 +322,6 @@ pub fn estimate_full(input: &RivenInput) -> Option<RivenFullEstimate> {
         grade,
         cdf_percentile,
         expected_value,
-        expected_on_reroll,
         probability_stagnant,
         weapon_rank,
         total_weapons: pricer.weapon_rankings.len() as i32,

@@ -1,3 +1,4 @@
+import { isNightwaveDone } from '../lib/nightwaveDone'
 import { IS_PREVIEW } from '../lib/buildProfile';
 import PreviewDashboardView from '../preview/dashboard/PreviewDashboardView';
 import { createDashboardViewModel } from '../preview/view-models/dashboardViewModel';
@@ -42,7 +43,7 @@ import {
   Settings, Check } from
 'lucide-react';
 import { useMonitoring } from '../contexts/MonitoringContext';
-import { getPrice } from '../lib/marketEngine';
+import { getPriceDetails } from '../lib/marketEngine';
 import { convertFileSrc, invoke } from '../lib/logging/tauri';
 import {
   resolveNode,
@@ -198,6 +199,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
   const [showWishlistModal, setShowWishlistModal] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [farmingTargetCount, setFarmingTargetCount] = useState(0);
+  const [newsLinkError, setNewsLinkError] = useState(null);
   const [farmingDueCount, setFarmingDueCount] = useState(0);
   const [iconsPath, setIconsPath] = useState('');
   const [framesPath, setFramesPath] = useState('');
@@ -523,7 +525,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
 
           }
             {/* Darken the left transparent zone so overlaid text stays legible; the portrait is right/top anchored */}
-            <div className="absolute inset-0 left-0 right-[10%] bg-gradient-to-r from-black/65 via-black/40 to-transparent" />
+            <div className="absolute inset-0 left-0 right-[10%] bg-linear-to-r from-black/65 via-black/40 to-transparent" />
             {/* Text spans the transparent-left width; stops short of the portrait.
                 Relative (not absolute) so its content height can push the card
                 taller when it doesn't fit - the card's overflow-hidden was
@@ -533,7 +535,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
               <div>
                 <div className="flex items-start justify-between gap-2 mb-1">
                   <p className="text-sm font-black text-white uppercase leading-tight flex-1 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">{it.name}</p>
-                  <div className="flex items-center gap-1 flex-shrink-0">
+                  <div className="flex items-center gap-1 shrink-0">
                     {it.levelRange && (
                       <span className="text-[9px] font-bold text-kronos-dim uppercase bg-black/50 px-1.5 py-0.5 rounded">
                         {it.levelRange}
@@ -549,7 +551,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                 {it.desc && <p className="text-xs text-kronos-text/90 leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)] mb-1">{(it.descKey && t(it.descKey, it.descParams) !== it.descKey) ? t(it.descKey, it.descParams && { ...it.descParams, standing: formatNumber(it.descParams.standing, locale) }) : it.desc}</p>}
               </div>
               {it.obj && (
-                <p className="text-xs font-medium text-kronos-accent mt-auto leading-tight break-words drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
+                <p className="text-xs font-medium text-kronos-accent mt-auto leading-tight wrap-break-word drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
                   {t('dashboard.challenge')}{it.obj}
                 </p>
               )}
@@ -578,16 +580,16 @@ export default function Dashboard({ onNavigate = () => {} }) {
           {data.missions.map((m, idx) =>
           <div key={idx} className="bg-kronos-panel/40 p-3 rounded-lg text-center w-full">
               {/* Mission type + deviation single line */}
-              <p className="text-[12px] font-black uppercase mb-2 leading-tight tracking-wide">
+              <p className="relative md:static text-[12px] font-black uppercase mb-2 leading-tight tracking-wide">
                 <span className="text-kronos-accent">
                   {m.missionType}
                 </span>
                 {m.deviation &&
               <>
                     <span className="text-kronos-dim/50 font-normal mx-2">-</span>
-                    <span className="relative group/devtip font-bold normal-case text-kronos-text cursor-help">
+                    <span className="md:relative group/devtip font-bold normal-case text-kronos-text cursor-help">
                       {m.deviation.name}
-                      <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-kronos-panel rounded-lg text-[12px] opacity-0 group-hover/devtip:opacity-100 transition-opacity z-50 shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-white/5 pointer-events-none block font-normal text-left">
+                      <span className="absolute bottom-full left-0 md:left-1/2 md:-translate-x-1/2 mb-2 w-[min(16rem,calc(100vw-10rem))] md:w-64 p-3 bg-kronos-panel rounded-lg text-[12px] opacity-0 group-hover/devtip:opacity-100 transition-opacity z-50 shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-white/5 pointer-events-none block font-normal text-left">
                         <span className="font-bold text-kronos-accent uppercase block mb-1.5 border-b border-white/5 pb-1">{m.deviation.name}</span>
                         <span className="text-kronos-text leading-relaxed block">{m.deviation.description}</span>
                       </span>
@@ -603,7 +605,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                 className={`relative group/risktip text-[12px] text-kronos-dim bg-black/30 px-3 py-1.5 rounded-md cursor-help border border-white/5 hover:border-kronos-accent/30 transition-colors ${m.risks.length === 3 && ri === 2 ? 'col-span-2' : ''}`}>
                 
                     <span className="font-bold text-kronos-text/90 uppercase tracking-tight">{r.name}</span>
-                    <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-kronos-panel rounded-lg text-[12px] opacity-0 group-hover/risktip:opacity-100 transition-opacity z-50 shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-white/5 pointer-events-none block text-left">
+                    <span className={`absolute bottom-full mb-2 w-[min(16rem,calc(100vw-10rem))] md:w-64 ${ri % 2 === 1 ? 'right-0' : 'left-0'} md:right-auto md:left-1/2 md:-translate-x-1/2 p-3 bg-kronos-panel rounded-lg text-[12px] opacity-0 group-hover/risktip:opacity-100 transition-opacity z-50 shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-white/5 pointer-events-none block text-left`}>
                       <span className="font-bold text-kronos-accent uppercase block mb-1.5 border-b border-white/5 pb-1">{r.name}</span>
                       <span className="text-kronos-text leading-relaxed block">{r.description}</span>
                     </span>
@@ -622,7 +624,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
               {data.personalModifiers.map((pm, pi) =>
             <div key={pi} className="relative group/pmtip text-[11px] text-kronos-text text-center p-2.5 cursor-help block bg-black/20 rounded-lg border border-white/5 hover:border-kronos-accent/30 transition-colors">
                   <span className="font-bold uppercase tracking-wide">{pm.name}</span>
-                  <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-kronos-panel rounded-lg text-[12px] opacity-0 group-hover/pmtip:opacity-100 transition-opacity z-50 shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-white/5 pointer-events-none block text-left font-normal">
+                  <span className={`absolute bottom-full mb-2 w-[min(16rem,calc(100vw-10rem))] md:w-64 ${pi % 2 === 1 ? 'right-0' : 'left-0'} md:right-auto md:left-1/2 md:-translate-x-1/2 p-3 bg-kronos-panel rounded-lg text-[12px] opacity-0 group-hover/pmtip:opacity-100 transition-opacity z-50 shadow-[0_0_30px_rgba(0,0,0,0.8)] border border-white/5 pointer-events-none block text-left font-normal`}>
                     <span className="font-bold text-kronos-accent uppercase block mb-1.5 border-b border-white/5 pb-1">{pm.name}</span>
                     <span className="text-kronos-text leading-relaxed block">{pm.description}</span>
                   </span>
@@ -741,7 +743,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                   return (
                     <div
                       key={ri}
-                      className={`relative flex-shrink-0 transition-all flex flex-col items-center ${isCurrent ? 'ring-2 ring-kronos-accent rounded p-1 m-1' : ''}`}>
+                      className={`relative shrink-0 transition-all flex flex-col items-center ${isCurrent ? 'ring-2 ring-kronos-accent rounded p-1 m-1' : ''}`}>
                       
                         <span className={`text-[9px] font-black uppercase mb-1 ${isCurrent ? 'text-kronos-accent' : 'text-kronos-dim/60'}`}>{t('ui.comp.rank')}{ri + 1}</span>
                         <div className={`w-36 h-full flex items-center justify-center ${isUnlocked ? 'grayscale opacity-60' : ''}`}>
@@ -770,7 +772,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                         }
                         </div>
                         {!r.modFrame &&
-                      <p className="text-[9px] font-bold text-kronos-text uppercase leading-tight text-center mt-2 max-w-[120px] whitespace-normal break-words">{r.name}</p>
+                      <p className="text-[9px] font-bold text-kronos-text uppercase leading-tight text-center mt-2 max-w-[120px] whitespace-normal wrap-break-word">{r.name}</p>
                       }
                       </div>);
 
@@ -791,7 +793,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
             // Neither raw DE field is trustworthy here (see nwSeenBelowGoal above) - only
             // count this instance as done if we've actually watched it sit below goal on a
             // live poll during this rotation, and it has since reached/passed the goal.
-            const isDone = Boolean(c.isCompleted || (hasInventory && progressVal >= goalCount && c.id && nwSeenBelowGoal[c.id]));
+            const isDone = isNightwaveDone(c, progressVal, goalCount, hasInventory, nwSeenBelowGoal);
             const isRecovered = c.isRecovered || c.recovered;
             const showProgress = hasInventory && !isDone && (goalCount > 1 || progressVal > 0);
             return (
@@ -820,7 +822,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                         </span>
                       ) : null}
                     </div>
-                    <span className="text-[10px] text-kronos-accent font-black flex-shrink-0 whitespace-nowrap">{c.xp ? `${formatNumber(c.xp, locale)} ` : ''}{t('ui.inventory.sort_xp')}</span>
+                    <span className="text-[10px] text-kronos-accent font-black shrink-0 whitespace-nowrap">{c.xp ? `${formatNumber(c.xp, locale)} ` : ''}{t('ui.inventory.sort_xp')}</span>
                   </div>
                   <p className={`text-sm font-bold text-kronos-text leading-tight mb-1 ${isDone ? 'line-through text-kronos-dim' : ''}`}>{c.name}</p>
                   <p className="text-xs text-kronos-dim/80 leading-relaxed">{c.desc}</p>
@@ -1099,7 +1101,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
           </div>
 
           {/* Detail panel */}
-          <div className="w-44 flex-shrink-0">
+          <div className="w-44 shrink-0">
             {selectedDay && selectedDay.monthName === displayMonth ? (() => {
               const grouped = selectedDay.events.reduce((acc, ev) => {
                 const type = ev.type;
@@ -1122,7 +1124,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                     {Object.entries(grouped).map(([type, events]) =>
                     <div key={type} className="bg-kronos-panel/40 rounded-lg p-2 border border-white/5">
                         <div className="flex items-center gap-1.5 mb-1.5">
-                          <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${typeColors[type] || 'bg-kronos-accent'}`} />
+                          <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${typeColors[type] || 'bg-kronos-accent'}`} />
                           <span className="text-[9px] font-black uppercase tracking-wider text-kronos-dim">{events.find((ev) => ev.typeLabel)?.typeLabel || typeLabels[type] || type}</span>
                         </div>
                         <div className="space-y-1 pl-1">
@@ -1177,7 +1179,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
             if (s.isMarie) {
               return (
                 <div key={s.index} className="p-2 rounded bg-kronos-accent/15 border border-kronos-accent/25 flex items-center gap-2">
-                  <span className="text-[9px] font-black text-kronos-dim bg-kronos-panel/60 px-1.5 py-0.5 rounded w-6 text-center flex-shrink-0">{s.index}</span>
+                  <span className="text-[9px] font-black text-kronos-dim bg-kronos-panel/60 px-1.5 py-0.5 rounded w-6 text-center shrink-0">{s.index}</span>
                   <div className="flex-1 min-w-0">
                     <p className="text-[10px] font-bold text-kronos-accent uppercase">{t('ui.dashboard.marie_sanctuary')}</p>
                     <Tooltip content={s.penanceDesc || descendiaPenance(s, t)} position="top">
@@ -1190,7 +1192,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
             if (s.isLyon) {
               return (
                 <div key={s.index} className="p-2 rounded bg-kronos-accent/15 border border-kronos-accent/25 flex items-center gap-2">
-                  <span className="text-[9px] font-black text-kronos-dim bg-kronos-panel/60 px-1.5 py-0.5 rounded w-6 text-center flex-shrink-0">{s.index}</span>
+                  <span className="text-[9px] font-black text-kronos-dim bg-kronos-panel/60 px-1.5 py-0.5 rounded w-6 text-center shrink-0">{s.index}</span>
                   <div className="flex-1 min-w-0">
                     <p className="text-[10px] font-bold text-kronos-accent uppercase">{t('ui.dashboard.lyon_sanctuary')}</p>
                     <Tooltip content={s.penanceDesc || descendiaPenance(s, t)} position="top">
@@ -1203,7 +1205,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
             if (s.isBoss) {
               return (
                 <div key={s.index} className="p-2 rounded bg-kronos-accent/15 border border-kronos-accent/25 flex items-center gap-2">
-                  <span className="text-[9px] font-black text-kronos-dim bg-kronos-panel/60 px-1.5 py-0.5 rounded w-6 text-center flex-shrink-0">{s.index}</span>
+                  <span className="text-[9px] font-black text-kronos-dim bg-kronos-panel/60 px-1.5 py-0.5 rounded w-6 text-center shrink-0">{s.index}</span>
                   <div className="flex-1 min-w-0">
                     <p className="text-[10px] font-bold text-kronos-accent uppercase">{t('ui.dashboard.roathe_oblivion')}</p>
                     <Tooltip content={s.penanceDesc || descendiaPenance(s, t)} position="top">
@@ -1216,7 +1218,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
 
             return (
               <div key={s.index} className="p-1.5 rounded bg-kronos-panel/30 flex items-center gap-1.5">
-                <span className="text-[9px] font-black text-kronos-dim bg-kronos-panel/60 px-1.5 py-0.5 rounded w-6 text-center flex-shrink-0">{s.index}</span>
+                <span className="text-[9px] font-black text-kronos-dim bg-kronos-panel/60 px-1.5 py-0.5 rounded w-6 text-center shrink-0">{s.index}</span>
                 <div className="flex-1 min-w-0 p-1 rounded bg-kronos-panel/40">
                   <Tooltip content={s.missionTypeDesc || descendiaType(s, t)} position="top">
                     <p className="text-[10px] font-bold text-kronos-text uppercase">{descendiaType(s, t)}</p>
@@ -1276,7 +1278,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                             <p className="text-[9px] text-kronos-dim truncate uppercase">{descendiaPenance(s, t)}</p>
                           </Tooltip>
                         </div>
-                        <span className={`text-[8px] font-black uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${s.isCheckpoint ? 'text-kronos-accent bg-kronos-accent/20' : 'text-kronos-dim bg-kronos-panel/40'}`}>
+                        <span className={`text-[8px] font-black uppercase px-1.5 py-0.5 rounded shrink-0 ${s.isCheckpoint ? 'text-kronos-accent bg-kronos-accent/20' : 'text-kronos-dim bg-kronos-panel/40'}`}>
                           {s.isCheckpoint ? t('dashboard.checkpoint_n', { n: s.index }) : t('dashboard.inf_n', { n: s.index })}
                         </span>
                       </div>
@@ -1332,7 +1334,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
       <Card glow className="p-3">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            {baroIcon ? <img src={baroIcon} className="w-5 h-5 object-contain" alt="" /> : <ShoppingBag size={16} className="text-kronos-accent flex-shrink-0" />}
+            {baroIcon ? <img src={baroIcon} className="w-5 h-5 object-contain" alt="" /> : <ShoppingBag size={16} className="text-kronos-accent shrink-0" />}
             <p className="font-bold text-sm uppercase">{t('ui.dashboard.baro_kiteer')}</p>
           </div>
           {vt.active && vt.inventory?.length > 0 ?
@@ -1386,7 +1388,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
             const owned = isBaroItemOwned(item.uniqueName);
             return (
           <div key={idx} className="bg-kronos-panel/40 p-2 rounded flex items-center gap-3 border border-transparent hover:border-kronos-accent/20 transition-all">
-              <div className="w-12 h-12 bg-black/40 rounded flex items-center justify-center p-1 flex-shrink-0 relative">
+              <div className="w-12 h-12 bg-black/40 rounded flex items-center justify-center p-1 shrink-0 relative">
                 <ItemImage src={resolveAnyImage(item, EI, nameToImage)} alt="" className="max-w-full max-h-full object-contain" placeholderClassName="w-full h-full" />
                 {owned &&
                 <div className="absolute -top-1 -right-1 bg-kronos-accent rounded-full p-0.5" title={t('ui.dashboard.owned')}>
@@ -1418,6 +1420,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
   const WishlistModal = () => {
     const wishlist = inventoryData?.wishlist ?? [];
     const [wishlistPrices, setWishlistPrices] = useState({});
+    const [wishlistRankLabels, setWishlistRankLabels] = useState({});
     const bundles = exportData?.ExportBundles || {};
     const resources = exportData?.ExportResources || {};
     const customs = exportData?.ExportCustoms || {};
@@ -1443,8 +1446,13 @@ export default function Dashboard({ onNavigate = () => {} }) {
       if (!showWishlistModal || wishlist.length === 0) return;
       const fetchPrices = async () => {
         const prices = {};
+        const rankLabels = {};
         for (const item of wishlist) {
-          let price = await getPrice(item.unique_name, item.name);
+          const details = await getPriceDetails(item.unique_name, item.name, item.rank ?? null);
+          let price = details.price;
+          if (price > 0 && details.rankLabel) {
+            rankLabels[item.unique_name] = details.rankLabel;
+          }
           if (!price) {
             const bundle = bundles[item.unique_name];
             price = bundle?.platinumCost;
@@ -1476,6 +1484,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
           prices[item.unique_name] = price ?? 0;
         }
         setWishlistPrices(prices);
+        setWishlistRankLabels(rankLabels);
       };
       fetchPrices();
     }, [showWishlistModal, wishlist, bundles, resources, customs, itemLookup]);
@@ -1488,10 +1497,13 @@ export default function Dashboard({ onNavigate = () => {} }) {
         title={t('ui.dashboard.wishlist')}>
 
         {wishlist.length > 0 &&
-        <div className="flex items-center justify-end gap-1 text-xs text-kronos-accent font-bold mb-3">
-            <span>{t('ui.dashboard.total_cost')}:</span>
-            {iconSrc('Platinum') && <img src={iconSrc('Platinum')} className="w-4 h-4 object-contain" alt="" />}
-            {totalPlat}
+        <div className="flex items-center justify-between text-xs mb-3">
+            <span className="text-[10px] text-kronos-dim">24-hour median</span>
+            <div className="flex items-center gap-1 text-kronos-accent font-bold">
+              <span>{t('ui.dashboard.total_cost')}:</span>
+              {iconSrc('Platinum') && <img src={iconSrc('Platinum')} className="w-4 h-4 object-contain" alt="" />}
+              {totalPlat}
+            </div>
           </div>
         }
         {wishlist.length === 0 ?
@@ -1500,17 +1512,22 @@ export default function Dashboard({ onNavigate = () => {} }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {wishlist.map((item, idx) =>
           <div key={idx} className="bg-kronos-panel/40 p-3 rounded flex items-center gap-4 border border-transparent hover:border-kronos-accent/20 transition-all">
-                <div className="w-16 h-16 bg-black/40 rounded flex items-center justify-center p-1 flex-shrink-0">
+                <div className="w-16 h-16 bg-black/40 rounded flex items-center justify-center p-1 shrink-0">
                   <ItemImage src={resolveAnyImage(item, EI, nameToImage)} alt="" className="max-w-full max-h-full object-contain" placeholderClassName="w-full h-full" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-bold text-kronos-text uppercase" title={item.name}>{item.name}</p>
                 </div>
-                <div className="flex-shrink-0">
+                <div className="shrink-0">
                   {prices[item.unique_name] > 0 ?
-                  <span className="flex items-center justify-end gap-1 px-2 py-1 bg-kronos-panel/60 rounded text-xs text-kronos-accent font-bold">
+                  <span
+                    title={wishlistRankLabels[item.unique_name] ? `24-hour median (${wishlistRankLabels[item.unique_name]})` : '24-hour median'}
+                    className="flex items-center justify-end gap-1 px-2 py-1 bg-kronos-panel/60 rounded text-xs text-kronos-accent font-bold">
                       <img src={iconSrc('Platinum')} className="w-3 h-3 object-contain" alt="" />
                       {prices[item.unique_name]}
+                      {(wishlistRankLabels[item.unique_name] || allPrices?.[`${item.unique_name}::label`]) === 'max rank' && (
+                        <span className="text-[9px] text-kronos-dim font-normal ml-0.5">(max rank)</span>
+                      )}
                     </span> :
 
                   <span className="text-xs text-kronos-dim">-</span>
@@ -1601,7 +1618,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                   <span className="truncate">{nodeName}{planetStr}</span>
                 </div>
               </div>
-              <div className="flex flex-col items-end flex-shrink-0 ml-2">
+              <div className="flex flex-col items-end shrink-0 ml-2">
                 <span className="text-[10px] text-kronos-accent font-black px-2 py-0.5 bg-kronos-accent/10 rounded-full">
                   {t('dashboard.essence_reward', { n: 5 })}
                 </span>
@@ -1630,10 +1647,10 @@ export default function Dashboard({ onNavigate = () => {} }) {
       />;
     }
     return (
-      <PageLayout
+      <PageLayout screenLoading
         titleKey="screen.dashboard"
         extra={
-        <Button variant="ghost" onClick={handleRefresh} disabled={loading} className="h-12 w-12 !p-0 !px-0 !py-0">
+        <Button variant="ghost" onClick={handleRefresh} disabled={loading} className="h-12 w-12 p-0! px-0! py-0!">
             <RefreshCw size={28} strokeWidth={3} className="animate-spin text-kronos-accent" />
           </Button>
         }>
@@ -1680,6 +1697,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
     "arb": (isVisible('arb') &&
           <Card glow className="p-3">
               <CardHeader imageSrc={iconSrc('EliteAlertIconSimple')} title={t('ui.dashboard.arbitration')} />
+              <p className="text-[10px] italic text-kronos-dim mb-1">{t('ui.dashboard.browse_wf_note')}</p>
               {currentArby ?
             <div className="space-y-2">
                   <div className="bg-kronos-panel/40 rounded p-2 flex justify-between items-start gap-4">
@@ -1688,7 +1706,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                       <p className="text-sm font-bold text-kronos-accent truncate">{resolveMissionType(currentArby.type, dict, ERg)}</p>
                       <p className="text-sm font-bold truncate">{resolveNode(currentArby.node, dict, ERg)}</p>
                     </div>
-                    <div className="flex items-center gap-2 flex-shrink-0 mt-1">
+                    <div className="flex items-center gap-2 shrink-0 mt-1">
                       <span className="text-[12px] text-kronos-dim font-mono">
                         {timeRemaining(currentArby.ts + 3600000)}
                       </span>
@@ -1702,7 +1720,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                         {upcomingArbies.map((a, i) =>
                   <div key={i} className="bg-kronos-panel/40 rounded p-1.5 flex justify-between items-center text-xs uppercase">
                             <span className="font-bold truncate">{resolveMissionType(a.type, dict, ERg)} - {resolveNode(a.node, dict, ERg)}</span>
-                            <div className="flex items-center gap-2 flex-shrink-0 ml-2">
+                            <div className="flex items-center gap-2 shrink-0 ml-2">
                               <span className="text-kronos-dim font-mono">
                                 {new Date(a.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                               </span>
@@ -1718,14 +1736,14 @@ export default function Dashboard({ onNavigate = () => {} }) {
                       <p className="text-xs font-bold text-kronos-accent mb-1 uppercase tracking-wide">{t('ui.dashboard.personal_bonuses')}</p>
                       <div className="grid grid-cols-2 gap-1.5">
                         <div className="flex items-center gap-2 bg-kronos-panel/40 rounded px-2 py-1.5">
-                          <div className="w-14 h-14 flex items-center justify-center flex-shrink-0">
+                          <div className="w-14 h-14 flex items-center justify-center shrink-0">
                             <ItemImage src={resolveAnyImage(arbitrationModifiers.suitType, EI, nameToImage)} alt="" className="max-w-full max-h-full object-contain" placeholderClassName="w-full h-full" />
                           </div>
                           <span className="text-xs text-kronos-text leading-tight ">{resolveItemName(arbitrationModifiers.suitType, dict, uniqueNameToName)}</span>
                         </div>
                         {(arbitrationModifiers.wepTypes || []).map((w, i) =>
                   <div key={i} className="flex items-center gap-2 bg-kronos-panel/40 rounded px-2 py-1.5">
-                            <div className="w-14 h-14 flex items-center justify-center flex-shrink-0">
+                            <div className="w-14 h-14 flex items-center justify-center shrink-0">
                               <ItemImage src={resolveAnyImage(w, EI, nameToImage)} alt="" className="max-w-full max-h-full object-contain" placeholderClassName="w-full h-full" />
                             </div>
                             <span className="text-xs text-kronos-text leading-tight ">{resolveItemName(w, dict, uniqueNameToName)}</span>
@@ -1746,11 +1764,11 @@ export default function Dashboard({ onNavigate = () => {} }) {
             return (
               <Card glow className="p-3">
                 <div className="flex items-center gap-2 mb-2">
-                  {darvoIcon ? <img src={darvoIcon} className="w-5 h-5 object-contain" alt="" /> : <DollarSign size={16} className="text-kronos-accent flex-shrink-0" />}
+                  {darvoIcon ? <img src={darvoIcon} className="w-5 h-5 object-contain" alt="" /> : <DollarSign size={16} className="text-kronos-accent shrink-0" />}
                   <p className="font-bold text-sm uppercase">{t('ui.dashboard.darvo_deal')}</p>
                 </div>
                 <div className={`flex gap-4 items-start transition-all ${isOwned ? 'opacity-70' : ''}`}>
-                  <div className="w-14 h-14 bg-kronos-panel/40 rounded flex items-center justify-center p-1 border border-kronos-panel flex-shrink-0 relative">
+                  <div className="w-14 h-14 bg-kronos-panel/40 rounded flex items-center justify-center p-1 border border-kronos-panel shrink-0 relative">
                     <ItemImage
                       src={resolveAnyImage(deal, EI, nameToImage)}
                       alt=""
@@ -1769,7 +1787,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                         {deal.item}
                       </p>
                       {isOwned && (
-                        <span className="text-[9px] font-bold uppercase tracking-wider text-kronos-accent px-1.5 py-0.2 rounded bg-kronos-accent/15 flex-shrink-0">
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-kronos-accent px-1.5 py-0.2 rounded bg-kronos-accent/15 shrink-0">
                           {t('ui.dashboard.owned')}
                         </span>
                       )}
@@ -1800,7 +1818,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
           <Card glow className="p-3">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <DollarSign size={16} className="text-kronos-accent flex-shrink-0" />
+                  <DollarSign size={16} className="text-kronos-accent shrink-0" />
                   <p className="font-bold text-sm uppercase">{t('ui.dashboard.market_sales')}</p>
                 </div>
                 <button
@@ -1815,7 +1833,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                   const isOwned = isSaleItemOwned(sale);
                   return (
                     <div key={idx} className={`flex items-center gap-3 bg-kronos-panel/40 rounded p-2.5 transition-all ${isOwned ? 'opacity-60' : ''}`}>
-                      <div className="w-14 h-14 bg-black/40 rounded flex items-center justify-center p-1 flex-shrink-0 relative">
+                      <div className="w-14 h-14 bg-black/40 rounded flex items-center justify-center p-1 shrink-0 relative">
                         <ItemImage src={resolveAnyImage(sale, EI, nameToImage)} alt="" className="max-w-full max-h-full object-contain" placeholderClassName="w-full h-full" />
                         {isOwned && (
                           <div className="absolute -top-1 -right-1 bg-kronos-accent rounded-full p-0.5" title={t('ui.dashboard.owned')}>
@@ -1827,7 +1845,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                         <div className="flex items-center gap-1.5">
                           <p className="text-sm font-bold text-kronos-text uppercase truncate" title={sale.item}>{sale.item}</p>
                           {isOwned && (
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-kronos-accent px-1.5 py-0.2 rounded bg-kronos-accent/15 flex-shrink-0">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-kronos-accent px-1.5 py-0.2 rounded bg-kronos-accent/15 shrink-0">
                               {t('ui.dashboard.owned')}
                             </span>
                           )}
@@ -1849,6 +1867,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
     "inf": (isVisible('inf') &&
           <Card glow className="p-3">
               <CardHeader imageSrc={iconSrc('Difficulty2')} title={t('ui.dashboard.sp_incursions')} />
+              <p className="text-[10px] italic text-kronos-dim mb-1">{t('ui.dashboard.browse_wf_note')}</p>
               {isVisible('inf') && renderSPIncursions()}
             </Card>),
     "sortie": (isVisible('sortie') && worldstate?.sortie &&
@@ -1887,14 +1906,14 @@ export default function Dashboard({ onNavigate = () => {} }) {
                   <p className="text-xs font-bold text-kronos-accent mb-1 uppercase tracking-wide">{t('ui.dashboard.personal_bonuses')}</p>
                   <div className="grid grid-cols-2 gap-1.5">
                     <div className="flex items-center gap-2 bg-kronos-panel/40 rounded px-2 py-1.5">
-                      <div className="w-14 h-14 flex items-center justify-center flex-shrink-0">
+                      <div className="w-14 h-14 flex items-center justify-center shrink-0">
                         <ItemImage src={resolveAnyImage(archonModifiers.suitType, EI, nameToImage)} alt="" className="max-w-full max-h-full object-contain" placeholderClassName="w-full h-full" />
                       </div>
                       <span className="text-xs text-kronos-text leading-tight ">{resolveItemName(archonModifiers.suitType, dict, uniqueNameToName)}</span>
                     </div>
                     {(archonModifiers.wepTypes || []).map((w, i) =>
                 <div key={i} className="flex items-center gap-2 bg-kronos-panel/40 rounded px-2 py-1.5">
-                        <div className="w-14 h-14 flex items-center justify-center flex-shrink-0">
+                        <div className="w-14 h-14 flex items-center justify-center shrink-0">
                           <ItemImage src={resolveAnyImage(w, EI, nameToImage)} alt="" className="max-w-full max-h-full object-contain" placeholderClassName="w-full h-full" />
                         </div>
                         <span className="text-xs text-kronos-text leading-tight ">{resolveItemName(w, dict, uniqueNameToName)}</span>
@@ -1991,7 +2010,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                       {/* Line 3: Icons & Progress Bar */}
                       <div className="flex items-center gap-3">
                         {/* Attacker Icon */}
-                        <div className="w-11 h-11 flex-shrink-0 flex items-center justify-center">
+                        <div className="w-11 h-11 shrink-0 flex items-center justify-center">
                           {inv.attacker.reward &&
                         <ItemImage
                           src={resolveAnyImage(inv.attacker.reward, EI, nameToImage)}
@@ -2014,7 +2033,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                         </div>
 
                         {/* Defender Icon */}
-                        <div className="w-11 h-11 flex-shrink-0 flex items-center justify-center">
+                        <div className="w-11 h-11 shrink-0 flex items-center justify-center">
                           {inv.defender.reward &&
                         <ItemImage
                           src={resolveAnyImage(inv.defender.reward, EI, nameToImage)}
@@ -2040,9 +2059,19 @@ export default function Dashboard({ onNavigate = () => {} }) {
               <div key={idx} className="text-xs">
                     {item.link ?
                 <button
-                  onClick={() => {
-                    if (isWikiUrl(item.link)) openWiki(item.link);
-                    else invoke('open_url', { url: item.link }).catch(console.error);
+                  onClick={async () => {
+                    setNewsLinkError(null);
+                    if (isWikiUrl(item.link)) {
+                      openWiki(item.link);
+                      return;
+                    }
+                    try {
+                      await invoke('open_url', { url: item.link });
+                    } catch (err) {
+                      const message = typeof err === 'string' ? err : err?.message || String(err);
+                      console.error('Failed to open news link:', err);
+                      setNewsLinkError(message);
+                    }
                   }}
                   className="font-bold hover:text-kronos-accent transition-colors block leading-tight text-left w-full cursor-pointer">
                   
@@ -2055,6 +2084,12 @@ export default function Dashboard({ onNavigate = () => {} }) {
                   </div>
               )}
               </div>
+              {newsLinkError && (
+                <div role="alert" className="mt-2 p-2 rounded-lg bg-red-950/80 border border-red-500/30 text-red-300 text-[11px] flex items-center justify-between gap-2">
+                  <span>{newsLinkError}</span>
+                  <button type="button" onClick={() => setNewsLinkError(null)} className="text-red-300 hover:text-white px-1 cursor-pointer">×</button>
+                </div>
+              )}
             </Card>),
   };
 
@@ -2072,7 +2107,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
           </button>
 
           {showSettings &&
-        <div className="absolute top-full right-0 mt-2 w-64 glass-panel border border-kronos-accent/20 rounded-lg p-4 z-[110] shadow-2xl">
+        <div className="absolute top-full right-0 mt-2 w-64 glass-panel border border-kronos-accent/20 rounded-lg p-4 z-110 shadow-2xl">
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-kronos-accent/10">
                 <span className="text-xs font-bold uppercase tracking-wider text-kronos-accent">{t('ui.dashboard.visible_cards')}</span>
                 <button onClick={() => setShowSettings(false)} className="text-kronos-dim hover:text-white"><X size={14} /></button>
@@ -2122,7 +2157,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
           variant="ghost"
           onClick={handleRefresh}
           disabled={loading}
-          className="h-9 w-9 !p-0 hover:bg-kronos-accent/10 transition-colors">
+          className="h-9 w-9 p-0! hover:bg-kronos-accent/10 transition-colors">
 
             <RefreshCw
             size={18}

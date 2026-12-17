@@ -43,9 +43,26 @@ export const STAT_TO_PRICER = {
   'Critical Chance while Sliding': 'critical_chance_on_slide_attack',
   'Critical Chance for Slide Attack': 'critical_chance_on_slide_attack',
   'Combo Efficiency': 'channeling_efficiency',
+  'Heavy Attack Efficiency': 'channeling_efficiency',
   'Zoom': 'zoom',
   'Additional Combo Count Chance': 'chance_to_gain_extra_combo_count',
   'Chance to Gain Combo Count': 'chance_to_gain_combo_count',
+}
+
+// Reversed so the first-listed English name wins for each price-model key.
+const PRICER_TO_STAT = Object.fromEntries(
+  Object.entries(STAT_TO_PRICER).reverse().map(([en, pricer]) => [pricer, en])
+)
+
+/**
+ * Convert a price-model key (from cleanStatName) back to the English stat name
+ * the grading table and the Rivens screen use (RIVEN_STAT_MAP words).
+ */
+export function pricerKeyToGradeStat(pricerKey, weaponType = null) {
+  if (!pricerKey) return ''
+  if (pricerKey === 'base_damage_/_melee_damage') return weaponType === 'melee' ? 'Melee Damage' : 'Damage'
+  if (pricerKey === 'fire_rate_/_attack_speed') return 'Attack Speed'
+  return PRICER_TO_STAT[pricerKey] || pricerKey
 }
 
 /**
@@ -186,10 +203,12 @@ export function buildStatAliases(locale, rivenStats) {
 /**
  * Resolve a stat name found in OCR output to the pricer's stat value.
  * `aliases` is the Map from buildStatAliases (localized → pricer value).
+ * Returns '' when the stat is not recognized - never a guessed name.
  */
 export function cleanStatName(raw, aliases) {
   if (!raw) return ''
   const trimmed = raw.trim()
+  if (!trimmed) return ''
 
   // 0. localized alias match (OCR text in the game's language)
   if (aliases && aliases.size) {
@@ -243,7 +262,7 @@ export function cleanStatName(raw, aliases) {
     const rl = trimmed.toLowerCase()
     for (const [key, val] of Object.entries(STAT_TO_PRICER)) {
       const kl = key.toLowerCase()
-      if ((rl.includes(kl) || kl.includes(rl)) && kl.length > bestKey.length) {
+      if ((rl.includes(kl) || (rl.length >= 5 && kl.includes(rl))) && kl.length > bestKey.length) {
         bestKey = kl
         bestVal = val
       }
@@ -251,11 +270,12 @@ export function cleanStatName(raw, aliases) {
     if (bestVal) return bestVal.toLowerCase().replace(/\s+/g, '_')
   }
 
-  // 5. fallback: aggressively clean
-  return trimmed
-    .replace(/^[aAeEiIoOuU]+/, '')
-    .replace(/[^a-zA-Z ]/g, '')
-    .trim().toLowerCase().replace(/\s+/g, '_')
+  // 5. unknown stat: return '' instead of a guessed snake_case key. The old
+  // fallback lowercased the raw text and replaced spaces with underscores, and
+  // that invented value was sent to the pricer as if it were a real stat
+  // (TASK-31). Callers must treat '' as "unsupported stat" and reject the
+  // whole estimate rather than price with a made-up name.
+  return ''
 }
 
 /// Returns a human-readable display name for a stat: localized OCR text is
@@ -263,6 +283,7 @@ export function cleanStatName(raw, aliases) {
 export function displayStatName(raw, aliases) {
   if (!raw) return ''
   const trimmed = raw.trim()
+  if (!trimmed) return ''
   if (aliases && aliases.size) {
     const [folded, expanded, tight] = foldVariants(trimmed)
     for (const variant of [folded, expanded, tight]) {
@@ -291,7 +312,7 @@ export function displayStatName(raw, aliases) {
     const rl = trimmed.toLowerCase()
     for (const key of Object.keys(STAT_TO_PRICER)) {
       const kl = key.toLowerCase()
-      if ((rl.includes(kl) || kl.includes(rl)) && kl.length > bestKey.length) {
+      if ((rl.includes(kl) || (rl.length >= 5 && kl.includes(rl))) && kl.length > bestKey.length) {
         bestKey = kl
       }
     }
@@ -342,7 +363,8 @@ export function parseRivenOcr(text, garbageRe = DEFAULT_GARBAGE_RE) {
       i++; continue
     }
     if (/^\d+$/.test(p)) {
-      rolls = parseInt(p)
+      // A bare number only fills in when no labelled reroll count was read; it must not overwrite one (it may be the mod drain).
+      if (!rolls) rolls = parseInt(p)
       i++; continue
     }
     if (GC_GARBAGE.test(p)) { i++; continue }
@@ -402,7 +424,8 @@ export function parseRivenOcr(text, garbageRe = DEFAULT_GARBAGE_RE) {
     }
 
     if (/^\d+$/.test(p)) {
-      rolls = parseInt(p)
+      // A bare number only fills in when no labelled reroll count was read; it must not overwrite one (it may be the mod drain).
+      if (!rolls) rolls = parseInt(p)
       i++; continue
     }
 

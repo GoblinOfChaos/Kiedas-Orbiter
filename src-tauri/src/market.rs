@@ -1,6 +1,24 @@
 use reqwest::Client;
 use serde_json::json;
+use std::sync::OnceLock;
 use std::time::Duration;
+
+static MARKET_BASE_URL: OnceLock<String> = OnceLock::new();
+
+fn market_base_url() -> &'static str {
+    MARKET_BASE_URL.get_or_init(|| {
+        std::env::var("KO_MARKET_BASE_URL")
+            .ok()
+            .map(|url| url.trim().trim_end_matches('/').to_string())
+            .filter(|url| !url.is_empty())
+            .unwrap_or_else(|| "https://api.warframe.market".to_string())
+    })
+}
+
+/// Capture the address before app services start; all five actions share it.
+pub fn initialize() {
+    let _ = market_base_url();
+}
 
 /// Message for a failed Warframe.Market request. reqwest's own text ("error sending request for url")
 /// hides whether the request timed out, could not connect or failed in DNS/TLS, so name the kind and
@@ -30,6 +48,10 @@ fn clean_token(token: &str) -> String {
         .trim_matches('"')
         .trim_matches('\'')
         .trim();
+
+    if t.eq_ignore_ascii_case("Bearer") || t.eq_ignore_ascii_case("JWT") {
+        return String::new();
+    }
 
     if let Some(stripped) = t.strip_prefix("JWT=") {
         stripped.trim().to_string()
@@ -74,7 +96,7 @@ pub async fn post_market_order(
         payload.as_object_mut().unwrap().insert("rank".to_string(), json!(r));
     }
 
-    let url = "https://api.warframe.market/v2/order";
+    let url = format!("{}/v2/order", market_base_url());
     let res = client
         .post(url)
         .header("Authorization", format!("Bearer {}", clean))
@@ -105,7 +127,7 @@ pub async fn get_my_market_orders(token: String) -> Result<String, String> {
     }
 
     let client = build_client()?;
-    let url = "https://api.warframe.market/v2/orders/my";
+    let url = format!("{}/v2/orders/my", market_base_url());
 
     let res = client
         .get(url)
@@ -136,7 +158,7 @@ pub async fn delete_market_order(token: String, order_id: String) -> Result<(), 
     }
 
     let client = build_client()?;
-    let url = format!("https://api.warframe.market/v2/order/{}", order_id.trim());
+    let url = format!("{}/v2/order/{}", market_base_url(), order_id.trim());
 
     let res = client
         .delete(&url)
@@ -173,7 +195,7 @@ pub async fn update_market_order(
     }
 
     let client = build_client()?;
-    let url = format!("https://api.warframe.market/v2/order/{}", order_id.trim());
+    let url = format!("{}/v2/order/{}", market_base_url(), order_id.trim());
 
     let mut payload = json!({});
     if let Some(p) = platinum {
@@ -216,7 +238,7 @@ pub async fn close_market_order(token: String, order_id: String, quantity: i32) 
     }
 
     let client = build_client()?;
-    let url = format!("https://api.warframe.market/v2/order/{}/close", order_id.trim());
+    let url = format!("{}/v2/order/{}/close", market_base_url(), order_id.trim());
 
     let payload = json!({
         "quantity": quantity
@@ -242,5 +264,19 @@ pub async fn close_market_order(token: String, order_id: String, quantity: i32) 
     } else {
         let text = res.text().await.unwrap_or_else(|_| "Unknown error body".to_string());
         Err(format!("Warframe.Market API error ({}): {}", status, text))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::clean_token;
+
+    #[test]
+    fn clean_token_rejects_bare_bearer_and_jwt() {
+        for empty in ["", "   ", "Bearer", "Bearer ", "bearer", "JWT", "JWT ", "jwt", "JWT=", "\"Bearer\"", "'JWT'"] {
+            assert_eq!(clean_token(empty), "", "expected empty token for {empty:?}");
+        }
+        assert_eq!(clean_token("Bearer fake.jwt.token"), "fake.jwt.token");
+        assert_eq!(clean_token("JWT=fake.jwt.token"), "fake.jwt.token");
     }
 }

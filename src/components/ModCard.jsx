@@ -275,7 +275,7 @@ const RankPips = memo(function RankPips({ modFrame, rank, maxRank, framesPath, p
       {Array.from({ length: capped }, (_, i) => {
         const name = i < rank ? pipColorGroup ? `RankSlotActive${pipColorGroup}` : 'RankSlotActive' : 'RankSlotEmpty';
         const src = u(framesPath, modFrame, `${name}.png`);
-        return src ? <img key={i} src={src} style={{ width: s, height: s }} className="object-contain flex-shrink-0" alt=""  /> : null;
+        return src ? <img key={i} src={src} style={{ width: s, height: s }} className="object-contain shrink-0" alt=""  /> : null;
       })}
     </div>);
 
@@ -295,13 +295,13 @@ const Charges = memo(function Charges({ modFrame, rank, maxRank, framesPath, car
       {Array.from({ length: capped }, (_, i) => {
         const active = i < available;
         const src = u(framesPath, modFrame, 'Charge.png');
-        return src ? <img key={i} src={src}  style={{ width: s, height: s, opacity: active ? 1 : 0.25 }} className="object-contain flex-shrink-0" alt="" /> : null;
+        return src ? <img key={i} src={src}  style={{ width: s, height: s, opacity: active ? 1 : 0.25 }} className="object-contain shrink-0" alt="" /> : null;
       })}
     </div>);
 
 });
 
-const ModCard = memo(function ModCard({ mod, framesPath, iconsPath, cardImagesPath, width = 180, exportTextIcons, platValue, pricesLoading = false, hideCategory = false }) {
+const ModCard = memo(function ModCard({ mod, framesPath, iconsPath, cardImagesPath, width = 180, exportTextIcons, platValue, platRankLabel = null, pricesLoading = false, hideCategory = false }) {
   const isSticker = mod._isSticker;
   const { t } = useUi();
   const mf = mod.modFrame || 'Normal Common';
@@ -352,7 +352,7 @@ const ModCard = memo(function ModCard({ mod, framesPath, iconsPath, cardImagesPa
     const stickerSrc = finalSrc;
     const stickerHasImage = stickerSrc && !localImageFailed;
     return (
-      <div className="relative flex-shrink-0 select-none" style={{ width, aspectRatio: String(CARD_RATIO) }}>
+      <div className="relative shrink-0 select-none" style={{ width, aspectRatio: String(CARD_RATIO) }}>
         <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-start pt-[18%] z-1">
           {stickerHasImage &&
           <SafeImg src={stickerSrc} className="w-[55%] h-auto object-contain" placeholderClassName="w-[55%] aspect-square" onError={() => setLocalImageFailed(true)} />
@@ -371,9 +371,11 @@ const ModCard = memo(function ModCard({ mod, framesPath, iconsPath, cardImagesPa
         {pricesLoading ?
         <span className="absolute top-1 right-1 z-10 animate-pulse bg-white/10 rounded px-1.5 py-0.5 inline-block w-6 h-3" /> :
         platValue > 0 &&
-        <span className="absolute top-1 right-1 z-10 flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-600 text-zinc-300">
+        <span
+          title={platRankLabel ? `24-hour median (${platRankLabel})` : '24-hour median'}
+          className="absolute top-1 right-1 z-10 flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-600 text-zinc-300">
           {iconSrc('Platinum') && <img src={iconSrc('Platinum')} className="w-3 h-3 object-contain" alt="" />}
-          {platValue}p
+          {platValue}p{platRankLabel === 'max rank' ? ' (max rank)' : ''}
         </span>
         }
       </div>);
@@ -383,7 +385,7 @@ const ModCard = memo(function ModCard({ mod, framesPath, iconsPath, cardImagesPa
   if (mod.unique_name?.includes('/Fusers/')) {
     const fuserImg = iconsPath ? convertFileSrc(`${iconsPath}/LegendaryCoreModImage.png`) : null;
     return (
-      <div className="relative flex-shrink-0 select-none" style={{ width, aspectRatio: String(CARD_RATIO) }}>
+      <div className="relative shrink-0 select-none" style={{ width, aspectRatio: String(CARD_RATIO) }}>
         {fuserImg &&
         <div className="absolute inset-0 flex items-center justify-center p-[12%]">
             <SafeImg src={fuserImg} className="w-full h-full object-contain" />
@@ -397,9 +399,11 @@ const ModCard = memo(function ModCard({ mod, framesPath, iconsPath, cardImagesPa
         {pricesLoading ?
         <span className="absolute top-1 right-1 z-10 animate-pulse bg-white/10 rounded px-1.5 py-0.5 inline-block w-6 h-3" /> :
         platValue > 0 &&
-        <span className="absolute top-1 right-1 z-10 flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-600 text-zinc-300">
+        <span
+          title={platRankLabel ? `24-hour median (${platRankLabel})` : '24-hour median'}
+          className="absolute top-1 right-1 z-10 flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-600 text-zinc-300">
           {iconSrc('Platinum') && <img src={iconSrc('Platinum')} className="w-3 h-3 object-contain" alt="" />}
-          {platValue}p
+          {platValue}p{platRankLabel === 'max rank' ? ' (max rank)' : ''}
         </span>
         }
       </div>);
@@ -409,7 +413,7 @@ const ModCard = memo(function ModCard({ mod, framesPath, iconsPath, cardImagesPa
   if (!framesPath) {
     return (
       <div className="rounded-xl border border-white/5 bg-kronos-panel/20 p-3 flex items-center gap-3" style={{ width, minHeight: width * 1.4 }}>
-        <div className="w-10 h-10 flex-shrink-0"><Box className="text-kronos-panel w-full h-full" /></div>
+        <div className="w-10 h-10 shrink-0"><Box className="text-kronos-panel w-full h-full" /></div>
         <div className="flex-1 min-w-0">
           <p className="font-bold truncate" style={{ fontSize: `${10 * cardScale}px` }}>{mod.name}</p>
         </div>
@@ -465,7 +469,7 @@ const ModCard = memo(function ModCard({ mod, framesPath, iconsPath, cardImagesPa
   const contentBottom = mf === 'Requiem' ? 80 : mf === 'Antivirus' ? 110 : mf === 'Potency' ? 45 : mf === 'Tektolyst' ? 55 + (hasDesc ? 25 : 0) : 45 + (hasDesc ? 25 : 0);
 
   return (
-    <div className="relative flex-shrink-0 select-none" style={{
+    <div className="relative shrink-0 select-none" style={{
       width,
       aspectRatio: String(CARD_RATIO),
       transform: hovered ? 'scale(1.06)' : 'scale(1)',
@@ -582,14 +586,14 @@ const ModCard = memo(function ModCard({ mod, framesPath, iconsPath, cardImagesPa
                 </div> :
           mf === 'Potency' ?
           <div className="w-full h-full overflow-hidden flex items-start justify-center">
-                  <SafeImg src={finalSrc} className="object-cover flex-shrink-0" style={{ width: '96%' }} placeholderClassName="w-[96%] aspect-square flex-shrink-0" onError={() => setLocalImageFailed(true)} />
+                  <SafeImg src={finalSrc} className="object-cover shrink-0" style={{ width: '96%' }} placeholderClassName="w-[96%] aspect-square shrink-0" onError={() => setLocalImageFailed(true)} />
                 </div> :
 
           <SafeImg src={finalSrc} className="w-full h-full object-cover" placeholderClassName="w-full h-full" onError={() => setLocalImageFailed(true)} /> :
 
           null}
           </div>
-          <div className="flex-shrink-0 text-center" style={{ padding: `${4 * cardScale}px ${4 * cardScale}px ${2 * cardScale}px` }}>
+          <div className="shrink-0 text-center" style={{ padding: `${4 * cardScale}px ${4 * cardScale}px ${2 * cardScale}px` }}>
             <p className="font-bold leading-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" style={{ fontFamily: 'Outfit, sans-serif', color, fontSize: `${15 * cardScale}px` }}>
               {iconsPath && mod.unique_name?.includes('/PvPMods/') &&
             <SafeImg src={convertFileSrc(`${iconsPath}/Categories/Conclave.png`)} className="inline-block w-4 h-4 align-middle mr-1" />
@@ -655,9 +659,11 @@ const ModCard = memo(function ModCard({ mod, framesPath, iconsPath, cardImagesPa
       {pricesLoading ?
       <span className="absolute top-1 right-1 z-10 animate-pulse bg-white/10 rounded px-1.5 py-0.5 inline-block w-6 h-3" /> :
       platValue > 0 &&
-      <span className="absolute top-1 right-1 z-10 flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-600 text-zinc-300">
+      <span
+          title={platRankLabel ? `24-hour median (${platRankLabel})` : '24-hour median'}
+          className="absolute top-1 right-1 z-10 flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-zinc-800 border border-zinc-600 text-zinc-300">
           {iconSrc('Platinum') && <img src={iconSrc('Platinum')} className="w-3 h-3 object-contain" alt="" />}
-          {platValue}p
+          {platValue}p{platRankLabel === 'max rank' ? ' (max rank)' : ''}
         </span>
       }
 

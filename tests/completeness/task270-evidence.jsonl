@@ -1,0 +1,8 @@
+{"name":"an item without a way-to-get fails with a clear reason","pass":true}
+{"name":"a truly empty acquisition answer fails even when a relic is vaulted","pass":true}
+{"name":"the app hide-list reader skips hidden items, including StoreItems aliases","pass":true}
+{"name":"regions distinguish unused card details from a real name failure","pass":true}
+{"name":"keys require a way-to-get and recipes require a real Foundry entry","pass":true}
+{"name":"cosmetic descriptions are explicitly not applicable","pass":true}
+{"counts":{"warframes":{"total":128,"PASS":128,"FAIL":0,"CANNOT":0,"SKIP":0,"missingAcquisition":0},"gear":{"total":177,"PASS":169,"FAIL":5,"CANNOT":3,"SKIP":0,"missingAcquisition":0},"weapons":{"total":951,"PASS":731,"FAIL":220,"CANNOT":0,"SKIP":0,"missingAcquisition":1},"companions":{"total":37,"PASS":34,"FAIL":3,"CANNOT":0,"SKIP":0,"missingAcquisition":0},"mods":{"total":1847,"PASS":1135,"FAIL":204,"CANNOT":508,"SKIP":0,"missingAcquisition":36},"arcanes":{"total":190,"PASS":170,"FAIL":16,"CANNOT":4,"SKIP":0,"missingAcquisition":7},"relics":{"total":3368,"PASS":160,"FAIL":3208,"CANNOT":0,"SKIP":0,"missingAcquisition":3040},"cosmetics":{"total":7541,"PASS":7147,"FAIL":394,"CANNOT":0,"SKIP":0,"missingAcquisition":298},"resources":{"total":1880,"PASS":1699,"FAIL":53,"CANNOT":128,"SKIP":0,"missingAcquisition":13},"recipes":{"total":2051,"PASS":1740,"FAIL":295,"CANNOT":16,"SKIP":0,"missingAcquisition":201},"regions":{"total":354,"PASS":354,"FAIL":0,"CANNOT":0,"SKIP":0,"missingAcquisition":0},"keys":{"total":583,"PASS":15,"FAIL":567,"CANNOT":1,"SKIP":0,"missingAcquisition":519}}}
+{"name":"real saved data produces per-category failure counts without fixed totals","pass":true}

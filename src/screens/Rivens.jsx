@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { usePanelClosingRule } from '../lib/panelClosingRule';
+import { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useUi } from '../contexts/UiContext'
 import { Search, Filter, ArrowUpDown } from 'lucide-react';
 import { PageLayout, Input, Card, Tabs, MonitorState } from '../components/UI';
@@ -9,8 +10,10 @@ import RivenCard from '../components/RivenCard';
 import RivenGradeDrawer from '../components/RivenGradeDrawer';
 import { useAcquisitionDrawer } from '../components/AcquisitionDrawer';
 import { loadRivenGoodRolls, getRivenStatGrade } from '../lib/rivenGrader';
+import { ownedRivenStatLetters } from '../lib/rivenStatGrade';
 import { IS_PREVIEW } from '../lib/buildProfile';
 import PreviewRivensLayout from '../components/PreviewRivensLayout';
+import { sidePanelRoom, SIDE_PANEL_WIDTH } from '../lib/sidePanelRoom';
 
 const GRADE_ORDER = { S: 0, A: 1, B: 2, C: 3, D: 4, F: 5 };
 
@@ -98,6 +101,14 @@ export default function Rivens() {
   const [framesPath, setFramesPath] = useState('');
   const [pricingCache, setPricingCache] = useState({});
   const [retryTick, setRetryTick] = useState(0);
+  // Measured width of the section hosting the card list (reported by
+  // PreviewRivensLayout's ResizeObserver) - drives the room decision below.
+  const [sectionWidth, setSectionWidth] = useState(0);
+  const pageScrollRef = useRef(null);
+  // TASK-196: a search or filter that shrinks the list must not leave the page scrolled down under the fixed filter block
+  useLayoutEffect(() => {
+    pageScrollRef.current?.scrollTo({ top: 0 });
+  }, [searchQuery, activeType, activeState, sortCriteria, sortDirection]);
   const [statGradesReady, setStatGradesReady] = useState(false);
   const pricingRef = useRef({});
   const retryCountRef = useRef(0);
@@ -125,12 +136,39 @@ export default function Rivens() {
     return m;
   }, [allRivens]);
 
+  // Per-stat letters (TASK-11): one letter per stats entry, aligned with
+  // riven.stats; null where the stat/layout is not in the wiki range tables.
+  const statLetters = useMemo(() => {
+    const m = new Map();
+    for (const r of allRivens) m.set(r, ownedRivenStatLetters(r));
+    return m;
+  }, [allRivens]);
+
   const { openKey, toggle, close } = useAcquisitionDrawer();
   const openRiven = useMemo(() => allRivens.find((r) => rivenKeys.get(r) === openKey) ?? null, [allRivens, rivenKeys, openKey]);
 
+  // TASK-130: the grade panel floats over the route viewport's right edge.
+  // When the section is wide enough to hold the panel plus one card column,
+  // reserve a right gap equal to the panel width so the card list re-flows
+  // and no card sits under the panel; otherwise the panel keeps floating and
+  // the open card is scrolled into the uncovered part instead.
+  const panelReserve = IS_PREVIEW && openRiven && sidePanelRoom(sectionWidth) ? SIDE_PANEL_WIDTH : 0;
+
+  usePanelClosingRule({ open: !!openRiven, onClose: close, cardSelector: '[data-preview-riven-card]', panel: '[data-riven-grade-panel]', enabled: IS_PREVIEW });
+
+  // After a riven opens (or the reserve re-flows the list), scroll its card
+  // into view inside the page scroll area so it stays fully visible in the
+  // part of the list the open panel does not cover.
+  const panelItemOpen = !!openRiven;
+  useLayoutEffect(() => {
+    if (!IS_PREVIEW || !panelItemOpen) return;
+    const card = pageScrollRef.current?.querySelector('[data-preview-riven-open]');
+    if (card) card.scrollIntoView({ block: 'nearest' });
+  }, [IS_PREVIEW, panelItemOpen, openKey, panelReserve]);
+
   const filtered = useMemo(() => {
     let list = allRivens.filter((r) => {
-      const matchSearch = !searchQuery || r.name.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchSearch = !searchQuery || [r.name, r.challenge, ...(r.stats ?? []).map((s) => s.tag)].filter(Boolean).join('\n').toLowerCase().includes(searchQuery.toLowerCase());
       const matchType = activeType === 'all' || r.weapon_type && r.weapon_type.toLowerCase() === activeType.toLowerCase();
 
       let matchState = true;
@@ -182,28 +220,25 @@ export default function Rivens() {
   // Batch price all unveiled rivens in a single invoke call
   useEffect(() => {
     const priceable = allRivens.filter((r) => !r.veiled && !r.challenge);
-    const toFetch = priceable.filter((r) => !pricingRef.current[rivenKeys.get(r)]);
+    const unavailable = {};
+    const toFetch = priceable.filter((r) => !pricingRef.current[rivenKeys.get(r)]).filter((r) => {
+      // Reject the whole estimate: omitting even one unsupported stat can
+      // produce a misleading price. Cache this result so it is not retried.
+      const unsupported = (r.stats || []).some((s) => !Object.hasOwn(STAT_TO_PRICER, s.statKey || s.tag));
+      if (!unsupported) return true;
+      unavailable[rivenKeys.get(r)] = { price: null, unavailable_reason: 'unsupported_stat' };
+      return false;
+    });
+    if (Object.keys(unavailable).length > 0) {
+      pricingRef.current = { ...pricingRef.current, ...unavailable };
+      setPricingCache(pricingRef.current);
+    }
     if (toFetch.length === 0) return;
 
     const inputs = toFetch.map((r) => {
       // Pricer model keys are English — localized stat names / weapon names
       // (RU "Урон ближнего боя", "Скиайати") would never match.
-      // STAT_TO_PRICER's known keys rarely match a plain lowercase/
-      // underscore version of the raw tag (e.g. "Damage" ->
-      // "base_damage_/_melee_damage", not "damage") - so an unmapped stat's
-      // guessed fallback key almost certainly won't match anything the
-      // ONNX pricer model actually recognizes, and that stat's contribution
-      // to the price estimate silently disappears with no indication why.
-      // Warn loudly instead of guessing silently (GH #109, STAT_TO_PRICER
-      // fallback) so a genuinely new/unmapped stat is diagnosable instead
-      // of just quietly under-pricing every Riven that rolls it.
-      const statKey = (s) => {
-        const raw = s.statKey || s.tag;
-        const known = STAT_TO_PRICER[raw];
-        if (known) return known;
-        console.warn(`[Rivens] STAT_TO_PRICER has no mapping for stat "${raw}" - guessing a pricer key from it, which likely won't match the model and will silently under-price this stat. Add it to STAT_TO_PRICER.`);
-        return raw.toLowerCase().replace(/\s+/g, '_');
-      };
+      const statKey = (s) => STAT_TO_PRICER[s.statKey || s.tag];
       const pos = (r.stats || []).filter((s) => s.positive).map(statKey);
       const neg = (r.stats || []).filter((s) => !s.positive).map(statKey);
       return {
@@ -318,12 +353,13 @@ export default function Rivens() {
 
 
   return (
-    <PreviewRivensLayout enabled={IS_PREVIEW}>
+    <PreviewRivensLayout enabled={IS_PREVIEW} onSectionWidth={IS_PREVIEW ? setSectionWidth : undefined} reserveRight={panelReserve}>
     <>
     <PageLayout
       titleKey="screen.rivens"
       subtitle={`${unveiledCount} ${t('rivens.state_unveiled')} · ${challengeCount} ${t('rivens.state_challenge')} · ${veiledCount} ${t('rivens.state_veiled')} · ${unveiledCount + challengeCount}/${capacity} ${t('rivens.capacity_label')}`}
-      headerPanel={renderHeaderPanel()}>
+      headerPanel={renderHeaderPanel()}
+      contentRef={pageScrollRef}>
 
       <div className="space-y-4 pt-2">
         {isInventoryLoading ?
@@ -344,11 +380,16 @@ export default function Rivens() {
           gap: IS_PREVIEW ? undefined : '50px',
           justifyContent: 'center'
         }}>
-            {filtered.map((riven, idx) =>
+            {filtered.map((riven, idx) => {
+          const isOpen = rivenKeys.get(riven) === openKey;
+          return (
           <div
             key={idx}
-            className={IS_PREVIEW ? "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-kronos-accent focus-visible:outline-offset-4 rounded-xl" : "cursor-pointer"}
+            className={IS_PREVIEW
+              ? `cursor-pointer rounded-xl scroll-my-4 ${isOpen ? 'outline-2 outline-kronos-accent outline-offset-4' : ''} focus-visible:outline focus-visible:outline-2 focus-visible:outline-kronos-accent focus-visible:outline-offset-4`
+              : 'cursor-pointer'}
             data-preview-riven-card={IS_PREVIEW ? '' : undefined}
+            data-preview-riven-open={IS_PREVIEW && isOpen ? '' : undefined}
             role={IS_PREVIEW ? 'button' : undefined}
             tabIndex={IS_PREVIEW ? 0 : undefined}
             aria-label={IS_PREVIEW ? riven.name : undefined}
@@ -359,9 +400,10 @@ export default function Rivens() {
                 toggle(rivenKeys.get(riven));
               }
             } : undefined}>
-              <RivenCard riven={riven} framesPath={framesPath} iconsPath={iconsPath} width={200} estimate={pricingCache[rivenKeys.get(riven)]} statGrade={statGrades.get(riven)} />
+              <RivenCard riven={riven} framesPath={framesPath} iconsPath={iconsPath} width={200} estimate={pricingCache[rivenKeys.get(riven)]} statGrade={statGrades.get(riven)} statLetters={statLetters.get(riven)} />
             </div>
-          )}
+          );
+            })}
           </div>
         }
       </div>

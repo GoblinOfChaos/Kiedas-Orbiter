@@ -222,49 +222,9 @@
       "source": "direct instruction in session"
     },
     {
-      "uniqueName": "/Lotus/Upgrades/Skins/Armor/EvilBaroArmour/EvilBaroArmourA",
-      "name": "Eskhatos Pauldrons",
-      "reason": "Hide from the app. Separate DE asset from the Eskhatos items Baro sold; not in any Baro or Nights of Naberus offering.",
-      "decidedBy": "user",
-      "date": "2026-10-21",
-      "source": "direct instruction in session"
-    },
-    {
-      "uniqueName": "/Lotus/Upgrades/Skins/Clan/EvilBaroHaloBadgeItem",
-      "name": "Eskhatos Sekhara",
-      "reason": "Hide from the app. Separate DE asset from the Eskhatos items Baro sold; not in any Baro or Nights of Naberus offering.",
-      "decidedBy": "user",
-      "date": "2026-10-21",
-      "source": "direct instruction in session"
-    },
-    {
-      "uniqueName": "/Lotus/Upgrades/Skins/Effects/BaroEvilEphemeraB",
-      "name": "Eskhatos Infinitas Ephemera",
-      "reason": "Hide from the app. Separate DE asset from the Eskhatos items Baro sold; not in any Baro or Nights of Naberus offering.",
-      "decidedBy": "user",
-      "date": "2026-10-21",
-      "source": "direct instruction in session"
-    },
-    {
       "uniqueName": "/Lotus/Upgrades/Skins/Necramech/EvilBaroNecramechHelmet",
       "name": "Eschatos Necramech Helmet",
-      "reason": "Hide from the app. Separate DE asset from the Eskhatos items Baro sold; not in any Baro or Nights of Naberus offering.",
-      "decidedBy": "user",
-      "date": "2026-10-21",
-      "source": "direct instruction in session"
-    },
-    {
-      "uniqueName": "/Lotus/Upgrades/Skins/Necramech/MechWeapon/EvilBaroMausolonSkin",
-      "name": "Eskhatos Mausolon Skin",
-      "reason": "Hide from the app. Separate DE asset from the Eskhatos items Baro sold; not in any Baro or Nights of Naberus offering.",
-      "decidedBy": "user",
-      "date": "2026-10-21",
-      "source": "direct instruction in session"
-    },
-    {
-      "uniqueName": "/Lotus/Upgrades/Skins/Parazon/EvilBaroParazonSkin",
-      "name": "Eskhatos Parazon Skin",
-      "reason": "Hide from the app. Separate DE asset from the Eskhatos items Baro sold; not in any Baro or Nights of Naberus offering.",
+      "reason": "Hide from the app. The helmet is part of the Eskhatos Necramech Skin; the game keeps it as a separate piece only so players can mix and match. No source of its own (owner decision 2026-12-04).",
       "decidedBy": "user",
       "date": "2026-10-21",
       "source": "direct instruction in session"
@@ -291,6 +251,113 @@
       "reason": "Second Sheev Blueprint record in DE data, built from raw resources. Appears in no Invasion reward table and no vendor manifest, and the wiki does not describe it. The Invasion and Nights of Naberus Blueprint is GrineerCombatKnifeSortieBlueprint. Hidden (user decision).",
       "decidedBy": "user",
       "date": "2026-10-22"
+    },
+    {
+      "uniqueName": "/Lotus/Upgrades/Skins/Geode/CitrinePrimeHelmet",
+      "name": "Citrine Prime Helmet",
+      "reason": "Hide from the app. The helmet is part of the Citrine Prime Skin set; the game keeps it as a separate piece only so players can mix and match. No wiki page or vendor lists it on its own (owner decision).",
+      "decidedBy": "user",
+      "date": "2026-12-04",
+      "source": "direct instruction in session"
+    },
+    {
+      "uniqueName": "/Lotus/Weapons/CrewShip/Countermeasures/DecoyCountermeasure",
+      "name": "Bahul Decoy",
+      "reason": "Hide from the app. A scrapped Railjack item that became the Countermeasures avionic; the TennoCon 2019 video names it 'BAHUL DECOY (Countermeasures)'. It is not a separate item players can get (owner decision).",
+      "decidedBy": "user",
+      "date": "2026-12-04",
+      "source": "direct instruction in session"
+    },
+    {
+      "uniqueName": "/Lotus/Weapons/CrewShip/Countermeasures/SmokeCountermeasure",
+      "name": "Jasvin Smoke",
+      "reason": "Hide from the app. Sibling record of the Bahul Decoy countermeasure; nothing in the game's drop tables, vendor lists, the wiki or online mentions it (owner decision).",
+      "decidedBy": "user",
+      "date": "2026-12-04",
+      "source": "direct instruction in session"
+    },
+    {
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechSprintEfficiencyMod",
+      "name": "Necramech Stamina",
+      "reason": "Hide from the app. Leftover game record: the wiki lists 27 Necramech mods and every one is in the app; this one (Sprint Efficiency) is the 28th, marked excluded from the Codex and frivolous in the game data, and the app's own note calls it NOT A REAL MOD. The wiki's Necramech Efficiency is a different mod (owner decision 2026-12-04).",
+      "decidedBy": "user",
+      "date": "2026-12-04",
+      "source": "direct instruction in session"
+    },
+    {
+      "uniqueName": "/Lotus/Types/Items/MiscItems/ModSlotUnlocker",
+      "name": "additional mod config slot for this item",
+      "reason": "Arsenal Platinum purchase for one item (10 Platinum, Mastery Rank 10); never held or counted in a save, so not a collectable resource (owner decision 2026-12-05).",
+      "decidedBy": "user",
+      "date": "2026-12-05",
+      "source": "direct instruction in session"
+    },
+    {
+      "uniqueName": "/Lotus/Types/Items/MiscItems/CustomizationSlotUnlocker",
+      "name": "additional appearance config slot for this item",
+      "reason": "Arsenal Platinum purchase for one item (10 Platinum, Mastery Rank 10); never held or counted in a save, so not a collectable resource (owner decision 2026-12-05).",
+      "decidedBy": "user",
+      "date": "2026-12-05",
+      "source": "direct instruction in session"
+    },
+    {
+      "uniqueName": "/Lotus/Types/Items/MiscItems/FormaOmega",
+      "name": "TEST FORMA",
+      "reason": "DE test record (marked secret and hidden from the Codex); not obtainable and not in the save (owner decision 2026-12-05).",
+      "decidedBy": "user",
+      "date": "2026-12-05",
+      "source": "direct instruction in session"
+    },
+    {
+      "uniqueName": "/Lotus/Types/Restoratives/SelfHealSmall",
+      "name": "Health Restore (Small)",
+      "reason": "Removed gear: the wiki's Health Restore page lists only one size as available; the small one left the Market and has not been available since (owner decision 2026-12-07).",
+      "decidedBy": "user",
+      "date": "2026-12-07",
+      "source": "direct instruction in session"
+    },
+    {
+      "uniqueName": "/Lotus/Types/Restoratives/SelfShieldHeal",
+      "name": "Shield Restore (Small)",
+      "reason": "Removed gear: same as Health Restore (Small), the small personal restore left the Market and is no longer available (owner decision 2026-12-07).",
+      "decidedBy": "user",
+      "date": "2026-12-07",
+      "source": "direct instruction in session"
+    },
+    {
+      "uniqueName": "/Lotus/Types/Items/Events/TennoConRelay2022EarlyAccess",
+      "name": "Baro's Relay Ticket",
+      "reason": "Hide from the app. Real-money TennoCon 2022 ticket, five copies with the same name; the owner decided it is not shown.",
+      "decidedBy": "user",
+      "date": "2026-12-15"
+    },
+    {
+      "uniqueName": "/Lotus/Types/Items/Events/TennoConRelay2023EarlyAccess",
+      "name": "Baro's Relay Ticket",
+      "reason": "Hide from the app. Real-money TennoCon 2023 ticket, five copies with the same name; the owner decided it is not shown.",
+      "decidedBy": "user",
+      "date": "2026-12-15"
+    },
+    {
+      "uniqueName": "/Lotus/Types/Items/Events/TennoConRelay2024EarlyAccess",
+      "name": "Baro's Relay Ticket",
+      "reason": "Hide from the app. Real-money TennoCon 2024 ticket, five copies with the same name; the owner decided it is not shown.",
+      "decidedBy": "user",
+      "date": "2026-12-15"
+    },
+    {
+      "uniqueName": "/Lotus/Types/Items/Events/TennoConRelay2025EarlyAccess",
+      "name": "Baro's Relay Ticket",
+      "reason": "Hide from the app. Real-money TennoCon 2025 ticket, five copies with the same name; the owner decided it is not shown.",
+      "decidedBy": "user",
+      "date": "2026-12-15"
+    },
+    {
+      "uniqueName": "/Lotus/Types/Items/Events/TennoConRelay2026EarlyAccess",
+      "name": "Baro's Relay Ticket",
+      "reason": "Hide from the app. Real-money TennoCon 2026 ticket, five copies with the same name; the owner decided it is not shown.",
+      "decidedBy": "user",
+      "date": "2026-12-15"
     }
   ]
 }

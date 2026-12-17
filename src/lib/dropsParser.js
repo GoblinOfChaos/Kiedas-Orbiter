@@ -421,7 +421,9 @@ function processDropsAll(index, DropsAll, nameMap, resultTypeToBlueprint) {
   }
 
   // ── bounty rewards ─────────────────────────────────────────────────────
-  const bountyCategories = [
+  // The official converter lists every bounty table, new regions included;
+  // the older community copy has no list, so the known names stay the fallback.
+  const bountyCategories = Array.isArray(DropsAll.bountySections) ? DropsAll.bountySections : [
     'cetusBountyRewards',
     'solarisBountyRewards',
     'deimosRewards',
@@ -684,6 +686,16 @@ export function buildDropIndex(exportData) {
   const DropsAll = exportData.DropsAll
   const resultTypeToBlueprint = buildResultTypeToBlueprintMap(exportData)
   processDropsAll(index, DropsAll, nameMap, resultTypeToBlueprint)
+  // Fan drop list as gap-filler (owner's order 2026-12-16): an item with no line from
+  // the official page takes the fan list's lines, marked fanFill so the drawer can say so.
+  if (exportData.FanDropsAll && DropsAll?.__source === 'de') {
+    const fan = {}
+    processDropsAll(fan, exportData.FanDropsAll, nameMap, resultTypeToBlueprint)
+    for (const [key, sources] of Object.entries(fan)) {
+      if ((index[key] || []).some((s) => s.source === 'de')) continue
+      for (const s of sources) addSource(index, key, { ...s, fanFill: true })
+    }
+  }
   processBaroRelics(index)
   processModSetSources(index, exportData)
 

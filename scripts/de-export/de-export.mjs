@@ -8,6 +8,7 @@ import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 
 import { isCollapsed } from './collapse-guard.mjs'
+import { parseIndex } from '../updater/official-snapshot.mjs'
 
 const execFileAsync = promisify(execFile)
 const INDEX_URL = 'https://origin.warframe.com/PublicExport/index_en.txt.lzma'
@@ -29,22 +30,6 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 function argValue(args, name, fallback) {
   const index = args.indexOf(name)
   return index >= 0 && args[index + 1] ? args[index + 1] : fallback
-}
-
-function parseIndex(text, locale = 'en') {
-  const entries = {}
-  for (const rawLine of text.split(/\r?\n/)) {
-    const line = rawLine.trim()
-    if (!line || line.startsWith('#')) continue
-    const separator = line.indexOf('!')
-    if (separator <= 0) continue
-    const logicalName = line.slice(0, separator)
-    const suffix = line.slice(separator + 1)
-    const match = logicalName.match(new RegExp(`^(Export[^_]+)_${locale}\\.json$`))
-    if (match) entries[match[1]] = { logicalName, suffix, line }
-    if (logicalName === 'ExportManifest.json') entries.ExportManifest = { logicalName, suffix, line }
-  }
-  return entries
 }
 
 function countRecords(value, category) {

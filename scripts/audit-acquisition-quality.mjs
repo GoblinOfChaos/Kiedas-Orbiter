@@ -53,12 +53,14 @@ async function main() {
       return
     }
 
-    let honestEmpty = 0, labelled = 0, cannot = 0, errored = 0
+    let honestEmpty = 0, labelled = 0, cannot = 0, errored = 0, notApplicable = 0, skipped = 0
     const cannotSamples = []
     for (const subject of subjects) {
       try {
         const result = await checkMatrixItem({ harness, subject, parsed, syntheticOwned: false })
-        if (result.acquisition?.cannot) {
+        if (result.status === 'SKIP') skipped++
+        else if (result.acquisition?.pass === 'not applicable') notApplicable++
+        else if (result.acquisition?.cannot) {
           cannot++
           if (cannotSamples.length < 20) cannotSamples.push({ name: subject.name, uniqueName: subject.uniqueName, reason: result.acquisition.cannot })
         } else if (result.acquisition?.honestEmpty) honestEmpty++
@@ -68,7 +70,7 @@ async function main() {
       }
     }
 
-    console.log(JSON.stringify({ total: subjects.length, labelled, honestEmpty, cannot, errored }, null, 2))
+    console.log(JSON.stringify({ total: subjects.length, labelled, honestEmpty, cannot, errored, notApplicable, skipped }, null, 2))
     if (cannotSamples.length > 0) {
       console.log('\nSample items with an unlabelled/unsorted acquisition source (the real bug class):')
       for (const sample of cannotSamples) console.log(`  ${sample.name} (${sample.uniqueName}): ${sample.reason}`)

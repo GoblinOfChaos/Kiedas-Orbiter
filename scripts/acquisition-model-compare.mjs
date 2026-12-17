@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadRealHarness, canonicalPath } from './lib/real-data-harness.mjs'
+import { loadXmlResourceInputs, xmlPagesFile } from './lib/xml-resource-inputs.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outputDir = path.join(ROOT, 'docs/agent-context/reports')
@@ -80,12 +81,10 @@ function routeOnlyInOldSubclass(oldResult, model) {
   return 'other'
 }
 
-function wikiAuditStatus() {
-  const dir = '/home/jedwards/kiedas-orbiter/.preview-work/stage4-command-center/wiki_store'
-  const scratch = '/home/jedwards/kiedas-orbiter/.preview-work/stage4-command-center/scratchwiki'
-  return fs.existsSync(dir) || fs.existsSync(scratch)
-    ? { compared: false, reason: 'wiki audit store exists but has no stable machine-readable relic-set schema selected by this comparison' }
-    : { compared: false, reason: 'wiki_store/ and scratchwiki/ are unavailable in this worktree context' }
+async function wikiAuditStatus() {
+  if (!fs.existsSync(xmlPagesFile)) return { compared: false, reason: 'Skipped wiki audit: XML wiki pages are missing (xml-wiki/pages.jsonl)' }
+  const { pagesData } = await loadXmlResourceInputs()
+  return { compared: false, resourcePages: Object.keys(pagesData.pages).length, source: 'xml-wiki/pages.jsonl', reason: 'XML pages loaded; no relic-set comparison schema selected' }
 }
 
 function classify(subject, oldResult, model) {
@@ -149,7 +148,7 @@ for (const entry of differences.filter((entry) => entry.classes.includes('route-
   routeOnlyInOld[subclass] = summary
 }
 const classifications = { noAcquisitionInBoth: { categoryCounts: noAcquisitionInBothCategories }, routeOnlyInOld }
-const report = { generatedAt: new Date().toISOString(), subjects: discoverSubjects(harness).length, wikiAudit: wikiAuditStatus(), counts, classifications, differences }
+const report = { generatedAt: new Date().toISOString(), subjects: discoverSubjects(harness).length, wikiAudit: await wikiAuditStatus(), counts, classifications, differences }
 fs.mkdirSync(outputDir, { recursive: true })
 fs.writeFileSync(jsonOutput, `${JSON.stringify(report, null, 2)}\n`)
 const lines = ['# Acquisition model comparison', '', `Subjects: ${report.subjects}`, '', '## Counts', '']

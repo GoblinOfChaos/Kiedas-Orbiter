@@ -24,7 +24,7 @@ test('PreviewInventoryLayout stats wrapper keeps horizontal scrolling and clips 
       stats: React.createElement('div', null, 'stats'),
       controls: React.createElement('div', null, 'controls'),
     })))
-  assert.match(html, /class="mb-3 overflow-x-auto overflow-y-hidden custom-scrollbar"/)
+  assert.match(html, /class="mb-3"><div class="overflow-x-auto overflow-y-hidden custom-scrollbar inventory-currency-scrollbar"/)
   assert.match(fs.readFileSync(layoutPath, 'utf8'), /overflow-x-auto overflow-y-hidden custom-scrollbar/)
 })
 

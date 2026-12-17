@@ -154,8 +154,8 @@ function SidebarContent() {
       onPointerEnter={handlePointerEnter}
       className={`relative flex h-screen w-full bg-kronos-bg overflow-hidden ${isRight ? 'flex-row-reverse' : ''}`}
     >
-      <nav className={`glass-panel w-20 flex flex-col items-center py-6 gap-4 z-40 relative flex-shrink-0 ${isRight ? 'border-l' : 'border-r'} border-white/5`}>
-        <div className="mb-4 flex-shrink-0">
+      <nav className={`glass-panel w-20 flex flex-col items-center py-6 gap-4 z-40 relative shrink-0 ${isRight ? 'border-l' : 'border-r'} border-white/5`}>
+        <div className="mb-4 shrink-0">
           <div className="w-12 h-12 rounded-lg flex items-center justify-center overflow-hidden">
             <img src={uiIcon('IconKieda.png')} alt="" className="w-full h-full object-contain" />
           </div>
@@ -166,18 +166,18 @@ function SidebarContent() {
               const isActive = activeTab === item.id
               return (
                 <div key={item.id} className="relative">
-                  <Tooltip content={t(`nav.${item.id}`)}>
+                  <Tooltip content={t(`nav.${item.id}`)} position={isRight ? 'left' : 'right'}>
                     <button
                       data-nav={item.id}
                       onClick={() => setActiveTab(item.id)}
-                      className={`w-12 h-12 flex items-center justify-center rounded-lg transition-all duration-200 flex-shrink-0 ${
+                      className={`w-12 h-12 flex items-center justify-center rounded-lg transition-all duration-200 shrink-0 ${
                         isActive
                           ? 'bg-kronos-accent/10 text-kronos-accent shadow-[0_0_15px_rgba(85,144,171,0.2)]'
                           : 'text-kronos-dim hover:bg-white/5 hover:text-white'
                       }`}
                     >
                       <div
-                        className="w-7 h-7 flex-shrink-0 transition-colors duration-200"
+                        className="w-7 h-7 shrink-0 transition-colors duration-200"
                         style={{
                           backgroundColor: isActive ? '#5590ab' : 'currentColor',
                           maskImage: `url(${uiIcon(item.icon)})`,
@@ -198,7 +198,7 @@ function SidebarContent() {
             })}
           </div>
         </div>
-        <div className="mt-auto flex-shrink-0 flex flex-col items-center gap-3 pt-4 border-t border-white/5 w-full">
+        <div className="mt-auto shrink-0 flex flex-col items-center gap-3 pt-4 border-t border-white/5 w-full">
           {/* Quick width preset selector */}
           <div className="flex flex-col items-center gap-1.5 w-full px-2">
             <div className="grid grid-cols-2 gap-1 w-full max-w-[56px]">
@@ -208,7 +208,7 @@ function SidebarContent() {
                 { label: 'L', width: 640 },
                 { label: 'XL', width: 800 },
               ].map((preset) => (
-                <Tooltip key={preset.label} content={`${preset.label}: ${preset.width}px (${t('sidebar_overlay.click_to_set')})`}>
+                <Tooltip key={preset.label} content={`${preset.label}: ${preset.width}px (${t('sidebar_overlay.click_to_set')})`} position={isRight ? 'left' : 'right'}>
                   <button
                     onClick={() => handleSetWidth(preset.width)}
                     className={`h-5 text-[9px] font-bold rounded font-mono transition-all flex items-center justify-center border ${
@@ -233,7 +233,7 @@ function SidebarContent() {
               : monitorResult === 'error' ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]'
               : 'bg-gray-600'
           }`}>
-            <div className={`absolute top-1/2 -translate-y-1/2 px-3 py-2 glass-panel rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-[9999] shadow-2xl bg-kronos-bg border border-white/10 font-black uppercase text-[10px] tracking-widest text-kronos-accent ${isRight ? 'right-full mr-3' : 'left-full ml-3'}`}>
+            <div className={`absolute top-1/2 -translate-y-1/2 px-3 py-2 glass-panel rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-9999 shadow-2xl bg-kronos-bg border border-white/10 font-black uppercase text-[10px] tracking-widest text-kronos-accent ${isRight ? 'right-full mr-3' : 'left-full ml-3'}`}>
               {monitorResult === 'success' ? t('sync.success') : monitorResult === 'cached' ? t('sync.cached') : monitorResult === 'error' ? t('sync.error') : t('sync.offline')}
             </div>
           </div>
@@ -243,7 +243,7 @@ function SidebarContent() {
               : scannerStatus === 'stale_offset' ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]'
               : 'bg-gray-700'
           }`}>
-            <div className={`absolute top-1/2 -translate-y-1/2 px-3 py-2 glass-panel rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-[9999] shadow-2xl bg-kronos-bg border border-white/10 font-black uppercase text-[10px] tracking-widest text-kronos-accent ${isRight ? 'right-full mr-3' : 'left-full ml-3'}`}>
+            <div className={`absolute top-1/2 -translate-y-1/2 px-3 py-2 glass-panel rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-9999 shadow-2xl bg-kronos-bg border border-white/10 font-black uppercase text-[10px] tracking-widest text-kronos-accent ${isRight ? 'right-full mr-3' : 'left-full ml-3'}`}>
               {scannerStatus === 'active' ? t('scanner.active')
                 : scannerStatus === 'waiting' ? t('scanner.waiting')
                 : scannerStatus === 'stale_offset' ? t('scanner.stale')

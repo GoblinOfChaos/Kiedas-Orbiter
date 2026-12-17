@@ -15,6 +15,7 @@
  * - Real-time auto-saving (or manual save depending on config).
  * - Click-to-rename filenames.
  */
+import '../lib/prismGlobal';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useUi } from '../contexts/UiContext'
 import { FileText, Plus, X, FolderOpen } from 'lucide-react';
@@ -66,7 +67,7 @@ function EditableTitle({ filename, onRename }) {
           if (e.key === 'Enter') commit();
           if (e.key === 'Escape') {setEditing(false);setVal(filename.replace('.md', ''));}
         }}
-        className="text-lg font-semibold bg-transparent border-b border-kronos-accent/50 outline-none text-kronos-text w-48 pb-0.5" />);
+        className="text-lg font-semibold bg-transparent border-b border-kronos-accent/50 outline-hidden text-kronos-text w-48 pb-0.5" />);
 
 
   }
@@ -446,7 +447,7 @@ export default function Notes() {
       `}</style>
 
       {fileToDelete &&
-      <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+      <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs">
           <Card className="max-w-md w-full p-6 text-center border-red-500/20 shadow-2xl">
             <h2 className="text-xl font-bold mb-2">{t('notes.delete_note_title')}</h2>
             <p className="text-kronos-dim mb-6">{t('notes.delete')}<span className="text-kronos-text font-bold">{fileToDelete}</span>?</p>
@@ -473,7 +474,7 @@ export default function Notes() {
                     if (e.key === 'Escape') setRenamingTab(null);
                   }}
                   onBlur={() => setRenamingTab(null)}
-                  className="bg-transparent text-sm text-kronos-text outline-none w-24" />
+                  className="bg-transparent text-sm text-kronos-text outline-hidden w-24" />
                   
                 </div>);
 

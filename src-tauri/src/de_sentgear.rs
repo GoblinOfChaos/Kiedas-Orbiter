@@ -7,40 +7,6 @@ const INDEX_URL: &str = "https://origin.warframe.com/PublicExport/index_en.txt.l
 const MANIFEST_BASE: &str = "https://content.warframe.com/PublicExport/Manifest";
 const SENTINEL_MINIMUM: usize = 30;
 const GEAR_MINIMUM: usize = 100;
-const SENTINEL_FIELDS: &[&str] = &[
-    "uniqueName",
-    "name",
-    "description",
-    "health",
-    "shield",
-    "armor",
-    "stamina",
-    "power",
-    "codexSecret",
-    "excludeFromCodex",
-    "productCategory",
-    "exalted",
-];
-const GEAR_FIELDS: &[&str] = &[
-    "uniqueName",
-    "name",
-    "description",
-    "parentName",
-    "codexSecret",
-];
-const SENTINEL_MERGE_FIELDS: &[&str] = &[
-    "health",
-    "shield",
-    "armor",
-    "stamina",
-    "power",
-    "codexSecret",
-    "excludeFromCodex",
-    "productCategory",
-    "exalted",
-];
-const GEAR_MERGE_FIELDS: &[&str] = &["parentName", "codexSecret"];
-
 #[derive(Debug, Default)]
 pub struct MergeSummary {
     pub sentinels_changed: usize,
@@ -84,27 +50,6 @@ fn records(value: &Value, category: &str) -> BTreeMap<String, Map<String, Value>
         .unwrap_or_default()
 }
 
-fn adapted(
-    raw: &BTreeMap<String, Map<String, Value>>,
-    fields: &[&str],
-) -> BTreeMap<String, Map<String, Value>> {
-    raw.iter()
-        .map(|(key, record)| {
-            (
-                key.clone(),
-                fields
-                    .iter()
-                    .filter_map(|field| {
-                        record
-                            .get(*field)
-                            .map(|value| ((*field).to_owned(), normalize_numbers(value)))
-                    })
-                    .collect(),
-            )
-        })
-        .collect()
-}
-
 fn rounded_number(value: &Value) -> Value {
     value
         .as_f64()
@@ -141,7 +86,7 @@ fn ordered(record: Map<String, Value>) -> Map<String, Value> {
 fn merge_map(
     mirror: &BTreeMap<String, Map<String, Value>>,
     de: &BTreeMap<String, Map<String, Value>>,
-    fields: &[&str],
+    is_gear: bool,
 ) -> (Value, usize, usize, usize) {
     let keys = mirror
         .keys()
@@ -155,7 +100,8 @@ fn merge_map(
     for key in keys {
         match (mirror.get(&key), de.get(&key)) {
             (None, Some(record)) => {
-                output.insert(key, Value::Object(ordered(record.clone())));
+                let normalized = record.iter().map(|(field, value)| (field.clone(), normalize_numbers(value))).collect();
+                output.insert(key, Value::Object(ordered(normalized)));
                 added += 1;
             }
             (Some(record), None) => {
@@ -165,14 +111,16 @@ fn merge_map(
             (Some(mirror_record), Some(de_record)) => {
                 let mut result = mirror_record.clone();
                 let mut did_change = false;
-                for field in fields {
-                    if let Some(value) = de_record.get(*field) {
-                        let value = normalize_numbers(value);
-                        if result.get(*field).map(normalize_numbers).as_ref() != Some(&value) {
-                            did_change = true;
-                        }
-                        result.insert((*field).into(), value);
+                for (field, value) in de_record {
+                    // Owned gear descriptions are read as dictionary keys.
+                    if field == "uniqueName" || (is_gear && field == "description") {
+                        continue;
                     }
+                    let value = normalize_numbers(value);
+                    if result.get(field).map(normalize_numbers).as_ref() != Some(&value) {
+                        did_change = true;
+                    }
+                    result.insert(field.clone(), value);
                 }
                 if did_change {
                     changed += 1;
@@ -215,7 +163,7 @@ pub async fn refresh_de_sentgear(
             index.status()
         ));
     }
-    let text = crate::decompress_lzma(&index.bytes().await.map_err(|e| e.to_string())?)?;
+    let text = crate::read_index_text(index, "DE Sentinels/Gear index").await?;
     let sentinel_line = text
         .lines()
         .map(str::trim)
@@ -258,7 +206,7 @@ pub async fn refresh_de_sentgear(
         if sentinel_records.len() >= SENTINEL_MINIMUM && sentinel_records.len() * 100 >= count(&sentinel_mirror, "ExportSentinels") * 80 {
             validated = true;
             crate::write_export_json_atomic(&export_dir.join("de/ExportSentinels_en.json"), &sentinel_de)?;
-            let (merged, changed, added, mirror_only) = merge_map(&records(&sentinel_mirror, "ExportSentinels"), &adapted(&sentinel_records, SENTINEL_FIELDS), SENTINEL_MERGE_FIELDS);
+            let (merged, changed, added, mirror_only) = merge_map(&records(&sentinel_mirror, "ExportSentinels"), &sentinel_records, false);
             crate::write_export_json_atomic(&sentinel_path, &merged)?;
             summary.sentinels_changed = changed; summary.sentinels_added = added; summary.sentinels_mirror_only = mirror_only;
         }
@@ -269,7 +217,7 @@ pub async fn refresh_de_sentgear(
         if gear_records.len() >= GEAR_MINIMUM && gear_records.len() * 100 >= count(&gear_mirror, "ExportGear") * 80 {
             validated = true;
             crate::write_export_json_atomic(&export_dir.join("de/ExportGear_en.json"), &gear_de)?;
-            let (merged, changed, added, mirror_only) = merge_map(&records(&gear_mirror, "ExportGear"), &adapted(&gear_records, GEAR_FIELDS), GEAR_MERGE_FIELDS);
+            let (merged, changed, added, mirror_only) = merge_map(&records(&gear_mirror, "ExportGear"), &gear_records, true);
             crate::write_export_json_atomic(&gear_path, &merged)?;
             summary.gear_changed = changed; summary.gear_added = added; summary.gear_mirror_only = mirror_only;
         }
@@ -278,4 +226,25 @@ pub async fn refresh_de_sentgear(
         return Err("DE Sentinels and Gear refresh both failed validation or download".into());
     }
     Ok(summary)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn official_fields_win_and_gear_description_keeps_its_key() {
+        let mirror = records(&json!({"/shared": {"name": "/old", "description": "/description", "extra": true}, "/mirror": {}}), "ExportGear");
+        let official = records(&json!({"ExportGear": [{"uniqueName": "/shared", "name": "Official", "description": "Text", "newField": [1, 2]}, {"uniqueName": "/official", "name": "New"}]}), "ExportGear");
+        let (gear, changed, added, mirror_only) = merge_map(&mirror, &official, true);
+        assert_eq!(gear["/shared"]["name"], "Official");
+        assert_eq!(gear["/shared"]["description"], "/description");
+        assert_eq!(gear["/shared"]["extra"], true);
+        assert_eq!(gear["/shared"]["newField"][1], 2);
+        assert!(gear["/shared"].get("uniqueName").is_none());
+        assert_eq!((changed, added, mirror_only), (1, 1, 1));
+        let (sentinel, _, _, _) = merge_map(&mirror, &official, false);
+        assert_eq!(sentinel["/shared"]["description"], "Text");
+    }
 }

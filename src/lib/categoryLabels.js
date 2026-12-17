@@ -20,6 +20,7 @@ export const CATEGORY_DISPLAY_LABELS = {
   Arcanes: 'Arcane', components: 'Component', intrinsics: 'Intrinsic',
   peely_pix: 'Peely Pix', prime_parts: 'Prime Part', parts: 'Part', relics: 'Relic',
   resources: 'Resource', rivens: 'Riven Mod', songItems: 'Song',
+  railjack: 'Railjack',
 }
 
 const CATEGORY_I18N_KEYS = {

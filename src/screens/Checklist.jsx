@@ -318,7 +318,7 @@ const TaskCard = ({ task, completed, hidden, onToggle, onHide, timeLeft, nextRes
         <span className={`text-[14px] ${completed ? 'line-through text-kronos-dim' : ''}`}>
           {(task.labelKey && t(task.labelKey) !== task.labelKey) ? t(task.labelKey) : task.label}
         </span>
-        <span className="text-[10px] px-1.5 py-0.5 rounded text-kronos-accent flex-shrink-0" style={{ backgroundColor: 'rgba(var(--color-accent-rgb), 0.2)' }}>
+        <span className="text-[10px] px-1.5 py-0.5 rounded text-kronos-accent shrink-0" style={{ backgroundColor: 'rgba(var(--color-accent-rgb), 0.2)' }}>
           {resetLabels[task.reset]}
         </span>
       </div>
@@ -373,14 +373,14 @@ const ColorFilters = ({ config }) => {
 
 const TintedIcon = ({ src, size = 'w-8 h-8', accent }) => {
   if (accent?.startsWith?.('var')) {
-    return <img src={src} alt="" className={`${size} object-contain flex-shrink-0`} style={{ filter: 'brightness(0) invert(1)' }} />;
+    return <img src={src} alt="" className={`${size} object-contain shrink-0`} style={{ filter: 'brightness(0) invert(1)' }} />;
   }
   const filterId = accent ? `url(#cf-${accent.slice(1)})` : undefined;
   return (
     <img
       src={src}
       alt=""
-      className={`${size} object-contain flex-shrink-0`}
+      className={`${size} object-contain shrink-0`}
       style={{ filter: filterId }} />);
 
 
@@ -411,7 +411,7 @@ const StandingCard = ({ standing, affiliation, earnedStanding, rankCap, dailyCap
 
   return (
     <div
-      className="rounded-lg relative transition-all duration-200 flex min-w-[280px]"
+      className="rounded-lg relative transition-all duration-200 flex min-w-0 sm:min-w-[280px]"
       style={{
         backgroundColor: hoverBg || config.bg,
         border: `2px solid ${config.accent}44`,
@@ -429,10 +429,10 @@ const StandingCard = ({ standing, affiliation, earnedStanding, rankCap, dailyCap
       {/* Icon column -- full card height, tinted with accent */}
       {iconSrc &&
       <div
-        className="w-24 flex-shrink-0 flex items-center justify-center p-2"
+        className="w-16 sm:w-24 shrink-0 flex items-center justify-center p-1.5 sm:p-2"
         style={{ backgroundColor: config.accent + '22', borderRight: `2px solid ${config.accent}44` }}>
         
-          <TintedIcon src={iconSrc} accent={config.accent} size="w-20 h-20" />
+          <TintedIcon src={iconSrc} accent={config.accent} size="w-12 h-12 sm:w-20 sm:h-20" />
         </div>
       }
 
@@ -444,7 +444,7 @@ const StandingCard = ({ standing, affiliation, earnedStanding, rankCap, dailyCap
             {standingDisplayLabel(standing, t)}{isPledged ? ' ★' : ''}
           </span>
           {rank !== 0 &&
-          <span className="text-[11px] flex-shrink-0 font-mono font-bold" style={{ color: config.accent, opacity: 0.6 }}>{t('ui.comp.rank')}
+          <span className="text-[11px] shrink-0 font-mono font-bold" style={{ color: config.accent, opacity: 0.6 }}>{t('ui.comp.rank')}
             {rank}
             </span>
           }
@@ -476,7 +476,7 @@ const StandingCard = ({ standing, affiliation, earnedStanding, rankCap, dailyCap
         <div className="absolute bottom-2 right-2 z-50">
             <div className="group relative">
               <span className="text-base cursor-help">ⓘ</span>
-              <div className="absolute right-0 bottom-full mb-2 w-72 p-4 rounded-lg bg-kronos-panel border border-white/20 text-sm text-kronos-dim opacity-0 group-hover:opacity-100 transition-opacity shadow-xl z-[100] pointer-events-none">{t('checklist.standing_warning')}
+              <div className="absolute right-0 bottom-full mb-2 w-72 p-4 rounded-lg bg-kronos-panel border border-white/20 text-sm text-kronos-dim opacity-0 group-hover:opacity-100 transition-opacity shadow-xl z-100 pointer-events-none">{t('checklist.standing_warning')}
 
             </div>
             </div>
@@ -917,7 +917,7 @@ export default function Checklist() {
         {/* Focus Section - Full Width */}
         {hasInventory &&
         <div className="mb-6">
-            <div className="rounded-lg p-3 border flex items-center justify-between mb-3" style={{ backgroundColor: 'rgba(var(--color-accent-rgb), 0.1)', borderColor: 'rgba(var(--color-accent-rgb), 0.3)' }}>
+            <div className="rounded-lg p-3 border flex flex-wrap items-center justify-between gap-2 mb-3" style={{ backgroundColor: 'rgba(var(--color-accent-rgb), 0.1)', borderColor: 'rgba(var(--color-accent-rgb), 0.3)' }}>
               <div className="flex items-center gap-3">
                 {(() => {
                 const config = SYNDICATE_CONFIG['focus'] || { accent: '#a0a0a0', iconKey: 'focus' };
@@ -930,7 +930,7 @@ export default function Checklist() {
               </div>
               <span className="text-[18px] font-mono text-kronos-accent">{formatNumber(dailyFocus, locale)} {t('checklist.left')}</span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
               {standings.filter((s) => s.focusKey).map((standing) => {
               const { earned } = getStandingData(standing);
               const config = SYNDICATE_CONFIG[standing.color] || { accent: '#a0a0a0' };
@@ -938,7 +938,7 @@ export default function Checklist() {
               return (
                 <div key={standing.id} className="rounded-lg border overflow-hidden flex" style={{ backgroundColor: 'rgba(var(--color-accent-rgb), 0.1)', borderColor: 'rgba(var(--color-accent-rgb), 0.2)' }}>
                     {iconUrl &&
-                  <div className="w-14 flex-shrink-0 flex items-center justify-center p-1.5" style={{ borderRight: '1px solid rgba(var(--color-accent-rgb), 0.15)' }}>
+                  <div className="w-14 shrink-0 flex items-center justify-center p-1.5" style={{ borderRight: '1px solid rgba(var(--color-accent-rgb), 0.15)' }}>
                         <TintedIcon src={iconUrl} accent={config.accent} size="w-10 h-10" />
                       </div>
                   }
@@ -958,13 +958,13 @@ export default function Checklist() {
         {/* Standings Section */}
         {hasInventory &&
         <div className="mb-6">
-            <div className="rounded-lg p-3 border flex items-center justify-between mb-3" style={{ backgroundColor: 'rgba(var(--color-accent-rgb), 0.1)', borderColor: 'rgba(var(--color-accent-rgb), 0.3)' }}>
+            <div className="rounded-lg p-3 border flex flex-wrap items-center justify-between gap-2 mb-3" style={{ backgroundColor: 'rgba(var(--color-accent-rgb), 0.1)', borderColor: 'rgba(var(--color-accent-rgb), 0.3)' }}>
               <div className="flex items-center gap-3">
                 {uiPath && <TintedIcon src={convertFileSrc(`${uiPath}/Syndicates.png`)} accent="var(--color-accent)" size="w-6 h-6" />}
                 <span className="text-[18px] font-semibold text-kronos-text">{t('checklist.standings')}</span>
               </div>
             </div>
-            <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+            <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))' }}>
               {standings.filter((s) => !s.id.startsWith('focus') && !s.focusKey).map((standing) => {
               const { earned, cap, daily } = getStandingData(standing);
               const affiliation = getAffiliation(standing.tag);
@@ -994,9 +994,9 @@ export default function Checklist() {
 
         {/* Tasks Section - Single Grid */}
         <div className="mb-6">
-          <div className="rounded-lg p-3 border flex items-center justify-between mb-3" style={{ backgroundColor: 'rgba(var(--color-accent-rgb), 0.1)', borderColor: 'rgba(var(--color-accent-rgb), 0.3)' }}>
+          <div className="rounded-lg p-3 border flex flex-wrap items-center justify-between gap-2 mb-3" style={{ backgroundColor: 'rgba(var(--color-accent-rgb), 0.1)', borderColor: 'rgba(var(--color-accent-rgb), 0.3)' }}>
             <div className="flex items-center gap-3">
-              {uiPath && <img src={convertFileSrc(`${uiPath}/RetroChallenge.png`)} alt="" className="w-6 h-6 object-contain flex-shrink-0" />}
+              {uiPath && <img src={convertFileSrc(`${uiPath}/RetroChallenge.png`)} alt="" className="w-6 h-6 object-contain shrink-0" />}
               <span className="text-[14px] font-semibold text-kronos-text">{t('checklist.tasks')}</span>
             </div>
             <div className="flex items-center gap-3">
@@ -1022,7 +1022,7 @@ export default function Checklist() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
             {visibleTasks.map((task) =>
             <TaskCard
               key={task.id}

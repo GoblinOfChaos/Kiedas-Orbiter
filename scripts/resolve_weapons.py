@@ -4,12 +4,12 @@ from vendor_format import format_cost
 for Blueprints/data's 'Blueprints' table (not 'Suits') and PrimePart typing."""
 import json
 
-blueprints = json.load(open("wiki_module_json/Module_Blueprints_data.json"))["Blueprints"]
-drop_index = json.load(open("wiki_module_json/drop_reverse_index.json"))
-prime_data = json.load(open("wiki_module_json/Module_Void_data.json"))["PrimeData"]
-research = json.load(open("wiki_module_json/Module_Research_data.json"))["Research"]
-vendors = json.load(open("wiki_module_json/Module_Vendors_data.json"))["Vendors"]
-baro = json.load(open("wiki_module_json/Module_Baro_data.json"))["Items"]
+blueprints = json.load(open("wiki_xml_export/module-json/Module_Blueprints_data.json"))["Blueprints"]
+drop_index = json.load(open("wiki_xml_export/game-data/drop_reverse_index.json"))
+prime_data = json.load(open("wiki_xml_export/module-json/Module_Void_data.json"))["PrimeData"]
+research = json.load(open("wiki_xml_export/module-json/Module_Research_data.json"))["Research"]
+vendors = json.load(open("wiki_xml_export/module-json/Module_Vendors_data.json"))["Vendors"]
+baro = json.load(open("wiki_xml_export/module-json/Module_Baro_data.json"))["Items"]
 
 vendor_item_index = {}
 for vname, v in vendors.items():
@@ -58,7 +58,7 @@ def baro_text(name):
 
 all_weapons = {}
 for cat in ["primary", "secondary", "melee", "archwing", "railjack", "companion", "modular", "misc"]:
-    d = json.load(open(f"wiki_module_json/Module_Weapons_data_{cat}.json"))
+    d = json.load(open(f"wiki_xml_export/module-json/Module_Weapons_data_{cat}.json"))
     for name, entry in d.items():
         if isinstance(entry, dict) and "Description" in entry or (isinstance(entry, dict) and "InternalName" in entry):
             all_weapons[name] = entry

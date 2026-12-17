@@ -62,12 +62,30 @@ async function fetchItemMap() {
   return map;
 }
 
-function buildPriceMap(historyData, itemMap) {
+const PRICE_SOURCE_LABEL = '24-hour median';
+const RANKS_KEY_SUFFIX = '\0ranks';
+
+export function buildPriceMap(historyData, itemMap) {
   const priceMap = new Map();
   for (const [itemName, entries] of Object.entries(historyData)) {
-    const sellEntry = entries.find(e => e.order_type === 'sell');
-    if (sellEntry && sellEntry.median != null) {
-      priceMap.set(itemName, sellEntry.median);
+    const sellEntries = entries.filter(e => e.order_type === 'sell' && e.median != null);
+    if (sellEntries.length === 0) continue;
+
+    const rankedEntries = sellEntries.filter(e => e.mod_rank != null);
+    if (rankedEntries.length === 0) {
+      priceMap.set(itemName, sellEntries[0].median);
+    } else {
+      const byRank = {};
+      for (const e of rankedEntries) {
+        const key = String(e.mod_rank);
+        if (byRank[key] == null) byRank[key] = e.median;
+      }
+      const unranked = byRank['0'] ?? null;
+      const maxRankNum = Math.max(...rankedEntries.map(e => e.mod_rank));
+      const maxRank = maxRankNum > 0 ? (byRank[String(maxRankNum)] ?? null) : (sellEntries[0].median ?? null);
+      const defaultPrice = maxRank ?? unranked ?? sellEntries[0].median;
+      priceMap.set(itemName, defaultPrice);
+      priceMap.set(`${itemName}${RANKS_KEY_SUFFIX}`, { unranked, maxRank, maxRankNum, byRank });
     }
   }
   if (itemMap) {
@@ -75,6 +93,10 @@ function buildPriceMap(historyData, itemMap) {
       const price = priceMap.get(info.name);
       if (price != null && price > 0) {
         priceMap.set(gameRef, price);
+      }
+      const rankInfo = priceMap.get(`${info.name}${RANKS_KEY_SUFFIX}`);
+      if (rankInfo) {
+        priceMap.set(`${gameRef}${RANKS_KEY_SUFFIX}`, rankInfo);
       }
     }
   }
@@ -133,8 +155,8 @@ async function _doEnsurePriceMap() {
 // mod's market price), so skip it for exactly these confirmed pairs.
 const AMBIGUOUS_PRICE_NAMES = new Set(['Crash Course', 'Twitch']);
 
-function lookupPriceInMap(priceMap, uniqueName, name) {
-  if (!priceMap) return 0;
+export function lookupPriceDetailsInMap(priceMap, uniqueName, name, rank = null) {
+  if (!priceMap) return { price: 0, rankLabel: null, source: PRICE_SOURCE_LABEL };
   const un = uniqueName || "";
   const n = AMBIGUOUS_PRICE_NAMES.has(name) ? "" : (name || "");
   const candidates = [
@@ -150,11 +172,39 @@ function lookupPriceInMap(priceMap, uniqueName, name) {
   ];
   for (const c of candidates) {
     if (c) {
-      const p = priceMap.get(c);
-      if (p != null && p > 0) return p;
+      const defaultPrice = priceMap.get(c);
+      if (defaultPrice != null && defaultPrice > 0) {
+        const rankInfo = priceMap.get(`${c}${RANKS_KEY_SUFFIX}`);
+        if (!rankInfo) {
+          return { price: defaultPrice, rankLabel: null, source: PRICE_SOURCE_LABEL };
+        }
+        if (rank == null) {
+          const price = rankInfo.maxRank ?? defaultPrice;
+          return { price, rankLabel: 'max rank', source: PRICE_SOURCE_LABEL };
+        }
+        if (rank === 0) {
+          if (rankInfo.unranked != null) {
+            return { price: rankInfo.unranked, rankLabel: 'unranked', source: PRICE_SOURCE_LABEL };
+          }
+          return { price: rankInfo.maxRank ?? defaultPrice, rankLabel: 'max rank', source: PRICE_SOURCE_LABEL };
+        }
+        const exact = rankInfo.byRank?.[String(rank)];
+        if (exact != null) {
+          const isMax = rankInfo.maxRankNum != null && rank >= rankInfo.maxRankNum;
+          return { price: exact, rankLabel: isMax ? 'max rank' : `rank ${rank}`, source: PRICE_SOURCE_LABEL };
+        }
+        if (rankInfo.maxRankNum != null && rank < rankInfo.maxRankNum && rankInfo.unranked != null) {
+          return { price: rankInfo.unranked, rankLabel: 'unranked', source: PRICE_SOURCE_LABEL };
+        }
+        return { price: rankInfo.maxRank ?? defaultPrice, rankLabel: 'max rank', source: PRICE_SOURCE_LABEL };
+      }
     }
   }
-  return 0;
+  return { price: 0, rankLabel: null, source: PRICE_SOURCE_LABEL };
+}
+
+export function lookupPriceInMap(priceMap, uniqueName, name, rank = null) {
+  return lookupPriceDetailsInMap(priceMap, uniqueName, name, rank).price;
 }
 
 export async function getPricesBatch(items, onProgress) {
@@ -168,8 +218,15 @@ export async function getPricesBatch(items, onProgress) {
       results[item.uniqueName] = 0;
       continue;
     }
-    const price = lookupPriceInMap(priceMap, item.uniqueName, item.name);
-    results[item.uniqueName] = price;
+    const details = lookupPriceDetailsInMap(priceMap, item.uniqueName, item.name, item.rank ?? null);
+    if (results[item.uniqueName] == null) {
+      results[item.uniqueName] = details.price;
+      if (details.rankLabel) results[`${item.uniqueName}::label`] = details.rankLabel;
+    }
+    if (item.rank != null) {
+      results[`${item.uniqueName}::r${item.rank}`] = details.price;
+      if (details.rankLabel) results[`${item.uniqueName}::r${item.rank}::label`] = details.rankLabel;
+    }
     if (onProgress) onProgress({ current: ++done, total, label: item.name });
     // lookupPriceInMap is a synchronous in-memory lookup, so with no yield
     // point this loop runs hundreds of items within a single JS tick - every
@@ -183,7 +240,12 @@ export async function getPricesBatch(items, onProgress) {
   return { results, hadNetworkActivity: done > 0 };
 }
 
-export async function getPrice(uniqueName, itemName, _ducatValue = 0) {
+export async function getPriceDetails(uniqueName, itemName, rank = null) {
   const priceMap = await ensurePriceMap();
-  return lookupPriceInMap(priceMap, uniqueName, itemName);
+  return lookupPriceDetailsInMap(priceMap, uniqueName, itemName, rank);
+}
+
+export async function getPrice(uniqueName, itemName, _ducatValue = 0, rank = null) {
+  const priceMap = await ensurePriceMap();
+  return lookupPriceInMap(priceMap, uniqueName, itemName, rank);
 }

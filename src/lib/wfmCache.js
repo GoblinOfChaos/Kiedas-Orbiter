@@ -159,6 +159,7 @@ function saveCacheEntry(wfmItemId, entry) {
   localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
 }
 
+// Computes the average of 5 cheapest live offers (kept as medianPrice export/helper name).
 function medianPrice(sells) {
   sells.sort((a, b) => a.platinum - b.platinum);
   const count = Math.min(5, sells.length);

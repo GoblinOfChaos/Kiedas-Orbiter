@@ -4,12 +4,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
-const outDir = path.join(repo, 'scripts/wiki-audit/out')
+const defaultDir = 'scripts/wiki-audit/out'
+const auditDir = process.env.AUDIT_DIR || defaultDir
+const outDir = process.env.OUT_DIR || defaultDir
 const dataDir = process.env.PREVIEW_DATA_DIR || path.join(process.env.HOME, '.local/share/kiedas-orbiter-preview/data')
 const exportDir = path.join(dataDir, 'export')
-const audit = JSON.parse(fs.readFileSync(path.join(outDir, 'audit-report.json'), 'utf8'))
-const appRoutes = JSON.parse(fs.readFileSync(path.join(outDir, 'app-routes.json'), 'utf8'))
-const pages = new Map(fs.readFileSync('/home/jedwards/kiedas-orbiter/wiki_store/pages.jsonl', 'utf8').split(/\r?\n/).filter(Boolean).map((line) => {
+const audit = JSON.parse(fs.readFileSync(path.join(repo, auditDir, 'audit-report.json'), 'utf8'))
+const appRoutes = JSON.parse(fs.readFileSync(path.join(repo, auditDir, 'app-routes.json'), 'utf8'))
+const pages = new Map(fs.readFileSync(path.join(process.env.WIKI_STORE_DIR || '/home/jedwards/kiedas-orbiter/wiki_store', 'pages.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean).map((line) => {
   const page = JSON.parse(line)
   return [page.title, page]
 }))
@@ -120,12 +122,90 @@ function dropRows(name) {
 
 function routeClass(text) {
   const value = lower(text)
+  if (/nightwave|cred offering/.test(value)) return 'vendor'
   if (/\bmarket\b|platinum/.test(value)) return 'market'
+  if (/thermia/.test(value)) return 'drop'
   if (/invasion|bount(?:y|ies)|mission|drop|rotation|cache|isolation vault|fishing|min(?:e|ed)|deepmines|caves|cetus|orb vallis|zariman/.test(value)) return 'drop'
-  if (/baro|vendor|chipper|garrison|ticker|syndicate|offering|nightwave|necraloid|father|cavalero|aspirant/.test(value)) return 'vendor'
+  if (/baro|vendor|chipper|garrison|ticker|syndicate|offering|nightwave|necraloid|father|cavalero|aspirant|simaris/.test(value)) return 'vendor'
   if (/event|operation|sortie|tactical alert|survival weekend/.test(value)) return 'event'
   if (/quest|completion/.test(value)) return 'quest'
   return 'other'
+}
+
+// TASK-166 result: the "set comparison" noise rule hid 26 pairs that helpers judged as real missing
+// routes (Enkaus parts, now fixed, plus the items below, still open). These items are never hidden.
+// The other 369 hidden pairs were judged fine by all three helpers. Market rows are never dropped.
+const KEEP_VISIBLE = new Set(['Opticor Vandal', 'Heat Dagger', 'Glaive', 'Hespar', 'Snipetron', 'Aya', 'Forma', 'Quartakk', 'Stubba',
+  'Karak Wraith Barrel', 'Karak Wraith Receiver', 'Karak Wraith Stock', 'Latron Wraith Barrel', 'Latron Wraith Receiver', 'Latron Wraith Stock'])
+// TASK-149: wiki sentences that describe past event history (old event rewards,
+// concluded event vendors) are not statements about the current route, so the
+// checker must not compare them against the app's current-route row.
+const HISTORICAL_TEXT_RE = /\b(?:operation\s*:|during\s+the\s+event|event's\s+conclusion|first\s+introduced|used\s+to|no\s+longer|previously|originally|was\s+(?:a|the|awarded|available|added|removed|given|sold|purchasable)|is\s+now\s+available)\b/i
+
+const SAME_PLACE_RULES = [
+  {
+    match: (a, w) => /\baspirant zorba\b/i.test(a) && /\baspirant zorba\b/i.test(w),
+    reason: 'Same vendor named on both sides (Aspirant Zorba at any Relay), only worded differently.',
+  },
+  {
+    match: (a, w) => /\bghoul purge\b/i.test(a) && /\bghoul purge\b/i.test(w),
+    reason: 'Same place named on both sides (special Ghoul Purge bounties), only worded differently.',
+  },
+  {
+    match: (a, w) => /\bisolation vault\b/i.test(a) && /\bisolation vault\b/i.test(w),
+    reason: 'Same place named on both sides (Isolation Vault bounties), only worded differently.',
+  },
+  {
+    match: (a, w) => /\bsteel path cetus bounties\b/i.test(a) && /\bsteel path cetus bounties\b/i.test(w),
+    reason: 'Same place named on both sides (Steel Path Cetus Bounties), only worded differently.',
+  },
+  {
+    match: (a, w) => /\bdeepmines\b/i.test(a) && /\bdeepmines\b/i.test(w),
+    reason: 'Same place named on both sides (Deepmines Caves in all bounties), only worded differently.',
+  },
+  {
+    match: (a, w) => /\brecasters?\b/i.test(a) && /\brecasters?\b/i.test(w),
+    reason: 'Same source named on both sides (dismantling Recaster Servofish in Fortuna), only worded differently.',
+  },
+  {
+    match: (a, w) => /\bnarmer bounties\b/i.test(a) && /\bnarmer bounties\b/i.test(w),
+    reason: 'Same place named on both sides (Narmer Bounties after The New War), only worded differently.',
+  },
+  {
+    match: (a, w) => /\bbounties\b/i.test(a) && /\bvoid\b/i.test(a) && /\brelic packs?\b/i.test(a)
+      && /\bbounties\b/i.test(w) && /\bvoid\b/i.test(w) && /\brelic packs?\b/i.test(w),
+    reason: 'Same sources named on both sides (Bounties, missions in the Void, and Relic Packs), only worded differently.',
+  },
+]
+
+function noiseReason(appText, wikiText, appKind) {
+  if (/nightwave|cred offering/i.test(wikiText) || /nightwave|cred offering/i.test(appText)) {
+    return 'Nightwave Cred Offerings wording: these are vendor (Nora Night) offerings, wrongly treated as a drop/event route.'
+  }
+  if (/thermia/i.test(wikiText) || /thermia/i.test(appText)) {
+    return 'Thermia Fractures recurring-event milestone wording, not a current-route conflict.'
+  }
+  if (HISTORICAL_TEXT_RE.test(wikiText)) {
+    return 'Wiki sentence describes past event history or a concluded event vendor, compared against the current route.'
+  }
+  if (/simaris/i.test(wikiText) || /simaris/i.test(appText)) {
+    return 'Cephalon Simaris Sanctuary-offering wording: Simaris rows are not directly comparable to DE vendor manifests.'
+  }
+  if (appKind !== 'market') {
+    if (/\bformerly\b/i.test(wikiText)) {
+      return 'Wiki sentence describes past Sortie-season history, compared against the current route.'
+    }
+    if (/\boperation\b\s*:/i.test(wikiText)) {
+      return 'Wiki sentence describes a past Operation event or concluded event vendor, compared against the current route.'
+    }
+    if ((/\bdog days\b/i.test(appText) && /\bdog days\b/i.test(wikiText)) || /\btactical alert\b/i.test(wikiText)) {
+      return 'Both sides describe the same recurring seasonal event (Dog Days Tactical Alert), not a current-route conflict.'
+    }
+    for (const rule of SAME_PLACE_RULES) {
+      if (rule.match(appText, wikiText)) return rule.reason
+    }
+  }
+  return null
 }
 
 function routeRows(text, rows) {
@@ -205,7 +285,22 @@ for (const defect of audit.defects.app_conflict_route) {
       },
       routeConflicts: [],
     }
+    // TASK-149: compare route claims as sets (route-kind level), not one-to-one.
+    // A wiki claim whose route kind is already covered by another app row (or an
+    // app claim covered by another wiki fact) is not a route conflict.
+    const appClassUnion = new Set(item.appSources.sources.map((source) => routeClass(source.text)))
+    const wikiClassUnion = new Set(matched.map((conflict) => routeClass(conflict.wiki.evidence || conflict.wiki.text)))
     for (const conflict of matched) {
+      const appText = clean(conflict.app.text)
+      const wikiText = clean(conflict.wiki.evidence || conflict.wiki.text)
+      const appKind = routeClass(appText)
+      const wikiKind = routeClass(wikiText)
+      let noise = noiseReason(appText, wikiText, appKind)
+      if (!noise && appKind !== wikiKind && (appClassUnion.has(wikiKind) || wikiClassUnion.has(appKind))) {
+        noise = 'Set comparison: the wiki route kind is already covered by another app row (or the app route kind by another wiki fact); the one-to-one pairing was noise.'
+      }
+      // TASK-166: three helpers judged these items as real missing routes that the rules above hid.
+      if (noise && KEEP_VISIBLE.has(item.name)) noise = null
       const appSupported = routeSupport(conflict.app.text, evidence)
       const wikiSupported = routeSupport(conflict.wiki.evidence || conflict.wiki.text, evidence)
       const proposedClass = appSupported && wikiSupported
@@ -232,6 +327,7 @@ for (const defect of audit.defects.app_conflict_route) {
         },
         deSupport: { app: appSupported, wiki: wikiSupported },
         deSupportEvidence: { app: supportEvidence(conflict.app.text, evidence), wiki: supportEvidence(conflict.wiki.evidence || conflict.wiki.text, evidence) },
+        noise,
         proposedClass,
         conflict: conflictSentence(item, conflict),
       })
@@ -256,6 +352,7 @@ function patternKey(record) {
 
 const patternMap = new Map()
 for (const record of pairRecords) {
+  if (record.noise) continue
   const key = patternKey(record)
   const pattern = patternMap.get(key) || {
     id: `P${patternMap.size + 1}`,
@@ -271,13 +368,23 @@ for (const record of pairRecords) {
   patternMap.set(key, pattern)
 }
 
+const noisePatternMap = new Map()
+for (const record of pairRecords) {
+  if (!record.noise) continue
+  const key = [record.noise, record.app.source, record.app.text, routeClass(record.wiki.text)].join('|')
+  const entry = noisePatternMap.get(key) || { id: `NP${noisePatternMap.size + 1}`, reason: record.noise, count: 0, app: { source: record.app.source, text: record.app.text }, items: [] }
+  entry.count += 1
+  entry.items.push(record.id)
+  noisePatternMap.set(key, entry)
+}
+
 const slaytra = audit.items.find((item) => item.name === 'Slaytra' && item.category === 'weapons')
 const lemnas = audit.items.find((item) => item.name === 'Lemnas Staff Skin')
 const report = {
   generatedAt: new Date().toISOString(),
   inputs: {
-    auditReport: 'scripts/wiki-audit/out/audit-report.json',
-    appRoutes: 'scripts/wiki-audit/out/app-routes.json',
+    auditReport: `${auditDir}/audit-report.json`,
+    appRoutes: `${auditDir}/app-routes.json`,
     wikiPages: '/home/jedwards/kiedas-orbiter/wiki_store/pages.jsonl',
     deExportDir: `${dataDir}/export`,
     network: false,
@@ -290,7 +397,9 @@ const report = {
     uniqueItemCategoryPairs: new Set(itemRecords.map((record) => `${record.name}|${record.category}`)).size,
     uniqueNames: new Set(itemRecords.map((record) => record.name)).size,
     patterns: patternMap.size,
-    proposedClasses: Object.fromEntries(['app_wrong_wiki_right', 'wiki_outdated_app_right', 'both_valid_app_incomplete', 'needs_game_check'].map((key) => [key, pairRecords.filter((record) => record.proposedClass === key).length])),
+    noisePairs: pairRecords.filter((record) => record.noise).length,
+    nonMarketPatterns: [...patternMap.values()].filter((pattern) => pattern.app.route !== 'market').length,
+    proposedClasses: Object.fromEntries(['app_wrong_wiki_right', 'wiki_outdated_app_right', 'both_valid_app_incomplete', 'needs_game_check'].map((key) => [key, pairRecords.filter((record) => record.proposedClass === key && !record.noise).length])),
   },
   requestedExamples: {
     Korumm: itemRecords.filter((record) => record.name === 'Korumm'),
@@ -300,6 +409,7 @@ const report = {
     'Lemnas Staff Skin': { presentInAudit: Boolean(lemnas), excludedByDecision: true, reason: 'Cosmetics are excluded by the user decision.' },
   },
   patterns: [...patternMap.values()],
+  noisePatterns: [...noisePatternMap.values()],
   conflicts: itemRecords,
   routeConflictPairs: pairRecords,
 }
@@ -337,6 +447,10 @@ const lines = [
 for (const pattern of patternMap.values()) {
   const examples = pattern.items.slice(0, 5).map((id) => pairRecords.find((record) => record.id === id).name).join(', ')
   lines.push(`| ${pattern.id} | ${pattern.count} | ${classLabels[pattern.proposedClass]} | ${pattern.app.source} / ${pattern.app.text} | ${pattern.wiki.kind} / ${pattern.wiki.route} | ${examples} |`)
+}
+lines.push('', '## Dropped as checker noise (TASK-149)', '', `${pairRecords.filter((record) => record.noise).length} route-conflict pair(s) were dropped as checker noise; each grouped reason follows. These are not app mistakes.`, '')
+for (const entry of noisePatternMap.values()) {
+  lines.push(`- ${entry.id}: ${entry.count} pair(s) — ${entry.reason} — app row: ${entry.app.source} / ${entry.app.text}`)
 }
 lines.push('', '## Requested exemplars', '', '- **Korumm:** included in the conflict ledger; cached DE `de/DropTables.json` has current Cetus and Orb Vallis bounty rows for `Korumm Blueprint`, while `ExportWeapons.json` has `platinumCost: 180`.', '- **Slaytra:** not in `app_conflict_route`; the audit item exists and its wiki page says Chipper in Kahl’s Garrison, but the route extractor did not create a route token for “Garrison”. Cached DE evidence includes the Kahl Chipper vendor manifest and the weapon Market price.', '- **Latron Wraith / Strun Wraith:** included; the app override says Invasions, while the wiki facts include historical event/Sortie claims and the current DE drop table has no matching rows for either item.', '- **Lemnas Staff Skin:** excluded as cosmetic, as required.', '', '## Per-pattern evidence', '')
 

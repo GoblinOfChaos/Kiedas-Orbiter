@@ -12,7 +12,13 @@ const RECORD_FIELDS = [
 function recordsOf(value) {
   if (Array.isArray(value)) return value
   if (!value || typeof value !== 'object') return []
-  if (Array.isArray(value.ExportWeapons)) return value.ExportWeapons
+  // DE's English weapons file has two sections: ExportWeapons and
+  // ExportRailjackWeapons (Railjack weapons). Keep both so the merged
+  // weapon file drives the Inventory Railjack tab.
+  const sections = []
+  if (Array.isArray(value.ExportWeapons)) sections.push(...value.ExportWeapons)
+  if (Array.isArray(value.ExportRailjackWeapons)) sections.push(...value.ExportRailjackWeapons)
+  if (sections.length) return sections
   return Object.entries(value).map(([uniqueName, record]) => ({ uniqueName, ...record }))
 }
 

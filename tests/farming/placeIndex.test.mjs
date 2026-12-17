@@ -113,3 +113,11 @@ test('normalizes literal rotation labels and keeps null for base rotation', () =
   assert.equal(index.byItem.get('a')[0].rotation, 'A');
   assert.equal(index.byItem.get('b')[0].rotation, null);
 });
+
+test('a new bounty table from the official page is a bounty place', () => {
+  const index = buildPlaceIndex({ dropTables: { sections: { tauRewards: [{ place: 'Level 55 - 60 Tau Fornax Docks Bounty', item: 'Brysko Systems Blueprint', chance: 0.13, rarity: 'Uncommon', rotation: 'Rotation A' }] } } });
+  const rows = index.byItem.get('brysko systems blueprint') ?? [];
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].category, 'bounty');
+  assert.match(rows[0].placeId, /tau fornax docks bounty/);
+});

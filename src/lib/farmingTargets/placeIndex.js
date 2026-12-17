@@ -13,7 +13,7 @@
  * by-drop redundancy and display-name collision counts when metadata exists.
  */
 import { placeAliases, placeNameCandidates } from './placeAliases.js';
-import { realDropRows } from '../deDropTables/parse.js';
+import { realDropRows, sectionKind } from '../deDropTables/parse.js';
 import { normalizeRotation } from '../chanceSort.js';
 
 const SOURCE_CATEGORIES = {
@@ -25,6 +25,9 @@ const SOURCE_CATEGORIES = {
   entratiLabRewards: 'bounty', hexRewards: 'bounty', modByDrop: 'enemy',
   blueprintByDrop: 'enemy', resourceByDrop: 'enemy',
 };
+
+// Sections the official page adds later, by the shared section rule.
+const NEW_SECTION_CATEGORIES = { bounty: 'bounty', place: 'mission', source: 'enemy', item: 'enemy' };
 
 const lower = (value) => String(value ?? '').trim().toLowerCase();
 const textCompare = (a, b) => {
@@ -70,7 +73,7 @@ function sourceRows(dropTables) {
     if (avatarRows.size === dropRows.size && [...avatarRows].every((key) => dropRows.has(key))) redundantDropSections.add(drop);
   }
   for (const [section, values] of Object.entries(dropTables?.sections ?? {})) {
-    const category = SOURCE_CATEGORIES[section];
+    const category = SOURCE_CATEGORIES[section] ?? NEW_SECTION_CATEGORIES[sectionKind(section)];
     if (!category) continue;
     if (redundantDropSections.has(section)) continue;
     for (const row of realDropRows(asArray(values))) {

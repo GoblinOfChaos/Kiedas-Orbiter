@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, useRef } from 'react'
+import { usePanelClosingRule } from '../lib/panelClosingRule';
+import { useEffect, useMemo, useState, useRef, useLayoutEffect } from 'react'
 import { Search, Sparkles, ArrowUpDown } from 'lucide-react'
 import { invoke } from '../lib/logging/tauri'
 import { useUi } from '../contexts/UiContext'
@@ -11,111 +12,20 @@ import PreviewAcquisitionDrawer from '../preview/acquisition/PreviewAcquisitionD
 import ItemImage from '../components/ItemImage'
 import { IS_PREVIEW } from '../lib/buildProfile'
 import PreviewCosmeticsLayout from '../components/PreviewCosmeticsLayout'
+import { scrollRowIntoView } from '../lib/scrollRowIntoView'
+import { useSidePanelRoom } from '../lib/useSidePanelRoom'
+import { cosmeticsPanelTop } from '../lib/sidePanelRoom'
+import { startsCollapsed } from '../lib/shortWindow'
 import { compareText } from '../lib/textCompare'
-import { baseAppearanceSet, cosmeticType, isCosmeticCustomsEntry } from '../lib/cosmeticType'
+import { buildCosmeticsItems, ownedUniqueNames } from '../lib/cosmeticsCatalog'
+import honoriaData from '../../src-tauri/data/assets/data/honorias.json'
+import capturaData from '../../src-tauri/data/assets/data/captura-scenes.json'
 
-const normalize = (uniqueName) => typeof uniqueName === 'string' ? uniqueName.replaceAll('/StoreItems/', '/').toLowerCase() : uniqueName
-const isSigil = (uniqueName) => /\/Upgrades\/Skins\/Sigils\//i.test(uniqueName || '')
-// Export name is "Alabaster Skin"; the wiki's name for this skin is the one below.
-const COSMETIC_NAME_OVERRIDES = {
-  '/Lotus/Upgrades/Skins/Excalibur/ExcaliburPrimeAlabasterSkin': 'Excalibur Alabaster Skin',
-}
-// Items DE has removed and that cannot be obtained (wiki: released by mistake,
-// retrieved by DE in hotfix 11.0.1). Hidden from the list.
-const OMITTED_COSMETICS = new Set([
-  '/Lotus/Upgrades/Skins/Excalibur/ExcaliburPrimeAlabasterSkin',
-])
 const CARD_WIDTH = 220
 const COL_GAP = 12
 const CARD_HEIGHT = 332
 const GRID_ROW_STRIDE = 344
 const WINDOW_OVERSCAN_ROWS = 3
-
-// DE mostly files a Warframe's skins under /Upgrades/Skins/<FamilyCodename>/,
-// the same internal family segment that appears in that Warframe's own
-// uniqueName under /Lotus/Powersuits/<FamilyCodename>/... (e.g. Lavos is
-// "Alchemist", Wisp is "Wisp", Equinox is "YinYang") - but a few (Hydroid,
-// Excalibur Umbra, ...) instead get a Skins/ folder matching their real
-// display name ("Hydroid", "Umbra") rather than the internal codename
-// ("Pirate", "Excalibur"). Combining both the codename segment and every
-// non-"Prime" word of the resolved display name (via exportData.dict, same
-// resolution acquisitionInfo.js/buildExaltedWeaponIndex uses) from
-// ExportWarframes.json (productCategory === 'Suits', which excludes
-// Archwings/Necramechs living in the same table) covers both. This stays
-// correct as DE adds new Warframes, instead of needing another
-// hand-maintained list patched every time a non-Warframe folder slips through.
-function buildWarframeFamilies(exportData) {
-  const dict = exportData?.dict || {}
-  const families = new Set()
-  for (const [uniqueName, entry] of Object.entries(exportData?.ExportWarframes || {})) {
-    if (entry?.productCategory !== 'Suits') continue
-    const match = /^\/Lotus\/Powersuits\/([^/]+)\//.exec(uniqueName)
-    if (match) families.add(match[1].toLowerCase())
-    const displayName = dict[entry?.name] || entry?.name || ''
-    for (const word of displayName.split(/[^A-Za-z0-9]+/)) {
-      if (word && word.toLowerCase() !== 'prime') families.add(word.toLowerCase())
-    }
-  }
-  return families
-}
-
-// cosmeticType lives in src/lib/cosmeticType.js (Operator, Emblem, weapon-
-// slot, Warframe-family including legacy Skins/ folder remaps).
-
-// A handful of Warframe Animation Set folders use a legacy internal codename
-// that matches neither the Warframe's current Powersuits folder nor its
-// display name (the same class of mismatch buildWarframeFamilies already
-// handles for regular skins, just one level deeper here). Verified directly
-// against the export data + dict (not guessed from the name): Anima ->
-// Equinox, Asp -> Saryn, Decree -> Banshee. The other 62 of 66 Animation Set
-// folders match the Warframe's real current codename/display-name words
-// with no override needed.
-const ANIMATION_FOLDER_FAMILY_OVERRIDES = { anima: 'equinox', asp: 'saryn', decree: 'banshee' }
-
-// Per wiki.warframe.com/w/Animation_Set: "Each Warframe has two of their own
-// animation sets unlocked by default, Agile and Noble" - free with the frame,
-// no separate purchase. DE's export data confirms this: every Animation Set
-// entry carries `alwaysAvailable: true` plus a paired `requirement` token
-// that never appears anywhere in the raw inventory (see acquisitionInfo.js's
-// buildAlwaysAvailableIndex comment - this is NOT the same as the emote case,
-// where alwaysAvailable alone means free-for-everyone). Since a purchased
-// cross-Warframe animation license already shows up correctly via the normal
-// owned-items scan (DE files it under productCategory "WeaponSkins", the
-// same bucket a regular skin purchase uses), the only real gap is this
-// default-per-frame case: true whenever the player owns a Warframe in the
-// matching family, independent of anything in the raw inventory buckets.
-function buildOwnedWarframeFamilies(rawInventory, exportData) {
-  const dict = exportData?.dict || {}
-  const warframesByUniqueName = exportData?.ExportWarframes || {}
-  const ownedFolders = new Set()
-  for (const suit of rawInventory?.Suits || []) {
-    const match = /^\/Lotus\/Powersuits\/([^/]+)\//.exec(suit?.ItemType || '')
-    if (match) ownedFolders.add(match[1].toLowerCase())
-  }
-  const families = new Set()
-  for (const [uniqueName, entry] of Object.entries(warframesByUniqueName)) {
-    if (entry?.productCategory !== 'Suits') continue
-    const match = /^\/Lotus\/Powersuits\/([^/]+)\//.exec(uniqueName)
-    if (!match || !ownedFolders.has(match[1].toLowerCase())) continue
-    families.add(match[1].toLowerCase())
-    const displayName = dict[entry?.name] || entry?.name || ''
-    for (const word of displayName.split(/[^A-Za-z0-9]+/)) {
-      if (word && word.toLowerCase() !== 'prime') families.add(word.toLowerCase())
-    }
-  }
-  return families
-}
-
-function ownedUniqueNames(rawInventory) {
-  const owned = new Set()
-  for (const bucket of ['WeaponSkins', 'FlavourItems', 'MiscItems', 'ShipDecorations']) {
-    for (const entry of rawInventory?.[bucket] || []) {
-      const key = normalize(entry?.ItemType)
-      if (key) owned.add(key)
-    }
-  }
-  return owned
-}
 
 function cosmeticImage(entry, uniqueName, exportData, EI, nameToImage) {
   const icon = entry?.icon
@@ -132,13 +42,14 @@ function cosmeticImage(entry, uniqueName, exportData, EI, nameToImage) {
   return resolveAnyImage(uniqueName, EI, nameToImage)
 }
 
-function CosmeticCard({ item, onAcquire }) {
+function CosmeticCard({ item, onAcquire, open = false }) {
   const { t } = useUi()
   return (
     <Card
-      className={`overflow-hidden cursor-pointer transition-colors hover:border-kronos-accent/40 ${item.owned ? 'border-emerald-500/60' : 'border-white/10'}`}
+      className={`overflow-hidden cursor-pointer transition-colors hover:border-kronos-accent/40 scroll-my-4 ${item.owned ? 'border-emerald-500/60' : 'border-white/10'}${open ? ' outline-2 outline-kronos-accent outline-offset-4' : ''}`}
       onClick={() => onAcquire(item.uniqueName)}
       data-preview-cosmetic-card={IS_PREVIEW ? '' : undefined}
+      data-preview-cosmetic-open={open ? '' : undefined}
     >
       <div className="relative h-48 flex items-center justify-center bg-black/20">
         <ItemImage src={item.icon} alt={item.name} className="max-h-44 max-w-[90%] object-contain" placeholderClassName="w-full h-full bg-white/5" />
@@ -172,8 +83,13 @@ export default function Cosmetics() {
   const pageScrollRef = useRef(null)
   const [virtualRoot, setVirtualRoot] = useState(null)
   const [windowMetrics, setWindowMetrics] = useState({ scrollTop: 0, viewportHeight: 0, columns: 1 })
+  // Measured width of the content column hosting the card list (reported by
+  // PreviewCosmeticsLayout's ResizeObserver) - drives the item panel's room
+  // decision below. Excludes the category navigator column.
+  const [sectionWidth, setSectionWidth] = useState(0)
   const [overrides, setOverrides] = useState(null)
   const { openKey, toggle, close } = useAcquisitionDrawer()
+  usePanelClosingRule({ open: !!openKey, onClose: close, cardSelector: '[data-preview-cosmetic-card]', enabled: IS_PREVIEW, escape: false });
 
   useEffect(() => {
     invoke('read_file_bytes', { relative: 'data/assets/data/acquisition_overrides.json' })
@@ -182,100 +98,11 @@ export default function Cosmetics() {
   }, [])
 
   const owned = useMemo(() => ownedUniqueNames(rawInventory), [rawInventory])
-  const items = useMemo(() => {
-    const customs = exportData?.ExportCustoms
-    const dict = exportData?.dict || {}
-    const warframeFamilies = buildWarframeFamilies(exportData)
-    const ownedWarframeFamilies = buildOwnedWarframeFamilies(rawInventory, exportData)
-    const baseAppearance = baseAppearanceSet(exportData)
-    const skinItems = customs && typeof customs === 'object' ? Object.entries(customs).flatMap(([uniqueName, entry]) => {
-      if (!isCosmeticCustomsEntry(uniqueName) || baseAppearance.has(uniqueName)) return []
-      const type = cosmeticType(uniqueName, entry?.icon, isSigil(uniqueName) ? 'Sigil' : 'Skin', warframeFamilies)
-      // A purchased-for-every-Warframe animation license shows up in the raw
-      // owned-items scan (DE files it as a normal WeaponSkins purchase); the
-      // family-match fallback only ever catches the free default set, which
-      // is usable on that one Warframe alone - so which path set `isOwned`
-      // is itself the signal for "universal" vs "frame_only".
-      // Default-granted skins (e.g. Amesha's default Archwing skin) carry
-      // DE's own `alwaysAvailable: true` flag and never appear in the raw
-      // owned-items scan - same bug class already fixed for Emotes below.
-      let isOwned = owned.has(normalize(uniqueName)) || entry?.alwaysAvailable === true
-      let ownershipTier = isOwned ? 'universal' : 'unowned'
-      if (!isOwned && type === 'Animation') {
-        const folderMatch = /\/upgrades\/skins\/([a-z0-9]+)\//i.exec(uniqueName)
-        const folder = folderMatch ? folderMatch[1].toLowerCase() : null
-        const familyKey = folder ? (ANIMATION_FOLDER_FAMILY_OVERRIDES[folder] || folder) : null
-        if (familyKey && ownedWarframeFamilies.has(familyKey)) {
-          isOwned = true
-          ownershipTier = 'frame_only'
-        }
-      }
-      // Filter unowned internal engine debug/placeholder items with no real
-      // artwork to show. `codexSecret`/`excludeFromCodex` alone is NOT a
-      // reliable signal for this - DE sets it on the vast majority of normal,
-      // real, obtainable cosmetics (Prime armor pieces, holster stances,
-      // sigils, Baro/TennoCon armor, Operator heads/hoods, every per-Warframe
-      // Agile/Noble Animation Set...) simply to hide them from the in-game
-      // Codex until first encountered/unlocked, not because they're internal
-      // debug items. Verified against the current export: every one of the
-      // ~1,315 unowned items that had a real icon/texture was ALSO flagged
-      // codexSecret/excludeFromCodex, while every item genuinely lacking
-      // icon+texture was flagged too - so the icon/texture check alone
-      // reproduces the intended "no real artwork" filter with zero loss,
-      // without also hiding ~1,315 legitimate real cosmetics.
-      if (!isOwned && !entry?.icon && !entry?.texture) return []
-      if (OMITTED_COSMETICS.has(uniqueName)) return []
-      const kind = isSigil(uniqueName) ? 'Sigil' : 'Skin'
-      const name = COSMETIC_NAME_OVERRIDES[uniqueName] || dict[entry?.name] || entry?.name
-      if (!name) return []
-      return [{ uniqueName, name, kind, type, owned: isOwned, ownershipTier, icon: cosmeticImage(entry, uniqueName, exportData, EI, nameToImage) }]
-    }) : []
-    const glyphItems = Object.entries(exportData?.WI_Glyphs || {}).flatMap(([uniqueName, entry]) => {
-      const name = entry?.name
-      if (!uniqueName || !name) return []
-      // WFCD mirrors DE's Codex disposition for legacy/internal glyphs. They
-      // remain useful when present in a player's inventory, but must not be
-      // presented as obtainable missing cosmetics.
-      const isOwned = owned.has(normalize(uniqueName))
-      if (!isOwned && (entry?.excludeFromCodex === true || entry?.codexSecret === true)) return []
-      return [{ uniqueName, name, kind: 'Glyph', type: 'Glyph', owned: isOwned, ownershipTier: isOwned ? 'universal' : 'unowned', icon: entry.icon || resolveAnyImage(uniqueName, EI, nameToImage) }]
-    })
-    // Ship decorations (Orbiter furnishings, trophies, plushies, drawings,
-    // Shawzin-playable pieces) live under a handful of ShipDecos-family
-    // parentName values in ExportResources.json, not in ExportCustoms at
-    // all - they were previously nowhere in the app (owned or not).
-    const decorationParents = new Set([
-      '/Lotus/Types/Items/ShipDecos/ShipDecoItem',
-      '/Lotus/Types/Items/ShipDecos/BaseFishTrophy',
-      '/Lotus/Types/Items/ShipDecos/ChildDrawingBase',
-      '/Lotus/Types/Items/ShipDecos/LotusShawzinPlayableBase',
-      '/Lotus/Types/Items/ShipDecos/Plushies/PlushyThumper',
-      '/Lotus/Types/Items/ShipDecos/Vignettes/Enemies/ShipDecoItem',
-      '/Lotus/Types/Items/ShipDecos/InstrumentDecoItem',
-      '/Lotus/Types/Items/ShipDecorationLayerItem',
-    ])
-    const decorationItems = Object.entries(exportData?.ExportResources || {}).flatMap(([uniqueName, entry]) => {
-      if (!decorationParents.has(entry?.parentName)) return []
-      const isOwned = owned.has(normalize(uniqueName))
-      const name = dict[entry?.name] || entry?.name
-      if (!name) return []
-      return [{ uniqueName, name, kind: 'Decoration', type: 'Decoration', owned: isOwned, ownershipTier: isOwned ? 'universal' : 'unowned', icon: cosmeticImage(entry, uniqueName, exportData, EI, nameToImage) }]
-    })
-    // Emotes are a separate export table entirely (ExportFlavour.json),
-    // matching the raw ownership bucket they're granted into (FlavourItems).
-    // 30 of the 143 emotes (Agree, Wave, Dance, etc.) carry DE's own
-    // `alwaysAvailable: true` flag - these are granted to every account by
-    // default and never appear in FlavourItems at all, so the raw-inventory
-    // check alone would wrongly show them as missing.
-    const emoteItems = Object.entries(exportData?.ExportFlavour || {}).flatMap(([uniqueName, entry]) => {
-      if (!uniqueName.startsWith('/Lotus/Types/Items/Emotes/')) return []
-      const isOwned = owned.has(normalize(uniqueName)) || entry?.alwaysAvailable === true
-      const name = dict[entry?.name] || entry?.name
-      if (!name) return []
-      return [{ uniqueName, name, kind: 'Emote', type: 'Emote', owned: isOwned, ownershipTier: isOwned ? 'universal' : 'unowned', icon: cosmeticImage(entry, uniqueName, exportData, EI, nameToImage) }]
-    })
-    return [...skinItems, ...glyphItems, ...decorationItems, ...emoteItems].filter((item) => !baseAppearance.has(item.uniqueName))
-  }, [exportData, owned, EI, nameToImage, rawInventory])
+  const items = useMemo(() => buildCosmeticsItems({
+    exportData, rawInventory, owned, honoriaData, capturaData,
+    imageFor: (entry, uniqueName) => cosmeticImage(entry, uniqueName, exportData, EI, nameToImage),
+    fallbackImageFor: (uniqueName) => resolveAnyImage(uniqueName, EI, nameToImage),
+  }), [exportData, owned, EI, nameToImage, rawInventory])
 
   const handleSortChange = (id) => {
     if (id === sortCriteria) {
@@ -290,7 +117,7 @@ export default function Cosmetics() {
     const q = search.trim().toLowerCase()
     const dir = sortDirection === 'desc' ? -1 : 1
     return items
-      .filter((item) => (!q || item.name.toLowerCase().includes(q)) && (kindFilter === 'all' || item.type.toLowerCase() === kindFilter) && (ownershipFilter === 'all' || (ownershipFilter === 'owned' ? item.owned : !item.owned)) && (kindFilter !== 'animation' || animationTierFilter === 'all' || item.ownershipTier === animationTierFilter))
+      .filter((item) => (!q || [item.name, item.kind].filter(Boolean).join(' ').toLowerCase().includes(q)) && (kindFilter === 'all' || item.type.toLowerCase() === kindFilter) && (ownershipFilter === 'all' || (ownershipFilter === 'owned' ? item.owned : !item.owned)) && (kindFilter !== 'animation' || animationTierFilter === 'all' || item.ownershipTier === animationTierFilter))
       .sort((a, b) => compareText(a.name, b.name) * dir)
   }, [items, search, kindFilter, ownershipFilter, animationTierFilter, sortCriteria, sortDirection])
 
@@ -356,9 +183,54 @@ export default function Cosmetics() {
       image: item.icon,
       category: item.kind || item.type,
       owned: item.owned,
-      info: getAcquisitionInfo(item.uniqueName, item.name, dropIndex, overrides, recipeResultIndex, marketIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, exportVendorIndex, alwaysAvailableIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, undefined, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, exaltedWeaponIndex, exportComponentIndex),
+      info: (item.type === 'Honoria' || item.type === 'Captura') ? { sources: item.acquisitionText ? [{ type: 'non-drop', text: item.acquisitionText, source: 'Warframe Wiki' }] : [] } : getAcquisitionInfo(item.uniqueName, item.name, dropIndex, overrides, recipeResultIndex, marketIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, exportVendorIndex, alwaysAvailableIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, undefined, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, exaltedWeaponIndex, exportComponentIndex),
     }
   }, [openKey, overrides, items, dropIndex, recipeResultIndex, exaltedWeaponIndex, marketIndex, alwaysAvailableIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, wikiBlueprintIndex, wikiResearchIndex, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, exportVendorIndex, glyphSupplementIndex, exportComponentIndex])
+
+  // TASK-131: when the section is wide enough to hold the item panel plus a
+  // card column, the panel opens side-by-side (no backdrop): the list
+  // reserves a right gap equal to the panel width and re-flows so no card
+  // sits under it. Otherwise the panel keeps today's floating-overlay
+  // behaviour (backdrop + focus trap).
+  const { reserve: panelReserve, sideBySide } = useSidePanelRoom({ enabled: IS_PREVIEW, open: !!openItem, sectionWidth })
+  const titleRef = useRef(null)
+  const panelElementRef = useRef(null)
+  const [windowHeight, setWindowHeight] = useState(() => typeof window === 'undefined' ? 0 : window.innerHeight)
+  const [measuredPanelTop, setMeasuredPanelTop] = useState(0)
+  const reserveBelowTitle = IS_PREVIEW && sideBySide && startsCollapsed(windowHeight)
+  const panelTop = cosmeticsPanelTop(windowHeight, sideBySide, measuredPanelTop)
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      setWindowHeight(window.innerHeight)
+      const title = titleRef.current
+      const parent = panelElementRef.current?.offsetParent
+      if (title && parent) setMeasuredPanelTop(title.getBoundingClientRect().bottom - parent.getBoundingClientRect().top)
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    if (titleRef.current) observer?.observe(titleRef.current)
+    return () => { window.removeEventListener('resize', measure); observer?.disconnect() }
+  }, [openItem, sideBySide, exportData])
+
+  // After an item opens (or the reserve re-flows the list), scroll its card
+  // into view inside the page scroll area so it stays fully visible in the
+  // part of the list the open panel does not cover.
+  // The grid only draws rows near the screen, so scroll by the open card's
+  // row (from its position in the list and the current column count) rather
+  // than looking for a drawn card.
+  const panelItemOpen = !!openItem;
+  useLayoutEffect(() => {
+    if (!IS_PREVIEW || !panelItemOpen) return
+    scrollRowIntoView({
+      container: pageScrollRef.current,
+      root: virtualRoot,
+      index: filtered.findIndex((item) => item.uniqueName === openKey),
+      columns: windowMetrics.columns,
+      rowStride: GRID_ROW_STRIDE
+    })
+  }, [IS_PREVIEW, panelItemOpen, openKey, panelReserve, windowMetrics.columns, virtualRoot])
 
   const kindFilterKeys = {
     all: 'foundry.cat_all',
@@ -368,10 +240,13 @@ export default function Cosmetics() {
     melee: 'foundry.cat_melee',
     archwing: 'mastery.cat_archwing',
     sentinel: 'mastery.cat_sentinel',
+    sugatra: 'cosmetics.kind_sugatra',
     syandana: 'cosmetics.kind_syandana',
     armor: 'cosmetics.kind_armor',
     animation: 'cosmetics.kind_animation',
     glyph: 'cosmetics.kind_glyph',
+    honoria: 'cosmetics.kind_honoria',
+    captura: 'cosmetics.kind_captura',
     sigil: 'cosmetics.kind_sigil',
     operator: 'cosmetics.kind_operator',
     emblem: 'cosmetics.kind_emblem',
@@ -383,6 +258,12 @@ export default function Cosmetics() {
     companion: 'cosmetics.kind_companion',
     holster: 'cosmetics.kind_holster',
     signa: 'cosmetics.kind_signa',
+    voidshell: 'cosmetics.kind_voidshell',
+    parazon: 'cosmetics.kind_parazon',
+    palette: 'cosmetics.kind_palette',
+    instrument: 'cosmetics.kind_instrument',
+    interface: 'cosmetics.kind_interface',
+    lotus: 'cosmetics.kind_lotus',
     decoration: 'cosmetics.kind_decoration',
     emote: 'cosmetics.kind_emote',
     other: 'ui.inventory.other',
@@ -404,14 +285,14 @@ export default function Cosmetics() {
     universal: 'cosmetics.filter_universal',
   }
 
-  const KIND_VALUES = ['all', 'warframe', 'primary', 'secondary', 'melee', 'archwing', 'sentinel', 'syandana', 'armor', 'animation', 'glyph', 'sigil', 'operator', 'emblem', 'ephemera', 'railjack', 'kaithe', 'necramech', 'vehicle', 'companion', 'holster', 'signa', 'decoration', 'emote', 'other']
+  const KIND_VALUES = ['all', 'warframe', 'primary', 'secondary', 'melee', 'sugatra', 'archwing', 'sentinel', 'syandana', 'armor', 'animation', 'glyph', 'honoria', 'captura', 'sigil', 'operator', 'emblem', 'ephemera', 'railjack', 'kaithe', 'necramech', 'vehicle', 'companion', 'holster', 'signa', 'voidshell', 'parazon', 'palette', 'instrument', 'interface', 'lotus', 'decoration', 'emote', 'other']
 
   // Preview-only persistent category sidebar (wide widths), replacing the
   // kind Tabs strip as the primary selector there (it remains, wrapping
   // normally rather than forced into a hidden horizontal rail, as the
   // compact/narrow-width selector).
   const renderCategoryNavigator = () => (
-    <nav className="hidden lg:flex flex-col gap-1 w-48 flex-shrink-0 overflow-y-auto py-1 custom-scrollbar" aria-label={t('cosmetics.page_title')}>
+    <nav className="hidden lg:flex flex-col gap-1 w-48 shrink-0 overflow-y-auto py-1 custom-scrollbar" aria-label={t('cosmetics.page_title')}>
       {KIND_VALUES.map((value) => {
         const isActive = kindFilter === value
         return (
@@ -429,7 +310,7 @@ export default function Cosmetics() {
     </nav>
   )
 
-  if (!exportData) return <PageLayout title={t('cosmetics.page_title')}><Card className="p-8 text-center text-kronos-dim">{t('cosmetics.loading')}</Card></PageLayout>
+  if (!exportData) return <PageLayout screenLoading title={t('cosmetics.page_title')}><Card className="p-8 text-center text-kronos-dim">{t('cosmetics.loading')}</Card></PageLayout>
 
   // Rendered via PageLayout's `headerPanel` prop (see UI.jsx), which wraps it
   // in `sticky top-0` inside the scroll container - matching the pattern
@@ -505,7 +386,7 @@ export default function Cosmetics() {
           }}
         >
           {windowedCosmetics.map((item) => (
-            <CosmeticCard key={item.uniqueName} item={item} onAcquire={toggle} />
+            <CosmeticCard key={item.uniqueName} item={item} onAcquire={toggle} open={IS_PREVIEW && item.uniqueName === openKey} />
           ))}
         </div>
       </div>
@@ -517,6 +398,8 @@ export default function Cosmetics() {
     subtitle: t('cosmetics.subtitle', { owned: items.filter((item) => item.owned).length, total: items.length }),
     headerPanel: renderHeaderPanel(),
     contentRef: pageScrollRef,
+    titleRef,
+    contentReserveRight: reserveBelowTitle ? panelReserve : 0,
   }
 
   // The acquisition panel is rendered as a sibling OUTSIDE PageLayout's
@@ -531,19 +414,19 @@ export default function Cosmetics() {
         <div className="flex gap-4 flex-1 min-h-0 h-full">
           {renderCategoryNavigator()}
           <div className="flex-1 min-w-0 min-h-0 flex flex-col">
-            <PreviewCosmeticsLayout enabled={IS_PREVIEW}>
+            <PreviewCosmeticsLayout enabled={IS_PREVIEW} onSectionWidth={IS_PREVIEW ? setSectionWidth : undefined} reserveRight={panelReserve} reserveBelowTitle={reserveBelowTitle}>
               <PageLayout {...pageLayoutProps}>{mainContent}</PageLayout>
             </PreviewCosmeticsLayout>
           </div>
         </div>
-        {openItem && <PreviewAcquisitionDrawer item={openItem} onClose={close} />}
+        {openItem && <PreviewAcquisitionDrawer item={openItem} onClose={close} sideBySide={sideBySide} topOffset={panelTop} panelElementRef={panelElementRef} />}
       </>
     )
   }
 
   return (
     <>
-      <PreviewCosmeticsLayout enabled={IS_PREVIEW}>
+      <PreviewCosmeticsLayout enabled={IS_PREVIEW} onSectionWidth={IS_PREVIEW ? setSectionWidth : undefined} reserveRight={panelReserve}>
         <PageLayout {...pageLayoutProps}>{mainContent}</PageLayout>
       </PreviewCosmeticsLayout>
       {openItem && <AcquisitionDrawer item={openItem} onClose={close} />}

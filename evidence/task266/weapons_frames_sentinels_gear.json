@@ -1,0 +1,230 @@
+{
+ "ExportWarframes": [
+  {
+   "uniqueName": "/Lotus/Powersuits/SiriusOrion/OrionSuit",
+   "name": "Orion & Sirius",
+   "productCategory": "SpecialItems",
+   "parentName": "/Lotus/Powersuits/SiriusOrion/OrionBaseSuit",
+   "rarity": "",
+   "description": "Wield the power of the stars in a constant battle for supremacy. The dueling sons, Sirius & Orion, occupy the space of a single Warframe, jo",
+   "wikiPage": false,
+   "wikiIntro": ""
+  }
+ ],
+ "ExportWeapons": [
+  {
+   "uniqueName": "/Lotus/Types/Items/Deimos/WoundedInfestedCritterCommonRewardItem",
+   "name": "Sly Vulpaphyla",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Types/Items/Conservation/CritterWoundedAnimalRewardItem",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Sly Vulpaphyla is a Vulpaphyla Companion known for its evasive abilities. Its precepts causes enemies to lose sight of the owner when its owner bullet jumps, while re"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Deimos/WoundedInfestedCritterRareRewardItem",
+   "name": "Panzer Vulpaphyla",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Types/Items/Conservation/CritterWoundedAnimalRewardItem",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Panzer Vulpaphyla is a Vulpaphyla Companion that rapidly spreads . Its precepts launches quills that inflict spores that propagate , while regresses the Vulpaphyla in"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Deimos/WoundedInfestedCritterUncommonRewardItem",
+   "name": "Crescent Vulpaphyla",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Types/Items/Conservation/CritterWoundedAnimalRewardItem",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Crescent Vulpaphyla is a Vulpaphyla Companion that charges at enemies. Its precepts rushes an enemy to inflict and while launching them towards other enemies, while r"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Deimos/WoundedInfestedPredatorCommonRewardItem",
+   "name": "Vizier Predasite",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Types/Items/Conservation/PredatorWoundedAnimalRewardItem",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Vizier Predasite is a Predasite Companion that provides support abilities. Its precepts spits projectiles that enemies, while releases spores that heals its allies. ="
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Deimos/WoundedInfestedPredatorRareRewardItem",
+   "name": "Medjay Predasite",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Types/Items/Conservation/PredatorWoundedAnimalRewardItem",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Medjay Predasite is a Predasite Companion with vicious melee attacks. Its precepts performs a melee finisher that wounds the target with pustules that absorb damage a"
+  },
+  {
+   "uniqueName": "/Lotus/Types/Items/Deimos/WoundedInfestedPredatorUncommonRewardItem",
+   "name": "Pharaoh Predasite",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Types/Items/Conservation/PredatorWoundedAnimalRewardItem",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Pharaoh Predasite is a Predasite Companion that strengthens its allies while weakening enemies. Its precepts creates spores that increase damage of its allies, while "
+  },
+  {
+   "uniqueName": "/Lotus/Types/Sentinels/SentinelWeapons/PrismaBurstLaserPistol",
+   "name": "Prisma Burst Laser",
+   "productCategory": "SentinelWeapons",
+   "parentName": "/Lotus/Types/Sentinels/SentinelWeapons/BurstLaserPistol",
+   "rarity": "",
+   "description": "Fires a small burst of lasers.",
+   "wikiPage": true,
+   "wikiIntro": "The Prisma Burst Laser is the default weapon for the Sentinel and is a special Prisma version of the three-round burst-fire . This weapon accepts Pistol Mods. This weapon"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipFive",
+   "name": "Dehtat",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipFive",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Dehtat is a -focused Strike used in Zaw construction. ==Acquisition== The Dehtat blueprint can be acquired after reaching the Rank of Neutral with the Ostrons and buy"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipFour",
+   "name": "Cyath",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipFour",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Cyath is a -focused bladed Strike used in Zaw construction. ==Acquisition== The Cyath blueprint can be acquired after reaching the Rank of Neutral with the Ostrons an"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipOne",
+   "name": "Balla",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipOne",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Balla is a -focused bladed Strike used in Zaw construction. ==Acquisition== The Balla blueprint can be acquired after reaching the Rank of Neutral with the Ostrons an"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipSix",
+   "name": "Kronsh",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipSix",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Kronsh is an -focused Strike used in Zaw construction. ==Acquisition== The Kronsh blueprint can be acquired after reaching the Rank of Neutral with the Ostrons and bu"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipThree",
+   "name": "Mewan",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipThree",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Mewan is a -focused large bladed Strike used in Zaw construction. ==Acquisition== The Mewan blueprint can be acquired after reaching the Rank of Neutral with the Ostr"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipTwo",
+   "name": "Ooltha",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipTwo",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "The Ooltha is a -focused Strike used in Zaw construction. ==Acquisition== The Ooltha blueprint can be acquired after reaching the Rank of Neutral with the Ostrons and buy"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/PvPVariantInfestedTipOne",
+   "name": "Plague Kripath",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipOne",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "{{Quote|An infested rapier-like or polearm strike that also deals damage. Its light weight provides an increase in speed at the cost of damage.|In-game Description}} The "
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/PvPVariantInfestedTipTwo",
+   "name": "Plague Keewar",
+   "productCategory": "Pistols",
+   "parentName": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipTwo",
+   "rarity": "",
+   "description": "",
+   "wikiPage": true,
+   "wikiIntro": "{{Quote|An infested scythe or staff head strike that also deals damage. Its heavy weight provides an increase in damage at the cost of speed.|In-game Description}} The Pl"
+  },
+  {
+   "uniqueName": "/Lotus/Weapons/Tenno/Bayonet/TnBayonetMeleeWeapon",
+   "name": "Vinquibus (Melee)",
+   "productCategory": "Melee",
+   "parentName": "/Lotus/Weapons/Tenno/Melee/LotusBayonet",
+   "rarity": "",
+   "description": "Bring hell to the battlefield with Uriel's signature rifle and bayonet combination. Occupying both primary and melee slots, this unique weap",
+   "wikiPage": false,
+   "wikiIntro": ""
+  }
+ ],
+ "ExportSentinels": [
+  {
+   "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrismaShadePowerSuit",
+   "name": "Prisma Shade",
+   "productCategory": "Sentinels",
+   "parentName": "",
+   "rarity": "",
+   "description": "A rare jewel of the void. How could anything so beautiful be crafted for stealth?",
+   "wikiPage": false,
+   "wikiIntro": ""
+  }
+ ],
+ "ExportGear": [
+  {
+   "uniqueName": "/Lotus/Types/Restoratives/Consumable/GlyphConsumableNoCharges",
+   "name": "Glyph Prism",
+   "productCategory": "",
+   "parentName": "/Lotus/Types/Game/Restorative",
+   "rarity": "",
+   "description": "Launches a magnetic prism to display your chosen Glyph. Only one may be deployed at a time, and charges are unlimited.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Restoratives/Consumable/Synthetics/FlareDemo",
+   "name": "Fosfor Rahd",
+   "productCategory": "",
+   "parentName": "/Lotus/Types/Game/Restorative",
+   "rarity": "",
+   "description": "Launch a bright red flare that significantly increases Affinity Range while active.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Restoratives/LisetAmmoDrop",
+   "name": "Squad Ammo Restore (Medium)",
+   "productCategory": "",
+   "parentName": "/Lotus/Types/Restoratives/LisetBaseAirSupportPower",
+   "rarity": "",
+   "description": "Restores 2x Primary and Secondary Ammo Pick Up Amount every 15s for 60s.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  },
+  {
+   "uniqueName": "/Lotus/Types/Restoratives/TeamHeal",
+   "name": "Squad Health Restore (Small)",
+   "productCategory": "",
+   "parentName": "/Lotus/Types/Game/Restorative",
+   "rarity": "",
+   "description": "Restores Health to all squad members. Pulses 30 Health every 7.5s for 30s.",
+   "wikiPage": false,
+   "wikiIntro": ""
+  }
+ ]
+}

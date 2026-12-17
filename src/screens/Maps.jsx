@@ -614,7 +614,7 @@ export default function Maps() {
                         setMarkerLabelEdit(e.target.value);
                         updateMarker(selectedMarker.configId, selectedMarker.id, { label: e.target.value });
                       }}
-                      className="w-full bg-kronos-panel border border-white/10 rounded-lg px-3 py-2 text-sm font-bold text-kronos-text placeholder-kronos-dim outline-none focus:border-kronos-accent/50" />
+                      className="w-full bg-kronos-panel border border-white/10 rounded-lg px-3 py-2 text-sm font-bold text-kronos-text placeholder-kronos-dim outline-hidden focus:border-kronos-accent/50" />
                     
                     </div>
                     <div>
@@ -677,14 +677,14 @@ export default function Maps() {
                         updateMarker(selectedMarker.configId, selectedMarker.id, { notes: e.target.value });
                       }}
                       rows={3}
-                      className="w-full bg-kronos-panel border border-white/10 rounded-lg px-3 py-2 text-xs text-kronos-text placeholder-kronos-dim outline-none focus:border-kronos-accent/50 resize-none mt-1"
+                      className="w-full bg-kronos-panel border border-white/10 rounded-lg px-3 py-2 text-xs text-kronos-text placeholder-kronos-dim outline-hidden focus:border-kronos-accent/50 resize-none mt-1"
                       placeholder={t('maps.marker_notes')} />
                     
                     </div>
                     <div className="flex gap-2 pt-2 border-t border-white/10">
                       <button
                       onClick={() => zoomToMarker(selectedMarker)}
-                      className="p-2 rounded-lg hover:bg-white/5 text-kronos-dim hover:text-kronos-accent transition-colors flex-shrink-0"
+                      className="p-2 rounded-lg hover:bg-white/5 text-kronos-dim hover:text-kronos-accent transition-colors shrink-0"
                       title={t('maps.zoom_to_marker')}>
                         <Navigation size={14} />
                       </button>
@@ -832,7 +832,7 @@ export default function Maps() {
           </div>
 
           {panelOpen &&
-          <div className="w-80 flex-shrink-0 glass-panel rounded-lg p-4 flex flex-col gap-3 overflow-y-auto custom-scrollbar" style={{ maxHeight: 'calc(100vh - 200px)' }} data-preview-maps-config-panel={IS_PREVIEW ? '' : undefined}>
+          <div className="w-80 shrink-0 glass-panel rounded-lg p-4 flex flex-col gap-3 overflow-y-auto custom-scrollbar" style={{ maxHeight: 'calc(100vh - 200px)' }} data-preview-maps-config-panel={IS_PREVIEW ? '' : undefined}>
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-kronos-accent">{t('maps.configurations')}</h3>
                 <div className="flex items-center gap-1">
@@ -865,10 +865,10 @@ export default function Maps() {
                 const isAdding = pendingConfigId === config.id;
                 return (
                   <div key={config.id}
-                  className={`rounded-lg border ${isAdding ? 'border-kronos-accent bg-kronos-accent/5' : 'border-white/5 bg-white/[0.02]'} p-3`}>
+                  className={`rounded-lg border ${isAdding ? 'border-kronos-accent bg-kronos-accent/5' : 'border-white/5 bg-white/2'} p-3`}>
                       <div className="flex items-center gap-2">
                         <button onClick={() => updateConfig(config.id, { enabled: !config.enabled })}
-                      className={`p-1 rounded transition-colors flex-shrink-0 ${config.enabled ? 'text-kronos-accent' : 'text-kronos-dim hover:text-kronos-text'}`}
+                      className={`p-1 rounded transition-colors shrink-0 ${config.enabled ? 'text-kronos-accent' : 'text-kronos-dim hover:text-kronos-text'}`}
                       title={config.enabled ? t('maps.visible') : t('maps.hidden')}>
                           {config.enabled ? <Eye size={16} /> : <EyeOff size={16} />}
                         </button>
@@ -876,13 +876,13 @@ export default function Maps() {
                           <input
                           value={config.name}
                           onChange={(e) => updateConfig(config.id, { name: e.target.value })}
-                          className="w-full bg-transparent text-sm font-bold text-kronos-text outline-none truncate placeholder-kronos-dim"
+                          className="w-full bg-transparent text-sm font-bold text-kronos-text outline-hidden truncate placeholder-kronos-dim"
                           placeholder={t('maps.config_name')} />
                         
                           <input
                           value={config.description || ''}
                           onChange={(e) => updateConfig(config.id, { description: e.target.value })}
-                          className="w-full bg-transparent text-xs text-kronos-dim outline-none truncate mt-0.5 placeholder-kronos-dim"
+                          className="w-full bg-transparent text-xs text-kronos-dim outline-hidden truncate mt-0.5 placeholder-kronos-dim"
                           placeholder={t('maps.config_desc')} />
                         
                           <div className="text-[11px] text-kronos-dim mt-0.5 font-medium">
@@ -891,7 +891,7 @@ export default function Maps() {
                           </div>
                         </div>
                         <button onClick={() => setDeleteConfirm({ type: 'config', id: config.id, name: config.name })}
-                      className="p-1.5 rounded-lg hover:bg-red-500/10 text-kronos-dim hover:text-red-400 transition-colors flex-shrink-0">
+                      className="p-1.5 rounded-lg hover:bg-red-500/10 text-kronos-dim hover:text-red-400 transition-colors shrink-0">
                           <Trash size={14} />
                         </button>
                       </div>

@@ -1,0 +1,5 @@
+# other-language lists are re-made by catalog-name-diff-locales.test.mjs (about 25 MB)
+de-*.json
+ja-*.json
+ko-*.json
+th-*.json

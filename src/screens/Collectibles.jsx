@@ -160,15 +160,24 @@ function Subpanel({ cat, items, onClose }) {
   const { t } = useUi()
   const { openWiki } = useWikiNavigation()
   const panelRef = useRef(null)
+  const [linkError, setLinkError] = useState(null)
   const handleOpenLink = async (url) => {
+    setLinkError(null)
     if (isWikiUrl(url)) {
       openWiki(url)
       return
     }
-    try { await invoke('open_url', { url }) } catch { /* ignore */ }
+    try {
+      await invoke('open_url', { url })
+    } catch (err) {
+      const message = typeof err === 'string' ? err : err?.message || String(err)
+      console.error('Failed to open collectible link:', err)
+      setLinkError(message)
+    }
   }
 
   useEffect(() => {
+    setLinkError(null)
     if (cat) document.body.style.overflow = 'hidden'
     else document.body.style.overflow = ''
     return () => { document.body.style.overflow = '' }
@@ -181,12 +190,12 @@ function Subpanel({ cat, items, onClose }) {
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div
         ref={panelRef}
-        className={`relative w-full max-w-xl bg-[var(--color-panel)] border-l border-white/10 h-full overflow-y-auto custom-scrollbar transition-transform duration-300 ${cat ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`relative w-full max-w-xl bg-(--color-panel) border-l border-white/10 h-full overflow-y-auto custom-scrollbar transition-transform duration-300 ${cat ? 'translate-x-0' : 'translate-x-full'}`}
       >
         {cat && (
           <>
-            <div className="sticky top-0 z-10 flex items-center gap-4 px-5 py-4 bg-[var(--color-panel)] border-b border-white/10">
-              {cat.icon && <ItemImage src={cat.icon} alt="" className="w-16 h-16 rounded-xl object-cover flex-shrink-0" placeholderClassName="w-16 h-16 rounded-xl flex-shrink-0" />}
+            <div className="sticky top-0 z-10 flex items-center gap-4 px-5 py-4 bg-(--color-panel) border-b border-white/10">
+              {cat.icon && <ItemImage src={cat.icon} alt="" className="w-16 h-16 rounded-xl object-cover shrink-0" placeholderClassName="w-16 h-16 rounded-xl shrink-0" />}
               <div className="flex-1 min-w-0">
                 <p className="text-lg font-bold text-white truncate">{cat.label}</p>
                 <p className="text-sm" style={{ color: cat.color }}>{cat.count} / {cat.total}</p>
@@ -196,7 +205,7 @@ function Subpanel({ cat, items, onClose }) {
               </button>
             </div>
             {cat.guide && (
-              <div className="px-5 py-3 bg-white/[0.03] border-b border-white/10">
+              <div className="px-5 py-3 bg-white/3 border-b border-white/10">
                 <p className="text-xs text-kronos-dim leading-relaxed">{cat.guide}</p>
                 <div className="flex gap-3">
                   {cat.guideSource && (
@@ -210,19 +219,25 @@ function Subpanel({ cat, items, onClose }) {
                     </button>
                   )}
                 </div>
+                {linkError && (
+                  <div role="alert" className="mt-2 p-2 rounded-lg bg-red-950/80 border border-red-500/30 text-red-300 text-xs flex items-center justify-between gap-2">
+                    <span>{linkError}</span>
+                    <button type="button" onClick={() => setLinkError(null)} className="text-red-300 hover:text-white px-1 cursor-pointer">×</button>
+                  </div>
+                )}
               </div>
             )}
             <div className="divide-y divide-white/5">
               {items.map((item, i) => (
                 <div key={item.key ?? i} className="flex items-center gap-3 px-4 py-2.5">
-                  <div className={`w-2 h-2 rounded-full flex-shrink-0 ${item.found === true ? 'bg-emerald-400' : item.found === null ? 'bg-amber-300/60' : 'bg-white/10'}`} title={item.found === null ? 'Individual scan status unavailable' : undefined} />
-                  {item.icon && <ItemImage src={item.icon} alt="" className="w-7 h-7 rounded object-cover flex-shrink-0" placeholderClassName="w-7 h-7 rounded flex-shrink-0" />}
+                  <div className={`w-2 h-2 rounded-full shrink-0 ${item.found === true ? 'bg-emerald-400' : item.found === null ? 'bg-amber-300/60' : 'bg-white/10'}`} title={item.found === null ? 'Individual scan status unavailable' : undefined} />
+                  {item.icon && <ItemImage src={item.icon} alt="" className="w-7 h-7 rounded object-cover shrink-0" placeholderClassName="w-7 h-7 rounded shrink-0" />}
                   <div className="min-w-0 flex-1">
                     <span className="block text-sm text-white/80 truncate">{item.name}</span>
-                    {item.location && <span className="block text-xs text-kronos-dim leading-relaxed mt-0.5 break-words">{item.location}</span>}
+                    {item.location && <span className="block text-xs text-kronos-dim leading-relaxed mt-0.5 wrap-break-word">{item.location}</span>}
                   </div>
                   {item.found && (
-                    <svg className="w-4 h-4 text-emerald-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                    <svg className="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                   )}
                 </div>
               ))}
@@ -242,7 +257,7 @@ function ProgressCard({ icon, label, subtitle, count, total, color, onClick }) {
       className={`glass-panel rounded-[18px] overflow-hidden flex h-32 ${onClick ? 'cursor-pointer hover:brightness-110' : ''}`}
       onClick={onClick}
     >
-      <div className="flex-shrink-0 w-32 h-full overflow-hidden">
+      <div className="shrink-0 w-24 sm:w-32 h-full overflow-hidden">
         {icon ? (
           <ItemImage src={icon} alt="" className="w-full h-full object-cover" placeholderClassName="w-full h-full" />
         ) : (
@@ -254,8 +269,8 @@ function ProgressCard({ icon, label, subtitle, count, total, color, onClick }) {
       <div className="flex-1 relative overflow-hidden">
         <div className="absolute inset-0" style={{ background: `linear-gradient(to right, transparent, var(--color-panel) 40px)` }} />
         <div className="relative z-10 h-full flex flex-col justify-center px-3 py-2 min-w-0">
-          <p className="text-sm font-bold text-white leading-tight truncate">{label}</p>
-          {subtitle && <p className="text-[10px] text-kronos-dim leading-tight truncate">{subtitle}</p>}
+          <p className="text-sm font-bold text-white leading-tight line-clamp-3 wrap-break-word">{label}</p>
+          {subtitle && <p className="text-[10px] text-kronos-dim leading-tight line-clamp-2 wrap-break-word">{subtitle}</p>}
           {total > 0 ? (
             <>
               <p className="text-xs font-bold mt-1" style={{ color }}>{count} / {total}</p>
@@ -482,7 +497,7 @@ export default function Collectibles() {
 
   return (
     <PageLayout titleKey="screen.collectibles">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 pb-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 pb-4">
         {seriesCards.map(({ key, ...card }) => <ProgressCard key={key} {...card} />)}
         {markerCards.map(({ key, ...card }) => <ProgressCard key={key} {...card} />)}
         {fragmentCards.map(({ key, ...card }) => <ProgressCard key={key} {...card} />)}

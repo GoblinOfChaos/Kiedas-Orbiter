@@ -16,30 +16,13 @@ reference) - never assumed just because the candidate page exists.
 import json, subprocess, time, re
 from pathlib import Path
 
-WIKITEXT_DIR = Path("wiki_article_wikitext")
-WIKITEXT_DIR.mkdir(exist_ok=True)
 
 
 def safe_filename(title):
     return re.sub(r'[/\\:*?"<>|]', "_", title) + ".wikitext"
 
 
-def fetch_raw(title):
-    path = WIKITEXT_DIR / safe_filename(title)
-    if path.exists() and path.stat().st_size > 0:
-        return path.read_text()
-    cmd = [
-        "curl", "-sL", "-A", "Mozilla/5.0", "--max-time", "30",
-        "--get", "--data-urlencode", f"title={title}",
-        "--data-urlencode", "action=raw",
-        "https://wiki.warframe.com/index.php",
-    ]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    time.sleep(0.35)
-    if r.returncode == 0 and r.stdout.strip():
-        path.write_text(r.stdout)
-        return r.stdout
-    return None
+from wiki_xml_source import fetch_raw  # reads the XML-built saved wiki, no live fetch
 
 
 def main():
@@ -47,7 +30,7 @@ def main():
     sys.path.insert(0, "scripts")
     from extract_acquisition_wikitext import classify
 
-    wiki = json.load(open("wiki_module_json/Module_Cosmetics_data.json"))["Cosmetics"]
+    wiki = json.load(open("wiki_xml_export/module-json/Module_Cosmetics_data.json"))["Cosmetics"]
     no_page = json.load(open("docs/revamp/wiki-audit/cosmetics_dedicated_page_no_page.json"))
     helmets = [name for name, v in no_page.items() if wiki[name].get("Type") == "Helmet"]
     print(f"Helmet no-page items to retry: {len(helmets)}")

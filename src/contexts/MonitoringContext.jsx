@@ -1,12 +1,16 @@
 import { createContext, useContext, useState, useRef, useCallback, useEffect, useMemo } from 'react'
 import { invoke, convertFileSrc, loggedFetch } from '../lib/logging/tauri'
+import { isInside } from '../lib/pathInside.js'
 import * as Comlink from 'comlink'
 import DataProcessingWorker from '../lib/dataProcessing.worker.js?worker'
 import { loadLocale } from '../lib/i18n'
 import { loadAcquisitionData } from '../lib/acquisitionData'
 import { loadAcquisitionTemplates } from '../lib/acquisitionTemplates'
 import { buildAllAcquisitionIndexes } from '../lib/acquisitionInfo'
-import { parseWorldstate, buildArchimedeaMap } from '../lib/worldstateParser'
+import { buildArchimedeaMap } from '../lib/worldstateParser'
+import { loadSupplementFiles } from '../lib/supplementFiles'
+import { parseWorldstateWithProgress } from '../lib/worldstateWithProgress'
+import { fetchOfficialWorldstate } from '../lib/worldstateFetch'
 import { getRelicRewards, getAllRelicRewards, getRewardInventoryContext, getPartObtainedStatus, parseRelicName, fuzzyMatchReward, matchRewardText, getRelicEV } from '../lib/relicParser'
 import { listen } from '@tauri-apps/api/event'
 import { getPrice, getPricesBatch } from '../lib/marketEngine'
@@ -15,14 +19,14 @@ import { evaluateNotifications } from '../lib/notificationManager'
 import { loadWarframeItemsMaps } from '../lib/wfcdLoader'
 import { fillDataGaps, logGapFillAudit, fillModGaps, logModGapFillAudit } from '../lib/wfcdGapFill'
 import { buildImageMaps, buildRuntimeExportBundle } from '../lib/exportBundle'
+import { loadRailjackWeapons } from '../lib/railjack.js'
 import { attachRelicRewardImages, attachRelicSubcomponentImages, resolveRelicImage } from '../lib/relicOverlayData'
 import { loadSettings, getSetting, setSetting } from '../lib/settings'
 import { useUi } from './UiContext'
 import { event as logEvent, startSpan, warn } from '../lib/logging/logger'
+import { computeMasteryProgress } from '../lib/masteryProgress'
 
 
-const OFFICIAL_API = 'https://api.warframe.com/cdn/worldState.php'
-const ORACLE_API = 'https://api.warframe.com/cdn/worldState.php'
 // Removed rogue third-party wrapper NIGHTWAVE_LIVE_API
 function toMap(data, key) {
   if (!data) return {}
@@ -272,44 +276,8 @@ export function MonitoringProvider({ children }) {
   const ExportImages = useMemo(() => exportData?.ExportImages ?? {}, [exportData])
   const ExportTextIcons = useMemo(() => exportData?.ExportTextIcons ?? {}, [exportData])
 
-  // Mastery progress (0-100) computed once and shared between the notification
-  // logic and Mastery.jsx so neither has to recalculate independently.
-  const masteryProgress = useMemo(() => {
-    if (!inventoryData) return 0
-    const currentRank = inventoryData.account?.mastery_rank
-    if (currentRank == null) return 0
-    const getXPForRank = (r) => r <= 0 ? 0 : r <= 30 ? r * r * 2500 : 2250000 + (r - 30) * 147500
-    const getXPNeededFor = (r) => r <= 30 ? (2 * r - 1) * 2500 : 147500
-    const itemCats = ['warframes', 'primary', 'secondary', 'melee', 'kitgunChambers', 'zawStrikes', 'amps',
-      'sentinels', 'companion_weapons', 'moaHeads', 'houndHeads', 'beasts',
-      'archwings', 'archweapons', 'necramechs', 'plexus', 'kdrives']
-    // Real export/inventory data can legitimately produce two array entries
-    // that resolve to the "same" mastery item by display name (e.g. the
-    // Grimoire family) - Mastery.jsx's own getStats() collapses these before
-    // summing so its total doesn't double-count them; this computation never
-    // did, so the progress bar (driven by this value) could disagree with
-    // the "X mastery | Y left" label right next to it, which reads the
-    // deduped total from Mastery.jsx.
-    const modularCats = new Set(['kitgunChambers', 'zawStrikes', 'amps', 'moaHeads', 'houndHeads', 'beasts', 'kdrives'])
-    const dedupedXP = (cat) => {
-      const items = inventoryData[cat] ?? []
-      const best = new Map()
-      for (const item of items) {
-        const key = modularCats.has(cat) ? item.unique_name : (item.name || '').trim().toLowerCase()
-        const prev = best.get(key)
-        if (!prev || (item.mastery_xp || 0) > (prev.mastery_xp || 0)) best.set(key, item)
-      }
-      return [...best.values()].reduce((s, i) => s + (i.mastery_xp || 0), 0)
-    }
-    const itemXP = itemCats.reduce((sum, cat) => sum + dedupedXP(cat), 0)
-    const intrinsicXP = (inventoryData.intrinsics ?? []).reduce((s, i) => s + (i.mastery_xp || 0), 0)
-    const sc = inventoryData.starchart ?? {}
-    const totalXP = itemXP + intrinsicXP + (sc.origin_xp ?? 0) + (sc.steel_path_xp ?? 0)
-    const xpAtCurrent = getXPForRank(currentRank)
-    const xpNeeded = getXPNeededFor(currentRank + 1)
-    const xpIntoRank = Math.max(0, totalXP - xpAtCurrent)
-    return xpNeeded > 0 ? Math.min(100, (xpIntoRank / xpNeeded) * 100) : 100
-  }, [inventoryData])
+  // Mastery progress (0-100): one shared calculation, see src/lib/masteryProgress.js
+  const masteryProgress = useMemo(() => computeMasteryProgress(inventoryData), [inventoryData])
 
   const { EI, nameToImage, uniqueNameToName } = useMemo(() => buildImageMaps(exportData || {}), [exportData])
 
@@ -344,7 +312,7 @@ export function MonitoringProvider({ children }) {
   useEffect(() => {
     const unlockAudio = () => {
       const ctx = new (window.AudioContext || window.webkitAudioContext)()
-      ctx.suspend().then(() => console.log('[Audio] Unlocked')).catch(e => console.warn('[Audio] unlock failed', e))
+      ctx.suspend().then(() => logEvent('audio.unlocked', {})).catch(e => console.warn('[Audio] unlock failed', e))
       window.removeEventListener('click', unlockAudio)
       window.removeEventListener('keydown', unlockAudio)
     }
@@ -591,6 +559,7 @@ export function MonitoringProvider({ children }) {
         }
       }
       if (exports) {
+        exports = await loadRailjackWeapons(exports, (relative) => invoke('read_file_bytes', { relative }))
         try {
           const manifestBytes = await invoke('read_file_bytes', { relative: 'data/export/de/ExportManifest.json' })
           if (manifestBytes) exports.ExportManifest = JSON.parse(new TextDecoder().decode(new Uint8Array(manifestBytes)))
@@ -619,99 +588,7 @@ export function MonitoringProvider({ children }) {
       // (downloaded as ExportUpgrades_{locale}.json by check_exports).
       let cosmeticAdditions = null
       if (exports) {
-        try {
-          const [
-            avionicsBytes,
-            modIconBytes,
-            cardOverlayBytes,
-            peelyPixMapBytes,
-            peelyPixNamesBytes,
-            acquisitionBytes,
-            wikiSigilBytes,
-            glyphBytes,
-            resourceBytes,
-            pageAcquisitionBytes,
-            statusBytes,
-            vendorBytes,
-            tennogenBytes,
-            baroBytes,
-            blueprintBytes,
-            researchBytes,
-            cosmeticAdditionsBytes,
-          ] = await Promise.all([
-            invoke('read_file_bytes', { relative: 'data/assets/data/ExportAvionics_fixed.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/mod-icon-map.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/card-overlay-map.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/peely-pix-map.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/peely-pix-names.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/warframe-items-acquisition.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/wiki-sigils-acquisition.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/browse-wf-glyphs.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/wiki-resources-acquisition.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/wiki-page-acquisition.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/wiki-acquisition-status.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/wiki-vendors-acquisition.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/wiki-tennogen-acquisition.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/wiki-baro-acquisition.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/wiki-blueprints-acquisition.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/wiki-research-acquisition.json' }).catch(() => null),
-            invoke('read_file_bytes', { relative: 'data/assets/data/cosmetic-catalog-additions.json' }).catch(() => null),
-          ])
-          if (avionicsBytes) {
-            exports.ExportAvionicsFixed = JSON.parse(new TextDecoder().decode(new Uint8Array(avionicsBytes)))
-          }
-          if (modIconBytes) {
-            exports.ModIconMap = JSON.parse(new TextDecoder().decode(new Uint8Array(modIconBytes)))
-          }
-          if (cardOverlayBytes) {
-            exports.CardOverlayMap = JSON.parse(new TextDecoder().decode(new Uint8Array(cardOverlayBytes)))
-          }
-          if (peelyPixMapBytes) {
-            exports.PeelyPixMap = JSON.parse(new TextDecoder().decode(new Uint8Array(peelyPixMapBytes)))
-          }
-          if (peelyPixNamesBytes) {
-            exports.PeelyPixNames = JSON.parse(new TextDecoder().decode(new Uint8Array(peelyPixNamesBytes)))
-          }
-          if (acquisitionBytes) {
-            exports.AcquisitionItems = JSON.parse(new TextDecoder().decode(new Uint8Array(acquisitionBytes)))
-          }
-          if (wikiSigilBytes) {
-            exports.WikiSigilAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(wikiSigilBytes)))
-          }
-          if (glyphBytes) {
-            exports.BrowseWfGlyphs = JSON.parse(new TextDecoder().decode(new Uint8Array(glyphBytes)))
-          }
-          if (resourceBytes) {
-            exports.WikiResourceAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(resourceBytes)))
-          }
-          if (pageAcquisitionBytes) {
-            exports.WikiPageAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(pageAcquisitionBytes)))
-          }
-          if (statusBytes) {
-            exports.WikiAcquisitionStatus = JSON.parse(new TextDecoder().decode(new Uint8Array(statusBytes)))
-          }
-          if (vendorBytes) {
-            exports.WikiVendorAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(vendorBytes)))
-          }
-          if (tennogenBytes) {
-            exports.WikiTennoGenAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(tennogenBytes)))
-          }
-          if (baroBytes) {
-            exports.WikiBaroAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(baroBytes)))
-          }
-          if (blueprintBytes) {
-            exports.WikiBlueprintAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(blueprintBytes)))
-          }
-          if (researchBytes) {
-            exports.WikiResearchAcquisition = JSON.parse(new TextDecoder().decode(new Uint8Array(researchBytes)))
-          }
-          // Hand-reviewed additions for real cosmetics missing from
-          // export-plus (e.g. Mesa's entire Heirloom set) - see
-          // cosmetic-catalog-additions.json's own comment. Unlike
-          // wfcdGapFill.js's audit pipeline, every entry here was
-          // individually verified, so this merges unconditionally.
-          if (cosmeticAdditionsBytes) cosmeticAdditions = JSON.parse(new TextDecoder().decode(new Uint8Array(cosmeticAdditionsBytes)))
-        } catch { }
+        cosmeticAdditions = await loadSupplementFiles(exports, (relative) => invoke('read_file_bytes', { relative }))
       }
 
       // Fill gaps in the main export data (which can be ~a month behind the
@@ -816,16 +693,9 @@ export function MonitoringProvider({ children }) {
       }
     }).catch(() => {})
     try {
-      const wsStr = await invoke('fetch_url', { url: OFFICIAL_API }).catch(() => null)
-      const ws = wsStr ? JSON.parse(wsStr) : null
+      const ws = await fetchOfficialWorldstate(invoke)
       if (ws && dict) {
-        const challengeProgress = new Map()
-        if (Array.isArray(rawInventoryRef.current?.ChallengeProgress)) {
-          rawInventoryRef.current.ChallengeProgress.forEach((cp) => {
-            if (cp.Name && typeof cp.Progress === 'number') challengeProgress.set(cp.Name, cp.Progress)
-          })
-        }
-        const parsed = parseWorldstate(ws, { dict, suppDict, ERg, EC, EI, nameToImage, uniqueNameToName, ES, ENWRawRewards, ExportImages, ExportUpgrades: exportData?.ExportUpgrades, ExportRecipes: exportData?.ExportRecipes, ExportKeys: exportData?.ExportKeys, archimedeaMap, descendiaDesc, challengeProgress, locale })
+        const parsed = parseWorldstateWithProgress(ws, rawInventoryRef.current, { dict, suppDict, ERg, EC, EI, nameToImage, uniqueNameToName, ES, ENWRawRewards, ExportImages, ExportUpgrades: exportData?.ExportUpgrades, ExportRecipes: exportData?.ExportRecipes, ExportKeys: exportData?.ExportKeys, archimedeaMap, descendiaDesc, locale })
         setWorldState(parsed)
       }
     } catch (err) {
@@ -930,15 +800,17 @@ const hasCachedData = useCallback(async () => {
     const seen = new Set()
 
     for (const m of (inventoryData.mods ?? [])) {
-      if (!seen.has(m.unique_name)) {
-        items.push({ uniqueName: m.unique_name, name: m.name, maxRank: m.max_rank ?? null })
-        seen.add(m.unique_name)
+      const key = `${m.unique_name}::r${m.rank ?? ''}`
+      if (!seen.has(key)) {
+        items.push({ uniqueName: m.unique_name, name: m.name, maxRank: m.max_rank ?? null, rank: m.rank ?? null })
+        seen.add(key)
       }
     }
     for (const a of (inventoryData.arcanes ?? [])) {
-      if (!seen.has(a.unique_name)) {
-        items.push({ uniqueName: a.unique_name, name: a.name })
-        seen.add(a.unique_name)
+      const key = `${a.unique_name}::r${a.rank ?? ''}`
+      if (!seen.has(key)) {
+        items.push({ uniqueName: a.unique_name, name: a.name, rank: a.rank ?? null })
+        seen.add(key)
       }
     }
     for (const set of Object.values(inventoryData.primeSets ?? {})) {
@@ -993,27 +865,29 @@ const hasCachedData = useCallback(async () => {
     const items = []
     const seen = new Set()
     for (const m of (inventoryData.mods ?? [])) {
-      if (!seen.has(m.unique_name)) {
-        items.push({ uniqueName: m.unique_name, name: m.name, maxRank: m.max_rank ?? null })
-        seen.add(m.unique_name)
+      const key = `${m.unique_name}::r${m.rank ?? ''}`
+      if (!seen.has(key)) {
+        items.push({ uniqueName: m.unique_name, name: m.name, maxRank: m.max_rank ?? null, rank: m.rank ?? null })
+        seen.add(key)
       }
     }
     for (const a of (inventoryData.arcanes ?? [])) {
-      if (!seen.has(a.unique_name)) {
-        items.push({ uniqueName: a.unique_name, name: a.name })
-        seen.add(a.unique_name)
+      const key = `${a.unique_name}::r${a.rank ?? ''}`
+      if (!seen.has(key)) {
+        items.push({ uniqueName: a.unique_name, name: a.name, rank: a.rank ?? null })
+        seen.add(key)
       }
     }
     for (const set of Object.values(inventoryData.primeSets ?? {})) {
       for (const part of (set.parts ?? [])) {
         if (!seen.has(part.unique_name)) {
-          console.log(`[WFM] Adding part for fetch: "${part.name}" → unique_name="${part.unique_name}"`)
+          logEvent('wfm.fetch.add_part', { name: part.name }, { level: 'debug' })
           items.push({ uniqueName: part.unique_name, name: part.name })
           seen.add(part.unique_name)
         }
       }
       if (set.setPath && !seen.has(set.setPath)) {
-        console.log(`[WFM] Adding set for fetch: "${set.name} Set" → unique_name="${set.setPath}"`)
+        logEvent('wfm.fetch.add_set', { name: `${set.name} Set` }, { level: 'debug' })
         items.push({ uniqueName: set.setPath, name: `${set.name} Set` })
         seen.add(set.setPath)
       }
@@ -1067,7 +941,7 @@ const hasCachedData = useCallback(async () => {
       ocrSessionRef.current = session_id
       relicSoundPlayed.current = false // Reset for new session
       fissureStateRef.current.squad_relics = [] // Drop stale candidates from the previous round
-      invoke('show_overlay_window', { label: 'overlay-relic' }).catch(() => { })
+      if (!e.payload.test_overlay) invoke('show_overlay_window', { label: 'overlay-relic' }).catch(() => { })
       invoke('relay_event', { event: 'overlay-squad-size', payload: { squad_size, session_id: ocrSessionRef.current } }).catch(() => { })
     }))
 
@@ -1076,9 +950,14 @@ const hasCachedData = useCallback(async () => {
       const imageMaps = { EI, nameToImage, uniqueNameToName }
       const resolved = squad_relics.map(r => ({
         ...r,
-        ...parseRelicName(r.unique_name),
+        ...parseRelicName(r.unique_name, exportData),
         rewards: attachRelicRewardImages(getRelicRewards(r.unique_name, exportData, localeRef.current), imageMaps),
       }))
+      for (const relic of resolved) {
+        for (const reward of relic.rewards) {
+          if (!reward.icon) warn('overlay.reward.no_icon', { uniqueName: reward.uniqueName }, { screen: 'overlay-relic' })
+        }
+      }
       fissureStateRef.current.squad_relics = resolved
       // Play relic sound once per session via Rust backend
       if (!relicSoundPlayed.current) {
@@ -1097,10 +976,12 @@ const hasCachedData = useCallback(async () => {
       const platPrice = await getPrice(local_reward, baseItem.name, baseItem.ducats)
       const inventory = getRewardInventoryContext(local_reward, inventoryData, exportData, localeRef.current)
       const imageMaps = { EI, nameToImage, uniqueNameToName }
+      const icon = resolveRelicImage({ ...baseItem, uniqueName: local_reward }, imageMaps)
+      if (!icon) warn('overlay.reward.no_icon', { uniqueName: local_reward }, { screen: 'overlay-relic' })
       const reward = {
         uniqueName: local_reward,
         ...baseItem,
-        icon: resolveRelicImage({ ...baseItem, uniqueName: local_reward }, imageMaps),
+        icon,
         platPrice,
         inventory: attachRelicSubcomponentImages(inventory, imageMaps),
       }
@@ -1157,7 +1038,14 @@ const hasCachedData = useCallback(async () => {
 
         if (isRequiem) {
           const modName = res.text.replace('Requiem ', '');
-          bestMatch = { uniqueName: modName, name: modName, ducats: 0, isRequiem: true };
+          // Match the actual Parazon mod, not a similarly named Grimoire mod.
+          const mod = Object.entries(exportData.ExportUpgrades || {}).find(([uniqueName, item]) =>
+            uniqueName.startsWith('/Lotus/Upgrades/Mods/Immortal/') &&
+            (exportData.dict?.[item.name] || item.name) === modName);
+          if (mod) {
+            const [uniqueName, item] = mod;
+            bestMatch = { ...item, uniqueName, name: modName, ducats: 0, isRequiem: true };
+          }
         } else {
           // A name read exactly as printed wins over any near-miss: check the
           // squad pool, then the full catalog, before fuzzy matching. The
@@ -1188,12 +1076,14 @@ const hasCachedData = useCallback(async () => {
           const platPrice = await getPrice(bestMatch.uniqueName, bestMatch.name, bestMatch.ducats || 0);
           const inventory = getRewardInventoryContext(bestMatch.uniqueName, inventoryData, exportData);
           const imageMaps = { EI, nameToImage, uniqueNameToName }
+          const icon = resolveRelicImage(bestMatch, imageMaps)
+          if (!icon) warn('overlay.reward.no_icon', { uniqueName: bestMatch.uniqueName }, { screen: 'overlay-relic' })
           return {
             slot: res.slot,
             confirmed_reward: bestMatch.name,
             item: {
               ...bestMatch,
-              icon: resolveRelicImage(bestMatch, imageMaps),
+              icon,
               platPrice,
               inventory: attachRelicSubcomponentImages(inventory, imageMaps),
             },
@@ -1251,11 +1141,10 @@ const hasCachedData = useCallback(async () => {
         || /WeaponUtilityUnlockerBlueprint$/i.test(un)
     }
     const buildRelicPickerPayload = (voidTier) => {
-      const knownSingleEra = voidTier && voidTier !== 'Omnia'
-      let relics = inventoryData.relics
-      if (knownSingleEra) {
-        relics = relics.filter(r => r.era === voidTier)
-      }
+      // Always the per-era "Missing Prime Parts" table. The flat Top
+      // Ducat/Plat/Need lists for a known era were removed 2026-11-14
+      // (owner order, TASK-120).
+      const relics = inventoryData.relics
       const ed = exportDataRef.current
       const enriched = relics.map(r => {
         const sortedRewards = (r.rewards || []).map(rw => ({
@@ -1287,18 +1176,8 @@ const hasCachedData = useCallback(async () => {
         }
       })
 
-      if (knownSingleEra) {
-        const ducatTop = [...enriched].sort((a, b) => b.evDucats - a.evDucats).slice(0, 5)
-        const platTop = [...enriched].sort((a, b) => b.evPlat - a.evPlat).slice(0, 5)
-        const needTop = [...enriched].sort((a, b) => b.evDucatsNeed - a.evDucatsNeed).slice(0, 5)
-        return { ducat_top: ducatTop, plat_top: platTop, need_top: needTop, era: voidTier }
-      }
-
-      // Era unknown (or Omnia) pre-mission: one compact row per era instead
-      // of a flat top-5 mixing every era together - the era genuinely can't
-      // be detected before the mission starts (confirmed live 2026-08-10,
-      // matches wfinfo-ng's own documented limitation), so group by era
-      // instead of trying to filter to one.
+      // One compact row per era instead of a flat top-5 mixing every era
+      // together.
       const byEra = RELIC_ERA_ORDER
         .map(era => {
           // Only relics you actually own at least one copy of are eligible
@@ -1463,7 +1342,8 @@ const hasCachedData = useCallback(async () => {
       // locale switches remount this effect and used to re-run the full
       // extraction, hanging on "extracting" when the cache path went stale.
       const knownRoot = localStorage.getItem('kronos_card_images_path') || ''
-      if (knownRoot && localStorage.getItem('kronos_card_images_ready') === '1') {
+      const dataRoot = knownRoot ? await invoke('get_data_root_path').catch(() => '') : ''
+      if (isInside(knownRoot, dataRoot) && localStorage.getItem('kronos_card_images_ready') === '1') {
         setCardImagesPath(knownRoot)
         setFixProgress({ phase: 'done', current: 1, total: 1, current_file: '' })
       } else if (cachePath) {

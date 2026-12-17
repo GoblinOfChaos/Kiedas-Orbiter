@@ -1,0 +1,1980 @@
+[
+ {
+  "number": 1,
+  "name": "Berserker Fury",
+  "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritFireRateBonusModBeginner",
+  "category": "mods",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Mod storage box near Cressa Tal, Iron Wake, 30,000 credits",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/IronwakeFlawedModVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 2,
+  "name": "Dera Vandal Barrel",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/DeraVandalBarrel",
+  "category": "resources",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "craft",
+    "where": "crafting or blueprint",
+    "detail": "Blueprints and components are a potential Invasion reward. All components can be traded, although players must have a Mastery Rank of at least 7 to acquire the blueprint.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "Rewards: Dera Vandal Barrel",
+    "detail": "Listed in Invasion",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "verified-route",
+    "text": "Reward from Invasions for siding with the Corpus (rotation B).",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Invasion)"
+   },
+   {
+    "type": "verified-route",
+    "text": "All components can be traded.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Dera_Vandal)"
+   }
+  ]
+ },
+ {
+  "number": 3,
+  "name": "Strun Wraith Barrel",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/StrunWraithBarrel",
+  "category": "resources",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "quest",
+    "where": "quest or quest reward",
+    "detail": "This weapon was first introduced from the Survival Weekend Event, awarded for completing the event's Survival for 20 minutes, complete with a free weapon slot and a pre-installed Orokin Catalyst.",
+    "entities": [
+     "quest"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The Strun Wraith was awarded again from acquiring 100 points in the Den of Kubrow Tactical Alert, also complete with a free weapon slot and a pre-installed Orokin Catalyst.",
+    "entities": []
+   },
+   {
+    "kind": "event",
+    "where": "event",
+    "detail": "The blueprint and parts were formerly a reward from the Fourth Season of Sorties; they can now be found as an Invasion reward. All components can be traded, although players must have a Mastery Rank of at least 10 to acquire the blueprint.",
+    "entities": [
+     "event"
+    ]
+   },
+   {
+    "kind": "drop",
+    "where": "Rewards: Strun Wraith Barrel",
+    "detail": "Listed in Invasion",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "verified-route",
+    "text": "Reward from Invasions for siding with the Grineer (rotation A).",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Invasion)"
+   },
+   {
+    "type": "verified-route",
+    "text": "All components can be traded.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Strun_Wraith)"
+   }
+  ]
+ },
+ {
+  "number": 4,
+  "name": "Rania Crystal Fragment",
+  "uniqueName": "/Lotus/Types/Items/MiscItems/LastWishItems/RedCrystal",
+  "category": "resources",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "*Collecting 50 Citrine's Remnants awards 5 Crystal Fragments (7 on The Steel Path), alternating between Belric's and Rania's Crystals each time.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "*Each completed Rotation (defending each crystal once) awards 10 Crystal Fragments of both types (15 on The Steel Path).",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Acquired from Mirror Defense at Tyana Pass on Mars: collecting Citrine's Remnants and completing rotations awards Belric and Rania Crystal Fragments.",
+    "source": "Warframe Wiki"
+   }
+  ]
+ },
+ {
+  "number": 5,
+  "name": "Cleanse Grineer",
+  "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponShotgunFactionDamageGrineerBeginner",
+  "category": "mods",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Mod storage box near Cressa Tal, Iron Wake, 20,000 credits",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/IronwakeFlawedModVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 6,
+  "name": "Seeking Force",
+  "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponPunctureDepthModBeginner",
+  "category": "mods",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Mod storage box near Cressa Tal, Iron Wake, 30,000 credits",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/IronwakeFlawedModVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 7,
+  "name": "Enkaus",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/EnkausBlueprint",
+  "category": "recipes",
+  "statusNow": "app_missing",
+  "expected": "stay_flagged",
+  "note": "real gap confirmed by both graders",
+  "wikiFacts": [
+   {
+    "kind": "quest",
+    "where": "quest or quest reward",
+    "detail": "{{Acquisition|header=no|Enkaus's main and component blueprints can be obtained from Follie's Hunt. Access requires completion of the Chains of Harrow Quest.",
+    "entities": [
+     "follie's hunt",
+     "quest:harrow"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "Alternatively, Enkaus's blueprints can be purchased from Aspirant Zorba in any Relay using Atramentum earned from playing Follie's Hunt. Each component blueprint costs 400 Atramentum and the main blueprint costs an additional 1,200 Atramentum, totalling 2,400 Atramentum for a full set.}}",
+    "entities": [
+     "playing follie's hunt"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Listed by Zorba in Fortuna.",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/AspirantZorbaVendorManifest"
+   },
+   {
+    "type": "non-drop",
+    "text": "Price listed in the export: 1200x Atramentum.",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/AspirantZorbaVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 8,
+  "name": "Cleanse Infested",
+  "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponShotgunFactionDamageInfestedBeginner",
+  "category": "mods",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Mod storage box near Cressa Tal, Iron Wake, 20,000 credits",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/IronwakeFlawedModVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 9,
+  "name": "Nunchasa Upper Limb",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowUpperLimbBlueprint",
+  "category": "recipes",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "Nunchasa's blueprints can be purchased from Cephalon Melica on Yuvan Peak, Earth, or the Chrysalith, Zariman Ten Zero, for Entropic Kuva, which are dropped by Entropic Eximus in the Zariman.",
+    "entities": [
+     "entropic eximus"
+    ]
+   },
+   {
+    "kind": "craft",
+    "where": "crafting or blueprint",
+    "detail": "The main blueprint costs Entropic Kuva 200, while the limb, grip, and string blueprints cost Entropic Kuva 50 each, requiring Entropic Kuva 400 total.",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "verified-route",
+    "text": "Purchase from Cephalon Melica.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Nunchasa)"
+   }
+  ]
+ },
+ {
+  "number": 10,
+  "name": "North Wind",
+  "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFreezeDamageModBeginner",
+  "category": "mods",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Mod storage box near Cressa Tal, Iron Wake, 20,000 credits",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/IronwakeFlawedModVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 11,
+  "name": "Stretch",
+  "uniqueName": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarAbilityRangeModBeginner",
+  "category": "mods",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "A free Stretch is given during Vor's Prize.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Mod storage box near Cressa Tal, Iron Wake, 20,000 credits",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/IronwakeFlawedModVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 12,
+  "name": "Aksondol Receiver",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsReceiverBlueprint",
+  "category": "recipes",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "Aksondol's blueprints can be purchased from Cephalon Melica on Yuvan Peak, Earth, or the Chrysalith, Zariman Ten Zero, for Entropic Kuva, which are dropped by Entropic Eximus in the Zariman.",
+    "entities": [
+     "entropic eximus"
+    ]
+   },
+   {
+    "kind": "craft",
+    "where": "crafting or blueprint",
+    "detail": "The main blueprint costs Entropic Kuva 200, while the barrel and receiver blueprints cost Entropic Kuva 30 each and the link blueprint costs Entropic Kuva 60, requiring Entropic Kuva 380 total.",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "verified-route",
+    "text": "Purchase from Cephalon Melica or Son.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Aksondol)"
+   }
+  ]
+ },
+ {
+  "number": 13,
+  "name": "Blister Stalk",
+  "uniqueName": "/Lotus/Types/Items/MushroomJournal/HeatMushroomJournalItem",
+  "category": "resources",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "* PAGENAME can be harvested in the Deepmines Nutrient Plant of Weed The Garden Deepmines Bounty.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "** May be awarded randomly as a bonus bounty reward at the end of the mission, appearing just beside the extraction elevator.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "* Can be purchased for 10 Fergolyte from Nightcap, requiring Rank 1 - Unknowing.",
+    "entities": [
+     "nightcap"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "! Location",
+    "entities": []
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "! Mushroom !! Effect",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "| rowspan=\"4\" | Deepmines Nutrient Plant (Stage 2-5 zone in Weed The Garden bounty)",
+    "entities": []
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "| Weapons inflict Heat Damage. Spawns six false Syzygy Shockwave MOAs that surround and follow the player while dancing in place.",
+    "entities": []
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "| Weapons inflict Puncture Damage. Both the player and any enemies they damage will be impaled with ethereal Skanas.",
+    "entities": []
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "| Weapons inflict Radiation Damage. The player's head temporarily inflates.",
+    "entities": []
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "| Weapons inflict Void Damage. Player is surrounded by Void energy, audible laughter plays on pickup, and the buff description reads \"Is someone watching?\"",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Blister Stalk can be harvested in the Deepmines Nutrient Plant of Weed The Garden Deepmines Bounty.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   },
+   {
+    "type": "non-drop",
+    "text": "May be awarded randomly as a bonus bounty reward at the end of the mission, appearing just beside the extraction elevator.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Can be purchased for 10 Fergolyte from Nightcap, requiring Rank 1 - Unknowing.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Deepmines Nutrient Plant (Stage 2-5 zone in Weed The Garden bounty) Blister Stalk Weapons inflict Heat Damage.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Spawns six false Syzygy Shockwave MOAs that surround and follow the player while dancing in place.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Thorn Tooth Weapons inflict Puncture Damage.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Both the player and any enemies they damage will be impaled with ethereal Skana s.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Gamma Berry Weapons inflict Radiation Damage.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   },
+   {
+    "type": "non-drop",
+    "text": "The player's head temporarily inflates.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Weapons inflict Void Damage.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Player is surrounded by Void energy, audible laughter plays on pickup, and the buff description reads \"Is someone watching?\"",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Blister_Stalk)"
+   }
+  ]
+ },
+ {
+  "number": 14,
+  "name": "Syam",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/DaxDuviriKatanaBlueprint",
+  "category": "recipes",
+  "statusNow": "app_missing",
+  "expected": "stay_flagged",
+  "note": "real gap confirmed by both graders",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "The Blueprint for Syam can be purchased in Teshin's Cave for 50 Pathos Clamp or 250. Purchasing using the former will unlock the Drifter-compatible version and the blueprint for a Warframe-compatible version; purchasing using the latter will unlock both versions.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "Additional Warframe blueprint copies can be purchased from Cephalon Simaris for 100,000.",
+    "entities": [
+     "cephalon simaris"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Listed by Teshin's Cave in Duviri (part of the Syam bundle).",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Duviri/DrifterWeaponsVendorManifest (ExportBundles contents)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Price listed in the export: 50x Pathos Clamp.",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Duviri/DrifterWeaponsVendorManifest (ExportBundles contents)"
+   }
+  ]
+ },
+ {
+  "number": 15,
+  "name": "Karak Wraith Stock",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/KarakWraithStock",
+  "category": "resources",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "event",
+    "where": "event",
+    "detail": "Karak Wraith was introduced during the Operation: Tubemen of Regor event, where players would need to complete a minimum of four regional battles in favor of one side more than the other, and Alad V was the victor of the conflict. Alad V had won the conflict in the PC and XB1 versions of the game, but not in the PS4. The weapon was fully built and came with a free weapon slot and a pre-installed Orokin Catalyst.",
+    "entities": [
+     "event"
+    ]
+   },
+   {
+    "kind": "event",
+    "where": "event",
+    "detail": "The blueprint and parts were formerly a reward from the First and Third Seasons of Sorties; they can now be found as an Invasion reward. All components can be traded, although players must have a Mastery Rank of at least 7 to acquire the blueprint.",
+    "entities": [
+     "event"
+    ]
+   },
+   {
+    "kind": "drop",
+    "where": "Rewards: Karak Wraith Stock",
+    "detail": "Listed in Invasion",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "verified-route",
+    "text": "Reward from Invasions for siding with the Grineer (rotation A).",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Invasion)"
+   },
+   {
+    "type": "verified-route",
+    "text": "All components can be traded.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Karak_Wraith)"
+   }
+  ]
+ },
+ {
+  "number": 16,
+  "name": "Infected Clip",
+  "uniqueName": "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponToxinDamageModBeginner",
+  "category": "mods",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Mod storage box near Cressa Tal, Iron Wake, 20,000 credits",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/IronwakeFlawedModVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 17,
+  "name": "Fury",
+  "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponFireRateModBeginner",
+  "category": "mods",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "quest",
+    "where": "quest or quest reward",
+    "detail": "*An unranked Fury is given upon completion of The Teacher Quest.",
+    "entities": [
+     "quest:the teacher"
+    ]
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Mod storage box near Cressa Tal, Iron Wake, 20,000 credits",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/IronwakeFlawedModVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 18,
+  "name": "Repair Kit",
+  "uniqueName": "/Lotus/Upgrades/Mods/Sentinel/SentinelRepairKitMod",
+  "category": "mods",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Found at Cephalon Simaris (Sanctuary - Standing)",
+    "source": "Warframe Wiki (https://wiki.warframe.com/index.php?search=Repair%20Kit)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Included with Sentinel.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/index.php?search=Repair%20Kit)"
+   }
+  ]
+ },
+ {
+  "number": 19,
+  "name": "Isos",
+  "uniqueName": "SolNode162",
+  "category": "regions",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Isos is an uncommon resource that can be found in Corpus Railjack missions.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)"
+   },
+   {
+    "type": "non-drop",
+    "text": "Corpus Proxima Completion Bonuses, A, 5x \u2014 Bifrost Echo, Venus Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Beacon Shield Ring, Venus Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Orvin-Haarc, Venus Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Vesper Strait, Venus Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Luckless Expanse, Venus Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Falling Glory, Venus Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Arva Vector, Neptune Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Nu-gua Mines, Neptune Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Enkidu Ice Drifts, Neptune Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Mammon's Prospect, Neptune Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Brom Cluster, Neptune Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Sovereign Grasp, Neptune Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Khufu Envoy, Pluto Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Seven Sirens, Pluto Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Obol Crossing, Pluto Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Fenton's Field, Pluto Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Profit Margin, Pluto Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Peregrine Axis, Pluto Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Calabash, Veil Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Numina, Veil Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Arc Silver, Veil Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Erato, Veil Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Lu-yan, Veil Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   },
+   {
+    "type": "non-drop",
+    "text": "Sabmir Cloud, Veil Proxima",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Isos)",
+    "chance": 0.1429
+   }
+  ]
+ },
+ {
+  "number": 20,
+  "name": "Whirlwind",
+  "uniqueName": "/Lotus/Upgrades/Mods/Melee/Beginner/WeaponGlaiveSpeedModBeginner",
+  "category": "mods",
+  "statusNow": "app_missing",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Mod storage box near Cressa Tal, Iron Wake, 30,000 credits",
+    "source": "DE export vendor manifest /Lotus/Types/Game/VendorManifests/Hubs/IronwakeFlawedModVendorManifest"
+   }
+  ]
+ },
+ {
+  "number": 21,
+  "name": "Voltage Sequence",
+  "uniqueName": "/Lotus/Upgrades/Mods/Syndicate/LankaMod",
+  "category": "mods",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "*This mod is acquired by attaining the rank of Senior Executive with The Perrin Sequence, and spending 25,000 to purchase.",
+    "entities": [
+     "attaining the rank of senior executive"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "*Purchased from Ergo Glast during Operation: Ambulas Reborn for 75 Animo Beacons.",
+    "entities": [
+     "ergo glast during operation: ambulas reborn"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Ambulas Reborn and The Perrin Sequence.",
+    "source": "Warframe Wiki vendor acquisition index"
+   }
+  ]
+ },
+ {
+  "number": 22,
+  "name": "Arcane Momentum",
+  "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneSniperSpeedOnCrit",
+  "category": "arcanes",
+  "statusNow": "app_partial",
+  "expected": "stay_flagged",
+  "note": "real gap confirmed by both graders",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "Acquisition |*Awarded for killing or capturing the Eidolon Teralyst. *Dropped in Rotation C of Orphix Venus Proxima, Neptune Proxima, and Pluto Proxima missions.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "Rewards: Arcane Momentum",
+    "detail": "Listed in Pluto Proxima Orphix; Neptune Proxima Orphix; Tier 1 The Circuit (Normal); Venus Proxima Orphix",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Belly of the Beast and Orphix Venom and Scarlet Spear.",
+    "source": "Warframe Wiki vendor acquisition index"
+   }
+  ]
+ },
+ {
+  "number": 23,
+  "name": "Scattering Inferno",
+  "uniqueName": "/Lotus/Upgrades/Mods/Shotgun/DualStat/FireEventShotgunMod",
+  "category": "mods",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "*This mod can be acquired as a random end-of mission reward for a successful Spy mission with all 3 Data Vaults hacked.",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "*This mod is also made available from Baro Ki'Teer for 150,000 + \u200d300 in the Concourse section of the Tenno Relay. Note that Baro Ki'Teer's stock changes with each appearance, and this mod may not be available on a succeeding appearance.",
+    "entities": [
+     "baro ki'teer"
+    ]
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   },
+   {
+    "kind": "vendor",
+    "where": "Baro Ki'Teer",
+    "detail": "Scattering Inferno is listed in Module:Baro/data with 36 offering dates",
+    "entities": [
+     "baro ki'teer"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "mission",
+    "text": "Pavlov \u2014 Rot C",
+    "source": "DE export (ExportRegions/ExportRewards)",
+    "chance": 0.1106
+   },
+   {
+    "type": "mission",
+    "text": "Pavlov \u2014 Lua \u2014 Rot C",
+    "source": "drops.wf",
+    "chance": 0.1106
+   },
+   {
+    "type": "mission",
+    "text": "Bode \u2014 Rot C",
+    "source": "DE export (ExportRegions/ExportRewards)",
+    "chance": 0.0774
+   },
+   {
+    "type": "mission",
+    "text": "Valac \u2014 Rot C",
+    "source": "DE export (ExportRegions/ExportRewards)",
+    "chance": 0.0774
+   },
+   {
+    "type": "mission",
+    "text": "Dione \u2014 Rot C",
+    "source": "DE export (ExportRegions/ExportRewards)",
+    "chance": 0.0774
+   },
+   {
+    "type": "mission",
+    "text": "Amalthea \u2014 Rot C",
+    "source": "DE export (ExportRegions/ExportRewards)",
+    "chance": 0.0774
+   },
+   {
+    "type": "mission",
+    "text": "Amalthea \u2014 Jupiter \u2014 Rot C",
+    "source": "drops.wf",
+    "chance": 0.0774
+   },
+   {
+    "type": "mission",
+    "text": "Dione \u2014 Saturn \u2014 Rot C",
+    "source": "drops.wf",
+    "chance": 0.0774
+   },
+   {
+    "type": "mission",
+    "text": "Aegaeon \u2014 Saturn \u2014 Rot C",
+    "source": "drops.wf",
+    "chance": 0.0774
+   },
+   {
+    "type": "mission",
+    "text": "Bode \u2014 Ceres \u2014 Rot C",
+    "source": "drops.wf",
+    "chance": 0.0774
+   },
+   {
+    "type": "mission",
+    "text": "Valac \u2014 Europa \u2014 Rot C",
+    "source": "drops.wf",
+    "chance": 0.0774
+   },
+   {
+    "type": "enemy",
+    "text": "Thermic Raknoid \u2014 Legendary",
+    "source": "drops.wf",
+    "chance": 0.005,
+    "rarity": "Legendary"
+   }
+  ]
+ },
+ {
+  "number": 24,
+  "name": "Toxic Blight",
+  "uniqueName": "/Lotus/Upgrades/Mods/Syndicate/MireMod",
+  "category": "mods",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "*This mod is acquired by attaining the rank of Revered with the Red Veil, and spending 25,000 to purchase.",
+    "entities": [
+     "attaining the rank of revered"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Red Veil.",
+    "source": "Warframe Wiki vendor acquisition index"
+   }
+  ]
+ },
+ {
+  "number": 25,
+  "name": "Gorgon Wraith Stock",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/GorgonWraithStock",
+  "category": "resources",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "craft",
+    "where": "crafting or blueprint",
+    "detail": "Acquisition |The blueprint and parts drop from the Razorback Assassination Alert. All parts can be traded, although players must have attained Mastery Rank 7 to acquire the blueprint.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "Rewards: Gorgon Wraith Stock",
+    "detail": "Listed in Razorback Armada",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "mission",
+    "text": "Razorback \u2014 Uncommon",
+    "source": "drops.wf",
+    "chance": 0.18969999999999998,
+    "rarity": "Uncommon"
+   }
+  ]
+ },
+ {
+  "number": 26,
+  "name": "Cortege Stock",
+  "uniqueName": "/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/ThanotechArchGunStockItem",
+  "category": "resources",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "The Cortege main blueprint can be acquired by reaching Rank 3 - Clearance: Odima with the Necraloid. The main blueprint is offered as a rank up reward, but Necraloid sells additional main blueprints for 8,000. Components are crafted from blueprints that can be acquired for 4,000 each after reaching Rank 2 - Clearance: Modus with the syndicate. Once crafted, it comes with a pre-installed Gravimag.",
+    "entities": [
+     "reaching rank 3 - clearance: odima"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "Additionally requires Rank 2 - Visitor with Ostron in order to acquire Fersteel Alloy required in its construction.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "The Damaged Necramech Weapon parts are acquired from Normal and Arcana Isolation Vault Bounty rewards.",
+    "entities": [
+     "normal"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The Damaged Necramech Weapon parts and fully built Cortege components can be traded between players. Trading for fully built components will bypass the need for Ostron's Fersteel Alloy.",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "mission",
+    "text": "NecraLoid - NecraLoid (Loid), Clearance Modus (4,000 Standing) \u2014 Common",
+    "source": "drops.wf",
+    "chance": 1,
+    "rarity": "Common"
+   }
+  ]
+ },
+ {
+  "number": 27,
+  "name": "Reverse Rotorswell",
+  "uniqueName": "/Lotus/Powersuits/Gyre/GyreOverchargedAugmentCard",
+  "category": "mods",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "*This mod can be acquired by attaining the rank of Maxim under Arbiters of Hexis, or the rank of Partner under the The Perrin Sequence, and spending 25,000 to purchase.",
+    "entities": [
+     "attaining the rank of maxim under arbiters of hexis"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Arbiters of Hexis and The Perrin Sequence.",
+    "source": "Warframe Wiki vendor acquisition index"
+   }
+  ]
+ },
+ {
+  "number": 28,
+  "name": "Arcane Eruption",
+  "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialKnockdownOnEnergyPickup",
+  "category": "arcanes",
+  "statusNow": "app_partial",
+  "expected": "stay_flagged",
+  "note": "real gap confirmed by both graders",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "Acquisition |*Awarded for killing or capturing the Eidolon Gantulyst. *Dropped in Rotation C of Orphix Pluto Proxima or Veil Proxima missions.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "Rewards: Arcane Eruption",
+    "detail": "Listed in Veil Proxima Orphix; Pluto Proxima Orphix; Tier 1 The Circuit (Normal); Tier 9 The Circuit (Normal)",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Belly of the Beast and Orphix Venom and Scarlet Spear and Eight Claw.",
+    "source": "Warframe Wiki vendor acquisition index"
+   }
+  ]
+ },
+ {
+  "number": 29,
+  "name": "Sentient Surge",
+  "uniqueName": "/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveOcucorAugmentMod",
+  "category": "mods",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "event",
+    "where": "event",
+    "detail": "* Sentient Surge can be obtained by reaching Rank 9 with Nightwave during Nora's Mix Volume 4.",
+    "entities": [
+     "reaching rank 9",
+     "event"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "* Can be purchased from Daughter during the October 2025 Nights of Naberus event for 50 Mother Token.",
+    "entities": [
+     "daughter during the october 2025 nights of naberus"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "* Can be purchased from the standard rotation of Nightwave Cred Offerings for 20 Nightwave Creds.",
+    "entities": [
+     "standard rotation of nightwave cred offerings",
+     "event:nightwave cred offerings",
+     "event:nightwave creds"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Nightwave.",
+    "source": "Warframe Wiki vendor acquisition index"
+   }
+  ]
+ },
+ {
+  "number": 30,
+  "name": "Amanata Handle",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/NaginataHandle",
+  "category": "resources",
+  "statusNow": "app_partial",
+  "expected": "stay_flagged",
+  "note": "real gap confirmed by both graders",
+  "wikiFacts": [
+   {
+    "kind": "quest",
+    "where": "quest or quest reward",
+    "detail": "Amanata's blueprint and components can be obtained from Shrine Defense on Saya's Visions, Earth. Access requires completion of Saya's Vigil and Once Awake.",
+    "entities": [
+     "shrine defense",
+     "quest"
+    ]
+   },
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "Alternatively they can be purchased from Koumei's Shrine in Cetus with Fate Pearl, which are dropped by the Infested Oni at the end of Shrine Defense in quantities of 14-18 (20-24 on The Steel Path). Each component blueprint require 45 and the main blueprint requires 135, totaling 270 Fate Pearls for the whole set.",
+    "entities": [
+     "infested oni"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "mission",
+    "text": "Saya's Visions",
+    "source": "DE export (ExportRegions/ExportRewards)",
+    "chance": 0.0409
+   },
+   {
+    "type": "mission",
+    "text": "Saya's Visions \u2014 Earth",
+    "source": "drops.wf",
+    "chance": 0.0409
+   }
+  ]
+ },
+ {
+  "number": 31,
+  "name": "Korumm",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/NewWar/ArchonTridentBlueprint",
+  "category": "recipes",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "quest",
+    "where": "quest or quest reward",
+    "detail": "Acquisition |Korumm's blueprint is acquired from Narmer Bounties after completion of The New War.",
+    "entities": [
+     "narmer bounties after completion of the new war",
+     "quest"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "Blueprint is a reward from Narmer Bounties after completing The New War.",
+    "source": "warframe/weapon acquisition table"
+   }
+  ]
+ },
+ {
+  "number": 32,
+  "name": "Celestial Nightfall",
+  "uniqueName": "/Lotus/Upgrades/Mods/PvPMods/Stances/PvPGlaiveStanceOne",
+  "category": "mods",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "*This mod can acquired by reaching the rank of Mistral from the Conclave Syndicate, and spending 2,000 to purchase.",
+    "entities": [
+     "conclave syndicate"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Conclave.",
+    "source": "Warframe Wiki vendor acquisition index"
+   }
+  ]
+ },
+ {
+  "number": 33,
+  "name": "Ripper Rounds",
+  "uniqueName": "/Lotus/Upgrades/Mods/PvPMods/Rifle/DamageBiasPunctureRifleMod",
+  "category": "mods",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "*This mod is acquired by attaining the rank of Mistral with Teshin, and spending 10,000 to purchase.",
+    "entities": [
+     "attaining the rank of mistral"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Conclave.",
+    "source": "Warframe Wiki vendor acquisition index"
+   }
+  ]
+ },
+ {
+  "number": 34,
+  "name": "Trojan Tracker",
+  "uniqueName": "/Lotus/Upgrades/Mods/Immortal/AntivirusThreeMod",
+  "category": "mods",
+  "statusNow": "app_partial",
+  "expected": "stay_flagged",
+  "note": "real gap confirmed by both graders",
+  "wikiFacts": [
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "All Antivirus Mods can be obtained from:",
+    "entities": []
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "*Transmuted from 4 other(recommend depleted) Antivirus mods.",
+    "entities": []
+   },
+   {
+    "kind": "market",
+    "where": "Market",
+    "detail": "*Purchased from the Market:",
+    "entities": [
+     "market",
+     "market:"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "**Coda Antivirus Mod (100) - contains 1 copy of each Antivirus mod.",
+    "entities": []
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "**Complete Protection Antivirus Pack (130) - contains 1 copy of each Antivirus and Potency mods.",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "Dropped by H\u00f6llvania Central Mall Bounty Lvl 125-130.",
+    "source": "manual override",
+    "chance": 0.125
+   }
+  ]
+ },
+ {
+  "number": 35,
+  "name": "Scarlet Hurricane",
+  "uniqueName": "/Lotus/Upgrades/Mods/PvPMods/Stances/PvPClawStanceOne",
+  "category": "mods",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "*This mod can acquired by reaching the rank of Mistral from the Conclave Syndicate, and spending 2,000 to purchase.",
+    "entities": [
+     "conclave syndicate"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "Sold by Conclave.",
+    "source": "Warframe Wiki vendor acquisition index"
+   }
+  ]
+ },
+ {
+  "number": 36,
+  "name": "Vitality",
+  "uniqueName": "/Lotus/Upgrades/Mods/Warframe/AvatarHealthMaxMod",
+  "category": "mods",
+  "statusNow": "app_partial",
+  "expected": "either",
+  "note": "only one grader saw a real gap",
+  "wikiFacts": [
+   {
+    "kind": "quest",
+    "where": "quest or quest reward",
+    "detail": "*An unranked Vitality is given during The Teacher Quest.",
+    "entities": [
+     "quest:the teacher"
+    ]
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "DropLocations",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "override",
+    "text": "Dropped by Void Treasure Room Storage Container.",
+    "source": "manual override",
+    "chance": 0.02168
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Janus Captain Vor.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Arid Lancer.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Drekar Scorpion.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Hellion.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Terra Attack Drone (2).",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Nemes.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Drekar Elite Lancer.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Captain Vor.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Narmer Commander.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Observation Drone.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Carabus.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Mutalist Alad V.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Special Duty Coildrive.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Scrofa Shield Osprey.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Attack Drone.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Tyl Regor (2).",
+    "source": "manual override",
+    "chance": 0.2581
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Coildrive.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Lancer.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Tusk Reaver.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Terra Turret Osprey (2).",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Tusk Lancer.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Tusk Hellion.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Terra Shield Osprey.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Arid Hellion.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Vapos Oxium Osprey.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Terra Oxium Osprey.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Alad V.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Taro Secura Osprey.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Frontier Hellion.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Orb Vallis - Spaceport Enemies.",
+    "source": "manual override",
+    "chance": 0.35359999999999997
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Frontier Regulator.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Sensor Regulator.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Nightwatch Reaver.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Narmer Hellion.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Regulator.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Rathuum Broadcaster.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Narmer Coildrive.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Kuva Lancer.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Juno Oxium Osprey.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Narmer Observation Drone.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Kuva Hellion.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Remech Osprey.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Narmer Lancer.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Oxium Osprey.",
+    "source": "manual override",
+    "chance": 0.2529
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Scaldra TI-92.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Drekar Lancer.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Heavy Gunner (2).",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Frontier Lancer.",
+    "source": "manual override",
+    "chance": 0.37939999999999996
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Tier 1 Interception.",
+    "source": "manual override",
+    "chance": 0.1
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Cetus Bounty Lvl 5-15 Stage 4 of 5.",
+    "source": "manual override",
+    "chance": 0.1518
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Infested Salvage.",
+    "source": "manual override",
+    "chance": 0.07690000000000001
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Tier 3 Interception.",
+    "source": "manual override",
+    "chance": 0.1
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Tier 2 Interception.",
+    "source": "manual override",
+    "chance": 0.0909
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Dark Sector Defense.",
+    "source": "manual override",
+    "chance": 0.069
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Cetus Bounty Lvl 5-15 Stage 2.",
+    "source": "manual override",
+    "chance": 0.1549
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Tier 2 Spy.",
+    "source": "manual override",
+    "chance": 0.0909
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Tier 3 Defense.",
+    "source": "manual override",
+    "chance": 0.1
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Capture.",
+    "source": "manual override",
+    "chance": 0.1084
+   },
+   {
+    "type": "override",
+    "text": "Dropped by Cetus Bounty Lvl 5-15 Stage 1.",
+    "source": "manual override",
+    "chance": 0.2
+   }
+  ]
+ },
+ {
+  "number": 37,
+  "name": "Glaive",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/GlaiveBlueprint",
+  "category": "recipes",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "The Glaive's blueprint can be bought from Nightwave Offerings for 50",
+    "entities": [
+     "nightwave offerings",
+     "event:nightwave offerings"
+    ]
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "The Glaive as well as the Glaive Obsidian Skin was formerly obtainable to all PlayStation Plus members as part of the original PlayStation Plus starter pack.",
+    "entities": []
+   },
+   {
+    "kind": "other",
+    "where": "wiki page",
+    "detail": "This weapon can be sold for 5,000.",
+    "entities": []
+   },
+   {
+    "kind": "drop",
+    "where": "drop table or mission",
+    "detail": "Category:Login Rewards",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "legacy-fallback",
+    "text": "Nightwave Offerings (rotating)",
+    "source": "manual override"
+   }
+  ]
+ },
+ {
+  "number": 38,
+  "name": "Stance Forma",
+  "uniqueName": "/Lotus/Types/Items/MiscItems/FormaStance",
+  "category": "resources",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "vendor",
+    "where": "vendor or syndicate",
+    "detail": "*Stance Forma blueprint can be purchased from The Steel Path Honors shop for 10 Steel Essence.",
+    "entities": [
+     "steel path honors shop"
+    ]
+   },
+   {
+    "kind": "craft",
+    "where": "crafting or blueprint",
+    "detail": "|blueprint=",
+    "entities": []
+   },
+   {
+    "kind": "market",
+    "where": "Market",
+    "detail": "|market=",
+    "entities": [
+     "market"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "non-drop",
+    "text": "A Stance Forma blueprint can be purchased from The Steel Path Honors shop for 10 Steel Essence.",
+    "source": "Warframe Wiki (https://wiki.warframe.com/w/Stance_Forma)"
+   }
+  ]
+ },
+ {
+  "number": 39,
+  "name": "Velox Receiver",
+  "uniqueName": "/Lotus/Types/Recipes/Weapons/WeaponParts/ProteaSMGReceiver",
+  "category": "resources",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "market",
+    "where": "Market",
+    "detail": "Acquisition |The Velox's component parts can be acquired from within the Granum Void; the Barrel from Rotation C, the Receiver from Rotation C of Extended Granum Void. The main blueprint can be purchased from the Market. All components, except for the blueprint, can be traded between players.",
+    "entities": [
+     "market",
+     "within the granum void"
+    ]
+   },
+   {
+    "kind": "drop",
+    "where": "Rewards: Velox Receiver",
+    "detail": "Listed in Extended Granum Void",
+    "entities": []
+   }
+  ],
+  "appSources": [
+   {
+    "type": "mission",
+    "text": "Extended Granum Void \u2014 Rot C \u2014 Uncommon",
+    "source": "drops.wf",
+    "chance": 0.2963,
+    "rarity": "Uncommon"
+   }
+  ]
+ },
+ {
+  "number": 40,
+  "name": "Bad Baby",
+  "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisADeckBlueprint",
+  "category": "recipes",
+  "statusNow": "app_partial",
+  "expected": "no_longer_flagged",
+  "note": "grader: check mistake or empty wiki line",
+  "wikiFacts": [
+   {
+    "kind": "craft",
+    "where": "crafting or blueprint",
+    "detail": "The PAGENAME blueprint can be acquired by buying it from Roky with the Ventkids for 5,000.",
+    "entities": [
+     "roky"
+    ]
+   }
+  ],
+  "appSources": [
+   {
+    "type": "syndicate",
+    "text": "Ventkids - Ventkids, Neutral (5,000 Standing) \u2014 Common",
+    "source": "drops.wf",
+    "chance": 1,
+    "rarity": "Common"
+   }
+  ]
+ }
+]

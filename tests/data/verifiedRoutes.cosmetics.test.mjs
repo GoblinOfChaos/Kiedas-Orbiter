@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import {
+  DEFAULT_PAGES_FILE,
+  DEFAULT_REPORT_FILE,
+  checkQuoteAgainstPage,
+  loadXmlWiki,
+  resolveWikiPage,
+  verifyGroup,
+} from '../../scripts/verify-verified-routes-xml.mjs';
+import { isParkedQuote, loadParkedQuoteSet, needsRereadPath } from '../../scripts/lib/needs-reread.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const scope = JSON.parse(fs.readFileSync(path.join(root, 'docs/agent-context/briefs-2026-10-03/data/zero-cosmetics.json')));
@@ -21,7 +29,7 @@ test('cosmetics outputs cover each scope entry exactly once', () => {
   const actual = new Set([...routeKeys, ...unresolvedKeys]);
   const missing = [...scopeByKey.keys()].filter((key) => !actual.has(key));
   const extra = [...actual].filter((key) => !scopeByKey.has(key));
-  assert.equal(overlap.length + missing.length + extra.length, 0, `scope mismatch: overlap=${overlap.slice(0, 25).join(', ')} missing=${missing.slice(0, 25).join(', ')} extra=${extra.slice(0, 25).join(', ')}`);
+  assert.equal(overlap.length + missing.length + extra.length, 0, `scope mismatch: overlap=${overlap.slice(0, 5).join(', ')} missing=${missing.slice(0, 5).join(', ')} extra=${extra.slice(0, 5).join(', ')}`);
 });
 
 test('cosmetics route schema has current, short text and archive evidence', () => {
@@ -36,7 +44,7 @@ test('cosmetics route schema has current, short text and archive evidence', () =
       assert.equal(route.text.includes('{{'), false);
       assert.equal(route.text.includes('|'), false);
       assert.ok(typeof route.place === 'string' && route.place.length > 0);
-      assert.equal(route.source.archive, 'wiki_pdf_archive');
+      assert.ok(['wiki_store', 'wiki_store_text', 'wiki_pdf_archive'].includes(route.source.archive), `${key}: ${route.source.archive}`);
       assert.ok(typeof route.source.page === 'string' && route.source.page.length > 0);
       assert.ok(typeof route.source.quote === 'string' && route.source.quote.length > 0);
       if (route.kind === 'not_obtainable') assert.ok(notObtainableProof.test(route.source.quote) || /^Nightwave\//i.test(route.source.page), `${key}: unproven not_obtainable route`);
@@ -50,11 +58,32 @@ test('cosmetics route schema has current, short text and archive evidence', () =
   }
 });
 
-test('Python verifier confirms citations against the local wiki archive', { timeout: 120_000 }, (t) => {
-  const archive = '/home/jedwards/kiedas-orbiter/wiki_pdf_archive/_titles.json';
-  if (!fs.existsSync(archive)) {
-    t.skip('local wiki archive is not present');
+test('XML wiki verifier confirms wiki_store quotes and unsupported report', (t) => {
+  if (!fs.existsSync(DEFAULT_PAGES_FILE)) {
+    t.skip('wiki_store/pages.jsonl is not present');
     return;
   }
-  execFileSync('python3', ['scripts/verify-verified-routes.py', '--group', 'cosmetics'], { cwd: root, stdio: 'inherit' });
+  const wiki = loadXmlWiki();
+  const wikiRoot = process.env.WIKI_ROOT || path.resolve(root, '..', '..');
+  const parked = loadParkedQuoteSet(process.env.NEEDS_REREAD_FILE || needsRereadPath(wikiRoot));
+  const bad = [];
+  for (const [uniqueName, entry] of Object.entries(routes)) {
+    for (const route of entry.routes) {
+      if (!String(route.source.archive).startsWith('wiki_store')) continue;
+      if (isParkedQuote(parked, uniqueName, route.source.page, route.source.quote)) continue;
+      const { page } = resolveWikiPage(wiki, route.source.page);
+      const check = checkQuoteAgainstPage(route.source.quote, page);
+      if (!check.supported) bad.push({ uniqueName, page: route.source.page, reason: check.reason });
+    }
+  }
+  assert.equal(bad.length, 0, `first 5 unsupported wiki_store routes: ${JSON.stringify(bad.slice(0, 5))}`);
+
+  const pdfCheck = verifyGroup('cosmetics', { wiki });
+  assert.equal(pdfCheck.supportedCount, 0, 'no supported wiki_pdf_archive routes should remain');
+  if (fs.existsSync(DEFAULT_REPORT_FILE)) {
+    const report = JSON.parse(fs.readFileSync(DEFAULT_REPORT_FILE, 'utf8'));
+    const reportedKeys = new Set(report.map((item) => item.uniqueName));
+    const missingFromReport = pdfCheck.notFoundExamples.filter((ex) => !reportedKeys.has(ex.uniqueName));
+    assert.equal(missingFromReport.length, 0, `first 5 missing from report: ${JSON.stringify(missingFromReport.slice(0, 5))}`);
+  }
 });

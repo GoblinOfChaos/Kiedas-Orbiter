@@ -32,3 +32,9 @@ export function getCachedPrimeSetPartSources(part, dropIndex, sorter = sortSourc
   cache.set(key, sources)
   return sources
 }
+
+// How many complete sets the owned parts make: the smallest of (count / need) over every part.
+export function countPossibleSets(parts) {
+  if (!parts?.length) return 0
+  return Math.min(...parts.map((p) => Math.floor((p.crafted !== undefined ? p.crafted : p.quantity) / (p.need ?? 1))))
+}

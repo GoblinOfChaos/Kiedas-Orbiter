@@ -67,7 +67,12 @@ pub fn validate_buffer(buf: &[u8]) -> Result<(), &'static str> {
 fn read_process_memory(pid: u32, va: u64, buf: &mut [u8]) -> Result<(), &'static str> {
     use std::os::unix::fs::FileExt;
     let path = format!("/proc/{pid}/mem");
-    let f = fs::File::open(&path).map_err(|_| "open_mem_failed")?;
+    let f = fs::File::open(&path).map_err(|error| {
+        crate::logger::log_message(&format!(
+            "[MEMORY WATCHER] open_mem_failed pid={pid} path={path}: {error}"
+        ));
+        "open_mem_failed"
+    })?;
     // read_at (pread64) is documented as allowed to short-read without
     // erroring - a page spanning the read that becomes unreadable partway
     // through returns Ok(n) with n < buf.len(). The Windows sibling below

@@ -57,7 +57,7 @@ test('prime component ownership uses the export recipe identity alias', () => {
   assert.equal(part?.owned, true)
 })
 
-test('craftable_extra carries every recipe the equipment catalog excludes, grouped by foundryGroup', () => {
+test('recipes the equipment catalog excludes are placed in Foundry catalogs by foundryGroup; hidden ones leave the Foundry', () => {
   const harness = makeHarness({
     dict: {
       '/Lotus/Language/HelminthAbility': 'Helminth Ability',
@@ -77,6 +77,7 @@ test('craftable_extra carries every recipe the equipment catalog excludes, group
     ExportRecipes: {
       '/Lotus/Types/Recipes/AbilityOverrides/HelminthAbilityBlueprint': {
         resultType: '/Lotus/Powersuits/Abilities/HelminthAbility',
+        hidden: true,
         ingredients: [],
       },
       '/Lotus/Types/Recipes/Quests/SomeQuestKeyBlueprint': {
@@ -102,14 +103,27 @@ test('craftable_extra carries every recipe the equipment catalog excludes, group
   });
   const parsed = parseInventory({}, harness.exportsBundle, harness.dict, 'en', null);
 
-  const byBpKey = new Map(parsed.craftable_extra.map((entry) => [entry.uniqueName, entry]));
-  assert.equal(byBpKey.get('/Lotus/Types/Recipes/AbilityOverrides/HelminthAbilityBlueprint')?.foundryGroup, 'helminth');
-  assert.equal(byBpKey.get('/Lotus/Types/Recipes/Quests/SomeQuestKeyBlueprint')?.foundryGroup, 'quest');
-  assert.equal(byBpKey.get('/Lotus/Types/Recipes/WarframeRecipes/GhostChassisBlueprint')?.foundryGroup, 'component_blueprints');
-  assert.equal(byBpKey.get('/Lotus/Types/Recipes/Skins/TestSkinBlueprint')?.foundryGroup, 'skins');
-  assert.equal(byBpKey.get('/Lotus/Types/Recipes/Restoratives/TestBaitBlueprint')?.foundryGroup, 'consumables');
-
-  // None of the above should also appear in the main equipment-driven catalog.
+  // Placement catalogs the Foundry tabs read; every item carries foundryGroup.
+  const catalogs = {
+    misc: parsed.foundry_misc_catalog, appearance: parsed.foundry_appearance_catalog, gear: parsed.foundry_gear_catalog,
+    landing: parsed.foundry_landing_craft_catalog, primary: parsed.foundry_primary_catalog,
+  };
+  const find = (resultType) => Object.entries(catalogs).flatMap(([tab, list]) => (list || []).filter((item) => item.unique_name === resultType).map((item) => ({ tab, item })));
+  // A hidden Helminth recipe is not built in the Foundry: it appears on no tab and is not a Foundry recipe.
+  assert.equal(find('/Lotus/Powersuits/Abilities/HelminthAbility').length, 0);
   const craftableBpKeys = new Set(parsed.craftable.map((entry) => entry.uniqueName));
-  for (const bpKey of byBpKey.keys()) assert.ok(!craftableBpKeys.has(bpKey), `${bpKey} must not be in both craftable and craftable_extra`);
+  assert.ok(!craftableBpKeys.has('/Lotus/Types/Recipes/AbilityOverrides/HelminthAbilityBlueprint'));
+  const expected = [
+    ['/Lotus/Language/SomeQuestKey', 'misc', 'quest', '/Lotus/Types/Recipes/Quests/SomeQuestKeyBlueprint'],
+    ['/Lotus/Powersuits/Ghost/GhostChassis', 'misc', 'component_blueprints', '/Lotus/Types/Recipes/WarframeRecipes/GhostChassisBlueprint'],
+    ['/Lotus/Upgrades/Skins/TestSkin', 'appearance', 'skins', '/Lotus/Types/Recipes/Skins/TestSkinBlueprint'],
+    ['/Lotus/Types/Restoratives/TestBait', 'gear', 'consumables', '/Lotus/Types/Recipes/Restoratives/TestBaitBlueprint'],
+  ];
+  for (const [resultType, tab, group, bpKey] of expected) {
+    const hits = find(resultType);
+    assert.equal(hits.length, 1, ` must be on exactly one Foundry tab`);
+    assert.equal(hits[0].tab, tab);
+    assert.equal(hits[0].item.foundryGroup, group);
+    assert.ok(craftableBpKeys.has(bpKey), ` must be a normal Foundry recipe so its card opens the recipe panel`);
+  }
 });

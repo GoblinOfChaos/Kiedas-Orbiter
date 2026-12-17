@@ -1622,14 +1622,6 @@
       "Helminth"
     ]
   },
-  "/Lotus/Types/Items/ShipFeatureItems/ArsenalMeleeFeatureItem": {
-    "name": "MELEE UPGRADE SEGMENT",
-    "reason": "no archived item page or explicit route found",
-    "pagesChecked": [
-      "Resources",
-      "Helminth"
-    ]
-  },
   "/Lotus/Types/Items/ShipFeatureItems/CeresNavigationFeatureItem": {
     "name": "CERES NAV SEGMENT",
     "reason": "no archived item page or explicit route found",

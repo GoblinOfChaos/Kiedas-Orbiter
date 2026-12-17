@@ -8,7 +8,13 @@ export const WEAPON_MERGE_FIELDS = Object.freeze(WEAPON_APP_FIELDS.filter((field
 function recordsOf(value) {
   if (Array.isArray(value)) return value
   if (!value || typeof value !== 'object') return []
-  if (Array.isArray(value.ExportWeapons)) return value.ExportWeapons
+  // DE's English weapons file has two sections: ExportWeapons and
+  // ExportRailjackWeapons (Railjack weapons). Keep both, matching the
+  // app-side merge (src-tauri/src/de_weapons.rs).
+  const sections = []
+  if (Array.isArray(value.ExportWeapons)) sections.push(...value.ExportWeapons)
+  if (Array.isArray(value.ExportRailjackWeapons)) sections.push(...value.ExportRailjackWeapons)
+  if (sections.length) return sections
   return Object.entries(value).map(([uniqueName, record]) => ({
     uniqueName: record?.uniqueName || uniqueName,
     ...record,

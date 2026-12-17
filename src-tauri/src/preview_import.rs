@@ -49,7 +49,8 @@ pub fn import(source: &Path, target: &Path, categories: &[String], replace: bool
                 }
             },
             "preferences" => {
-                let raw: Value = serde_json::from_slice(&read(&source.join("settings.json"))?).map_err(|e| e.to_string())?;
+                let mut raw: Value = serde_json::from_slice(&read(&source.join("settings.json"))?).map_err(|e| e.to_string())?;
+                scrub(&mut raw);
                 let mut current: Value = if target.join("settings.json").exists() { serde_json::from_slice(&read(&target.join("settings.json"))?).map_err(|e| e.to_string())? } else { serde_json::json!({}) };
                 let obj = current.as_object_mut().ok_or("Preview settings must be an object")?;
                 for key in ["kronos-theme", "gameLocale", "uiLocale"] {
@@ -58,9 +59,17 @@ pub fn import(source: &Path, target: &Path, categories: &[String], replace: bool
                 files.insert(PathBuf::from("settings.json"), serde_json::to_vec_pretty(&current).map_err(|e| e.to_string())?);
             },
             "checklist" => {
-                let raw: Value = serde_json::from_slice(&read(&source.join("checklist-export.json"))?).map_err(|e| e.to_string())?;
-                let obj = raw.as_object().ok_or("Checklist export must be an object of checklist localStorage keys and string values")?;
-                if obj.is_empty() || obj.iter().any(|(key, val)| !CHECKLIST_KEYS.contains(&key.as_str()) || !val.is_string() || serde_json::from_str::<Value>(val.as_str().unwrap()).is_err()) { return Err("Invalid checklist export keys or values".into()); }
+                let mut raw: Value = serde_json::from_slice(&read(&source.join("checklist-export.json"))?).map_err(|e| e.to_string())?;
+                scrub(&mut raw);
+                let obj = raw.as_object_mut().ok_or("Checklist export must be an object of checklist localStorage keys and string values")?;
+                if obj.is_empty() { return Err("Invalid checklist export keys or values".into()); }
+                for (key, val) in obj.iter_mut() {
+                    if !CHECKLIST_KEYS.contains(&key.as_str()) { return Err("Invalid checklist export keys or values".into()); }
+                    let Some(s) = val.as_str() else { return Err("Invalid checklist export keys or values".into()); };
+                    let mut parsed: Value = serde_json::from_str(s).map_err(|_| "Invalid checklist export keys or values".to_string())?;
+                    scrub(&mut parsed);
+                    *val = Value::String(serde_json::to_string(&parsed).map_err(|e| e.to_string())?);
+                }
                 files.insert(PathBuf::from("preview-checklist-import.json"), serde_json::to_vec(&serde_json::json!({"revision": SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos().to_string(), "keys": raw})).map_err(|e| e.to_string())?);
             },
             _ => return Err("Unknown import category".into())
@@ -218,6 +227,15 @@ fn recover_one(target: &Path, backup: &Path) -> Result<(), String> {
     }
     if marker(backup, "committed")? || marker(backup, "recovered")? { return Ok(()); }
     if marker(backup, "ready")? {
+        let stage = backup.join("staged");
+        if stage.is_dir()
+            && journal.files.iter().all(|file| {
+                !stage.join(&file.relative).exists()
+                    && validate_destination(target, &file.relative).map(|p| p.exists()).unwrap_or(false)
+            })
+        {
+            return mark(backup, "committed");
+        }
         // Validate the entire rollback plan before touching destinations.
         for file in &journal.files {
             validate_destination(target, &file.relative)?;

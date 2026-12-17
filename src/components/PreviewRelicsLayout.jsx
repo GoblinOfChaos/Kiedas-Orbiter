@@ -1,15 +1,32 @@
+import { useRef, useState, useCallback } from 'react'
+import { useSectionWidth } from '../lib/useSectionWidth'
 import { useUi } from '../contexts/UiContext'
 
-export default function PreviewRelicsLayout({ enabled, children }) {
+function getRelicsLayout(width) {
+  return { wide: width >= 760 }
+}
+
+export default function PreviewRelicsLayout({ enabled, children, onSectionWidth, reserveRight = 0 }) {
   const { t } = useUi()
+  const sectionRef = useRef(null)
+  const [layout, setLayout] = useState({ wide: false })
+  const reportWidth = useCallback((width) => {
+    onSectionWidth?.(width)
+    const next = getRelicsLayout(width)
+    setLayout(current => current.wide === next.wide ? current : next)
+  }, [onSectionWidth])
+  useSectionWidth(sectionRef, enabled, reportWidth)
+
   if (!enabled) return children;
 
   return (
     <section
       data-preview-relics-layout
+      ref={sectionRef}
+      data-wide={layout.wide ? '' : undefined}
       aria-label={t('preview.landmark.relics')}
       className="preview-relics-layout h-full min-w-0"
-      style={{ containerType: 'inline-size', containerName: 'preview-relics' }}
+      style={reserveRight ? { paddingRight: `${reserveRight}px` } : undefined}
     >
       <style>{`
         .preview-relics-layout,
@@ -106,25 +123,23 @@ export default function PreviewRelicsLayout({ enabled, children }) {
           justify-self: end;
           margin-left: 0;
         }
-        @container preview-relics (min-width: 760px) {
-          [data-preview-relics-primary-controls] {
-            grid-template-columns: minmax(14rem, 1fr) auto auto auto;
-            align-items: center;
-          }
-          [data-preview-relics-ownership],
-          [data-preview-relics-squad],
-          [data-preview-relics-target] {
-            width: max-content;
-          }
-          [data-preview-relics-secondary-controls] {
-            grid-template-columns: minmax(0, 1fr) auto;
-          }
-          [data-preview-relics-rail] {
-            grid-column: 1 / -1;
-          }
-          [data-preview-relics-traces] {
-            grid-column: 2;
-          }
+        [data-preview-relics-layout][data-wide] [data-preview-relics-primary-controls] {
+          grid-template-columns: minmax(14rem, 1fr) auto auto auto;
+          align-items: center;
+        }
+        [data-preview-relics-layout][data-wide] [data-preview-relics-ownership],
+        [data-preview-relics-layout][data-wide] [data-preview-relics-squad],
+        [data-preview-relics-layout][data-wide] [data-preview-relics-target] {
+          width: max-content;
+        }
+        [data-preview-relics-layout][data-wide] [data-preview-relics-secondary-controls] {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+        [data-preview-relics-layout][data-wide] [data-preview-relics-rail] {
+          grid-column: 1 / -1;
+        }
+        [data-preview-relics-layout][data-wide] [data-preview-relics-traces] {
+          grid-column: 2;
         }
       `}</style>
       {children}

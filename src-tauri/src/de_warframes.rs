@@ -5,17 +5,6 @@ use std::time::Duration;
 
 const INDEX_URL: &str = "https://origin.warframe.com/PublicExport/index_en.txt.lzma";
 const MANIFEST_BASE: &str = "https://content.warframe.com/PublicExport/Manifest";
-const MERGE_FIELDS: &[&str] = &[
-    "parentName", "health", "shield", "armor", "stamina", "power",
-    "codexSecret", "masteryReq", "sprintSpeed", "exalted", "productCategory",
-    "name", "description", "passiveDescription", "abilities",
-];
-const ADAPTER_FIELDS: &[&str] = &[
-    "uniqueName", "name", "parentName", "description", "health", "shield", "armor",
-    "stamina", "power", "codexSecret", "masteryReq", "sprintSpeed", "passiveDescription",
-    "exalted", "abilities", "productCategory",
-];
-
 #[derive(Debug, Default)]
 pub struct MergeSummary {
     pub mirror: usize,
@@ -48,14 +37,13 @@ fn map_records(value: &Value) -> BTreeMap<String, Map<String, Value>> {
 
 fn adapted_record(raw: &Map<String, Value>) -> Map<String, Value> {
     let mut result = Map::new();
-    for field in ADAPTER_FIELDS {
-        let Some(value) = raw.get(*field) else { continue };
-        let value = if *field == "abilities" {
+    for (field, value) in raw {
+        let value = if field == "abilities" {
             Value::Array(value.as_array().map(|abilities| abilities.iter().map(adapted_ability).collect()).unwrap_or_default())
         } else {
-            if *field == "sprintSpeed" { rounded_speed(value) } else { value.clone() }
+            if field == "sprintSpeed" { rounded_speed(value) } else { value.clone() }
         };
-        result.insert((*field).to_owned(), value);
+        result.insert(field.clone(), value);
     }
     result
 }
@@ -99,11 +87,11 @@ pub fn merge_warframes(mirror_export: &Value, de_export: &Value) -> (Value, Merg
             (Some(mirror_record), Some(de_record)) => {
                 let mut result = mirror_record.clone();
                 let mut changed = false;
-                for field in MERGE_FIELDS {
-                    let Some(value) = de_record.get(*field) else { continue };
-                    let value = if *field == "sprintSpeed" { rounded_speed(value) } else { value.clone() };
-                    if result.get(*field) != Some(&value) { changed = true; }
-                    result.insert((*field).into(), value);
+                for (field, value) in de_record {
+                    if field == "uniqueName" { continue; }
+                    let value = if field == "sprintSpeed" { rounded_speed(value) } else { value.clone() };
+                    if result.get(field) != Some(&value) { changed = true; }
+                    result.insert(field.clone(), value);
                 }
                 if changed { summary.changed += 1; }
                 merged.insert(unique_name, Value::Object(ordered_record(result)));
@@ -126,8 +114,9 @@ pub async fn refresh_de_warframes(client: &reqwest::Client, export_dir: &Path) -
     let mirror_count = count_records(&mirror);
     let index = client.get(INDEX_URL).header("User-Agent", "KiedasOrbiter/1.3.3").send().await.map_err(|e| e.to_string())?;
     if !index.status().is_success() { return Err(format!("DE Warframes index returned HTTP {}", index.status())); }
+    let (index_status, index_content_type) = crate::response_meta(&index);
     let index_bytes = index.bytes().await.map_err(|e| e.to_string())?;
-    let index_text = crate::decompress_lzma(&index_bytes)?;
+    let index_text = crate::decompress_index_logged("DE Warframes index", index_status, index_content_type.as_deref(), &index_bytes)?;
     let line = index_text.lines().map(str::trim).find(|line| line.starts_with("ExportWarframes_en.json!"))
         .ok_or("ExportWarframes_en.json missing from DE manifest index")?.to_owned();
     tokio::time::sleep(Duration::from_secs(1)).await;
@@ -148,6 +137,17 @@ pub async fn refresh_de_warframes(client: &reqwest::Client, export_dir: &Path) -
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn accepts_new_fields_and_adapts_abilities() {
+        let mirror = serde_json::json!({"/a":{"uniqueName":"/a", "newStat":1, "icon":"mirror"}});
+        let de = serde_json::json!({"ExportWarframes":[{"uniqueName":"/a", "newStat":2, "exalted":["/weapon"], "abilities":[{"abilityUniqueName":"/power", "abilityName":"Power", "description":"Text"}]}]});
+        let (merged, _) = merge_warframes(&mirror, &de);
+        assert_eq!(merged["/a"]["newStat"], 2);
+        assert_eq!(merged["/a"]["icon"], "mirror");
+        assert_eq!(merged["/a"]["exalted"][0], "/weapon");
+        assert_eq!(merged["/a"]["abilities"][0]["uniqueName"], "/power");
+    }
 
     #[test]
     fn hybrid_fixture_takes_stats_and_text_from_de() {

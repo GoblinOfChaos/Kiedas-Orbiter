@@ -1,0 +1,3086 @@
+{
+ "source": "https://wiki.warframe.com/w/Riven_Mods",
+ "fetched_at": "2026-11-15T09:08:07.531603Z",
+ "tabs": [
+  {
+   "title": "Rifle Attribute Ranges",
+   "tables": [
+    [
+     [
+      "Normal Attributes"
+     ],
+     [
+      "Attribute",
+      "+3 -1 (Positive)",
+      "+2 -1 (Positive)",
+      "+3 -0 (Positive)",
+      "+2 -0 (Positive)",
+      "+3 -1 (Negative)",
+      "+2 -1 (Negative)",
+      "Notes"
+     ],
+     [
+      "Ammo Maximum",
+      "50.6% — 61.8%",
+      "66.8% — 81.6%",
+      "40.5% — 49.5%",
+      "53.4% — 65.3%",
+      "-40.5% — -49.5%",
+      "-26.7% — -32.6%",
+      ""
+     ],
+     [
+      "Faction Damage",
+      "x1.46 — x1.56",
+      "x1.60 — x1.74",
+      "x1.36 — x1.45",
+      "x1.48 — x1.59",
+      "x0.55 — x0.64",
+      "x0.71 — x0.76",
+      ""
+     ],
+     [
+      "Elemental Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Critical Chance",
+      "151.9% — 185.6%",
+      "200.5% — 245.0%",
+      "121.5% — 148.5%",
+      "160.4% — 196.0%",
+      "-121.5% — -148.5%",
+      "-80.2% — -98.0%",
+      ""
+     ],
+     [
+      "Critical Damage",
+      "121.5% — 148.5%",
+      "160.4% — 196.0%",
+      "97.2% — 118.8%",
+      "128.3% — 156.8%",
+      "-97.2% — -118.8%",
+      "-64.2% — -78.4%",
+      ""
+     ],
+     [
+      "Damage",
+      "167.1% — 204.2%",
+      "220.5% — 269.5%",
+      "133.7% — 163.4%",
+      "176.4% — 215.6%",
+      "-133.7% — -163.4%",
+      "-88.2% — -107.8%",
+      ""
+     ],
+     [
+      "Rate of Fire",
+      "60.8% — 74.3%",
+      "80.2% — 98.1%",
+      "48.6% — 59.4%",
+      "64.2% — 78.5%",
+      "-48.6% — -59.4%",
+      "-32.1% — -39.2%",
+      ""
+     ],
+     [
+      "Projectile Speed",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Physical Damage",
+      "121.5% — 148.5%",
+      "160.3% — 196.0%",
+      "97.2% — 118.8%",
+      "128.3% — 156.8%",
+      "-97.2% — -118.8%",
+      "-64.1% — -78.4%",
+      ""
+     ],
+     [
+      "Magazine Capacity",
+      "50.6% — 61.9%",
+      "66.82% — 81.7%",
+      "40.5% — 49.5%",
+      "53.5% — 65.3%",
+      "-40.5% — -49.5%",
+      "-26.7% — -32.7%",
+      ""
+     ],
+     [
+      "Multishot",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Punch Through",
+      "2.7m — 3.3m",
+      "3.6m — 4.4m",
+      "2.2m — 2.7m",
+      "2.9m — 3.5m",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Reload Speed",
+      "50.6% — 61.9%",
+      "66.8% — 81.7%",
+      "40.5% — 49.5%",
+      "53.5% — 65.3%",
+      "-40.5% — -49.5%",
+      "-26.7% — -32.7%",
+      ""
+     ],
+     [
+      "Status Chance",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Status Duration",
+      "101.2% — 123.7%",
+      "133.6% — 163.3%",
+      "81.0% — 99.0%",
+      "106.9% — 130.7%",
+      "-81.0% — -99.0%",
+      "-53.5% — -65.3%",
+      ""
+     ],
+     [
+      "Recoil",
+      "-91.1% — -111.4%",
+      "-120.3% — -147.0%",
+      "-72.9% — -89.1%",
+      "-96.2% — -117.6%",
+      "+72.9% — +89.1%",
+      "+48.1% — +58.8%",
+      ""
+     ],
+     [
+      "Zoom",
+      "60.7% — 74.2%",
+      "80.2% — 98.0%",
+      "48.6% — 59.4%",
+      "64.1% — 78.4%",
+      "-48.6% — -59.4%",
+      "-32.1% — -39.2%",
+      ""
+     ],
+     [
+      "Spliced Attributes"
+     ],
+     [
+      "Attribute",
+      "+3 -1 (Positive)",
+      "+2 -1 (Positive)",
+      "+3 -0 (Positive)",
+      "+2 -0 (Positive)",
+      "+3 -1 (Negative)",
+      "+2 -1 (Negative)",
+      "Notes"
+     ],
+     [
+      "Ammo Efficiency",
+      "45.6% — 55.7%",
+      "60.1% — 73.5%",
+      "36.5% — 44.6%",
+      "48.1% — 58.8%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Combined Elemental Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Faction Damage",
+      "x1.46 — x1.56",
+      "x1.60 — x1.74",
+      "x1.36 — x1.45",
+      "x1.48 — x1.59",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Reload While Holstered",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Status Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Weakpoint Damage",
+      "227.8% — 278.4%",
+      "300.7% — 367.5%",
+      "182.3% — 222.8%",
+      "240.6% — 294.0%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Weakpoint Critical Chance",
+      "250.6% — 306.3%",
+      "330.8% — 404.3%",
+      "200.5% — 245.0%",
+      "264.6% — 323.4%",
+      "—",
+      "—",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Shotgun Attribute Ranges",
+   "tables": [
+    [
+     [
+      "Normal Attributes"
+     ],
+     [
+      "Attribute",
+      "+3 -1 (Positive)",
+      "+2 -1 (Positive)",
+      "+3 -0 (Positive)",
+      "+2 -0 (Positive)",
+      "+3 -1 (Negative)",
+      "+2 -1 (Negative)",
+      "Notes"
+     ],
+     [
+      "Ammo Maximum",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Faction Damage",
+      "x1.46 — x1.56",
+      "x1.60 — x1.74",
+      "x1.36 — x1.45",
+      "x1.48 — x1.59",
+      "x0.55 — x0.64",
+      "x0.71 — x0.76",
+      ""
+     ],
+     [
+      "Elemental Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Critical Chance",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Critical Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Damage",
+      "166.8% — 203.8%",
+      "220.1% — 269.0%",
+      "133.4% — 163.1%",
+      "176.1% — 215.2%",
+      "-133.4% — -163.1%",
+      "-88.1% — -107.6%",
+      ""
+     ],
+     [
+      "Rate of Fire",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Projectile Speed",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Physical Damage",
+      "121.5% — 148.5%",
+      "160.3% — 196.0%",
+      "97.2% — 118.8%",
+      "128.3% — 156.8%",
+      "-97.2% — -118.8%",
+      "-64.1% — -78.4%",
+      ""
+     ],
+     [
+      "Magazine Capacity",
+      "50.6% — 61.9%",
+      "66.8% — 81.7%",
+      "40.5% — 49.5%",
+      "53.5% — 65.3%",
+      "-40.5% — -49.5%",
+      "-26.7% — -32.7%",
+      ""
+     ],
+     [
+      "Multishot",
+      "121.2% — 148.1%",
+      "160.0% — 195.5%",
+      "97.0% — 118.5%",
+      "128.0% — 156.4%",
+      "-97.0% — -118.5%",
+      "-64.0% — -78.2%",
+      ""
+     ],
+     [
+      "Punch Through",
+      "2.7m — 3.3m",
+      "3.6m — 4.4m",
+      "2.2m — 2.7m",
+      "2.9m — 3.5m",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Reload Speed",
+      "50.6% — 61.9%",
+      "66.8% — 81.7%",
+      "40.5% — 49.5%",
+      "53.5% — 65.3%",
+      "-40.5% — -49.5%",
+      "-26.7% — -32.7%",
+      ""
+     ],
+     [
+      "Status Chance",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Status Duration",
+      "101.2% — 123.7%",
+      "133.6% — 163.3%",
+      "81.0% — 99.0%",
+      "106.9% — 130.7%",
+      "-81.0% — -99.0%",
+      "-53.5% — -65.3%",
+      ""
+     ],
+     [
+      "Recoil",
+      "-91.1% — -111.4%",
+      "-120.3% — -147.0%",
+      "-72.9% — -89.1%",
+      "-96.2% — -117.6%",
+      "+72.9% — +89.1%",
+      "+48.1% — +58.8%",
+      ""
+     ],
+     [
+      "Zoom",
+      "42.5% — 52.0%",
+      "56.1% — 68.6%",
+      "34.0% — 41.6%",
+      "44.9% — 54.9%",
+      "-34.0% — -41.6%",
+      "-22.5% — -27.4%",
+      ""
+     ],
+     [
+      "Spliced Attributes"
+     ],
+     [
+      "Attribute",
+      "+3 -1 (Positive)",
+      "+2 -1 (Positive)",
+      "+3 -0 (Positive)",
+      "+2 -0 (Positive)",
+      "+3 -1 (Negative)",
+      "+2 -1 (Negative)",
+      "Notes"
+     ],
+     [
+      "Ammo Efficiency",
+      "45.6% — 55.7%",
+      "60.1% — 73.5%",
+      "36.5% — 44.6%",
+      "48.1% — 58.8%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Combined Elemental Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Faction Damage",
+      "x1.46 — x1.56",
+      "x1.60 — x1.74",
+      "x1.36 — x1.45",
+      "x1.48 — x1.59",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Reload While Holstered",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Status Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Weakpoint Damage",
+      "227.8% — 278.4%",
+      "300.7% — 367.5%",
+      "182.3% — 222.8%",
+      "240.6% — 294.0%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Weakpoint Critical Chance",
+      "250.6% — 306.3%",
+      "330.8% — 404.3%",
+      "200.5% — 245.0%",
+      "264.6% — 323.4%",
+      "—",
+      "—",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Pistol Attribute Ranges",
+   "tables": [
+    [
+     [
+      "Normal Attributes"
+     ],
+     [
+      "Attribute",
+      "+3 -1 (Positive)",
+      "+2 -1 (Positive)",
+      "+3 -0 (Positive)",
+      "+2 -0 (Positive)",
+      "+3 -1 (Negative)",
+      "+2 -1 (Negative)",
+      "Notes"
+     ],
+     [
+      "Ammo Maximum",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Faction Damage",
+      "x1.46 — x1.56",
+      "x1.60 — x1.74",
+      "x1.36 — x1.45",
+      "x1.48 — x1.59",
+      "x0.55 — x0.64",
+      "x0.71 — x0.76",
+      ""
+     ],
+     [
+      "Elemental Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Critical Chance",
+      "151.9% — 185.6%",
+      "200.5% — 245.0%",
+      "121.5% — 148.5%",
+      "160.4% — 196.0%",
+      "-121.5% — -148.5%",
+      "-80.2% — -98.0%",
+      ""
+     ],
+     [
+      "Critical Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Damage",
+      "222.3% — 271.8%",
+      "293.5% — 358.7%",
+      "177.9% — 217.4%",
+      "234.8% — 287.0%",
+      "-177.9% — -217.4%",
+      "-117.4% — -143.5%",
+      ""
+     ],
+     [
+      "Rate of Fire",
+      "75.6% — 92.4%",
+      "99.8% — 122.0%",
+      "60.5% — 74.0%",
+      "79.9% — 97.6%",
+      "-60.5% — -74.0%",
+      "-39.9% — -48.8%",
+      ""
+     ],
+     [
+      "Projectile Speed",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Physical Damage",
+      "121.5% — 148.5%",
+      "160.3% — 196.0%",
+      "97.2% — 118.8%",
+      "128.3% — 156.8%",
+      "-97.2% — -118.8%",
+      "-64.1% — -78.4%",
+      ""
+     ],
+     [
+      "Magazine Capacity",
+      "50.6% — 61.9%",
+      "66.8% — 81.7%",
+      "40.5% — 49.5%",
+      "53.5% — 65.3%",
+      "-40.5% — -49.5%",
+      "-26.7% — -32.7%",
+      ""
+     ],
+     [
+      "Multishot",
+      "121.2% — 148.1%",
+      "160.0% — 195.5%",
+      "97.0% — 118.5%",
+      "128.0% — 156.4%",
+      "-97.0% — -118.5%",
+      "-64.0% — -78.2%",
+      ""
+     ],
+     [
+      "Punch Through",
+      "2.7m — 3.3m",
+      "3.6m — 4.4m",
+      "2.2m — 2.7m",
+      "2.9m — 3.5m",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Reload Speed",
+      "50.6% — 61.9%",
+      "66.8% — 81.7%",
+      "40.5% — 49.5%",
+      "53.5% — 65.3%",
+      "-40.5% — -49.5%",
+      "-26.7% — -32.7%",
+      ""
+     ],
+     [
+      "Status Chance",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Status Duration",
+      "101.2% — 123.7%",
+      "133.6% — 163.3%",
+      "81.0% — 99.0%",
+      "106.9% — 130.7%",
+      "-81.0% — -99.0%",
+      "-53.5% — -65.3%",
+      ""
+     ],
+     [
+      "Recoil",
+      "-91.1% — -111.4%",
+      "-120.3% — -147.0%",
+      "-72.9% — -89.1%",
+      "-96.2% — -117.6%",
+      "+72.9% — +89.1%",
+      "+48.1% — +58.8%",
+      ""
+     ],
+     [
+      "Zoom",
+      "81.1% — 99.1%",
+      "107.1% — 130.8%",
+      "64.9% — 79.3%",
+      "85.6% — 104.7%",
+      "-64.9% — -79.3%",
+      "-42.8% — -52.3%",
+      ""
+     ],
+     [
+      "Spliced Attributes"
+     ],
+     [
+      "Attribute",
+      "+3 -1 (Positive)",
+      "+2 -1 (Positive)",
+      "+3 -0 (Positive)",
+      "+2 -0 (Positive)",
+      "+3 -1 (Negative)",
+      "+2 -1 (Negative)",
+      "Notes"
+     ],
+     [
+      "Ammo Efficiency",
+      "45.6% — 55.7%",
+      "60.1% — 73.5%",
+      "36.5% — 44.6%",
+      "48.1% — 58.8%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Combined Elemental Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Faction Damage",
+      "x1.46 — x1.56",
+      "x1.60 — x1.74",
+      "x1.36 — x1.45",
+      "x1.48 — x1.59",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Reload While Holstered",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Status Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Weakpoint Damage",
+      "227.8% — 278.4%",
+      "300.7% — 367.5%",
+      "182.3% — 222.8%",
+      "240.6% — 294.0%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Weakpoint Critical Chance",
+      "250.6% — 306.3%",
+      "330.8% — 404.3%",
+      "200.5% — 245.0%",
+      "264.6% — 323.4%",
+      "—",
+      "—",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Archgun Attribute Ranges",
+   "tables": [
+    [
+     [
+      "Normal Attributes"
+     ],
+     [
+      "Attribute",
+      "+3 -1 (Positive)",
+      "+2 -1 (Positive)",
+      "+3 -0 (Positive)",
+      "+2 -0 (Positive)",
+      "+3 -1 (Negative)",
+      "+2 -1 (Negative)",
+      "Notes"
+     ],
+     [
+      "Ammo Maximum",
+      "101.2% — 123.6%",
+      "133.5% — 163.2%",
+      "80.9% — 98.9%",
+      "106.8% — 130.6%",
+      "-80.9% — -98.9%",
+      "-53.4% — -65.3%",
+      ""
+     ],
+     [
+      "Faction Damage",
+      "x1.46 — x1.56",
+      "x1.60 — x1.74",
+      "x1.36 — x1.45",
+      "x1.48 — x1.59",
+      "x0.55 — x0.64",
+      "x0.71 — x0.76",
+      ""
+     ],
+     [
+      "Elemental Damage",
+      "121.2% — 148.1%",
+      "160.0% — 195.5%",
+      "97.0% — 118.2%",
+      "128.0% — 156.4%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Critical Chance",
+      "101.2% — 123.6%",
+      "133.5% — 163.2%",
+      "80.9% — 98.9%",
+      "106.8% — 130.6%",
+      "-80.9% — -98.9%",
+      "-53.4% — -65.3%",
+      ""
+     ],
+     [
+      "Critical Damage",
+      "81.1% — 99.1%",
+      "107.1% — 130.8%",
+      "64.9% — 79.3%",
+      "85.6% — 104.7%",
+      "-64.9% — -79.3%",
+      "-52.3% — -42.8%",
+      ""
+     ],
+     [
+      "Damage",
+      "101.2% — 123.6%",
+      "133.5% — 163.2%",
+      "80.9% — 98.9%",
+      "106.8% — 130.6%",
+      "-80.9% — -98.9%",
+      "-53.4% — -65.3%",
+      ""
+     ],
+     [
+      "Rate of Fire",
+      "60.8% — 74.3%",
+      "80.2% — 98.1%",
+      "48.6% — 59.4%",
+      "64.2% — 78.5%",
+      "-48.6% — -59.4%",
+      "-32.1% — -39.2%",
+      ""
+     ],
+     [
+      "Physical Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Magazine Capacity",
+      "61.1% — 74.6%",
+      "80.6% — 98.5%",
+      "48.8% — 59.7%",
+      "64.5% — 78.8%",
+      "-48.8% — -59.7%",
+      "-32.2% — -39.4%",
+      ""
+     ],
+     [
+      "Multishot",
+      "61.1% — 74.6%",
+      "80.6% — 98.5%",
+      "48.8% — 59.7%",
+      "64.5% — 78.8%",
+      "-48.8% — -59.7%",
+      "-32.2% — -39.4%",
+      ""
+     ],
+     [
+      "Punch Through",
+      "2.7m — 3.3m",
+      "3.6m — 4.4m",
+      "2.2m — 2.7m",
+      "2.9m — 3.5m",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Reload Speed",
+      "101.2% — 123.6%",
+      "133.5% — 163.2%",
+      "80.9% — 98.9%",
+      "106.8% — 130.6%",
+      "-80.9% — -98.9%",
+      "-53.4% — -65.3%",
+      ""
+     ],
+     [
+      "Status Chance",
+      "61.1% — 74.6%",
+      "80.6% — 98.5%",
+      "48.8% — 59.7%",
+      "64.5% — 78.8%",
+      "-48.8% — -59.7%",
+      "-32.2% — -39.4%",
+      ""
+     ],
+     [
+      "Status Duration",
+      "101.2% — 123.7%",
+      "133.6% — 163.3%",
+      "81.0% — 99.0%",
+      "106.9% — 130.7%",
+      "-81.0% — -99.0%",
+      "-53.5% — -65.3%",
+      ""
+     ],
+     [
+      "Recoil",
+      "-91.1% — -111.4%",
+      "-120.3% — -147.0%",
+      "-72.9% — -89.1%",
+      "-96.2% — -117.6%",
+      "+72.9% — +89.1%",
+      "+48.1% — +58.8%",
+      ""
+     ],
+     [
+      "Zoom",
+      "60.7% — 74.2%",
+      "80.2% — 98.0%",
+      "48.6% — 59.4%",
+      "64.1% — 78.4%",
+      "-48.6% — -59.4%",
+      "-32.1% — -39.2%",
+      ""
+     ],
+     [
+      "Spliced Attributes"
+     ],
+     [
+      "Attribute",
+      "+3 -1 (Positive)",
+      "+2 -1 (Positive)",
+      "+3 -0 (Positive)",
+      "+2 -0 (Positive)",
+      "+3 -1 (Negative)",
+      "+2 -1 (Negative)",
+      "Notes"
+     ],
+     [
+      "Ammo Efficiency",
+      "45.6% — 55.7%",
+      "60.1% — 73.5%",
+      "36.5% — 44.6%",
+      "48.1% — 58.8%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Combined Elemental Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Faction Damage",
+      "x1.46 — x1.56",
+      "x1.60 — x1.74",
+      "x1.36 — x1.45",
+      "x1.48 — x1.59",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Status Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Weakpoint Damage",
+      "227.8% — 278.4%",
+      "300.7% — 367.5%",
+      "182.3% — 222.8%",
+      "240.6% — 294.0%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Weakpoint Critical Chance",
+      "250.6% — 306.3%",
+      "330.8% — 404.3%",
+      "200.5% — 245.0%",
+      "264.6% — 323.4%",
+      "—",
+      "—",
+      ""
+     ]
+    ]
+   ]
+  },
+  {
+   "title": "Melee Attribute Ranges",
+   "tables": [
+    [
+     [
+      "Normal Attributes"
+     ],
+     [
+      "Attribute",
+      "+3 -1 (Positive)",
+      "+2 -1 (Positive)",
+      "+3 -0 (Positive)",
+      "+2 -0 (Positive)",
+      "+3 -1 (Negative)",
+      "+2 -1 (Negative)",
+      "Notes"
+     ],
+     [
+      "Additional Combo Count Chance",
+      "59.5% — 72.7%",
+      "78.6% — 96.0%",
+      "47.6% — 58.2%",
+      "62.8% — 76.8%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Chance to Gain Combo Count",
+      "—",
+      "—",
+      "—",
+      "—",
+      "-84.9% — -103.8%",
+      "-56.1% — -68.5%",
+      ""
+     ],
+     [
+      "Faction Damage",
+      "x1.46 — x1.56",
+      "x1.60 — x1.74",
+      "x1.36 — x1.45",
+      "x1.48 — x1.59",
+      "x0.55 — x0.64",
+      "x0.71 — x0.76",
+      ""
+     ],
+     [
+      "Elemental Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Combo Duration",
+      "8.2s — 10.0s",
+      "10.8s — 13.2s",
+      "6.6s — 8.0s",
+      "8.7s — 10.6s",
+      "-6.6s — -8.0s",
+      "-4.3s — -5.3s",
+      ""
+     ],
+     [
+      "Critical Chance (x2 for Heavy Attacks)",
+      "182.3% — 222.8%",
+      "240.6% — 294.0%",
+      "145.8% — 178.2%",
+      "192.5% — 235.2%",
+      "-145.8% — -178.2%",
+      "-96.2% — -117.6%",
+      ""
+     ],
+     [
+      "Critical Chance for Slide Attack",
+      "121.5% — 148.5%",
+      "160.4% — 196.0%",
+      "97.2% — 118.8%",
+      "128.3% — 156.8%",
+      "-97.2% — -118.8%",
+      "-64.2% — -78.4%",
+      ""
+     ],
+     [
+      "Critical Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Melee Damage",
+      "166.8% — 203.8%",
+      "220.1% — 269.0%",
+      "133.4% — 163.1%",
+      "176.1% — 215.2%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Finisher Damage",
+      "121.2% — 148.1%",
+      "160.0% — 195.5%",
+      "97.0% — 118.5%",
+      "128.0% — 156.4%",
+      "-97.0% — -118.5%",
+      "-64.0% — -78.2%",
+      ""
+     ],
+     [
+      "Attack Speed",
+      "55.6% — 67.9%",
+      "73.4% — 89.7%",
+      "44.5% — 54.4%",
+      "58.7% — 71.7%",
+      "-44.5% — -54.4%",
+      "-29.4% — -35.9%",
+      ""
+     ],
+     [
+      "Initial Combo",
+      "24.8 — 30.3",
+      "32.7 — 40.0",
+      "19.9 — 24.3",
+      "26.2 — 32.0",
+      "-19.9 — -24.3",
+      "-13.1 — -16.0",
+      ""
+     ],
+     [
+      "Physical Damage",
+      "121.5% — 148.5%",
+      "160.4% — 196.0%",
+      "97.2% — 118.8%",
+      "128.3% — 156.8%",
+      "-97.2% — -118.8%",
+      "-64.2% — -78.4%",
+      ""
+     ],
+     [
+      "Heavy Attack Efficiency",
+      "74.4% — 90.9%",
+      "98.2% — 120.0%",
+      "59.5% — 72.7%",
+      "78.5% — 96.0%",
+      "-59.5% — -72.7%",
+      "-39.3% — -48.0%",
+      ""
+     ],
+     [
+      "Range",
+      "2.0m — 2.4m",
+      "2.6m — 3.2m",
+      "1.6m — 1.9m",
+      "2.1m — 2.5m",
+      "-1.6m — -1.9m",
+      "-1.0m — -1.3m",
+      ""
+     ],
+     [
+      "Status Chance",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "-72.9% — -89.1%",
+      "-48.1% — -58.8%",
+      ""
+     ],
+     [
+      "Status Duration",
+      "101.2% — 123.7%",
+      "133.6% — 163.3%",
+      "81.0% — 99.0%",
+      "106.9% — 130.7%",
+      "-81.0% — -99.0%",
+      "-53.5% — -65.3%",
+      ""
+     ],
+     [
+      "Spliced Attributes"
+     ],
+     [
+      "Attribute",
+      "+3 -1 (Positive)",
+      "+2 -1 (Positive)",
+      "+3 -0 (Positive)",
+      "+2 -0 (Positive)",
+      "+3 -1 (Negative)",
+      "+2 -1 (Negative)",
+      "Notes"
+     ],
+     [
+      "Combined Elemental Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Faction Damage",
+      "x1.46 — x1.56",
+      "x1.60 — x1.74",
+      "x1.36 — x1.45",
+      "x1.48 — x1.59",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Heavy Attack Wind Up Speed",
+      "121.2% — 148.1%",
+      "160.0% — 195.5%",
+      "97.0% — 118.5%",
+      "128.0% — 156.4%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Melee Damage on Heavy Attack",
+      "121.2% — 148.1%",
+      "160.0% — 195.5%",
+      "97.0% — 118.5%",
+      "128.0% — 156.4%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Parry Angle",
+      "82.0% — 100.2%",
+      "108.3% — 132.3%",
+      "65.6% — 80.2%",
+      "86.6% — 105.6%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Slam Attack Damage",
+      "121.2% — 148.1%",
+      "160.0% — 195.5%",
+      "97.0% — 118.5%",
+      "128.0% — 156.4%",
+      "—",
+      "—",
+      ""
+     ],
+     [
+      "Status Damage",
+      "91.1% — 111.4%",
+      "120.3% — 147.0%",
+      "72.9% — 89.1%",
+      "96.2% — 117.6%",
+      "—",
+      "—",
+      ""
+     ]
+    ],
+    [
+     [
+      "Weapon Type",
+      "Drop Chance"
+     ],
+     [
+      "Melee",
+      "8.14%"
+     ],
+     [
+      "Pistol",
+      "7.61%"
+     ],
+     [
+      "Rifle",
+      "6.79%"
+     ],
+     [
+      "Kitgun",
+      "2%"
+     ],
+     [
+      "Zaw",
+      "2%"
+     ],
+     [
+      "Shotgun",
+      "1.36%"
+     ]
+    ],
+    [
+     [
+      "Challenge",
+      "Notes & Tips",
+      "Internal Name"
+     ],
+     [
+      "Kill X Enemies with Finishers",
+      "Ash's Blade Storm does not count.",
+      "/Lotus/Types/Challenges/RandomizedFinisherKill"
+     ],
+     [
+      "Kill X Enemies while Sliding",
+      "–",
+      "/Lotus/Types/Challenges/RandomizedStyleKill"
+     ],
+     [
+      "Kill X Enemies with Headshots",
+      "–",
+      "/Lotus/Types/Challenges/RandomizedHeadshot"
+     ],
+     [
+      "Kill [3-7] unalerted Tusk Ballistas with a Headshot",
+      "Tusk Ballistas can be found on the Plains of Eidolon, on top of watchtowers near Grineer camps.",
+      "/Lotus/Types/Challenges/RandomizedHeadshotUnawareBallistas"
+     ],
+     [
+      "Kill [8-10] Enemies with Headshots from at least 75m away",
+      "This challenge is easier to do in Landscapes. When this challenge appears on a Shotgun riven, a sniper pistol like Arca Scisco can be used to get headshots.",
+      "/Lotus/Types/Challenges/RandomizedLongRangeSniper"
+     ],
+     [
+      "Kill X Enemies that are on a Dropship",
+      "Dropships include Tusk Bolkor, Tusk Firbolg, and Condor Dropship. Coildrives are also considered Dropships for this challenge.",
+      "/Lotus/Types/Challenges/RandomizedKillPassengers"
+     ],
+     [
+      "Catch X Fish without missing a throw.",
+      "Modifiers include being alone, remaining undetected. The Pharoma can be used to make this easier. And note that it affects only the fish that have spawned already.",
+      "/Lotus/Types/Challenges/RandomizedFisherman"
+     ],
+     [
+      "Catch one Fish, Mine one gem or metal, and kill one enemy in 30 seconds.",
+      "Modifiers include being alone, remaining undetected, having a Dragon Key equipped. Search for a fishing area with nearby deposits and deploy bait before attempting this challenge. Additionally, consider mining deposits first as they're the most time-consuming out of the 3 tasks. The Grineer Camp at Er-Phryah's Vigil is a good place to complete this challenge, as the camp itself is located on the coast with several ore deposits nearby.",
+      "/Lotus/Types/Challenges/PlainsTimedVariety"
+     ],
+     [
+      "Complete a defense mission with level 30 or higher enemies without the defense objective taking any damage.",
+      "Modifiers include being alone, not using any team consumables, having a Dragon Key equipped. The failure condition of taking any damage includes hits to the shields, so defense missions with Ranged enemies is not recommended. Frost built for Snow Globe, Volt built for Electric Shield's Duration, Banshee built for Sound Quake, Limbo built for Stasis, Vauban built for Bastille, Gara built for Mass Vitrify and Ember using Inferno on Infested defenses is highly recommended but not required to complete this. Kala-azar, Eris or Sechura, Pluto are recommended missions to complete this challenge. Only three waves are needed to complete the challenge.",
+      "/Lotus/Types/Challenges/HighPerfectDefense"
+     ],
+     [
+      "Complete an extermination mission with level 30 or higher enemies without being detected.",
+      "Modifiers include not taking damage, being alone, having a Dragon Key equipped. This challenge can be completed by waiting around the mission start location while your teammates do the killing, as it tracks only whether you have been detected. You will be informed if you are detected and fail the challenge via pop-up. Keep in mind that to be detected, enemies have to actually see you. Using a frame that is able to stay invisible like Loki, Ash, or Ivara will make the objective much easier.",
+      "/Lotus/Types/Challenges/HighExterminationUndetected"
+     ],
+     [
+      "Complete a solo interception mission with level 30 or higher enemies with a Hobbled Dragon Key equipped.",
+      "Modifiers include not dying/becoming downed. Remember that the Hobbled Dragon Key does not affect Bullet Jump and Slide speeds. Fast or crowd-control based frames may help in keeping all points secured. Ivara, Titania, Hydroid, and even Rhino are good at keeping the enemies off the points. Only one round of interception is required to complete the challenge. It is possible to start the mission with two or more allies, but they must leave before all enemies have been killed at the end. Suggested Mission: Pluto, Cerberus Berehynia, Sedna is small enough of a map for Nyx to cover most of the map with Mind Control or Chaos. Gauss makes this challenge a breeze with Mach Rush, and Thermal Sunder can be used to defend the consoles.",
+      "/Lotus/Types/Challenges/HighSoloInterceptionHobbled"
+     ],
+     [
+      "Complete a survival mission with level 30 or higher enemies without killing anyone.",
+      "Modifiers include having a Dragon Key equipped, not using Health/Energy Consumables. This challenge can be completed by using Ivara's Prowl ability to grab Life Support off enemies. However, this is still reliant on chance as not every enemy will drop Life Support. Opening Lockers and smashing containers will also sometimes drop Life Support capsules. By equipping Master Thief on your Warframe you have the chance to open even more lockers than normally available. Allies killing enemies will result in challenge failure. Note that this includes Revenant's Enthrall. Enemies killed due to infighting (e.g. Nyx's Chaos ability) do not cause the challenge to fail. Defeating Stalker in case he appears will not result in challenge failure. Enemies killed by laser traps in the Void do not result in challenge failure. Only five minutes are required to complete the challenge. The enemy level refers to the minimum level, not the maximum level. For example, the survival mission on Deimos will not clear it, despite having enemies up to level 35.",
+      "/Lotus/Types/Challenges/HighSurvivalPacifist"
+     ],
+     [
+      "Destroy X Dargyns with a bow.",
+      "While this primarily refers to Tusk Dargyns, Kuva Dargyns found at Koro will also count towards this challenge. Standard Dargyns in Archwing Free Space missions, however, will not. Note that the Dargyns do not have to be piloted, however, they do have to be airborne. Kills against grounded Dargyns do not count. You can also fly a Dargyn into the air yourself, exit the vehicle and shoot it as it falls. Crossbows (such as Zhuge and Attica) can also be used count towards the challenge.",
+      "/Lotus/Types/Challenges/RandomizedSkiffArcher"
+     ],
+     [
+      "Destroy [3-5] Vruush Turrets while in Archwing.",
+      "Modifiers include without dying/being downed, not getting afflicted by a Status Effect, while alone/in Solo Mode, having a Dragon Key equipped. Vruush Turrets usually found above Watch Towers in Grineer settlements. They are usually hidden underground. Fly low through a settlement, which will pop them up and then go to a safe distance and shoot them.",
+      "/Lotus/Types/Challenges/RandomizedAntiAntiAir"
+     ],
+     [
+      "Find [1-4] Caches.",
+      "Modifiers include having an active pet, not dying/becoming downed, not using ciphers, not taking damage, not using energy consumables, being alone/in Solo Mode, and having a Dragon Key equipped. Bounties given by Konzu or Eudico related to finding caches also count towards this challenge, making it easier to get. There is currently a bugged modifier of having to not raise the alarms, as completing the Sabotage objective will raise an alarm. Aborting the mission after finding a cache will still count towards the challenge, however. It is impossible to raise the alarm on Plato, Lua, which makes this mission well suited to completing the challenge. 1999 Scaldra caches do not count for this challenge",
+      "/Lotus/Types/Challenges/RandomizedFindCaches"
+     ],
+     [
+      "Find [8-12] Syndicate Medallions.",
+      "Modifiers include having an active pet present, not failing a mission, not having an ally downed, not taking damage, not triggering an alarm. The active pet must be a Beast. Syndicate Operatives are not counted toward this (they can be downed). Any Syndicate medallion counts towards the challenge's progress. As of Update 31.6 (2022-06-09), Voidplumes count towards this challenge, but only the eight Voidplumes that spawn for pickup. As any Syndicate mission is guaranteed to spawn eight medallions, players can expect to finish this challenge within 1-3 Syndicate missions depending on the challenge's requirements. Note: Completing the mission is not neccesary to complete the challenge on the riven, meaning you can gather the medallions and then abort the mission and it will still unveil it.",
+      "/Lotus/Types/Challenges/RandomizedFindRareMedallions"
+     ],
+     [
+      "Get 3 headshot kills in a single aim glide.",
+      "Modifiers include having a Dragon Key equipped. Note that this does not require consecutive headshot kills. A \"spray and pray\" approach on an enemy-dense mission type is a possible tactic. Patagium combined with Aero Vantage can make this much easier by completely removing motion while aim gliding. Simply stop moving, jump straight up, and hold aim, and you'll hover in place for ~6 seconds. Frames that can prevent enemy movement without killing enemies such as Ivara, Vauban and Equinox can help a lot. A good strategy is to bring a friend to immobilize enemies while the person with the Riven mod equipped brings Zephyr to get the headshots. The Scourge's Bullet Attractor field makes headshots noticeably easier to land if the throw doesn't kill the targets. For this reason, do not equip any damage-boosting mods on the Scourge. The Arca Plasmor's large hitbox and innate punch through make it easy to score multiple headshots on a crowd if aimed slightly above head height. Pax Seeker's projectiles seek enemy heads and count towards the 3 headshots. Can be made trivial by charging Zephyr's Tail Wind to hover in place It is recommended to do this on Corpus Tilesets, as some Grineer can be difficult to headshot. If you have a warframe that can heal a Defense target like Khora's Venari, Tessera on Venus is an excellent choice; shoot out any Moas but let a sizeable number of Corpus converge on the defense target, then with an accurate semi-auto weapon like a Vulkar get into an Aim Glide and headshot 3 of them in quick succesion.",
+      "/Lotus/Types/Challenges/RandomizedHeadshotGlide"
+     ],
+     [
+      "Get [10-20] kills in a row while wall dashing or wall clinging without touching the floor.",
+      "Modifiers include having to be invisible during the kills, not raising alarms, taking no damage. Ivara or Loki are useful for \"being invisible\" modifier. Silent weapons or equipping silencing mods (f.e. Hush) on weapons are useful for \"not raising alarms\" modifier. Can not be completed by doing a Survival or Defense mission for the \"not raising alarms\" modifier due to an alarm being raised at the beginning of the mission. Oraxia trivializes this challenge via Silken Stride, while remaining invisible via refreshing her Passive. Weapons that deal area-of-effect damage (i.e. Tonkor, Penta, Ignis etc.) are ideal for completing this challenge. The wall clinging time can be prolonged by jumping on the wall once when your clinging time is about to run out and then reactivating wall clinging. As long as you do not touch the floor, the challenge won't reset. Keep in mind that Loki has a 60-second long wall latch time as a passive ability, making this very helpful for this challenge. Exilus mods like Patagium, Ice Spring, Firewalker or Toxic Flight can help increasing the wall latch time as well. Abilities that can attack for you, such as Wukong's Celestial Twin, can make this trivial.",
+      "/Lotus/Types/Challenges/RandomizedWallClingKillstreak"
+     ],
+     [
+      "Get the killing blow on [2-12] Sentients.",
+      "Modifiers include having a Dragon Key equipped, being invisible, while sliding, while alone, without dying/becoming downed, without an ally getting downed, without getting afflicted by a status effect, without using energy consumables, doing it in one day, taking no damage. Sentinel, Necramech, or Operator last hits will not count towards the challenge. Vomvalysts are an exception to this rule, but players must complete the challenge or leave the Plains of Eidolon before sunrise, otherwise, the challenge will be considered a failure. During The Second Dream, killing Sentients while being carried counts towards the requirement. Brachiolysts do not count towards this challenge. Neither do Amalgams, despite being listed as Sentients in the Codex. If Vomvalysts aren't available at the time, fighting the Ropalolyst on Jupiter spawns a good amount of Sentients during its final phase. Murex railjack missions always have 20 Sentients. These can be used for this challenge. The fourth mission of the Octavia's Anthem quest (Find the second song fragment) has endlessly spawning Sentients which can be used for this challenge. Archon hunt missions often have sentients. Mission can be aborted once enough sentients have been killed to complete the challenge.",
+      "/Lotus/Types/Challenges/RandomizedKillSentients"
+     ],
+     [
+      "Kill X Dargyn Pilots before they hit the ground.Challenge Retired.",
+      "Simply destroying a Dargyn and the pilot simultaneously with an AoE weapon does not count, however killing the pilot with a Sniper Rifle while they are in mid-flight does work. Modifiers include while aim gliding, being alone, while sliding. Mesa's Peacemaker or Ash's Blade Storm abilities can make this trivial. The way to complete the \"while sliding\"-modifier is to hold down the slide button first and then activate Peacemaker. Throwing the Pilots into the air with Void Sling and killing them before they hit the ground also counts towards the challenge. Warframe abilities that count in suspending Dargyn Pilots: Nidus's Larva Zephyr's Tornado Titania's Spellbind Rhino's Rhino Stomp",
+      "/Lotus/Types/Challenges/RandomizedKillFallingPilots"
+     ],
+     [
+      "Kill [11-125] enemies.",
+      "Modifiers include while aim-gliding, while sliding, while invisible, kill enemies with finishers, kill enemies with headshots, kill enemies with headshots from at least 100 meters away, kill unalerted enemies, kill specific enemies, kill enemies that are on a dropship, having a Dragon Key equipped, not using consumables, not taking damage, not being affected by a Status Effect, not dying/becoming downed, not raising any alarms, not being detected, not failing the mission, while alone/in Solo Mode, completing within a single day. The ground vents on Jupiter will help to prolong aim glide time. Zephyr is highly recommended, but it is possible to do without her. Ivara's Prowl can aid in scoring headshots undetected, as well as raising their damage. Using a sniper rifle and an Itzal as Penumbra allows players to cloak and avoid detections while the sniper rifle allows for precise aiming from longer distances. Loki with Hushed Invisibility will allow you to walk right up to the targets and headshot them. No alarms: Missions such as Void Exterminate (Teshub) contain no alarms. Status effect: can be avoided with Rhino's Iron Skin, Nezha's Warding Halo, Titania's Spellbind, or Oberon's Hallowed Ground. There is no requirement to kill all enemies within one mission, so a mission can be ended, even aborted, without resetting the counter. Kubrow Dens may help, as you can have almost 10 Kubrows per den. Be sure to equip a very low damage (unmodded) weapon to hit the den, without destroying it, to spawn additional Kubrows (about 5). Kubrows never trigger an alarm. \"While sliding\" can be done with Octavia, casting Mallet and just keep sliding until enough enemies are killed by the mallet. \"Kill on a dropship\" modifier: Applies to enemies on Tusk Firbolgs, Tusk Bolkors, Condors and Coildrives. Should be noted that destroying a dropship while enemies are onboard will count towards the challenge. The Interception mission on Cerberus, Pluto spawns a dropship right when you start the mission. Using a beam chaining weapon like Atomos, kill the enemies in the first dropship, abort the mission and repeat. Frames specializing in stealth and/or melee finishers while in open combat like Excalibur, Hydroid, Ivara, Equinox, Ash, Inaros, and Zephyr will allow for easier completion for \"with finishers\" modifier. Finisher opportunities from blocking attacks and the Steel Meridian's Justice proc may also apply as well. A good way to enable finishers on enemies is by drop-kicking the enemy to the ground, leaving them open to a finisher.",
+      "/Lotus/Types/Challenges/RandomizedKill"
+     ],
+     [
+      "Land X consecutive headshots while in Archwing mode in the Plains of Eidolon.",
+      "Manually exiting Archwing Mode will not reset the counter. The missiles fired by Tusk Hellions, Tusk Ballistas, or Vruush Turrets can reset this challenge's progress, as they can force a player out of Archwing Mode should they hit. Hitting any other body part than the head resets the counter. However, missing a target completely does not reset the counter. The challenge only takes into account of the number of headshots, not headshot kills. The challenge can easily be completed by getting consecutive headshots (with low damage) on a single target X amount of times. Shooting off a Tusk Thumper's leg plates and revealing its points of vulnerability counts as a headshot, allowing for 4 headshots per Thumper. The Eidolon Teralyst and its variants count for this challenge. It is recommended to take an accurate weapon and mod for fire rate and magazine capacity. Head out onto the plains at night and look for the Teralyst, use any Archwing abilities that can negate damage and open fire. Tips: When shooting one enemy of a group retreat immediately, as the others will be alerted and shoot at you. Alternatively, immobilize all enemies in a group using sleep or another form of crowd control before entering Archwing to guarantee accurate headshots. Use a silenced weapon. Itzal and Amesha are recommended Archwings, as they can respectively use Penumbra and Benevolent Decoy to avoid/deflect incoming damage. Odonata can also use Energy Shell to protect from damage, but bear in mind it only protects from frontal attacks. Headshots on grounded Condrocs count towards this challenge, as they generally stay in one place unless disturbed, but avoid Kuakas due to their erratic movement.",
+      "/Lotus/Types/Challenges/RandomizedFlyingHeadshotSeries"
+     ],
+     [
+      "Sustain a 6x melee combo multiplier for 30 seconds.",
+      "Modifiers include having either a Sentinel, Kubrow or Kavat for the duration, while alone/in Solo mode, having a Dragon Key equipped. Galvanized Reflex, Corrupt Charge, Ready Steel (and Covert Lethality for Daggers) all contribute to your Initial Combo. Body Count, Drifting Contact and Gladiator Rush can all sustain the combo counter for over 30 seconds to more easily complete the challenge. Hit 6x melee combo multiplier once and just wait for the seconds to go by. Alternatively, using Venka Prime or an Extinguished Dragon Key may also make the challenge easier, especially in tandem with the above suggestions. It is possible to attack a Kuva Fortress Fortress Scanner to rack up a combo, as they are invulnerable, and provide progress in combo counts. Kuva Siphons can also be used for this, as is Profit-Taker Orb resting on top of Enrichment Labs. Another recommended target for this challenge is Lieutenant Lech Kril found on Mars, since he starts off invincible and cannot take damage until his coolant tank is destroyed, which makes it easy to stack combos on him. The passive 'Power Spike' from the Naramon focus school helps a lot in maintaining a high combo counter even while no enemies are nearby. Pair this with slash weapons and the mod 'Relentless Combination' to make this challenge trivial. Blocking with your melee weapon is a safe way to stack and maintain combo. The Xoris makes this challenge trivial due to its infinite combo duration.",
+      "/Lotus/Types/Challenges/SustainMeleeComboThree"
+     ],
+     [
+      "Synthesize a Simaris target without using traps or abilities while having a Hobbled Dragon Key equipped.",
+      "Modifiers include not taking damage, not using any abilities, being alone/in Solo Mode. The Hobbled Dragon Key only affects running and sprinting speed, and does not affect sliding or parkour. Nezha's passive allows him to slide faster than he would move while running. If Solo mode is not one of the requirements, this has been found possible even with the No Damage modifier with a team-mate set to the same scan target and the team-mate does the scan while the Riven-holder stays at the spawn point, and the team-mate taking damage will not fail the challenge Simaris targets are vulnerable to knockdown effects, including ground slams. Activating Ivara's Prowl or Rhino's Iron Skin before the target spawns (such as at the start of the mission) and keeping it active until you reach the target to scan them does not fail the challenge. Limbo's passive does not fail the \"not using any abilities\" modifier The synthesis target that you synthesize during the second mission in The New Strange quest will count towards the challenge.",
+      "/Lotus/Types/Challenges/LimitedSynthesis"
+     ],
+     [
+      "Complete an incursion.Challenge Retired.",
+      "Modifiers include being alone, taking no damage, and having a Dragon Key equipped. Note that Incursions in the Plains of Eidolon occur only during day time. Incursions have been removed from the game in Update 24.4 (2019-03-08).",
+      "N/A"
+     ],
+     [
+      "Kill X wild animals with a fishing spear.Challenge Retired.",
+      "Any wild animals outside Landscapes (e.g. Feral Kubrows and Feral Kavats) cannot count towards this challenge. Fish do not count either. This is best completed in the Plains of Eidolon as wild animals spawn naturally as opposed to the Orb Vallis. This challenge is quite easy as Ivara, Loki, or Ash as being cloaked allows for careful aiming and even kill multiple animals with one throw Khora can use Ensnare to not only immobilize wild animals, but also to pull in nearby animals and stun them as well. Explosion kills from Molecular Prime also count towards this challenge, as long as they were initiated with a fishing spear. Molecular Prime also has the added benefit of slowing down animals, making them much easier to hit.",
+      "N/A"
+     ],
+     [
+      "Kill 3 airborne Condrocs within 5 seconds.Challenge Retired.",
+      "Modifiers include not dying/becoming downed, having an active pet. Ash's Blade Storm simplifies this greatly, but only works with Condrocs found on the ground. Mark them and wait for them to take flight before triggering. It appears that each time you enter the Plains, 4 airborne Condrocs can be found at \"Er-Phryah's Vigil\". This can simplify the mission further. Using an Odonata can trivialize this challenge. Getting close to a group and using Repulse, you can kill many Condrocs at once. You can use Energy Amplifier to broaden the area Repulse covers.",
+      "N/A"
+     ]
+    ],
+    [
+     [
+      "Complication",
+      "Internal Name"
+     ],
+     [
+      "while undetected",
+      "/Lotus/Types/Challenges/Complications/Undetected"
+     ],
+     [
+      "while sliding",
+      "/Lotus/Types/Challenges/Complications/Sliding"
+     ],
+     [
+      "while Aim Glide",
+      "/Lotus/Types/Challenges/Complications/AimGliding"
+     ],
+     [
+      "without taking damage",
+      "/Lotus/Types/Challenges/Complications/ResetOnDamageTaken"
+     ],
+     [
+      "without dying or becoming downed",
+      "/Lotus/Types/Challenges/Complications/ResetOnDowned"
+     ],
+     [
+      "with an active pet present",
+      "/Lotus/Types/Challenges/Complications/PetPresent"
+     ],
+     [
+      "with an active sentinel present",
+      "/Lotus/Types/Challenges/Complications/SentinelPresent"
+     ],
+     [
+      ", while alone or in Solo Mode",
+      "/Lotus/Types/Challenges/Complications/SoloPlayer"
+     ],
+     [
+      "without failing a mission",
+      "/Lotus/Types/Challenges/Complications/ResetOnMissionFailure"
+     ],
+     [
+      "without raising any alarms",
+      "/Lotus/Types/Challenges/Complications/ResetOnAlarmRaised"
+     ],
+     [
+      "without being disrupted by a <DT_MAGNETIC>Magnetic Damage",
+      "/Lotus/Types/Challenges/Complications/ResetOnDisrupt"
+     ],
+     [
+      "without getting afflicted by a Status Effect",
+      "/Lotus/Types/Challenges/Complications/ResetOnProc"
+     ],
+     [
+      "without an ally becoming downed",
+      "/Lotus/Types/Challenges/Complications/ResetOnAllyDowned"
+     ],
+     [
+      "while invisible",
+      "/Lotus/Types/Challenges/Complications/Invisible"
+     ],
+     [
+      "with an Extinguished Dragon Key equipped",
+      "/Lotus/Types/Challenges/Complications/EquippedDamageDebuffKey"
+     ],
+     [
+      "with a Bleeding Dragon Key equipped",
+      "/Lotus/Types/Challenges/Complications/EquippedHealthDebuffKey"
+     ],
+     [
+      "with a Decaying Dragon Key equipped",
+      "/Lotus/Types/Challenges/Complications/EquippedShieldDebuffKey"
+     ],
+     [
+      "with a Hobbled Dragon Key equipped",
+      "/Lotus/Types/Challenges/Complications/EquippedSpeedDebuffKey"
+     ],
+     [
+      "without using ciphers",
+      "/Lotus/Types/Challenges/Complications/ResetOnGearCipher"
+     ],
+     [
+      "without using air support",
+      "/Lotus/Types/Challenges/Complications/ResetOnGearAirSupport"
+     ],
+     [
+      "without using health consumables",
+      "/Lotus/Types/Challenges/Complications/ResetOnGearHealthRestores"
+     ],
+     [
+      "without using shield-restoring consumables",
+      "/Lotus/Types/Challenges/Complications/ResetOnGearShieldRestores"
+     ],
+     [
+      "without using ammo consumables",
+      "/Lotus/Types/Challenges/Complications/ResetOnGearAmmoRestores"
+     ],
+     [
+      "without using energy consumables",
+      "/Lotus/Types/Challenges/Complications/ResetOnGearEnergyRestores"
+     ],
+     [
+      "in one day",
+      "/Lotus/Types/Challenges/Complications/ResetOnNewDay"
+     ]
+    ],
+    [
+     [
+      "Type of Stats",
+      "Bonus",
+      "Malus/Negative/Curse"
+     ],
+     [
+      "2 Bonus, 0 Curse",
+      "0.99",
+      "-"
+     ],
+     [
+      "2 Bonus, 1 Curse",
+      "1.2375",
+      "-0.495"
+     ],
+     [
+      "3 Bonus, 0 Curse",
+      "0.75",
+      "-"
+     ],
+     [
+      "3 Bonus, 1 Curse",
+      "0.9375",
+      "-0.75"
+     ]
+    ],
+    [
+     [
+      "Effect",
+      "Prefix/Core",
+      "Suffix",
+      "Rifle",
+      "Shotgun",
+      "Pistol",
+      "Archgun",
+      "Melee / Zaw"
+     ],
+     [
+      "Additional Combo Count Chance1",
+      "Laci",
+      "Nus",
+      "–",
+      "–",
+      "–",
+      "–",
+      "58.77%"
+     ],
+     [
+      "Chance to Gain Combo Count3",
+      "–",
+      "–",
+      "–",
+      "–",
+      "–",
+      "–",
+      "104.85%"
+     ],
+     [
+      "Ammo Maximum",
+      "Ampi",
+      "Bin",
+      "49.95%",
+      "90%",
+      "90%",
+      "99.9%",
+      "–"
+     ],
+     [
+      "Damage vs. Corpus",
+      "Manti",
+      "Tron",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45"
+     ],
+     [
+      "Damage vs. Grineer",
+      "Argi",
+      "Con",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45"
+     ],
+     [
+      "Damage vs. Infested",
+      "Pura",
+      "Ada",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45"
+     ],
+     [
+      "Cold Damage1",
+      "Geli",
+      "Do",
+      "90%",
+      "90%",
+      "90%",
+      "119.7%",
+      "90%"
+     ],
+     [
+      "Combo Duration",
+      "Tempi",
+      "Nem",
+      "–",
+      "–",
+      "–",
+      "–",
+      "8.1s"
+     ],
+     [
+      "Critical Chance /Critical Chance (x2 for Heavy Attacks)",
+      "Crita",
+      "Cron",
+      "149.99%",
+      "90%",
+      "149.99%",
+      "99.9%",
+      "180%"
+     ],
+     [
+      "Critical Chance for Slide Attack",
+      "Pleci",
+      "Nent",
+      "–",
+      "–",
+      "–",
+      "–",
+      "120%"
+     ],
+     [
+      "Critical Damage",
+      "Acri",
+      "Tis",
+      "119.997%",
+      "90%",
+      "90%",
+      "80.1%",
+      "90%"
+     ],
+     [
+      "Damage / Melee Damage1",
+      "Visi",
+      "Ata",
+      "165%",
+      "164.7%",
+      "219.6%",
+      "99.9%",
+      "164.7%"
+     ],
+     [
+      "Electricity Damage1",
+      "Vexi",
+      "Tio",
+      "90%",
+      "90%",
+      "90%",
+      "119.7%",
+      "90%"
+     ],
+     [
+      "Heat Damage1",
+      "Igni",
+      "Pha",
+      "90%",
+      "90%",
+      "90%",
+      "119.7%",
+      "90%"
+     ],
+     [
+      "Finisher Damage",
+      "Exi",
+      "Cta",
+      "–",
+      "–",
+      "–",
+      "–",
+      "119.7%"
+     ],
+     [
+      "Fire Rate (x2 for Bows) /Attack Speed",
+      "Croni",
+      "Dra",
+      "60.03%",
+      "90%",
+      "74.7%",
+      "60.03%",
+      "54.9%"
+     ],
+     [
+      "Projectile Speed",
+      "Conci",
+      "Nak",
+      "90%",
+      "90%",
+      "90%",
+      "–",
+      "–"
+     ],
+     [
+      "Initial Combo",
+      "Para",
+      "Um",
+      "–",
+      "–",
+      "–",
+      "–",
+      "24.5"
+     ],
+     [
+      "Impact Damage2",
+      "Magna",
+      "Ton",
+      "119.97%",
+      "119.97%",
+      "119.97%",
+      "90%",
+      "119.7%"
+     ],
+     [
+      "Magazine Capacity",
+      "Arma",
+      "Tin",
+      "49.995%",
+      "49.995%",
+      "49.995%",
+      "60.3%",
+      "–"
+     ],
+     [
+      "Heavy Attack Efficiency",
+      "Forti",
+      "Us",
+      "–",
+      "–",
+      "–",
+      "–",
+      "73.44%"
+     ],
+     [
+      "Multishot",
+      "Sati",
+      "Can",
+      "90%",
+      "119.7%",
+      "119.7%",
+      "60.3%",
+      "–"
+     ],
+     [
+      "Toxin Damage1",
+      "Toxi",
+      "Tox",
+      "90%",
+      "90%",
+      "90%",
+      "119.7%",
+      "90%"
+     ],
+     [
+      "Punch Through1",
+      "Lexi",
+      "Nok",
+      "2.7m",
+      "2.7m",
+      "2.7m",
+      "2.7m",
+      "–"
+     ],
+     [
+      "Puncture Damage2",
+      "Insi",
+      "Cak",
+      "119.997%",
+      "119.997%",
+      "119.997%",
+      "90%",
+      "119.997%"
+     ],
+     [
+      "Reload Speed",
+      "Feva",
+      "Tak",
+      "49.995%",
+      "49.995%",
+      "49.995%",
+      "99.9%",
+      "–"
+     ],
+     [
+      "Range",
+      "Locti",
+      "Tor",
+      "–",
+      "–",
+      "–",
+      "–",
+      "1.94m"
+     ],
+     [
+      "Slash Damage2",
+      "Sci",
+      "Sus",
+      "119.97%",
+      "119.97%",
+      "119.97%",
+      "90%",
+      "119.7%"
+     ],
+     [
+      "Status Chance",
+      "Hexa",
+      "Dex",
+      "90%",
+      "90%",
+      "90%",
+      "60.3%",
+      "90%"
+     ],
+     [
+      "Status Duration",
+      "Deci",
+      "Des",
+      "99.99%",
+      "99.99%",
+      "99.99%",
+      "99.99%",
+      "99.99%"
+     ],
+     [
+      "Weapon Recoil",
+      "Zeti",
+      "Mag",
+      "90%",
+      "90%",
+      "90%",
+      "90%",
+      "–"
+     ],
+     [
+      "Zoom",
+      "Hera",
+      "Lis",
+      "59.99%",
+      "41.994%",
+      "80.1%",
+      "59.99%",
+      "–"
+     ]
+    ],
+    [
+     [
+      "Effect",
+      "Prefix/Core",
+      "Suffix",
+      "Rifle",
+      "Shotgun",
+      "Pistol",
+      "Archgun",
+      "Melee / Zaw"
+     ],
+     [
+      "Ammo Efficiency",
+      "Parci",
+      "Pia",
+      "45%",
+      "45%",
+      "45%",
+      "45%",
+      "–"
+     ],
+     [
+      "Blast Damage",
+      "Fraga",
+      "Tus",
+      "90%",
+      "90%",
+      "90%",
+      "90%",
+      "90%"
+     ],
+     [
+      "Corrosive Damage",
+      "Cori",
+      "Or",
+      "90%",
+      "90%",
+      "90%",
+      "90%",
+      "90%"
+     ],
+     [
+      "Damage vs. Orokin",
+      "Effi",
+      "Tas",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45"
+     ],
+     [
+      "Damage vs. Scaldra",
+      "Exsi",
+      "Llo",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45"
+     ],
+     [
+      "Damage vs. Techrot",
+      "Muti",
+      "Gia",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45",
+      "x0.45"
+     ],
+     [
+      "Gas Damage",
+      "Cali",
+      "Fel",
+      "90%",
+      "90%",
+      "90%",
+      "90%",
+      "90%"
+     ],
+     [
+      "Heavy Attack Wind Up Speed",
+      "Veri",
+      "Lus",
+      "–",
+      "–",
+      "–",
+      "–",
+      "119.7%"
+     ],
+     [
+      "Magnetic Damage",
+      "Magni",
+      "Bra",
+      "90%",
+      "90%",
+      "90%",
+      "90%",
+      "90%"
+     ],
+     [
+      "Melee Damage On Heavy Attack",
+      "Robi",
+      "Ndo",
+      "–",
+      "–",
+      "–",
+      "–",
+      "119.7%"
+     ],
+     [
+      "Parry Angle1",
+      "Defi",
+      "So",
+      "–",
+      "–",
+      "–",
+      "–",
+      "81%"
+     ],
+     [
+      "Radiation Damage",
+      "Radi",
+      "Lo",
+      "90%",
+      "90%",
+      "90%",
+      "90%",
+      "90%"
+     ],
+     [
+      "Reload While Holstered",
+      "Auxi",
+      "Rro",
+      "90%",
+      "90%",
+      "90%",
+      "–",
+      "–"
+     ],
+     [
+      "Slam Attack Damage",
+      "Proci",
+      "Lam",
+      "–",
+      "–",
+      "–",
+      "–",
+      "119.7%"
+     ],
+     [
+      "Status Damage",
+      "Plaga",
+      "Mna",
+      "90%",
+      "90%",
+      "90%",
+      "90%",
+      "90%"
+     ],
+     [
+      "Viral Damage",
+      "Cari",
+      "Sco",
+      "90%",
+      "90%",
+      "90%",
+      "90%",
+      "90%"
+     ],
+     [
+      "Weakpoint Damage",
+      "Eni",
+      "Vo",
+      "225%",
+      "225%",
+      "225%",
+      "225%",
+      "–"
+     ],
+     [
+      "Weakpoint Critical Chance",
+      "Exiti",
+      "Eus",
+      "247.5%",
+      "247.5%",
+      "247.5%",
+      "247.5%",
+      "–"
+     ]
+    ],
+    [
+     [
+      "Type of Stats",
+      "Bonus",
+      "Malus/Negative/Curse"
+     ],
+     [
+      "2 Bonus, 0 Malus",
+      "0.99",
+      "0"
+     ],
+     [
+      "2 Bonus, 1 Malus",
+      "1.2375",
+      "-0.495"
+     ],
+     [
+      "3 Bonus, 0 Malus",
+      "0.75",
+      "0"
+     ],
+     [
+      "3 Bonus, 1 Malus",
+      "0.9375",
+      "-0.75"
+     ]
+    ],
+    [
+     [
+      "Effect",
+      "Prefix/Core",
+      "Suffix",
+      "Rifle",
+      "Shotgun",
+      "Pistol / Kitgun",
+      "Archgun",
+      "Melee / Zaw"
+     ],
+     [
+      "Additional Combo Count Chance1",
+      "Laci",
+      "Nus",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.00653"
+     ],
+     [
+      "Chance to Gain Combo Count3",
+      "–",
+      "–",
+      "–",
+      "–",
+      "–",
+      "–",
+      "-0.01165"
+     ],
+     [
+      "Ammo Maximum",
+      "Ampi",
+      "Bin",
+      "0.00555",
+      "0.01",
+      "0.01",
+      "0.0111",
+      "–"
+     ],
+     [
+      "Damage vs. Corpus",
+      "Manti",
+      "Tron",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005"
+     ],
+     [
+      "Damage vs. Grineer",
+      "Argi",
+      "Con",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005"
+     ],
+     [
+      "Damage vs. Infested",
+      "Pura",
+      "Ada",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005"
+     ],
+     [
+      "Cold Damage1",
+      "Geli",
+      "Do",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.0133",
+      "0.01"
+     ],
+     [
+      "Combo Duration",
+      "Tempi",
+      "Nem",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.09"
+     ],
+     [
+      "Critical Chance /Critical Chance (x2 for Heavy Attacks)",
+      "Crita",
+      "Cron",
+      "0.016666",
+      "0.01",
+      "0.016666",
+      "0.0111",
+      "0.02"
+     ],
+     [
+      "Critical Chance for Slide Attack",
+      "Pleci",
+      "Nent",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.013334"
+     ],
+     [
+      "Critical Damage",
+      "Acri",
+      "Tis",
+      "0.013333",
+      "0.01",
+      "0.01",
+      "0.0089",
+      "0.01"
+     ],
+     [
+      "Damage / Melee Damage1",
+      "Visi",
+      "Ata",
+      "0.0183333",
+      "0.0183",
+      "0.0244",
+      "0.0111",
+      "0.0183"
+     ],
+     [
+      "Electricity Damage1",
+      "Vexi",
+      "Tio",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.0133",
+      "0.01"
+     ],
+     [
+      "Heat Damage1",
+      "Igni",
+      "Pha",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.0133",
+      "0.01"
+     ],
+     [
+      "Finisher Damage",
+      "Exi",
+      "Cta",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.0133"
+     ],
+     [
+      "Fire Rate (x2 for Bows) /Attack Speed",
+      "Croni",
+      "Dra",
+      "0.00667",
+      "0.01",
+      "0.0083",
+      "0.00667",
+      "0.0061"
+     ],
+     [
+      "Projectile Speed",
+      "Conci",
+      "Nak",
+      "0.01",
+      "0.01",
+      "0.01",
+      "–",
+      "–"
+     ],
+     [
+      "Initial Combo1",
+      "Para",
+      "Um",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.27224"
+     ],
+     [
+      "Impact Damage2",
+      "Magna",
+      "Ton",
+      "0.013333",
+      "0.013333",
+      "0.013333",
+      "0.01",
+      "0.0133"
+     ],
+     [
+      "Magazine Capacity",
+      "Arma",
+      "Tin",
+      "0.005555",
+      "0.005555",
+      "0.005555",
+      "0.0067",
+      "–"
+     ],
+     [
+      "Heavy Attack Efficiency",
+      "Forti",
+      "Us",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.00816"
+     ],
+     [
+      "Multishot",
+      "Sati",
+      "Can",
+      "0.01",
+      "0.0133",
+      "0.0133",
+      "0.0067",
+      "–"
+     ],
+     [
+      "Toxin Damage1",
+      "Toxi",
+      "Tox",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.0133",
+      "0.01"
+     ],
+     [
+      "Punch Through1",
+      "Lexi",
+      "Nok",
+      "0.03",
+      "0.03",
+      "0.03",
+      "0.03",
+      "–"
+     ],
+     [
+      "Puncture Damage2",
+      "Insi",
+      "Cak",
+      "0.01333",
+      "0.01333",
+      "0.01333",
+      "0.01",
+      "0.0133"
+     ],
+     [
+      "Reload Speed",
+      "Feva",
+      "Tak",
+      "0.005555",
+      "0.005555",
+      "0.005555",
+      "0.0111",
+      "–"
+     ],
+     [
+      "Range",
+      "Locti",
+      "Tor",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.02158"
+     ],
+     [
+      "Slash Damage2",
+      "Sci",
+      "Sus",
+      "0.013333",
+      "0.013333",
+      "0.013333",
+      "0.01",
+      "0.0133"
+     ],
+     [
+      "Status Chance",
+      "Hexa",
+      "Dex",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.0067",
+      "0.01"
+     ],
+     [
+      "Status Duration",
+      "Deci",
+      "Des",
+      "0.01111",
+      "0.01111",
+      "0.01111",
+      "0.01111",
+      "0.01111"
+     ],
+     [
+      "Weapon Recoil",
+      "Zeti",
+      "Mag",
+      "-0.01",
+      "-0.01",
+      "-0.01",
+      "-0.01",
+      "–"
+     ],
+     [
+      "Zoom",
+      "Hera",
+      "Lis",
+      "0.006666",
+      "0.004666",
+      "0.0089",
+      "0.006666",
+      "–"
+     ]
+    ],
+    [
+     [
+      "Effect",
+      "Prefix/Core",
+      "Suffix",
+      "Rifle",
+      "Shotgun",
+      "Pistol / Kitgun",
+      "Archgun",
+      "Melee / Zaw"
+     ],
+     [
+      "Ammo Efficiency",
+      "Parci",
+      "Pia",
+      "-0.005",
+      "-0.005",
+      "-0.005",
+      "-0.005",
+      "–"
+     ],
+     [
+      "Blast Damage",
+      "Fraga",
+      "Tus",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01"
+     ],
+     [
+      "Corrosive Damage",
+      "Cori",
+      "Or",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01"
+     ],
+     [
+      "Damage vs. Orokin",
+      "Effi",
+      "Tas",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005"
+     ],
+     [
+      "Damage vs. Scaldra",
+      "Exsi",
+      "Llo",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005"
+     ],
+     [
+      "Damage vs. Techrot",
+      "Muti",
+      "Gia",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005",
+      "0.005"
+     ],
+     [
+      "Gas Damage",
+      "Cali",
+      "Fel",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01"
+     ],
+     [
+      "Heavy Attack Wind Up Speed",
+      "Veri",
+      "Lus",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.0133"
+     ],
+     [
+      "Magnetic Damage",
+      "Magni",
+      "Bra",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01"
+     ],
+     [
+      "Melee Damage On Heavy Attack",
+      "Robi",
+      "Ndo",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.0133"
+     ],
+     [
+      "Parry Angle1",
+      "Defi",
+      "So",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.009"
+     ],
+     [
+      "Radiation Damage",
+      "Radi",
+      "Lo",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01"
+     ],
+     [
+      "Reload While Holstered",
+      "Auxi",
+      "Rro",
+      "0.01",
+      "0.01",
+      "0.01",
+      "–",
+      "–"
+     ],
+     [
+      "Slam Attack Damage",
+      "Proci",
+      "Lam",
+      "–",
+      "–",
+      "–",
+      "–",
+      "0.0133"
+     ],
+     [
+      "Status Damage",
+      "Plaga",
+      "Mna",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01"
+     ],
+     [
+      "Viral Damage",
+      "Cari",
+      "Sco",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01",
+      "0.01"
+     ],
+     [
+      "Weakpoint Damage",
+      "Eni",
+      "Vo",
+      "0.025",
+      "0.025",
+      "0.025",
+      "0.025",
+      "–"
+     ],
+     [
+      "Weakpoint Critical Chance",
+      "Exiti",
+      "Eus",
+      "0.0275",
+      "0.0275",
+      "0.0275",
+      "0.0275",
+      "–"
+     ]
+    ],
+    [
+     [
+      "Cycle",
+      "Cost",
+      "Cumulative Cost",
+      "Approx. # Kuva Siphon Runs",
+      "Cumulative Runs"
+     ],
+     [
+      "1",
+      "900",
+      "900",
+      "1.4",
+      "1.4"
+     ],
+     [
+      "2",
+      "1,000",
+      "1,900",
+      "1.6",
+      "3.0"
+     ],
+     [
+      "3",
+      "1,200",
+      "3,100",
+      "1.9",
+      "5.0"
+     ],
+     [
+      "4",
+      "1,400",
+      "4,500",
+      "2.2",
+      "7.2"
+     ],
+     [
+      "5",
+      "1,700",
+      "6,200",
+      "2.7",
+      "9.9"
+     ],
+     [
+      "6",
+      "2,000",
+      "8,200",
+      "3.2",
+      "13.1"
+     ],
+     [
+      "7",
+      "2,350",
+      "10,550",
+      "3.8",
+      "16.9"
+     ],
+     [
+      "8",
+      "2,750",
+      "13,300",
+      "4.4",
+      "21.3"
+     ],
+     [
+      "9",
+      "3,150",
+      "16,450",
+      "5.1",
+      "26.4"
+     ],
+     [
+      "10+",
+      "3,500",
+      "19,950",
+      "5.8",
+      "32.2"
+     ]
+    ],
+    [
+     [
+      "Cycle",
+      "Regular Cost",
+      "Locked Trait Cost",
+      "Cumulative Locked Trait Cost"
+     ],
+     [
+      "1",
+      "900",
+      "1,800",
+      "1,800"
+     ],
+     [
+      "2",
+      "1,000",
+      "2,000",
+      "3,800"
+     ],
+     [
+      "3",
+      "1,200",
+      "2,400",
+      "6,200"
+     ],
+     [
+      "4",
+      "1,400",
+      "2,800",
+      "9,000"
+     ],
+     [
+      "5",
+      "1,700",
+      "3,400",
+      "12,400"
+     ],
+     [
+      "6",
+      "2,000",
+      "4,000",
+      "16,400"
+     ],
+     [
+      "7",
+      "2,350",
+      "4,700",
+      "21,100"
+     ],
+     [
+      "8",
+      "2,750",
+      "5,500",
+      "26,600"
+     ],
+     [
+      "9",
+      "3,150",
+      "6,300",
+      "32,900"
+     ],
+     [
+      "10+",
+      "3,500",
+      "7,000",
+      "39,900"
+     ]
+    ],
+    [
+     [
+      "Trait 1",
+      "Trait 2",
+      "Spliced Trait",
+      "Rifle",
+      "Shotgun",
+      "Pistol",
+      "Archgun",
+      "Melee"
+     ],
+     [
+      "Magazine Capacity",
+      "Reload Speed",
+      "Ammo Efficiency",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "❌"
+     ],
+     [
+      "Weapon Recoil",
+      "Ammo Maximum"
+     ],
+     [
+      "Heat Damage",
+      "Cold Damage",
+      "Blast Damage",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️"
+     ],
+     [
+      "Toxin Damage",
+      "Electricity Damage",
+      "Corrosive Damage",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️"
+     ],
+     [
+      "Damage vs. Grineer",
+      "Damage vs. Corpus",
+      "Damage vs. Orokin",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️"
+     ],
+     [
+      "Damage vs. Infested",
+      "Damage vs. Grineer",
+      "Damage vs. Scaldra",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️"
+     ],
+     [
+      "Damage vs. Corpus",
+      "Damage vs. Infested",
+      "Damage vs. Techrot",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️"
+     ],
+     [
+      "Toxin Damage",
+      "Heat Damage",
+      "Gas Damage",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️"
+     ],
+     [
+      "Heavy Attack Efficiency",
+      "Combo Duration",
+      "Heavy Attack Wind Up Speed",
+      "❌",
+      "❌",
+      "❌",
+      "❌",
+      "✅️"
+     ],
+     [
+      "Electricity Damage",
+      "Cold Damage",
+      "Magnetic Damage",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️"
+     ],
+     [
+      "Heavy Attack Efficiency",
+      "Additional Combo Count Chance",
+      "Melee Damage On Heavy Attack",
+      "❌",
+      "❌",
+      "❌",
+      "❌",
+      "✅️"
+     ],
+     [
+      "Attack Speed",
+      "Range",
+      "Parry Angle",
+      "❌",
+      "❌",
+      "❌",
+      "❌",
+      "✅️"
+     ],
+     [
+      "Heat Damage",
+      "Electricity Damage",
+      "Radiation Damage",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️"
+     ],
+     [
+      "Ammo Maximum",
+      "Reload Speed",
+      "Reload While Holstered",
+      "✅️",
+      "✅️",
+      "✅️",
+      "❌",
+      "❌"
+     ],
+     [
+      "Ammo Maximum",
+      "Magazine Capacity"
+     ],
+     [
+      "Melee Damage",
+      "Attack Speed",
+      "Slam Attack Damage",
+      "❌",
+      "❌",
+      "❌",
+      "❌",
+      "✅️"
+     ],
+     [
+      "Damage / Melee Damage",
+      "Status Chance",
+      "Status Damage",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️"
+     ],
+     [
+      "Toxin Damage",
+      "Cold Damage",
+      "Viral Damage",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️"
+     ],
+     [
+      "Critical Chance",
+      "Zoom",
+      "Weakpoint Critical Chance",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "❌"
+     ],
+     [
+      "Critical Chance",
+      "Multishot"
+     ],
+     [
+      "Damage",
+      "Zoom",
+      "Weakpoint Damage",
+      "✅️",
+      "✅️",
+      "✅️",
+      "✅️",
+      "❌"
+     ],
+     [
+      "Damage",
+      "Multishot"
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -5,16 +5,6 @@ use std::time::Duration;
 
 const INDEX_URL: &str = "https://origin.warframe.com/PublicExport/index_en.txt.lzma";
 const MANIFEST_BASE: &str = "https://content.warframe.com/PublicExport/Manifest";
-const REGION_NUMERIC_FIELDS: &[&str] = &[
-    "systemIndex",
-    "nodeType",
-    "masteryReq",
-    "missionIndex",
-    "factionIndex",
-    "minEnemyLevel",
-    "maxEnemyLevel",
-];
-const KEY_OVERLAY_FIELDS: &[&str] = &["codexSecret", "excludeFromCodex"];
 
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct TableSummary {
@@ -110,7 +100,7 @@ fn merge_table(
     mirror_export: &Value,
     de_export: &Value,
     category: &str,
-    overlay_fields: &[&str],
+    preserved_fields: &[&str],
 ) -> (Value, TableSummary) {
     let mirror = records(mirror_export, category);
     let de = records(de_export, category);
@@ -140,8 +130,7 @@ fn merge_table(
                 let mut changed = false;
                 for (field, raw_value) in de_record {
                     let value = normalize_numbers(raw_value);
-                    let safe_overlay = overlay_fields.contains(&field.as_str());
-                    if !safe_overlay && result.contains_key(field) {
+                    if field == "uniqueName" || (preserved_fields.contains(&field.as_str()) && result.contains_key(field)) {
                         continue;
                     }
                     if result.get(field) != Some(&value) {
@@ -166,12 +155,12 @@ pub fn merge_regions(mirror_export: &Value, de_export: &Value) -> (Value, TableS
         mirror_export,
         de_export,
         "ExportRegions",
-        REGION_NUMERIC_FIELDS,
+        &["name", "systemName"],
     )
 }
 
 pub fn merge_keys(mirror_export: &Value, de_export: &Value) -> (Value, TableSummary) {
-    merge_table(mirror_export, de_export, "ExportKeys", KEY_OVERLAY_FIELDS)
+    merge_table(mirror_export, de_export, "ExportKeys", &["name"])
 }
 
 fn validate_region_records(
@@ -225,7 +214,6 @@ fn validate_floors(
     de_count: usize,
     previous_count: usize,
     mirror_count: usize,
-    merged_count: usize,
 ) -> Result<(), String> {
     if previous_count > 0 && de_count * 2 < previous_count {
         return Err(format!(
@@ -233,10 +221,10 @@ fn validate_floors(
             label, de_count, previous_count
         ));
     }
-    if mirror_count > 0 && merged_count * 100 < mirror_count * 80 {
+    if mirror_count > 0 && de_count * 100 < mirror_count * 80 {
         return Err(format!(
-            "merged {} count {} collapsed below 80% of mirror {}",
-            label, merged_count, mirror_count
+            "DE {} count {} collapsed below 80% of mirror {}",
+            label, de_count, mirror_count
         ));
     }
     Ok(())
@@ -311,7 +299,7 @@ pub async fn refresh_de_keys_regions(
             index_response.status()
         ));
     }
-    let index = crate::decompress_lzma(&index_response.bytes().await.map_err(|e| e.to_string())?)?;
+    let index = crate::read_index_text(index_response, "DE regions/keys index").await?;
     let de_regions = fetch_asset(client, &index, "ExportRegions_en.json").await?;
     let de_keys = fetch_asset(client, &index, "ExportKeys_en.json").await?;
     let region_records = records(&de_regions, "ExportRegions");
@@ -339,7 +327,6 @@ pub async fn refresh_de_keys_regions(
             .map(|value| records(value, "ExportRegions").len())
             .unwrap_or(0),
         regions_summary.mirror,
-        regions_summary.merged,
     )?;
     validate_floors(
         "keys",
@@ -349,7 +336,6 @@ pub async fn refresh_de_keys_regions(
             .map(|value| records(value, "ExportKeys").len())
             .unwrap_or(0),
         keys_summary.mirror,
-        keys_summary.merged,
     )?;
 
     crate::write_export_json_atomic(&regions_cache, &de_regions)?;
@@ -384,6 +370,27 @@ mod tests {
     }
 
     #[test]
+    fn official_fields_win_except_language_keys() {
+        let mirror = json!({"shared": {"uniqueName": "shared", "name": "/name", "parentName": "/parent", "description": "/desc", "extra": true, "newField": 1}});
+        let de = json!([{"uniqueName": "shared", "name": "Name", "parentName": "", "description": "Description", "newField": 2}]);
+        let (keys, _) = merge_keys(&mirror, &de);
+        assert_eq!(keys["shared"]["name"], "/name");
+        assert_eq!(keys["shared"]["parentName"], "");
+        assert_eq!(keys["shared"]["description"], "Description");
+        assert_eq!(keys["shared"]["newField"], 2);
+        assert_eq!(keys["shared"]["extra"], true);
+
+        let mirror = json!({"node": {"uniqueName": "node", "name": "/node", "systemName": "/system", "extra": true, "newField": 1}});
+        let de = json!([{"uniqueName": "node", "name": "Node", "systemName": "System", "newField": 2, "missionIndex": 3}]);
+        let (regions, _) = merge_regions(&mirror, &de);
+        assert_eq!(regions["node"]["name"], "/node");
+        assert_eq!(regions["node"]["systemName"], "/system");
+        assert_eq!(regions["node"]["newField"], 2);
+        assert_eq!(regions["node"]["missionIndex"], 3);
+        assert_eq!(regions["node"]["extra"], true);
+    }
+
+    #[test]
     fn merge_is_idempotent() {
         let mirror = json!({"node": {"uniqueName": "node", "name": "Mirror", "systemName": "Tau"}});
         let de =
@@ -393,5 +400,11 @@ mod tests {
         assert_eq!(once, twice);
         assert_eq!(first.changed, 1);
         assert_eq!(second.changed, 0);
+    }
+
+    #[test]
+    fn validate_floors_rejects_collapsed_de_count_against_mirror() {
+        assert!(super::validate_floors("regions", 79, 0, 100).is_err());
+        assert!(super::validate_floors("regions", 80, 0, 100).is_ok());
     }
 }

@@ -23,12 +23,12 @@ never guessed.
 """
 import json
 
-wf_data = json.load(open("wiki_module_json/Module_Warframes_data.json"))
-blueprints = json.load(open("wiki_module_json/Module_Blueprints_data.json"))["Suits"]
-drop_index = json.load(open("wiki_module_json/drop_reverse_index.json"))
-prime_data = json.load(open("wiki_module_json/Module_Void_data.json"))["PrimeData"]
-research = json.load(open("wiki_module_json/Module_Research_data.json"))["Research"]
-vendors = json.load(open("wiki_module_json/Module_Vendors_data.json"))["Vendors"]
+wf_data = json.load(open("wiki_xml_export/module-json/Module_Warframes_data.json"))
+blueprints = json.load(open("wiki_xml_export/module-json/Module_Blueprints_data.json"))["Suits"]
+drop_index = json.load(open("wiki_xml_export/game-data/drop_reverse_index.json"))
+prime_data = json.load(open("wiki_xml_export/module-json/Module_Void_data.json"))["PrimeData"]
+research = json.load(open("wiki_xml_export/module-json/Module_Research_data.json"))["Research"]
+vendors = json.load(open("wiki_xml_export/module-json/Module_Vendors_data.json"))["Vendors"]
 
 vendor_item_index = {}
 for vname, v in vendors.items():

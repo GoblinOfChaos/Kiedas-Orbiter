@@ -12,7 +12,10 @@ const [cacheDir = DEFAULT_CACHE, appDir = DEFAULT_APP] = process.argv.slice(2)
 
 function mapRecords(value) {
   if (Array.isArray(value)) return Object.fromEntries(value.filter((r) => r?.uniqueName).map((r) => [r.uniqueName, r]))
-  if (value?.ExportWeapons) return mapRecords(value.ExportWeapons)
+  // DE's weapons file has two sections; keep the Railjack one too.
+  if (value?.ExportWeapons || value?.ExportRailjackWeapons) {
+    return Object.fromEntries([...(value.ExportWeapons ?? []), ...(value.ExportRailjackWeapons ?? [])].filter((r) => r?.uniqueName).map((r) => [r.uniqueName, r]))
+  }
   return Object.fromEntries(Object.entries(value || {}).map(([key, value]) => [value?.uniqueName || key, { uniqueName: value?.uniqueName || key, ...value }]))
 }
 

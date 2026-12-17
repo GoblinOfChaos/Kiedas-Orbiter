@@ -4,8 +4,8 @@
 # MemoryMax=10G, no swap), so everything Claude Code runs together can never use more than
 # 10 GB. The user asked for this after repeated out-of-memory freezes (2026-10-06).
 #
-# How: it rewrites the command (hook "updatedInput") to run on the host through
-# `flatpak-spawn --host systemd-run --user --scope --slice=claude-agent.slice`.
+# How: it rewrites the command (hook "updatedInput") to run through
+# `systemd-run --user --scope --slice=claude-agent.slice` (run directly on the host).
 # It deliberately does NOT set permissionDecision, so the rewritten command still goes through
 # the normal permission checks and the other guard hooks (which see the original command).
 #
@@ -44,12 +44,18 @@ HEAVY = re.compile(
     r"distrobox|codex|java|gradle|make|cmake|ffmpeg|weasyprint|sqlite3)(?=[\s;|&)]|$)"
 )
 
-if "flatpak-spawn --host" in command:
-    # Already routed to the host: put the scope right after the first flatpak-spawn --host.
-    new_command = command.replace("flatpak-spawn --host", "flatpak-spawn --host " + SLICE, 1)
-elif HEAVY.search(command):
-    directory = f"--directory={shlex.quote(cwd)} " if cwd else ""
-    new_command = f"flatpak-spawn --host {directory}{SLICE} bash -c {shlex.quote(command)}"
+# Legacy: older docs/commands prefix `flatpak-spawn --host`. This host (Nobara) has no sandbox
+# and no flatpak-spawn, so drop the prefix and run the command directly.
+legacy = "flatpak-spawn --host"
+if legacy in command:
+    command = command.replace(legacy, "", 1).lstrip()
+    heavy = True
+else:
+    heavy = bool(HEAVY.search(command))
+
+if heavy:
+    # systemd-run --scope keeps the current working directory; no --directory needed.
+    new_command = f"{SLICE} bash -c {shlex.quote(command)}"
 else:
     sys.exit(0)
 

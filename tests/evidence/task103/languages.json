@@ -1,10 +1,10 @@
 [
   {
     "locale": "de",
-    "rows": 17280,
-    "verified": 14583,
-    "unverified": 2697,
-    "mismatches": 11621
+    "rows": 18675,
+    "verified": 15658,
+    "unverified": 3017,
+    "mismatches": 12660
   },
   {
     "locale": "es",
@@ -20,17 +20,17 @@
   },
   {
     "locale": "ja",
-    "rows": 17280,
-    "verified": 14583,
-    "unverified": 2697,
-    "mismatches": 9720
+    "rows": 18675,
+    "verified": 15658,
+    "unverified": 3017,
+    "mismatches": 10780
   },
   {
     "locale": "ko",
-    "rows": 17280,
-    "verified": 14583,
-    "unverified": 2697,
-    "mismatches": 14508
+    "rows": 18675,
+    "verified": 15658,
+    "unverified": 3017,
+    "mismatches": 15580
   },
   {
     "locale": "pl",
@@ -50,9 +50,9 @@
   },
   {
     "locale": "th",
-    "rows": 17280,
-    "verified": 2609,
-    "unverified": 14671,
+    "rows": 18675,
+    "verified": 2612,
+    "unverified": 16063,
     "mismatches": 194
   },
   {

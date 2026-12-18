@@ -19166,7 +19166,7 @@ var wiki_page_acquisition_default = {
       }
     ],
     url: "https://wiki.warframe.com/w/Arcane_Sculptor",
-    timestamp: "2026-11-10T14:13:56Z"
+    timestamp: "2026-12-16T03:54:49Z"
   },
   "arcane steadfast": {
     name: "Arcane Steadfast",
@@ -20114,7 +20114,7 @@ var wiki_page_acquisition_default = {
       }
     ],
     url: "https://wiki.warframe.com/w/Primary_Exhilarate",
-    timestamp: "2025-09-23T04:15:01Z"
+    timestamp: "2026-12-16T05:37:16Z"
   },
   "primary frostbite": {
     name: "Primary Frostbite",
@@ -20842,7 +20842,7 @@ var wiki_page_acquisition_default = {
       }
     ],
     url: "https://wiki.warframe.com/w/Arcane_Excision",
-    timestamp: "2026-12-13T16:46:58Z"
+    timestamp: "2026-12-15T22:01:54Z"
   },
   "arcane glacier": {
     name: "Arcane Glacier",
@@ -20886,7 +20886,7 @@ var wiki_page_acquisition_default = {
       }
     ],
     url: "https://wiki.warframe.com/w/Arcane_Investment",
-    timestamp: "2026-12-13T15:26:22Z"
+    timestamp: "2026-12-16T15:08:11Z"
   },
   "arcane rapport": {
     name: "Arcane Rapport",
@@ -20898,7 +20898,7 @@ var wiki_page_acquisition_default = {
       }
     ],
     url: "https://wiki.warframe.com/w/Arcane_Rapport",
-    timestamp: "2026-12-13T16:48:01Z"
+    timestamp: "2026-12-16T06:48:14Z"
   },
   "magus phase": {
     name: "Magus Phase",
@@ -20982,7 +20982,7 @@ var wiki_page_acquisition_default = {
       }
     ],
     url: "https://wiki.warframe.com/w/Shotgun_Chipflip",
-    timestamp: "2026-12-13T17:24:54Z"
+    timestamp: "2026-12-16T22:39:56Z"
   },
   "arcane intention": {
     name: "Arcane Intention",
@@ -21038,7 +21038,7 @@ var wiki_page_acquisition_default = {
       }
     ],
     url: "https://wiki.warframe.com/w/Arcane_Transposition",
-    timestamp: "2026-12-14T09:08:52Z"
+    timestamp: "2026-12-16T12:53:57Z"
   },
   "melee scourge": {
     name: "Melee Scourge",
@@ -21050,7 +21050,7 @@ var wiki_page_acquisition_default = {
       }
     ],
     url: "https://wiki.warframe.com/w/Melee_Scourge",
-    timestamp: "2026-12-14T03:58:19Z"
+    timestamp: "2026-12-15T22:51:28Z"
   },
   "arcane barricade": {
     name: "Arcane Barricade",
@@ -21062,7 +21062,7 @@ var wiki_page_acquisition_default = {
       }
     ],
     url: "https://wiki.warframe.com/w/Arcane_Barricade",
-    timestamp: "2026-12-15T13:33:37Z"
+    timestamp: "2026-12-17T00:49:07Z"
   },
   "primary debilitate": {
     name: "Primary Debilitate",
@@ -34602,6 +34602,8 @@ function assembleAcquisitionDrawer(item, {
   });
   return {
     header: { displayName, uniqueName },
+    fanFilledItem: (exportData?.FanFilledItems || []).includes(uniqueName),
+    browseWfSource: hasBrowseWfLines(sources),
     info,
     recipe,
     wikiLink: info?.wikiLink,
@@ -34617,6 +34619,7 @@ function assembleAcquisitionDrawer(item, {
     buildDuration: recipe ? formatDuration(recipe.buildTime) : null
   };
 }
+var hasBrowseWfLines = (sources) => (sources || []).some((s) => s?.source === "browse.wf" || hasBrowseWfLines(s?.sources));
 
 // src/components/BlueprintAcquisitionBox.jsx
 import { useState as useState4 } from "react";

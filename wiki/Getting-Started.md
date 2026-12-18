@@ -2,13 +2,13 @@
 
 ## Installation
 
-1. Go to the [releases page](https://github.com/glowseeker/cephalon-kronos/releases/latest).
+1. Go to the [releases page](https://github.com/GoblinOfChaos/Kiedas-Orbiter/releases/latest).
 2. Download the package for your OS:
    - **Windows**: `.exe` installer
    - **Linux**: `.AppImage` or `.deb`
    - **macOS**: `.dmg`
 3. If .exe, go through setup, else put into own folder.
-4. Launch Cephalon Kronos.
+4. Launch Kieda's Orbiter.
 
 ## First-Time Setup
 

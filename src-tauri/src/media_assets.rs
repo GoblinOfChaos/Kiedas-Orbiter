@@ -76,7 +76,7 @@ pub(crate) fn extract_bundled_assets(app_handle: &tauri::AppHandle) {
 pub(crate) async fn check_media_assets() -> Result<String, String> {
     let client = reqwest::Client::new();
     let mut downloaded = 0u32;
-    let base_url = "https://raw.githubusercontent.com/glowseeker/cephalon-kronos/master/src-tauri/data/export";
+    let base_url = "https://raw.githubusercontent.com/GoblinOfChaos/Kiedas-Orbiter/main/hosted-assets";
 
     // Download open-world maps to assets (used by Maps screen)
     let maps_dir = resolve_path("data/assets/maps");

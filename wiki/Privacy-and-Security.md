@@ -2,7 +2,7 @@
 
 ## Design Philosophy
 
-Cephalon Kronos is fully open-source and does not require closed-source third-party software.
+Kieda's Orbiter is fully open-source and does not require closed-source third-party software.
 
 ## Data Collection
 

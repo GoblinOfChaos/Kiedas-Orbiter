@@ -12,11 +12,11 @@ Currently this app works on **Windows**, **Linux**, and **macOS**.<br>It should 
 - Game needs to be running in borderless fullscreen for overlays to work.
 
 ## How does this work?
-This app is built on a cross-platform stack consisting of Tauri and React. It reads session tokens directly from Warframe's game memory and tails its EE.log ring buffer in real-time to detect relic rewards and mission events. For more details see [ARCHITECTURE.md](https://github.com/glowseeker/cephalon-kronos/blob/main/ARCHITECTURE.md).
+This app is built on a cross-platform stack consisting of Tauri and React. It reads session tokens directly from Warframe's game memory and tails its EE.log ring buffer in real-time to detect relic rewards and mission events. For more details see [ARCHITECTURE.md](https://github.com/GoblinOfChaos/Kiedas-Orbiter/blob/main/ARCHITECTURE.md).
 
 ## Is it free to use? Does it have ads?
 1. Yes, it's completely free and open-source.
 2. No, it does not have any ads.
 
 ## Does it do ... ?
-Probably; most information that the game exposes is made use of to an extent. For a full list, check the wiki under [features](https://github.com/glowseeker/cephalon-kronos/wiki/Features). If there's something you'd like to see get added or you found a bug, feel free to open an issue on the [issues page](https://github.com/glowseeker/cephalon-kronos/issues)!
+Probably; most information that the game exposes is made use of to an extent. For a full list, check the wiki under [features](https://github.com/GoblinOfChaos/Kiedas-Orbiter/wiki/Features). If there's something you'd like to see get added or you found a bug, feel free to open an issue on the [issues page](https://github.com/GoblinOfChaos/Kiedas-Orbiter/issues)!

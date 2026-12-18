@@ -1,4 +1,4 @@
-# Cephalon Kronos - Architecture Overview
+# Kieda's Orbiter - Architecture Overview
 
 Tauri v2 desktop app (Rust backend + React frontend). Reads Warframe inventory
 via the game's mobile API and the live worldstate, then presents both in a

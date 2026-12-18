@@ -29,8 +29,8 @@ For other distros, install equivalent packages via your package manager.
 
 ```bash
 # Clone the repository
-git clone https://github.com/glowseeker/cephalon-kronos.git
-cd cephalon-kronos
+git clone https://github.com/GoblinOfChaos/Kiedas-Orbiter.git
+cd Kiedas-Orbiter
 
 # Install frontend dependencies
 
@@ -56,7 +56,7 @@ Starts Vite dev server for React frontend and launches Tauri in dev mode with de
 ## Project Structure
 
 ```
-cephalon-kronos/
+Kiedas-Orbiter/
 ├── src/                    # React frontend
 │   ├── main.jsx            # Entry point
 │   ├── App.jsx             # Routing (main + overlay windows)
@@ -76,4 +76,4 @@ cephalon-kronos/
 └── docs/                   # Website (GitHub Pages)
 ```
 
-For a complete architecture breakdown, see [ARCHITECTURE.md](https://github.com/glowseeker/cephalon-kronos/blob/master/ARCHITECTURE.md).
+For a complete architecture breakdown, see [ARCHITECTURE.md](https://github.com/GoblinOfChaos/Kiedas-Orbiter/blob/main/ARCHITECTURE.md).

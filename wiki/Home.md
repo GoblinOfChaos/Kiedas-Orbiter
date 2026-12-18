@@ -1,6 +1,6 @@
-# Welcome to the Cephalon Kronos Wiki
+# Welcome to the Kieda's Orbiter Wiki
 
-Cephalon Kronos is an open-source desktop companion for Warframe built with React, Rust, and Tauri v2. It tracks inventory, relics, rivens, mastery progress, world-state data, and helps out with OCR-powered overlays.
+Kieda's Orbiter is an open-source desktop companion for Warframe built with React, Rust, and Tauri v2. It tracks inventory, relics, rivens, mastery progress, world-state data, and helps out with OCR-powered overlays.
 
 ## Quick Links
 

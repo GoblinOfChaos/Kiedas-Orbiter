@@ -1358,6 +1358,27 @@ const checks = {
     console.log('  BARO RESULT: ' + (bad ? bad + ' of ' + cases.length + ' failed' : 'all ' + cases.length + ' drawers show the price'));
     console.log('  screenshot: ' + await shot('baro'));
   },
+  // task 172: the six relics Varzia sells must show "Sold by Varzia" in the Relics panel; a vaulted relic nobody sells must still say so
+  async 'relic-varzia'() {
+    console.log('== relic-varzia (task 172)');
+    console.log('  open Relics: ' + (await go('Relics')));
+    await sleep(4000);
+    const cases = [['Axi B10', /Sold by Varzia/], ['Axi N14', /Sold by Varzia/], ['Lith S20', /Sold by Varzia/], ['Meso E8', /Sold by Varzia/], ['Neo H5', /Sold by Varzia/], ['Neo N25', /Sold by Varzia/], ['Lith A1', /0 sources/], ['Lith A13', /Dropped by/]];
+    let bad = 0;
+    for (const [name, want] of cases) {
+      await exec('const i = [...document.querySelectorAll("input")].find((e) => e.getClientRects().length && /search relics/i.test(e.placeholder)); if (!i) return false; const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(i, arguments[0]); i.dispatchEvent(new Event("input", { bubbles: true })); return true;', [name]);
+      await sleep(2500);
+      const clicked = await exec('const want = arguments[0].toLowerCase(); const c = [...document.querySelectorAll("[class*=cursor-pointer]")].find((e) => e.innerText.replace(/\\s+/g, " ").trim().toLowerCase().startsWith(want)); if (!c) return false; c.click(); return true;', [name]);
+      await sleep(2500);
+      const text = (await exec('return document.body.innerText')).replace(/\s+/g, ' ');
+      const at = text.indexOf('Where to start');
+      const panel = at >= 0 ? text.slice(at, at + 200) : '(no panel)';
+      const ok = clicked && want.test(panel); if (!ok) bad++;
+      console.log('  ' + name.padEnd(10) + (ok ? 'OK  ' : 'FAIL') + ' card clicked: ' + clicked + ' | ' + panel);
+    }
+    console.log('  RELIC-VARZIA RESULT: ' + (bad ? bad + ' of ' + cases.length + ' failed' : 'all ' + cases.length + ' as expected'));
+    console.log('  screenshot: ' + await shot('relic-varzia'));
+  },
   async 'community-note'() {
     // Entries the community lists have but the official game data lacks must say so in their drawer (rule of 2026-12-17).
     const cases = [

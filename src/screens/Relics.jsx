@@ -250,7 +250,9 @@ export default function Relics() {
     // came back, rather than only as a fallback for the empty case
     // (GitHub issue #109, Fix Group B).
     if (item.vaulted === true) {
-      return { uniqueName: item.unique_name, displayName: item.name, image: item.image, category: item.era, owned: item.owned, info: { ...info, sources: [], vaulted: true } };
+      // TASK-172: keep non-drop sources (Varzia sells vaulted relics for Aya
+      // via Prime Resurgence); drop only the stale drop-table rows above.
+      return { uniqueName: item.unique_name, displayName: item.name, image: item.image, category: item.era, owned: item.owned, info: { ...info, sources: (info.sources || []).filter((source) => source?.type !== 'drop' && source?.type !== 'relic'), vaulted: true } };
     }
     return { uniqueName: item.unique_name, displayName: item.name, image: item.image, category: item.era, owned: item.owned, info };
   }, [openKey, grouped, dropIndex, acquisitionOverrides, recipeResultIndex, marketIndex, alwaysAvailableIndex, bundleIndex, syndicateIndex, wikiSigilIndex, wikiVendorIndex, wikiTennoGenIndex, wikiBaroIndex, glyphSupplementIndex, wikiBlueprintIndex, wikiResearchIndex, wikiResourceIndex, wikiPageAcquisitionIndex, wikiAcquisitionStatusIndex, relicStateIndex, exportVendorIndex, exportComponentIndex]);

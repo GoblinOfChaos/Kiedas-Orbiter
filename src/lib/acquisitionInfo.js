@@ -2138,6 +2138,19 @@ function isConfirmedVaultedRelic(state) {
   return getRelicVaultedStatus(state?.relic, state?.relicKey) === true;
 }
 
+// TASK-172: a vaulted relic can still be actively sold - Varzia (Prime Resurgence)
+// sells vaulted relics for Aya. The wiki vendor list keys those offers as
+// "<era> <code> Relic" while the relic's display name is only "<era> <code>",
+// so the plain vendor lookup misses them.
+function relicSellerSources(displayName, wikiVendorIndex) {
+  const lower = displayName ? normalizeDisplayName(displayName) : '';
+  if (!lower || !wikiVendorIndex?.size) return [];
+  const vendors = wikiVendorIndex.get(`${lower} relic`) || wikiVendorIndex.get(lower);
+  return Array.isArray(vendors) && vendors.length
+    ? [{ type: 'non-drop', text: `Sold by ${vendors.join(' and ')}.`, source: 'Warframe Wiki' }]
+    : [];
+}
+
 function vaultedAcquisitionInfo(recipe, dropIndexKey, displayName, sources = []) {
   return {
     sources,
@@ -2359,7 +2372,7 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
   const recipe = recipeResultIndex?.get(canonicalPath(dropIndexKey)) || getItemRecipe(dropIndexKey);
   const directRelicState = relicStateIndex?.get(canonicalPath(dropIndexKey));
   if (isConfirmedVaultedRelic(directRelicState)) {
-    return vaultedAcquisitionInfo(recipe, dropIndexKey, displayName);
+    return vaultedAcquisitionInfo(recipe, dropIndexKey, displayName, relicSellerSources(displayName, wikiVendorIndex));
   }
   const verifiedRoutes = getVerifiedRoutes(dropIndexKey, displayName);
   if (verifiedRoutes?.length) {
@@ -2962,6 +2975,7 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
     displayLower,
     `${displayLower} blueprint`,
     `${displayLower} x20 blueprint`,
+    `${displayLower} relic`,
   ];
   const vendorKey = vendorKeys.find((key) => wikiVendorIndex?.has(key));
   const vendors = vendorKey ? wikiVendorIndex.get(vendorKey) : null;
@@ -2981,7 +2995,7 @@ function getAcquisitionInfoRaw(dropIndexKey, displayName, dropIndex, overridesDa
       ? ` for ${Number(favour.standingCost).toLocaleString('en-US')} standing`
       : (exportOffer?.priceClause?.length <= 120 ? exportOffer.priceClause : '');
     return {
-      sources: [{ type: 'non-drop', text: vendorKey === displayLower ? `Sold by ${vendors.join(' and ')}${vendors.length === 1 ? rankText + priceText : ''}.` : `Blueprint sold by ${vendors.join(' and ')}${vendors.length === 1 ? rankText + priceText : ''}.`, source: 'Warframe Wiki' }],
+      sources: [{ type: 'non-drop', text: (vendorKey === displayLower || vendorKey === `${displayLower} relic`) ? `Sold by ${vendors.join(' and ')}${vendors.length === 1 ? rankText + priceText : ''}.` : `Blueprint sold by ${vendors.join(' and ')}${vendors.length === 1 ? rankText + priceText : ''}.`, source: 'Warframe Wiki' }],
       recipe: recipe || null,
       wikiLink: getWikiLink(dropIndexKey, displayName),
     };

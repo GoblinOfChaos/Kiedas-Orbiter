@@ -14,3 +14,6 @@ export function readingHealth({ gameRunning, gameVersion, lastGoodVersion, signI
       : { key: 'reading.sign_in_not_found', params: {} },
   }
 }
+
+// When the app first saw the game running (null while it is closed). The grace period counts from here.
+export const trackGameStart = (startedAt, gameRunning, nowMs) => (gameRunning ? (startedAt ?? nowMs) : null)

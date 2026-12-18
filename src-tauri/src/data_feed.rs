@@ -156,6 +156,19 @@ async fn refresh_into(client: &reqwest::Client, dir: &Path, base: &str) -> Resul
     Ok(true)
 }
 
+/// Checks the published note again while the app is open (launch already does it), so a new notice
+/// or data version arrives without a restart.
+#[tauri::command]
+pub(crate) async fn data_feed_refresh() -> Result<bool, String> {
+    let client = reqwest::Client::builder()
+        .connect_timeout(std::time::Duration::from_secs(10))
+        .timeout(std::time::Duration::from_secs(60))
+        .user_agent("KiedasOrbiter/1.3.3")
+        .build()
+        .map_err(|e| e.to_string())?;
+    refresh_data_feed(&client).await
+}
+
 /// The delivered file for the Unsorted tab, or nothing when none was delivered (the packed copy is used then).
 #[tauri::command]
 pub(crate) fn read_data_feed() -> Option<Value> {

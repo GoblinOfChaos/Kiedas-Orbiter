@@ -1,5 +1,7 @@
 import { useState, lazy, Suspense, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useMonitoring } from './contexts/MonitoringContext';
+import { useReadingHealth } from './hooks/useReadingHealth';
+import ReadingBanner from './components/ReadingBanner';
 import { formatLastUpdate } from './lib/warframeUtils';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { MonitoringProvider } from './contexts/MonitoringContext';
@@ -277,6 +279,7 @@ function AppContent() {
   const [sidebarActive, setSidebarActive] = useState(false);
   const [sidebarSide, setSidebarSide] = useState('left');
   const { lastUpdate, monitorResult, isMonitoring, statusText, criticalLoadError, exportData } = useMonitoring();
+  const readingState = useReadingHealth({ isMonitoring, monitorResult });
   const dropWarning = useMemo(() => dropListWarning(exportData?.DEDropTables), [exportData]);
   const [dropWarningDismissed, setDropWarningDismissed] = useState(false);
   const [sourceWarnings, setSourceWarnings] = useState([]);
@@ -572,6 +575,8 @@ function AppContent() {
           <div className={`w-[2px] h-12 rounded-full bg-white/20 group-hover:bg-kronos-accent/50 transition-colors ${sidebarSide === 'left' ? 'mr-[10px]' : 'ml-[10px]'}`} />
         </div>
       }
+
+      <ReadingBanner health={readingState.health} notices={readingState.notices} t={t} />
 
       {/* ── Official drop list warning (kept last good copy; owner's order 2026-12-16) ── */}
       {(dropWarning || sourceWarnings.length > 0) && !dropWarningDismissed &&

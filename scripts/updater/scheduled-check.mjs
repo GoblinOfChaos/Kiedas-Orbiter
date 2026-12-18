@@ -168,7 +168,18 @@ async function run(args) {
     if (verdict.ok && arg('--feed-out')) {
       // Only a build the gatekeeper passed is written for publishing.
       const { makeFeed } = await import('./feed.mjs')
-      const feed = makeFeed({ total: bundle.counts.byPlace.unsorted || 0, groups: bundle.unsorted }, new Date().toISOString())
+      const { readFileSync, existsSync } = await import('node:fs')
+      const noticesFile = new URL('./notices.json', import.meta.url)
+      const notices = existsSync(noticesFile) ? JSON.parse(readFileSync(noticesFile, 'utf8')) : []
+      let communityOnly = []
+      if (arg('--export-dir')) {
+        const { communityOnlyItems, readExportTables } = await import('./community-only.mjs')
+        let dict = {}
+        try { dict = JSON.parse(await readFile(join(arg('--export-dir'), 'dict.json'), 'utf8')) } catch { /* names stay as keys */ }
+        const officialNames = new Set(bundle.entries.map((e) => String(e.name || '').toLowerCase()).filter(Boolean))
+        communityOnly = communityOnlyItems(await readExportTables(arg('--export-dir')), new Set(bundle.entries.map((e) => e.uniqueName)), { officialNames, dict })
+      }
+      const feed = makeFeed({ total: bundle.counts.byPlace.unsorted || 0, groups: bundle.unsorted, notices, communityOnly }, new Date().toISOString())
       await mkdir(arg('--feed-out'), { recursive: true })
       await writeFile(join(arg('--feed-out'), 'updater-unsorted.json'), feed.fileText)
       await writeFile(join(arg('--feed-out'), 'latest.json'), JSON.stringify(feed.latest) + '\n')

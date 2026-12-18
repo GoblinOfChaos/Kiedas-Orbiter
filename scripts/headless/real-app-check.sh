@@ -64,7 +64,7 @@ done
 # The market login in the throwaway settings is blanked and the internet is cut, so nothing can touch your real account.
 # Files in the fake-game folder are simply overwritten on each run.
 for a in "$@"; do
-  if [ "$a" = overlay-log ] || [ "$a" = memory-read ] || [ "$a" = sidebar ]; then
+  if [ "$a" = overlay-log ] || [ "$a" = memory-read ] || [ "$a" = sidebar ] || [ "$a" = reading-banner ]; then
     export REAL_APP_OFFLINE=1
     G="$T/fake-game"; mkdir -p "$G"
     # Verbatim real log lines kept in the project (tests/fixtures/ee-log): the live game log changes every session.
@@ -80,6 +80,37 @@ p,ee,mode=sys.argv[1],sys.argv[2],sys.argv[3]
 d=json.load(open(p))
 d.update({"use_ee_log":mode=="overlay-log","ee_log_path":ee,"fissure_overlay_enabled":True,"wfm_token":""})
 json.dump(d,open(p,"w"),indent=2)
+PY
+    if [ "$a" = reading-banner ]; then
+      # The game "updated": its log names a newer version than the last one the app read successfully.
+      echo "0.075 Sys [Diag]: Build Label: 2026.12.16.14.24 Retail Windows x64 [Stripped]" > "$G/EE.log.new"
+      cat "$FX/header.txt" >> "$G/EE.log.new"; mv "$G/EE.log.new" "$G/EE.log"
+      python3 - "$D/data/user/settings.json" <<'PY'
+import json,sys
+p=sys.argv[1]; d=json.load(open(p)); d["last_good_game_version"]="2026.01.01.00.00"; json.dump(d,open(p,"w"),indent=2)
+PY
+    fi
+  fi
+done
+# feed-go-back: two saved data versions are put in place (older: 3 items; newer: 5 items and two notices, one live and one expired),
+# the internet is cut so nothing is downloaded over them, and the check presses the Settings button itself.
+for a in "$@"; do
+  if [ "$a" = feed-go-back ]; then
+    export REAL_APP_OFFLINE=1
+    python3 - "$D/data/updater-feed" <<'PY'
+import json,os,sys,datetime
+d=sys.argv[1]; os.makedirs(d+'/history',exist_ok=True)
+def feed(n,notices):
+    items=[{"uniqueName":f"/Lotus/Test/Item{i}","name":f"Test item {i}","category":"ExportWeapons"} for i in range(n)]
+    f={"total":n,"groups":[{"folder":"/Lotus/Test","count":n,"items":items}]}
+    if notices: f["notices"]=notices
+    return f
+now=datetime.datetime.utcnow().isoformat()+'+00:00'
+old=feed(3,[]); new=feed(5,[{"id":"live","text":"TEST NOTICE: this message comes from the data file."},{"id":"old","text":"EXPIRED NOTICE must not show.","until":"2020-01-01T00:00:00Z"}])
+json.dump(old,open(d+'/history/aaaaaaaa0001.json','w')); json.dump(new,open(d+'/history/bbbbbbbb0002.json','w'))
+json.dump([{"version":"aaaaaaaa0001","total":3,"builtAt":"2027-01-01T00:00:00Z","savedAt":now},{"version":"bbbbbbbb0002","total":5,"builtAt":"2027-01-02T00:00:00Z","savedAt":now}],open(d+'/history.json','w'))
+json.dump(new,open(d+'/live.json','w'))
+json.dump({"version":"bbbbbbbb0002","total":5,"builtAt":"2027-01-02T00:00:00Z","fetchedAt":now,"checkedAt":now},open(d+'/current.json','w'))
 PY
   fi
 done

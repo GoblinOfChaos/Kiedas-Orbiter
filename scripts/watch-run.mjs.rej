@@ -1,0 +1,12 @@
+--- /home/jedwards/duel-work/master/scripts/watch-run.mjs	2026-12-02 01:03:22.365301029 -0800
++++ /home/jedwards/duel-work/agy-jobs/agy-TASK-230/scripts/watch-run.mjs	2026-12-14 17:58:53.913217044 -0800
+@@ -10,6 +10,9 @@
+ import path from 'node:path'
+ import { fileURLToPath } from 'node:url'
+ import { alertsFromDeWatch, assertPublicSafe, postAlert as ghPostAlert, postHeartbeat as ghPostHeartbeat } from './gh-alert.mjs'
++import { checkGhAuthStatus, writeStatusFile } from './lib/wiki-status.mjs'
++
++const GH_TIMEOUT_MS = 30000
+ 
+ const GENERIC_REFUSAL_REASON = 'The reason is in the log on the computer.'
+ 

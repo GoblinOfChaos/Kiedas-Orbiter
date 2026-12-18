@@ -7,6 +7,7 @@ import { ACQUISITION_MODEL_INGREDIENT_RELICS, buildIngredientRowsWithModel } fro
 import { ACQUISITION_MODEL_RELICS, replaceComponentRelicRows, replaceRelicRows } from './acquisitionModel/relicRows.js';
 import { sourceLabel } from './sourceLabel.js';
 import { splitAcquisitionRouteText } from './acquisitionInfo.js';
+import { isCommunityOnlyItem } from './communityOnlyItems.js'
 
 // A flat toFixed(1) rounds real sub-1% drop chances (0.06%, 0.0335%) down to
 // "0.1%" or even "0.0%" - the latter reads as "doesn't drop here", which is
@@ -227,6 +228,7 @@ export function assembleAcquisitionDrawer(item, {
   return {
     header: { displayName, uniqueName },
     fanFilledItem: (exportData?.FanFilledItems || []).includes(uniqueName),
+    communityOnlyItem: isCommunityOnlyItem(uniqueName),
     browseWfSource: hasBrowseWfLines(sources),
     info, recipe, wikiLink: info?.wikiLink, codexLoading,
     displaySources, displayComponentSources, sourceStatus,

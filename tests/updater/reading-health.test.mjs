@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readingHealth } from '../../src/lib/readingHealth.js'
+import { readingHealth, trackGameStart } from '../../src/lib/readingHealth.js'
 import { activeNotices } from '../../src/lib/remoteNotices.js'
 
 const base = { gameRunning: true, gameVersion: '45.0.3', lastGoodVersion: '45.0.3', signInFound: false, secondsSinceStart: 400 }
@@ -49,4 +49,11 @@ test('a remote notice shows only inside its dates, for its game version and app 
 test('bad notice data is ignored, never thrown', () => {
   assert.deepEqual(activeNotices(null, { now: new Date() }), [])
   assert.deepEqual(activeNotices([{ id: 'x' }, 7, null], { now: new Date() }), [])
+})
+
+test('the game start time is first seen when it starts running and forgotten when it stops', () => {
+  assert.equal(trackGameStart(null, false, 1000), null)
+  assert.equal(trackGameStart(null, true, 1000), 1000)
+  assert.equal(trackGameStart(1000, true, 99999), 1000, 'kept while it keeps running')
+  assert.equal(trackGameStart(1000, false, 5000), null, 'reset when the game closes')
 })

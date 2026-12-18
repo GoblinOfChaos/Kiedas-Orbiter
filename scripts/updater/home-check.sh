@@ -7,7 +7,7 @@ DATA="${DATA_CHECK_HOME:-$HOME/.local/share/kiedas-orbiter-data-check}"
 REPO="GoblinOfChaos/Kiedas-Orbiter"
 mkdir -p "$DATA"
 cd "$ROOT" || exit 2
-nice -n 19 ionice -c3 node scripts/updater/scheduled-check.mjs --state-dir "$DATA/state" --work "$DATA/work" --out "$DATA/report.md" --feed-out "$DATA/feed" ${FORCE:+--force} < /dev/null
+nice -n 19 ionice -c3 node scripts/updater/scheduled-check.mjs --state-dir "$DATA/state" --work "$DATA/work" --out "$DATA/report.md" --feed-out "$DATA/feed" --export-dir "$HOME/.local/share/kiedas-orbiter-preview/data/export" ${FORCE:+--force} < /dev/null
 code=$?
 if [ "$code" = 0 ]; then
   gh label create data-check --repo "$REPO" --description "Scheduled data check findings" --color 0e8a16 2>/dev/null || true

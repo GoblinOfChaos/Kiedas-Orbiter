@@ -1358,6 +1358,31 @@ const checks = {
     console.log('  BARO RESULT: ' + (bad ? bad + ' of ' + cases.length + ' failed' : 'all ' + cases.length + ' drawers show the price'));
     console.log('  screenshot: ' + await shot('baro'));
   },
+  async 'community-note'() {
+    // Entries the community lists have but the official game data lacks must say so in their drawer (rule of 2026-12-17).
+    const cases = [
+      ['Mods', 'Metamorphic Magazine', /community items list but not in the official game data/, '[data-preview-mod-card]'],
+      ['Cosmetics, Decorations, Emotes', 'Aumen Chamfron', /community items list but not in the official game data/, '[data-preview-cosmetic-card]'],
+      ['Mods', 'Primed Flow', /^(?!.*community items list but not in the official game data)/, '[data-preview-mod-card]'],
+    ];
+    await sleep(20000); // the data file is downloaded in the first seconds after launch
+    let bad = 0; let lastScreen = '';
+    for (const [screen, name, want, card] of cases) {
+      if (screen !== lastScreen) { await go(screen); await sleep(1200); lastScreen = screen; }
+      if (screen === 'Mods') await exec('const b = [...document.querySelectorAll("button")].find((e) => e.getClientRects().length && (e.innerText || "").trim() === "Unowned"); if (b) b.click();'); await sleep(300);
+      await exec('const i = [...document.querySelectorAll("input")].find((e) => e.getClientRects().length && /search/i.test(e.placeholder) && !/screens/i.test(e.placeholder)); if (!i) return false; const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(i, arguments[0]); i.dispatchEvent(new Event("input", { bubbles: true })); return true;', [name]);
+      await sleep(700);
+      const clicked = await exec('const c = [...document.querySelectorAll(arguments[0])].find((e) => e.innerText.toLowerCase().includes(arguments[1].toLowerCase())); if (!c) return false; const btn = [...c.querySelectorAll("button")].find((e) => /acquisition/i.test(e.innerText)); (btn || c).click(); return true;', [card, name]);
+      await sleep(900);
+      const text = (await exec('return document.body.innerText')).replace(/\s+/g, ' ');
+      const at = text.search(/How to obtain/i);
+      const drawer = at >= 0 ? text.slice(at, at + 1500) : '(no drawer)';
+      const ok = clicked && want.test(drawer); if (!ok) bad++;
+      console.log('  ' + name.padEnd(26) + (ok ? 'OK  ' : 'FAIL') + ' card clicked: ' + clicked + ' | ' + drawer.slice(0, 330));
+    }
+    console.log('  NOTE RESULT: ' + (bad ? bad + ' of ' + cases.length + ' failed' : 'all ' + cases.length + ' drawers behave as expected (two show the note, an ordinary item does not)'));
+    console.log('  screenshot: ' + await shot('community-note'));
+  },
   async baroTimed() {
     const cases = [
       ["Mods", "Primed Flow", /[\d,]+\s*Credit/, "[data-preview-mod-card]"],
@@ -1601,6 +1626,53 @@ const checks = {
     console.log('  NIGHTWAVE RESULT: ' + (bad ? bad + ' of ' + cases.length + ' failed' : 'all ' + cases.length + ' drawers show the always-available line'));
     console.log('  screenshot: ' + await shot('nightwave'));
   },
+  // Data feed (updater stage 7): Settings must show the delivered data version and the go-back button, and the Inventory
+  // "Unsorted new items" tab must list the delivered items. Read only: nothing is clicked except the tab.
+  async 'data-feed'() {
+    await go('Settings');
+    await sleep(3000);
+    const block = await exec('const v = document.querySelector("[data-testid=data-feed-version]"); const b = document.querySelector("[data-testid=data-feed-go-back]"); if (!v || !b) return null; b.scrollIntoView({ block: "center" }); return { version: v.innerText, button: b.innerText, buttonDisabled: b.disabled, row: (b.parentElement.parentElement.innerText || "").slice(0, 400) };');
+    console.log('  Settings data block: ' + JSON.stringify(block));
+    console.log('  screenshot: ' + await shot('data-feed-settings'));
+    await go('Inventory');
+    await sleep(3000);
+    const clicked = await exec('const b = [...document.querySelectorAll("button,[role=tab]")].find((e) => /unsorted new items/i.test((e.innerText || "").trim())); if (!b) return false; b.click(); return true;');
+    console.log('  Unsorted tab clicked: ' + clicked);
+    await sleep(2500);
+    const text = await exec('return document.body.innerText;');
+    console.log('  Unsorted tab text length: ' + text.length + '; first lines: ' + JSON.stringify(text.split('\n').filter(Boolean).slice(0, 12)));
+    console.log('  screenshot: ' + await shot('data-feed-unsorted'));
+  },
+  // feed-go-back: the "Go back to yesterday's data" button, pressed by this check. Two saved versions are seeded by real-app-check.sh
+  // (older = 3 items, no notice; newer = 5 items, one live notice and one expired notice). Expected: newer shown first, the live notice
+  // shows and the expired one does not; after the press the older version is live (3 items, notice gone), the button is disabled with
+  // the "waiting for a newer version" text, and a second press cannot happen.
+  async 'feed-go-back'() {
+    const banner = () => exec('const b = document.querySelector("[data-testid=reading-banner]"); return b ? b.innerText.replace(/\\s+/g, " ").trim() : null;');
+    const settings = () => exec('const v = document.querySelector("[data-testid=data-feed-version]"); const b = document.querySelector("[data-testid=data-feed-go-back]"); if (!v || !b) return null; b.scrollIntoView({ block: "center" }); return { version: v.innerText.replace(/\\s+/g, " "), button: b.innerText, disabled: b.disabled, note: (b.parentElement ? b.parentElement.innerText : "").replace(/\\s+/g, " ").slice(0, 400) };');
+    const unsorted = async () => {
+      await go('Inventory'); await sleep(3000);
+      await exec('const b = [...document.querySelectorAll("button,[role=tab]")].find((e) => /unsorted new items/i.test((e.innerText || "").trim())); if (b) b.click(); return !!b;');
+      await sleep(2500);
+      return exec('const m = document.body.innerText.match(/DISPLAYING\\s+[\\d,]+\\s*\\/\\s*[\\d,]+\\s+ITEMS/i); return m ? m[0] : "(count not found)";');
+    };
+    await sleep(20000); // first notice reading and the early re-reads after launch
+    console.log('  BEFORE  banner: ' + JSON.stringify(await banner()));
+    await go('Settings'); await sleep(2500);
+    console.log('  BEFORE  settings: ' + JSON.stringify(await settings()));
+    console.log('  BEFORE  unsorted tab: ' + await unsorted());
+    await go('Settings'); await sleep(1500);
+    const pressed = await exec('const b = document.querySelector("[data-testid=data-feed-go-back]"); if (!b || b.disabled) return false; b.click(); return true;');
+    console.log('  BUTTON pressed: ' + pressed);
+    await sleep(3000);
+    console.log('  AFTER   settings: ' + JSON.stringify(await settings()));
+    console.log('  AFTER   unsorted tab: ' + await unsorted());
+    await sleep(35000); // the notice list is re-read on a 30 s timer
+    console.log('  AFTER   banner (35 s later): ' + JSON.stringify(await banner()));
+    await go('Settings'); await sleep(1500);
+    console.log('  screenshot: ' + await shot('feed-go-back'));
+  },
+
   // task 123: the Cosmetics Glyph tab must list hidden and newly added glyphs and none of the non-glyphs
   async glyphs() {
     await go('Cosmetics, Decorations, Emotes');
@@ -2180,6 +2252,45 @@ const checks = {
       console.log('     scanner lines: ' + JSON.stringify(recent(/LOG SCANNER/)));
       console.log('  stand-in process output: ' + JSON.stringify(fakeOut.trim()));
     } finally { fake.kill(); }
+  },
+
+  // reading-banner: a stand-in game runs, its log names a newer game version than the last good one, and no sign-in can be read.
+  // After the 3-minute grace period the red banner must appear with the new version; closing the game must clear it.
+  async 'reading-banner'() {
+    const G = path.join(process.env.T, 'fake-game');
+    const banner = () => exec('const b = document.querySelector("[data-testid=reading-banner]"); return b ? b.innerText.replace(/\\s+/g, " ").trim() : null;');
+    // The watchdog only judges while syncing is on, so switch "start syncing automatically" on and reload, as a user would.
+    await exec('localStorage.setItem("autoStartMonitoring", "true"); location.reload(); return true;');
+    await sleep(8000);
+    const fake = spawn(path.join(G, 'Warframe.x64.exe'), [path.join(process.cwd(), 'fake-warframe.py'), G], { stdio: 'ignore' });
+    try {
+      await sleep(40000);
+      console.log('  after 40 s (inside the grace period): ' + JSON.stringify(await banner()));
+      let text = null;
+      for (let i = 0; i < 20 && !text; i++) { await sleep(10000); text = await banner(); }
+      console.log('  banner after the grace period: ' + JSON.stringify(text));
+      await shot('reading-banner');
+      fake.kill();
+      let gone = text;
+      for (let i = 0; i < 6 && gone; i++) { await sleep(10000); gone = await banner(); }
+      console.log('  banner after the game closed: ' + JSON.stringify(gone));
+    } finally { try { fake.kill(); } catch { /* already gone */ } }
+  },
+
+  // reading-real: the REAL running game (no stand-in). Syncing is switched on; for about 4 minutes the banner must stay hidden while the
+  // inventory reads fine, and the game version read from the real game log is printed. Part 2 (not signed in) is run separately.
+  async 'reading-real'() {
+    const inv = (cmd, args) => execAsync('const done = arguments[arguments.length - 1]; window.__TAURI_INTERNALS__.invoke(arguments[0], arguments[1]).then((r) => done({ ok: r === undefined ? null : r }), (e) => done({ error: String(e) }));', [cmd, args]);
+    const banner = () => exec('const b = document.querySelector("[data-testid=reading-banner]"); return b ? b.innerText.replace(/\\s+/g, " ").trim() : null;');
+    console.log('  reading_facts (empty path = auto-detect): ' + JSON.stringify(await inv('reading_facts', { eeLogPath: '' })));
+    await exec('localStorage.setItem("autoStartMonitoring", "true"); location.reload(); return true;');
+    await sleep(8000);
+    for (let i = 0; i < 12; i++) {
+      await sleep(20000);
+      console.log('  t+' + ((i + 1) * 20 + 8) + ' s banner: ' + JSON.stringify(await banner()));
+    }
+    console.log('  reading_facts at the end: ' + JSON.stringify(await inv('reading_facts', { eeLogPath: '' })));
+    console.log('  screenshot: ' + await shot('reading-real'));
   },
 
   // riven-ocr: the real app reads a real in-game Riven screenshot. Ground truth was read from the picture by eye (middle card).

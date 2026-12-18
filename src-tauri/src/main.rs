@@ -52,6 +52,7 @@ mod de_droptables;
 mod de_i18n;
 mod wfcd_live;
 mod data_feed;
+mod reading_facts;
 
 #[cfg(target_os = "linux")]
 mod stale_copies;
@@ -1111,6 +1112,8 @@ fn main() {
             data_feed::read_data_feed,
             data_feed::data_feed_status,
             data_feed::data_feed_go_back,
+            data_feed::data_feed_refresh,
+            reading_facts::reading_facts,
             window_monitors::get_available_monitors,
             window_monitors::set_target_monitor,
             window_monitors::get_warframe_window_rect,

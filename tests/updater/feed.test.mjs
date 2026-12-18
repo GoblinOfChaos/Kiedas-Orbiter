@@ -24,3 +24,16 @@ test('a change in the groups changes the version; only the build time does not',
   assert.equal(feedChanged(a.latest, 'other'), true)
   assert.equal(feedChanged(a.latest, null), true)
 })
+
+test('notices are carried in the data file only when there are some', () => {
+  const none = makeFeed({ total: 0, groups: [] }, 't')
+  assert.equal('notices' in JSON.parse(none.fileText), false)
+  const some = makeFeed({ total: 0, groups: [], notices: [{ id: 'a', text: 'hi' }] }, 't')
+  assert.equal(JSON.parse(some.fileText).notices[0].text, 'hi')
+  assert.notEqual(none.latest.sha256, some.latest.sha256)
+})
+
+test('the community-only list is carried only when it has entries', () => {
+  assert.equal('communityOnly' in JSON.parse(makeFeed({ total: 0, groups: [] }, 't').fileText), false)
+  assert.deepEqual(JSON.parse(makeFeed({ total: 0, groups: [], communityOnly: ['/a'] }, 't').fileText).communityOnly, ['/a'])
+})

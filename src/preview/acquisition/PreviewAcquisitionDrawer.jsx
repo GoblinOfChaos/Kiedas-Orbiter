@@ -23,7 +23,7 @@ import FarmingTargetAction from '../../components/FarmingTargetAction';
  */
 export default function PreviewAcquisitionDrawer({ item, onClose, sideBySide = false, topOffset = 0, panelElementRef }) {
   const { t, i18nData } = useUi();
-  const { header: { displayName, uniqueName }, wikiLink, openWikiLink, recipe, displaySources, displayComponentSources, sourceStatus, showAcquisition, blueprint, ingredients, blueprintCost, buildCost, buildDuration, fanFilledItem, browseWfSource } = useAcquisitionDrawerData(item);
+  const { header: { displayName, uniqueName }, communityOnlyItem, wikiLink, openWikiLink, recipe, displaySources, displayComponentSources, sourceStatus, showAcquisition, blueprint, ingredients, blueprintCost, buildCost, buildDuration, fanFilledItem, browseWfSource } = useAcquisitionDrawerData(item);
   const [showReportModal, setShowReportModal] = useState(false);
   const [altsExpanded, setAltsExpanded] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState({});
@@ -151,6 +151,7 @@ export default function PreviewAcquisitionDrawer({ item, onClose, sideBySide = f
             {item.category !== 'Honoria' && <FarmingTargetAction item={{ ...item, uniqueName, name: item.name || displayName }} className="mt-2" />}
             {recipe && <span className="preview-acq-badge">{t('acquisition_drawer.recipe_badge')}</span>}
             {fanFilledItem && <p className="preview-acq-muted italic">{t('acquisition_drawer.fan_item_note')}</p>}
+            {communityOnlyItem && !fanFilledItem && <p className="preview-acq-muted italic">{t('acquisition_drawer.community_only_note')}</p>}
           </div>
 
           {/* A pure recipe-only item (no sources at all) leads with the
